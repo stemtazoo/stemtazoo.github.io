@@ -58,8 +58,9 @@ $$
 <link rel="stylesheet" href="{{ '/assets/css/fe-visualizer.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/fe-floating-point-visualizer.css' | relative_url }}">
 
+### 触って覚える：仮数・基数・指数
+
 <div class="fe-learning-demo fe-float-demo" data-fe-float-demo>
-  <p class="fe-learning-demo__title">触って覚える：仮数・基数・指数</p>
   <p class="fe-learning-demo__lead">まず「指数＋1」を押して、計算結果が<span data-float-guide-factor>10</span>倍になることを確かめましょう。</p>
   <div class="fe-float-demo__formula" aria-label="仮数、基数、指数の対応">
     <span class="fe-float-demo__mantissa"><strong data-float-mantissa>1.25</strong><small>仮数 f</small></span>

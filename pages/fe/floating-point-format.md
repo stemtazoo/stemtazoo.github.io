@@ -182,8 +182,9 @@ $$
 \begin{aligned}(0.11)_2&=\frac12+\frac14=0.75\\0.75\times 2^{-2}&=0.1875\end{aligned}
 $$
 
+### 触って覚える：ビット列から数値を読み取る
+
 <div class="fe-learning-demo fe-fmt-demo" data-fe-fmt-demo hidden>
-  <p class="fe-learning-demo__title">触って覚える：ビット列から数値を読み取る</p>
   <p class="fe-learning-demo__lead">まず「符号部」の0を押して、値が負になることを確かめましょう。各ビットは押すたびに0と1が切り替わります。</p>
   <p>16ビットの独自形式です。指数は4ビットの2の補数、仮数は小数点以下11ビットです。IEEE 754ではありません。</p>
   <div class="fe-fmt-field fe-fmt-sign"><strong>符号部 S（1ビット）</strong><div class="fe-fmt-buttons"><button type="button" data-fmt-bit="s" data-weight="0" aria-label="符号部 左から1ビット" aria-pressed="false">0</button></div><span data-fmt-sign>正</span></div>
