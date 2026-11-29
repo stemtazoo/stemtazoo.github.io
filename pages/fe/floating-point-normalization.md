@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 20
 date: 2026-07-04
-last_modified_at: 2026-10-23
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
@@ -17,11 +17,9 @@ last_modified_at: 2026-10-23
 
 基本情報技術者試験では、次のように判断すると選択肢を切りやすくなります。
 
-```text
-仮数部の最上位けたを 0 以外にする
-小数点の位置を動かす
-指数部も合わせて調整する
-```
+- 仮数部の有効な数字を先頭に寄せる
+- 小数点の位置を動かし、指数部も合わせて調整する
+- 数値そのものは変えない
 
 このような操作を、浮動小数点数の正規化といいます。
 
@@ -35,11 +33,14 @@ last_modified_at: 2026-10-23
 
 例えば、同じ数でも、次のように複数の表し方ができます。
 
-```text
-0.00101 × 2^5
-0.0101  × 2^4
-0.101   × 2^3
-```
+$
+\begin{aligned}
+(0.00101)_2\times 2^5\\
+=(0.0101)_2\times 2^4\\
+=(0.101)_2\times 2^3\\
+=5\quad\text{（10進数）}
+\end{aligned}
+$
 
 これらは、小数点の位置と指数を調整しているだけなので、表している値は同じです。
 
@@ -47,11 +48,43 @@ last_modified_at: 2026-10-23
 
 そこで、仮数部の有効な数字が前に来るように表し方を整えます。
 
-```text
-0.00101 × 2^5
-↓
-0.101   × 2^3
-```
+この例では、正の数の仮数を2進数の $0.1\ldots$ の形にそろえる方式を使います。$1.\ldots$ の形にそろえる方式もあるため、試験では問題文の指定に従います。
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-visualizer.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/fe-floating-point-normalization-visualizer.css' | relative_url }}">
+
+<figure class="fe-floatnorm-flow" aria-label="正規化の前後で値が5のまま変わらない">
+  <div class="fe-floatnorm-flow__state"><span class="fe-floatnorm-m">0.00101<sub>2</sub></span> × <span class="fe-floatnorm-b">2</span><sup class="fe-floatnorm-e">5</sup></div>
+  <div class="fe-floatnorm-flow__arrow">↓ 仮数を2倍・指数を1減らす</div>
+  <div class="fe-floatnorm-flow__state"><span class="fe-floatnorm-m">0.0101<sub>2</sub></span> × <span class="fe-floatnorm-b">2</span><sup class="fe-floatnorm-e">4</sup></div>
+  <div class="fe-floatnorm-flow__arrow">↓ 仮数を2倍・指数を1減らす</div>
+  <div class="fe-floatnorm-flow__state fe-floatnorm-flow__done"><span class="fe-floatnorm-m">0.101<sub>2</sub></span> × <span class="fe-floatnorm-b">2</span><sup class="fe-floatnorm-e">3</sup><small>正規化完了</small></div>
+  <figcaption>どの段階でも値は10進数で5です。</figcaption>
+</figure>
+
+<div class="fe-learning-demo fe-floatnorm-demo" data-fe-floatnorm-demo>
+  <p class="fe-learning-demo__title">触って覚える：浮動小数点数の正規化</p>
+  <p class="fe-learning-demo__lead">まず「1ステップ進める」を押して、仮数と指数の変化を確認しましょう。</p>
+  <div class="fe-floatnorm-demo__expression">
+    <span class="fe-floatnorm-demo__part fe-floatnorm-m"><strong data-floatnorm-mantissa>0.00101</strong><small>仮数（2進数）</small></span>
+    <span>×</span>
+    <span class="fe-floatnorm-demo__power"><span class="fe-floatnorm-demo__part fe-floatnorm-b"><strong>2</strong><small>基数</small></span><span class="fe-floatnorm-demo__part fe-floatnorm-e"><strong data-floatnorm-exponent>5</strong><small>指数</small></span></span>
+  </div>
+  <div class="fe-learning-demo__result" role="status" aria-atomic="true">
+    <p>進捗：<span data-floatnorm-step>0 / 2</span></p>
+    <p>計算結果（10進数）<strong data-floatnorm-value>5</strong></p>
+    <p data-floatnorm-calculation>0.15625 × 32 = 5</p>
+    <p data-floatnorm-status>小数点の直後に0が2けたあります。値は5です。</p>
+  </div>
+  <div class="fe-learning-demo__controls" data-floatnorm-controls hidden>
+    <button type="button" class="fe-learning-demo__button" data-floatnorm-next>1ステップ進める</button>
+    <button type="button" class="fe-learning-demo__button" data-floatnorm-reset>最初から</button>
+  </div>
+  <p class="fe-learning-demo__hint">見るポイント：仮数は2倍、倍率は半分になりますが、積は変わりません。</p>
+  <noscript><p>上の図の3段階はすべて値が5です。最後は小数点の直後が1になっています。</p></noscript>
+</div>
+
+<script src="{{ '/assets/js/fe-floating-point-normalization-visualizer.js' | relative_url }}" defer></script>
 
 このように、**値は変えずに、表し方を標準形にそろえる** のが浮動小数点数の正規化です。
 
@@ -61,13 +94,15 @@ last_modified_at: 2026-10-23
 
 浮動小数点表示では、数を次のような形で表します。
 
-```text
-仮数部 × 基数^指数部
-```
+$
+a=f\times r^e
+$
+
+$f$ は仮数、$r$ は基数、$e$ は指数です。
 
 2進数で考えると、基数は 2 です。
 
-正規化では、仮数部の最上位けたが 0 以外になるように、小数点の位置を調整します。
+この例の正規化では、小数点の直後のけたが1になるように小数点の位置を調整します。
 
 そのとき、数の値が変わらないように、指数部も合わせて調整します。
 
@@ -79,13 +114,15 @@ last_modified_at: 2026-10-23
 
 例えば、10進数で考えると分かりやすいです。
 
-```text
-1230 = 1.23 × 10^3
-```
+$
+\begin{aligned}
+1230&=1.23\times 10^3\\
+&=12.3\times 10^2\\
+&=0.123\times 10^4
+\end{aligned}
+$
 
-このとき、`1.23` が仮数部、`3` が指数部です。
-
-`12.3 × 10^2` や `0.123 × 10^4` でも値は同じですが、表し方を一定のルールにそろえることで、比較や計算がしやすくなります。
+最初の式では1.23が仮数部、3が指数部です。どの式も同じ値ですが、表し方を一定のルールにそろえることで、比較や計算がしやすくなります。
 
 コンピュータの浮動小数点数では、使えるけた数に限りがあります。
 
@@ -118,9 +155,7 @@ last_modified_at: 2026-10-23
 
 問題文に次の表現があれば、正規化を選びます。
 
-```text
-仮数部の最上位けたが 0 以外になるようにする
-```
+**仮数部の最上位けたが0以外になるようにする**
 
 これは、丸める操作ではありません。
 
@@ -133,10 +168,7 @@ last_modified_at: 2026-10-23
 
 数値表現やプログラムの計算を読むときに、次の感覚は役立ちます。
 
-```text
-コンピュータは実数をそのまま持つのではなく、
-決まった形式にして扱う
-```
+コンピュータは実数を決まった形式にして扱います。
 
 浮動小数点数では、数を仮数部と指数部に分けます。
 
@@ -167,15 +199,11 @@ last_modified_at: 2026-10-23
 
 データ分析での正規化は、例えば値を 0〜1 の範囲に変換するような処理です。
 
-```text
-身長、体重、売上など、単位や大きさが違う値を扱いやすくする
-```
+例えば身長、体重、売上など、単位や大きさが違う値を扱いやすくします。
 
 一方で、浮動小数点数の正規化は、値のスケール変換ではありません。
 
-```text
-数の値は変えずに、仮数部と指数部の表し方を整える
-```
+**数の値は変えずに、仮数部と指数部の表し方を整えます。**
 
 同じ「正規化」でも、文脈が違うと見ている対象が違います。
 
