@@ -6,7 +6,7 @@ permalink: /gk/lstm/
 tags: [gk, neural_network, rnn, lstm]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 3
-last_modified_at: 2026-09-26
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
@@ -64,9 +64,47 @@ LSTMは、過去情報について、
 <label class="gk-demo-slider"><span>入力ゲート</span><input type="range" data-input data-input-field="input" min="0" max="100" step="1" value="50"><output data-value-input>50%</output></label>
 <label class="gk-demo-slider"><span>候補情報</span><input type="range" data-candidate data-candidate-field="candidate" min="0" max="100" step="1" value="40"><output data-value-candidate>40%</output></label>
 <label class="gk-demo-slider"><span>出力ゲート</span><input type="range" data-output data-output-field="output" min="0" max="100" step="1" value="70"><output data-value-output>70%</output></label>
-<p class="gk-demo-output" data-result aria-live="polite">ゲートを動かすとセル状態と出力が変わります。</p>
-<p class="gk-pilot-note">忘却＝前の情報を残す割合、入力＝候補情報を追加する割合、出力＝セル状態から外へ出す割合。候補情報は理解しやすいよう正の値だけを使用しています。</p>
+<button type="button" data-lstm-reset>最初の設定に戻す</button>
+<figure class="lstm-flow">
+<figcaption><strong>セル状態の更新と出力</strong></figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 344" width="300" height="344" role="img" aria-labelledby="lstm-flow-title lstm-flow-desc">
+<title id="lstm-flow-title">LSTMの3つのゲートによる計算の流れ</title>
+<desc id="lstm-flow-desc">前のセル状態に忘却ゲートを掛け、候補情報に入力ゲートを掛ける。両者を足して新しいセル状態を作り、tanhを適用して出力ゲートを掛ける。計算内訳は図の下にも表示する。</desc>
+<defs><marker id="lstm-flow-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#475569" stroke-width="1.3"/></marker></defs>
+<rect width="300" height="344" rx="8" fill="#fff"/>
+<g class="lstm-flow-edge" marker-end="url(#lstm-flow-arrow)">
+<path d="M74 48 V68"/><path d="M226 48 V68"/>
+<path d="M74 124 V146 H150 V166"/><path d="M226 124 V146 H150" marker-end="none"/>
+<path d="M150 208 V230"/><path d="M150 278 V298"/>
+</g>
+<g class="lstm-flow-node">
+<rect x="5" y="5" width="138" height="43" rx="6"/><rect x="157" y="5" width="138" height="43" rx="6"/>
+<rect class="lstm-forget" x="5" y="68" width="138" height="56" rx="6"/><rect class="lstm-input" x="157" y="68" width="138" height="56" rx="6"/>
+<rect x="65" y="166" width="170" height="42" rx="6"/>
+<rect class="lstm-output" x="65" y="230" width="170" height="48" rx="6"/>
+<rect x="65" y="298" width="170" height="40" rx="6"/>
+</g>
+<g class="lstm-flow-label">
+<text x="74" y="22">前のセル状態</text><text x="74" y="40">0.60</text>
+<text x="226" y="22">候補情報</text><text x="226" y="40" data-lstm-value="candidate">0.40</text>
+<text x="74" y="85">忘却ゲート ×</text><text x="74" y="102" data-lstm-value="forget">80%</text><text x="74" y="118" data-lstm-value="retained">残す：0.480</text>
+<text x="226" y="85">入力ゲート ×</text><text x="226" y="102" data-lstm-value="input">50%</text><text x="226" y="118" data-lstm-value="added">追加：0.200</text>
+<text x="150" y="182">新しいセル状態（＋）</text><text x="150" y="201" data-lstm-value="cell" class="lstm-flow-value">0.680</text>
+<text x="150" y="247" data-lstm-value="tanh">tanh：0.592</text><text x="150" y="265" data-lstm-value="output">出力ゲート × 70%</text>
+<text x="150" y="314">隠れ状態（出力）</text><text x="150" y="332" data-lstm-value="hidden" class="lstm-flow-value">0.414</text>
+</g>
+</svg>
+</figure>
+<div class="lstm-calculations">
+<p class="lstm-calc lstm-forget"><strong>① 過去の情報を残す</strong><span data-lstm-calc="retained">0.60 × 0.80 = 0.480</span></p>
+<p class="lstm-calc lstm-input"><strong>② 新しい情報を追加する</strong><span data-lstm-calc="added">0.40 × 0.50 = 0.200</span></p>
+<p class="lstm-calc"><strong>③ セル状態を更新する</strong><span data-lstm-calc="cell">0.480 + 0.200 = 0.680</span></p>
+<p class="lstm-calc lstm-output"><strong>④ 出力を計算する</strong><span data-lstm-calc="tanh">tanh(0.680) ≈ 0.592</span><span data-lstm-calc="hidden">0.592 × 0.70 ≈ 0.414</span></p>
 </div>
+<p class="gk-demo-output lstm-sr-only" data-result aria-live="polite">初期値：新しいセル状態 0.680、出力 0.414。</p>
+<p class="gk-pilot-note">忘却＝前の情報を残す割合、入力＝候補情報を追加する割合、出力＝セル状態から外へ出す割合。候補情報は理解しやすいよう0以上の値だけを使用しています。前のセル状態は固定し、1時点の計算だけを示します。表示は小数第3位まで丸めていますが、計算は丸める前の値で行います。</p>
+</div>
+<noscript><p>初期値の例：忘却ゲート80%、入力ゲート50%、候補情報0.40、出力ゲート70%。新しいセル状態は0.680、出力は約0.414です。</p></noscript>
 <script defer src="{{ '/assets/js/gk-lstm-demo.js' | relative_url }}"></script>
 
 ## いつ使う？（得意・不得意）
