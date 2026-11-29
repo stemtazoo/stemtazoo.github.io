@@ -1437,7 +1437,41 @@ def lstm_gates(page, expect):
     contained(page, '[data-gk-lstm]')
 
 
-CHECKS = {'lstm': lstm_gates,
+def dummy_activity(page, expect):
+    root = page.locator('#sg-dummy-demo')
+    a = root.locator('[data-dummy-a]')
+    b = root.locator('[data-dummy-b]')
+    edge = root.locator('[data-dummy-edge]')
+    def check(dummy, c, d):
+        expect(edge).to_have_attribute('visibility', 'visible' if dummy else 'hidden')
+        for key, ready in [('c', c), ('d', d)]:
+            expect(root.locator(f'[data-dummy-{key}]')).to_have_text('開始可能' if ready else '開始不可')
+            expect(root.locator(f'[data-dummy-label-{key}]')).to_have_text('開始可' if ready else '待ち')
+        assert root.locator('figure').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    check(True, False, False)
+    root.locator('input[value="off"]').press('Space')
+    check(False, False, True)
+    a.check()
+    check(False, True, True)
+    b.uncheck()
+    check(False, True, False)
+    root.locator('input[value="on"]').check()
+    check(True, True, False)
+    b.check()
+    check(True, True, True)
+    a.uncheck()
+    check(True, False, False)
+    b.uncheck()
+    check(True, False, False)
+    root.locator('[data-dummy-reset]').click()
+    check(True, False, False)
+    expect(b).to_be_checked()
+    expect(a).not_to_be_checked()
+    contained(page, '#sg-dummy-demo')
+
+
+CHECKS = {'dummy-activity': dummy_activity,
+          'lstm': lstm_gates,
           'deadlock': deadlock_wait_graph,
           'conditional-probability': conditional_first_step,
           'markov-process': markov_first_step,
