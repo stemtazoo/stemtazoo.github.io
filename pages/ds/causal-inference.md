@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/z-test/
 next: /ds/entropy/
-last_modified_at: 2026-05-15
+last_modified_at: 2026-11-29
 
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
@@ -65,12 +65,38 @@ DS検定では、「相関がある＝因果がある」と短絡しない判断
 
 原因と結果の両方に影響する第三の要因です。
 
-例：
-暑い日 → アイスが売れる  
-暑い日 → ビールも売れる  
+例えば、暑い日にはアイスもビールも売れやすくなると仮定します。
 
-アイスとビールは相関があっても、
-直接の因果関係とは限りません。
+<figure style="box-sizing:border-box;margin:1rem 0;padding:.65rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#263746;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 206" width="300" height="206" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto;" role="img" aria-labelledby="ds-causal-title ds-causal-desc">
+    <title id="ds-causal-title">交絡因子によって相関が生じる例</title>
+    <desc id="ds-causal-desc">共通の原因である気温の上昇から、アイスの売上とビールの売上へ矢印が伸びる。二つの売上は一緒に増えることがあるが、一方が他方の原因であるとは判断できない。</desc>
+    <rect x="77" y="8" width="146" height="52" rx="8" fill="#fff0ce" stroke="#ad8848" stroke-width="1.5"/>
+    <g fill="#263746" text-anchor="middle">
+      <text x="150" y="27" font-size="13">交絡因子</text>
+      <text x="150" y="47" font-size="16" font-weight="700">気温の上昇</text>
+    </g>
+    <g fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M105 60 L68 112 M67 103 L68 112 L76 109"/>
+      <path d="M195 60 L232 112 M224 109 L232 112 L233 103"/>
+    </g>
+    <g fill="#263746" font-size="13" text-anchor="middle">
+      <text x="46" y="83">売上増加</text>
+      <text x="254" y="83">売上増加</text>
+    </g>
+    <rect x="5" y="112" width="126" height="44" rx="7" fill="#e2eefb" stroke="#527ba5"/>
+    <rect x="169" y="112" width="126" height="44" rx="7" fill="#e2eefb" stroke="#527ba5"/>
+    <g fill="#263746" font-size="14" text-anchor="middle">
+      <text x="68" y="139">アイスの売上</text>
+      <text x="232" y="139">ビールの売上</text>
+    </g>
+    <path d="M68 163 V174 H232 V163" fill="none" stroke="#64748b" stroke-width="1.4"/>
+    <text x="150" y="194" text-anchor="middle" fill="#263746" font-size="14" font-weight="700">相関が生じることがある</text>
+  </svg>
+  <figcaption style="margin:.4rem 0 0;font-size:.9rem;line-height:1.6;">矢印は仮定した因果関係、下の括弧は2つの売上の相関を表します。</figcaption>
+</figure>
+
+**見るポイント：** 2本の矢印は、どちらも気温の上昇から出ています。アイスとビールの売上に相関があっても、一方が他方を増やしたとは限りません。相関だけでは直接の因果関係の有無を判断できないため、共通の原因（交絡因子）を考えることが大切です。
 
 ### ③ ランダム化比較試験（RCT）
 
