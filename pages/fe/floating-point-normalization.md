@@ -62,8 +62,9 @@ $$
   <figcaption>どの段階でも値は10進数で5です。</figcaption>
 </figure>
 
+### 触って覚える：浮動小数点数の正規化
+
 <div class="fe-learning-demo fe-floatnorm-demo" data-fe-floatnorm-demo>
-  <p class="fe-learning-demo__title">触って覚える：浮動小数点数の正規化</p>
   <p class="fe-learning-demo__lead">まず「1ステップ進める」を押して、仮数と指数の変化を確認しましょう。</p>
   <div class="fe-floatnorm-demo__expression">
     <span class="fe-floatnorm-demo__part fe-floatnorm-m"><strong data-floatnorm-mantissa>0.00101</strong><small>仮数（2進数）</small></span>
