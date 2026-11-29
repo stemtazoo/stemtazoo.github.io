@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const factor = Math.pow(r, exponent);
       get("mantissa").textContent = f.toString(r);
       get("base").textContent = r;
+      get("guide-factor").textContent = r;
       get("exponent").textContent = exponent;
       get("notation").textContent = r === 2
         ? "仮数は2進数で表示しています（10進数では " + f + "）。"
