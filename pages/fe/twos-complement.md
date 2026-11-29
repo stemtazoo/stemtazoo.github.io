@@ -3,17 +3,30 @@ layout: page
 title: 2の補数とは？負数と絶対値の求め方【基本情報技術者試験】
 description: 2の補数による負数表現を、ビット反転＋1の手順、表現できる範囲、絶対値の求め方、1の補数との違いまで整理し、FE科目Aでの判断方法を解説します。
 permalink: /fe/twos-complement/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/twos-complement.png
+  width: 1200
+  height: 630
+  alt: "8ビットの+54（00110110）を全ビット反転して11001001とし、1を加えて-54（11001010）にする手順。"
 tags: [fe, fe-technology, binary, computer-architecture]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 250
 date: 2026-08-14
-last_modified_at: 2026-11-03
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
 
 2の補数は、**コンピュータで負の整数を表す代表的な方法**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/twos-complement.png"
+       width="1200" height="630"
+       alt="8ビットの+54（00110110）を全ビット反転して11001001とし、1を加えて-54（11001010）にする手順。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 正の数から負の数を作るときは、
 
