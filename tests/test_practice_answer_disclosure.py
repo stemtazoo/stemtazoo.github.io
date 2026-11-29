@@ -45,6 +45,21 @@ class AnswerDisclosureAuditTests(unittest.TestCase):
         sample = "## 確認問題\n\n<details open>\n正解：ア\n</details>"
         self.assertEqual("exposed_practice_answer", audit(sample)[0]["level"])
 
+    def test_answer_label_and_markdown_emphasis(self):
+        for label in ("答え", "正解", "正答", "解答"):
+            for answer in ("イ", "**イ**", "__イ__"):
+                for prefix in ("", "**", "__"):
+                    with self.subTest(label=label, answer=answer, prefix=prefix):
+                        line = f"{prefix}{label}{prefix}：{answer}"
+                        source = "## 実践問題\n\n### 問題 2\n\n" + line
+                        self.assertEqual("exposed_practice_answer", audit(source)[0]["level"])
+                        hidden = "## 問題2\n<details markdown=\"1\">\n<summary>解説を見る</summary>\n" + line + "\n</details>"
+                        self.assertEqual([], audit(hidden))
+
+    def test_worked_example_is_not_high_confidence(self):
+        source = "## 計算例\n答え：**イ**"
+        self.assertEqual("review_answer_context", audit(source)[0]["level"])
+
     def test_existing_protected_fe_gk_examples(self):
         for relative in [
             "pages/fe/dfs-vs-bfs.md",
