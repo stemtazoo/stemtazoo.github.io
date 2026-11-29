@@ -4,7 +4,7 @@ title: ダミー作業とは？PERT図で依存関係を表すための作業【
 description: ダミー作業は、PERT図やアローダイアグラムで作業の依存関係だけを表すための仮の作業です。SG試験で迷いやすい実作業や所要日数との違いを整理します。 試験対策として重要語の定義・具体例・よくある誤解をまとめ、短時間で復習できるように整理しています。
 permalink: /sg/dummy-activity/
 tags: [sg, sg-management, project_management]
-last_modified_at: 2026-11-18
+last_modified_at: 2026-11-29
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dummy-activity.png
   width: 1731
@@ -83,6 +83,104 @@ SG試験向けには、次のように押さえると分かりやすいです。
 ダミー作業は、時間がかかる作業ではありません。
 
 そのため、クリティカルパスや全体所要日数を考えるとき、ダミー作業そのものの日数を足すものではありません。
+
+### 触って覚える：ダミー作業で開始条件が変わる
+
+冒頭の作業A〜Dの図を使います。Aが未完了でBが完了した状態を例に、「ダミー作業あり・なし」を切り替えて、作業Dを開始できる条件を比べましょう。
+
+<div id="sg-dummy-demo">
+  <fieldset><legend>比較する依存関係</legend>
+    <label><input type="radio" name="sg-dummy-mode" value="off"> なし</label>
+    <label><input type="radio" name="sg-dummy-mode" value="on" checked> あり（0日）</label>
+  </fieldset>
+  <fieldset><legend>先行作業の完了状況</legend>
+    <label><input type="checkbox" data-dummy-a> 作業Aが完了</label>
+    <label><input type="checkbox" data-dummy-b checked> 作業Bが完了</label>
+  </fieldset>
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220" role="img" aria-labelledby="sg-dummy-title sg-dummy-desc">
+      <title id="sg-dummy-title">作業AからDのアローダイアグラム</title>
+      <desc id="sg-dummy-desc">Aは1から2、Bは1から3、Cは2から4、Dは3から4。ダミー作業は2から3への点線矢印。開始条件と完了状況は図の下にも表示する。</desc>
+      <defs>
+        <marker id="sg-dummy-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#475569"/></marker>
+        <marker id="sg-dummy-orange" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#94601e"/></marker>
+      </defs>
+      <g fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#sg-dummy-arrow)">
+        <path d="M42 99 L134 43"/><path d="M42 121 L134 177"/><path d="M166 43 L258 99"/><path d="M166 177 L258 121"/>
+      </g>
+      <g data-dummy-edge visibility="visible">
+        <path d="M150 52 V168" fill="none" stroke="#94601e" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#sg-dummy-orange)"/>
+        <rect x="158" y="88" width="91" height="42" rx="5" fill="#fff0ce"/>
+        <text x="203" y="104" font-size="12">ダミー作業</text><text x="203" y="121" font-size="14">0日</text>
+      </g>
+      <g class="dummy-nodes" fill="#e2eefb" stroke="#527ba5" stroke-width="1.5">
+        <circle cx="26" cy="110" r="19"/><circle cx="150" cy="33" r="19"/><circle cx="150" cy="187" r="19"/><circle cx="274" cy="110" r="19"/>
+      </g>
+      <g font-size="16" font-weight="700"><text x="26" y="116">1</text><text x="150" y="39">2</text><text x="150" y="193">3</text><text x="274" y="116">4</text></g>
+      <g font-size="13"><text x="75" y="47">作業A</text><text x="75" y="64" data-dummy-label-a>未完了</text><text x="75" y="165">作業B</text><text x="75" y="182" data-dummy-label-b>完了</text><text x="225" y="47">作業C</text><text x="225" y="64" data-dummy-label-c>待ち</text><text x="225" y="165">作業D</text><text x="225" y="182" data-dummy-label-d>待ち</text></g>
+    </svg>
+    <figcaption>丸は結合点、実線は実作業、点線は依存関係だけを表します。</figcaption>
+  </figure>
+  <div class="dummy-results" aria-live="polite">
+    <p>作業C：<strong data-dummy-c>開始不可</strong>（Aの完了が必要）</p>
+    <p>作業D：<strong data-dummy-d>開始不可</strong>（<span data-dummy-condition>AとB</span>の完了が必要）</p>
+    <p data-dummy-reason>Bは完了していますが、Aが未完了なのでDは待ちます。</p>
+  </div>
+  <button type="button" data-dummy-reset>最初から</button>
+</div>
+
+<style>
+#sg-dummy-demo{box-sizing:border-box;padding:.75rem;border:1px solid #94a3b8;border-radius:9px;background:#f8fafc;color:#263746}
+#sg-dummy-demo fieldset{min-width:0;margin:.45rem 0;padding:.5rem;border:1px solid #aab5c0;border-radius:6px}
+#sg-dummy-demo legend{font-weight:700}
+#sg-dummy-demo label{display:flex;align-items:center;gap:.4rem;min-height:40px;cursor:pointer}
+#sg-dummy-demo input{flex:none;accent-color:#1764a0}
+#sg-dummy-demo figure{margin:.6rem 0;padding:.35rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff}
+#sg-dummy-demo svg{display:block;width:100%;height:auto;max-width:440px;margin:auto}
+#sg-dummy-demo svg text{fill:#263746;text-anchor:middle}
+#sg-dummy-demo figcaption{font-size:.85rem;line-height:1.5}
+#sg-dummy-demo .dummy-results{padding:.5rem;background:#fff;border-radius:6px;overflow-wrap:anywhere}
+#sg-dummy-demo .dummy-results p{margin:.3rem 0}
+#sg-dummy-demo [data-ready="true"]{color:#28684b}
+#sg-dummy-demo [data-ready="false"]{color:#9c392e}
+#sg-dummy-demo button{width:100%;min-height:44px;margin-top:.5rem;border:1px solid #64748b;border-radius:6px;background:#fff;color:#263746;cursor:pointer}
+#sg-dummy-demo :focus-visible{outline:2px solid #1764a0;outline-offset:2px}
+</style>
+
+<script>
+(function(){
+  const root=document.getElementById("sg-dummy-demo");
+  if(!root)return;
+  const get=s=>root.querySelector(s);
+  const a=get("[data-dummy-a]"),b=get("[data-dummy-b]");
+  function update(){
+    const dummy=get('input[name="sg-dummy-mode"]:checked').value==="on";
+    const c=a.checked,d=b.checked&&(!dummy||a.checked);
+    get("[data-dummy-edge]").setAttribute("visibility",dummy?"visible":"hidden");
+    get("[data-dummy-label-a]").textContent=a.checked?"完了":"未完了";
+    get("[data-dummy-label-b]").textContent=b.checked?"完了":"未完了";
+    for(const [key,ready] of [["c",c],["d",d]]){
+      get("[data-dummy-label-"+key+"]").textContent=ready?"開始可":"待ち";
+      const result=get("[data-dummy-"+key+"]");
+      result.textContent=ready?"開始可能":"開始不可";
+      result.dataset.ready=String(ready);
+    }
+    get("[data-dummy-condition]").textContent=dummy?"AとB":"B";
+    get("[data-dummy-reason]").textContent=d?"Dの開始条件を満たしています。":!b.checked?"Bが未完了なのでDは待ちます。":"Bは完了していますが、Aが未完了なのでDは待ちます。";
+  }
+  root.querySelectorAll("input").forEach(el=>el.addEventListener("change",update));
+  get("[data-dummy-reset]").addEventListener("click",()=>{
+    get('input[value="on"]').checked=true;
+    a.checked=false;b.checked=true;update();
+  });
+  update();
+})();
+</script>
+
+<noscript><p>ダミー作業なしではDはBの完了だけで開始できます。ありではDはAとBの両方の完了が必要です。Cはどちらの場合もAの完了が必要です。</p></noscript>
+
+**見るポイント：** ダミー作業は0日でも、Dの開始条件を変えます。ダミー作業自体の時間は0ですが、先行作業を待つことで全体の所要期間が変わる場合があります。
+
 
 ---
 
