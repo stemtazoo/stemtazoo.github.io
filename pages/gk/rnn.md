@@ -6,7 +6,7 @@ permalink: /gk/rnn/
 tags: [gk, neural_network, rnn]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 1
-last_modified_at: 2026-09-26
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
@@ -43,6 +43,71 @@ RNNは、
 のように、現在の入力 x_t と前時刻の隠れ状態 h_{t-1} から新しい隠れ状態を計算します。
 
 重要なのは、**各時刻で同じ重みを共有する**ことです。
+
+### 時間方向に展開したRNN
+
+同じRNNを3時刻分に展開して、入力・出力・隠れ状態の流れを見てみます。
+
+<figure style="box-sizing:border-box;margin:1rem 0;padding:.5rem;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#263746;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 254" width="320" height="254" style="display:block;width:100%;height:auto;max-width:480px;margin:auto;" role="img" aria-labelledby="gk-rnn-flow-title gk-rnn-flow-desc">
+    <title id="gk-rnn-flow-title">RNNを3時刻に展開した模式図</title>
+    <desc id="gk-rnn-flow-desc">各時刻の入力xからRNNを通じて出力yを得る例。隠れ状態h1は時刻2へ、h2は時刻3へ渡される。各時刻のRNNは同じ重みW、Uとバイアスbを共有する。初期隠れ状態と出力層の詳細は省略。</desc>
+    <g text-anchor="middle" fill="#263746">
+      <text x="50" y="19" font-size="14">時刻1</text>
+      <rect x="16" y="34" width="68" height="32" rx="5" fill="#e2f2e9" stroke="#4c806d"/>
+      <text x="50" y="55" font-size="14">出力 y₁</text>
+      <rect x="16" y="98" width="68" height="48" rx="6" fill="#e2eefb" stroke="#527ba5" stroke-width="1.5"/>
+      <text x="50" y="118" font-size="15" font-weight="700">RNN</text>
+      <text x="50" y="135" font-size="13">W・U・b</text>
+      <rect x="16" y="178" width="68" height="32" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="50" y="199" font-size="14">入力 x₁</text>
+    </g>
+    <g fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M50 178 V146 m-4 7 l4 -7 l4 7"/>
+      <path d="M50 98 V66 m-4 7 l4 -7 l4 7"/>
+    </g>
+    <g text-anchor="middle" fill="#263746">
+      <text x="160" y="19" font-size="14">時刻2</text>
+      <rect x="126" y="34" width="68" height="32" rx="5" fill="#e2f2e9" stroke="#4c806d"/>
+      <text x="160" y="55" font-size="14">出力 y₂</text>
+      <rect x="126" y="98" width="68" height="48" rx="6" fill="#e2eefb" stroke="#527ba5" stroke-width="1.5"/>
+      <text x="160" y="118" font-size="15" font-weight="700">RNN</text>
+      <text x="160" y="135" font-size="13">W・U・b</text>
+      <rect x="126" y="178" width="68" height="32" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="160" y="199" font-size="14">入力 x₂</text>
+    </g>
+    <g fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M160 178 V146 m-4 7 l4 -7 l4 7"/>
+      <path d="M160 98 V66 m-4 7 l4 -7 l4 7"/>
+    </g>
+    <g text-anchor="middle" fill="#263746">
+      <text x="270" y="19" font-size="14">時刻3</text>
+      <rect x="236" y="34" width="68" height="32" rx="5" fill="#e2f2e9" stroke="#4c806d"/>
+      <text x="270" y="55" font-size="14">出力 y₃</text>
+      <rect x="236" y="98" width="68" height="48" rx="6" fill="#e2eefb" stroke="#527ba5" stroke-width="1.5"/>
+      <text x="270" y="118" font-size="15" font-weight="700">RNN</text>
+      <text x="270" y="135" font-size="13">W・U・b</text>
+      <rect x="236" y="178" width="68" height="32" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="270" y="199" font-size="14">入力 x₃</text>
+    </g>
+    <g fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M270 178 V146 m-4 7 l4 -7 l4 7"/>
+      <path d="M270 98 V66 m-4 7 l4 -7 l4 7"/>
+    </g>
+    <g fill="none" stroke="#94601e" stroke-width="2" stroke-linejoin="round">
+      <path d="M84 122 H126 m-7 -4 l7 4 l-7 4"/>
+      <path d="M194 122 H236 m-7 -4 l7 4 l-7 4"/>
+    </g>
+    <g fill="#78551e" text-anchor="middle" font-size="14" font-weight="700">
+      <text x="105" y="109">h₁</text><text x="215" y="109">h₂</text>
+    </g>
+    <g fill="none" stroke="#64748b" stroke-width="1.4"><path d="M16 229 H304 m-7 -4 l7 4 l-7 4"/></g>
+    <text x="160" y="248" font-size="14" text-anchor="middle" fill="#263746">時間の流れ</text>
+  </svg>
+  <figcaption style="margin:.5rem 0 0;font-size:.9rem;line-height:1.6;">茶色の矢印は隠れ状態の引き継ぎを表します。各時刻で出力する例です。初期隠れ状態と出力層の詳細は省略しています。</figcaption>
+</figure>
+
+**見るポイント：** 時刻2では現在の入力と時刻1の隠れ状態を利用します。時刻3でも同じように前の隠れ状態を利用します。3つのRNNは別々に学習するモデルではなく、同じ重みW・Uとバイアスbを共有する処理を時間方向に並べたものです。
 
 ### BPTT
 
