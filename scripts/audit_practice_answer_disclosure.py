@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ("fe", "gk", "ds", "sg")
-ANSWER = re.compile(r"(?:^|\s)(?:\*\*)?(?:正解|正答|解答)[：:]\s*[ア-エA-Da-d0-9①-⑩]|^\s*[-*]?\s*正解方向[：:]")
-QUESTION = re.compile(r"(?:確認問題|練習問題|演習問題|例題|ひっかけ|問題\d+|問題例|次のうち|どれか[。？?]?|どれでしょう)")
+ANSWER = re.compile(r"(?:^|\s)(?:\*\*|__)?(?:正解|正答|解答|答え)(?:\*\*|__)?[：:]\s*(?:\*\*|__)?[ア-エA-Da-d0-9①-⑩]|^\s*[-*]?\s*正解方向[：:]")
+QUESTION = re.compile(r"(?:確認問題|練習問題|演習問題|例題|ひっかけ|問題\s*[0-9０-９]+|問題例|次のうち|どれか[。？?]?|どれでしょう)")
 HEADING = re.compile(r"^#{1,6}\s+")
 OPEN_DETAILS = re.compile(r"<details\b", re.I)
 OPEN_ATTRIBUTE = re.compile(r'<details\b[^>]*\sopen(?:\s|=|>)', re.I)
