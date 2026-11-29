@@ -3,12 +3,17 @@ layout: page
 title: 決定表（デシジョンテーブル）とは？条件の組合せと動作の読み方【基本情報技術者試験】
 description: 決定表は複数条件の組合せと実行する処理を対応付ける表。Y・N・Xの読み方、2条件で4ルールになる理由、状態遷移表・デシジョンツリー・DFD・E-R図・フローチャートとの違いを操作教材とオリジナル問題で解説します。
 permalink: /fe/decision-table/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/decision-table.png
+  width: 1200
+  height: 630
+  alt: "設備監視の決定表。温度と振動の4通りの組合せを示し、R2の温度が高い・振動が正常の場合は警告を出す。"
 tags: [fe, fe-technology, software-engineering]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア開発
 fe_order: 205
 date: 2026-11-14
-last_modified_at: 2026-11-14
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ last_modified_at: 2026-11-14
 **決定表（Decision Table、デシジョンテーブル）は、複数の条件の組合せに対して、どの動作・処理を実行するかを表形式で整理する手法**です。
 
 科目Aでは、**「条件の組合せ → それに対応する動作」**という説明を見たら決定表を考えます。処理の順序を矢印で追うフローチャート、データの流れを示すDFDなどとは目的が違います。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/decision-table.png" width="1200" height="630" alt="設備監視の決定表。温度と振動の4通りの組合せを示し、R2の温度が高い・振動が正常の場合は警告を出す。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
