@@ -89,7 +89,7 @@ SG試験向けには、次のように押さえると分かりやすいです。
 冒頭の作業A〜Dの図を使います。Aが未完了でBが完了した状態を例に、「ダミー作業あり・なし」を切り替えて、作業Dを開始できる条件を比べましょう。
 
 <div id="sg-dummy-demo">
-  <fieldset><legend>比較する依存関係</legend>
+  <fieldset><legend>ダミー作業</legend>
     <label><input type="radio" name="sg-dummy-mode" value="off"> なし</label>
     <label><input type="radio" name="sg-dummy-mode" value="on" checked> あり（0日）</label>
   </fieldset>
