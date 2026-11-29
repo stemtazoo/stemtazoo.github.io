@@ -82,7 +82,7 @@ A12 = A21
 
 <div class="fe-learning-demo" data-fe-adj-demo>
   <p class="fe-learning-demo__title">触って確認：行列の0/1とグラフの辺を対応させる</p>
-  <p class="fe-learning-demo__lead">行列の0/1を押すと、対応する辺が右のグラフで消えたり現れたりします。</p>
+  <p class="fe-learning-demo__lead">行列の0/1を押すと、対応するグラフの辺が消えたり現れたりします。</p>
 
   <div class="fe-adj-demo__stage">
     <div>
