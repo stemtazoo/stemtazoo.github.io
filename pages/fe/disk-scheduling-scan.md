@@ -37,6 +37,7 @@ SCAN方式とは、**磁気ディスクのヘッドを一方向に動かし、�
 待ち行列に並んだ順番ではなく、**現在位置と移動方向**を基準に処理順を決めるのがポイントです。
 
 <picture>
+  <source media="(max-width: 640px)" srcset="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/disk-scheduling-scan-mobile.png" width="1000" height="1250">
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/disk-scheduling-scan.png"
        width="1200" height="630"
        alt="要求がなくなった位置で反転する条件で、ヘッドが100から140へ進み、60へ戻る。総移動距離は40＋80＝120。"
