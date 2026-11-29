@@ -3,17 +3,30 @@ layout: page
 title: IPv4とIPv6の違いとは？32ビット・128ビットと表記方法の見分け方【基本情報技術者試験】
 description: IPv4の32ビットとIPv6の128ビットを、同じ尺度の図と表記例で比較します。IPv6のアドレス種別・省略表記・IPv4との対応関係を図解し、サブネットの混同を防ぎ、プレフィックス長、40バイトの基本ヘッダー、IPsecのサポートと実際の暗号化の違いをFE科目A向けに整理します。
 permalink: /fe/ipv4-ipv6/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ipv4-ipv6.png
+  width: 1200
+  height: 630
+  alt: "IPv4は32ビット・10進数のドット区切り（192.168.1.10）、IPv6は128ビット・16進数のコロン区切り（2001:db8::1）。32ビットを1枠として長さを比較。"
 tags: [fe, fe-technology, network, ip-address, ipv6]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 100
 date: 2026-09-01
-last_modified_at: 2026-10-13
+last_modified_at: 2026-11-30
 ---
 
 ## まず結論
 
 IPv4とIPv6は、**アドレスの長さと表記方法**で見分けると迷いにくくなります。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ipv4-ipv6.png"
+       width="1200" height="630"
+       alt="IPv4は32ビット・10進数のドット区切り（192.168.1.10）、IPv6は128ビット・16進数のコロン区切り（2001:db8::1）。32ビットを1枠として長さを比較。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 基本情報技術者試験では、まず次の対応を押さえます。
 
