@@ -3,11 +3,16 @@ layout: page
 title: "アンチパスバックとは？入退室記録の矛盾を防ぐ仕組み【SG試験】"
 description: "アンチパスバックは、セキュリティ区域の出入口で利用者IDごとの入退室状態を管理し、退室記録なしの再入室など矛盾した入退室を制限する仕組みです。TPMOR、インターロックゲート、パニックオープンとの違いも含めて、SG試験での判断基準を解説します。"
 permalink: /sg/anti-passback/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/anti-passback.png
+  width: 1734
+  height: 907
+  alt: "同じ利用者IDで入室、退室、再入室する場合は許可され、退室記録がないまま再入室を試みる場合は拒否される。"
 prev: /sg/access-control-physical/
 next: /sg/clear-desk/
 tags: [sg, sg-security-measures, access_control, it_security_operations]
 date: 2026-05-10
-last_modified_at: 2026-10-20
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
@@ -21,6 +26,13 @@ SG試験では、
 と判断できればOKです。
 
 カードの使い回しを制限し、共連れなどによる入退室記録の矛盾を検知しやすくするために使われます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/anti-passback.png"
+       alt="同じ利用者IDで入室、退室、再入室する場合は許可され、退室記録がないまま再入室を試みる場合は拒否される。"
+       width="1734" height="907" loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
