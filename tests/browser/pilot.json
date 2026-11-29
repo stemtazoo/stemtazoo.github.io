@@ -282,5 +282,14 @@
       "selector": "noscript p",
       "text": "0.680"
     }
+  },
+  "dummy-activity": {
+    "source": "pages/sg/dummy-activity.md",
+    "root": "#sg-dummy-demo",
+    "url": "/sg/dummy-activity/",
+    "static": {
+      "selector": "noscript p",
+      "text": "DはAとBの両方の完了が必要"
+    }
   }
 }
