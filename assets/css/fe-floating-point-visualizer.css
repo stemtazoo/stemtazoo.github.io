@@ -1,0 +1,17 @@
+.fe-float-demo { min-width: 0; }
+.fe-float-demo [hidden] { display: none; }
+.fe-float-demo__formula { display:flex; align-items:center; justify-content:center; gap:.55rem; flex-wrap:wrap; padding:1rem .25rem; font-size:1.5rem; }
+.fe-float-demo__formula strong,.fe-float-demo__formula small { display:block; text-align:center; }
+.fe-float-demo__formula small { font-size:.8rem; font-weight:600; }
+.fe-float-demo__mantissa { color:#215e96; background:#e6f0ff; border-radius:8px; padding:.4rem; }
+.fe-float-demo__power { display:flex; align-items:flex-start; gap:.25rem; }
+.fe-float-demo__base { color:#176548; background:#e2f3e9; border-radius:8px; padding:.4rem; margin-top:1rem; }
+.fe-float-demo__exponent { color:#92520c; background:#fff0db; border-radius:8px; padding:.3rem; font-size:1.1rem; }
+.fe-float-demo__notation { font-size:.9rem; }
+.fe-float-demo label { display:block; font-weight:600; margin-top:.65rem; }
+.fe-float-demo select { display:block; width:100%; max-width:100%; box-sizing:border-box; min-height:44px; font:inherit; }
+.fe-float-demo button { min-height:44px; }
+.fe-float-demo button[data-float-up] { background:#0b6fae; color:white; }
+.fe-float-demo button:focus-visible,.fe-float-demo select:focus-visible { outline:3px solid #0b6fae; outline-offset:3px; }
+.fe-float-demo__formula [data-float-mantissa] { overflow-wrap:anywhere; }
+.fe-float-demo .fe-learning-demo__result { margin-top:1rem; overflow-wrap:anywhere; }
