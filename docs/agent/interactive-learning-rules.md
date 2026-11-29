@@ -142,7 +142,9 @@ If an interactive aid would not add meaningful learning value, say so briefly wh
 
 ### Calculation and history presentation
 
-- When intermediate calculations are the learning objective, separate paths or calculation targets, show each operation and intermediate result, then emphasize the final result. Match the diagram's color semantics and avoid redundant visible cards while retaining accessible text.
+- Place the most important changing result close to the control that changes it, especially for mobile sliders. When a full diagram cannot fit near the controls, prefer a compact synchronized summary rather than shrinking the diagram or requiring repeated scrolling. Keep the summary, diagram and detailed calculations derived from the same state.
+
+- When intermediate calculations are the learning objective, separate paths or calculation targets, show each operation and intermediate result, then emphasize the final result. Match the diagram's color semantics and remove redundant visible cards when they serve the same purpose, while retaining accessible text. A compact result near the controls may intentionally repeat a value in a diagram or detailed calculation when each presentation serves a distinct learning purpose (immediate feedback, mechanism, or reasoning).
 - For operation histories, separate the event from the before → after state when this improves clarity. Use one numbering mechanism, wrap long labels and keep the newest entry reachable. Use cards only when useful; simple histories may remain lists.
 
 ## Learning Design
@@ -223,6 +225,7 @@ Prediction is optional, not a required quiz for every article. A static diagram 
 ### Help learners start and recover
 
 - In the initial view, name one useful first action and what to look at after it. Use the exact visible control label and a ready-to-try starting condition where practical.
+- Name controls using the same concrete terminology as the article (for example, 「ダミー作業」 rather than an abstract description of its dependency). Use the exact visible labels in instructions.
 - Give the main action a clear visual emphasis within the lesson. Use a short label that describes the action. Put the resulting change and a brief reason near the control or visual being changed.
 - Make reset behavior match the label and initial guidance. If a reset keeps the current conditions for comparison, describe what it resets, for example 「同じ条件で最初から」.
 
