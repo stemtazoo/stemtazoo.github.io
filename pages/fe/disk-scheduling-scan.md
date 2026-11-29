@@ -3,12 +3,17 @@ layout: page
 title: ディスクスケジューリングのSCAN方式とは？ヘッド移動距離の求め方【基本情報技術者試験】
 description: 磁気ディスクのSCAN方式を「現在方向の要求を順に処理し、要求がなくなれば反転する方式」として整理し、ヘッド移動距離の求め方、FCFS・SSTF・LOOKとの違いをFE試験向けに解説します。
 permalink: /fe/disk-scheduling-scan/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/disk-scheduling-scan.png
+  width: 1200
+  height: 630
+  alt: "要求がなくなった位置で反転する条件で、ヘッドが100から140へ進み、60へ戻る。総移動距離は40＋80＝120。"
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 60
 date: 2026-07-23
-last_modified_at: 2026-11-03
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
@@ -30,6 +35,15 @@ SCAN方式とは、**磁気ディスクのヘッドを一方向に動かし、�
 ```
 
 待ち行列に並んだ順番ではなく、**現在位置と移動方向**を基準に処理順を決めるのがポイントです。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/disk-scheduling-scan.png"
+       width="1200" height="630"
+       alt="要求がなくなった位置で反転する条件で、ヘッドが100から140へ進み、60へ戻る。総移動距離は40＋80＝120。"
+       loading="lazy"
+       decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 このページでは、**SCAN方式で要求順とヘッド移動距離を求める手順**を詳しく扱います。FCFS・SSTF・SCANの3方式を横並びで見分けたい場合は、[ディスクスケジューリングの方式比較](/fe/disk-scheduling/) を参照してください。
 
