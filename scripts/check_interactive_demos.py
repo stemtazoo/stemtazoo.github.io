@@ -1390,7 +1390,41 @@ def deadlock_wait_graph(page, expect):
     check(False, False, '待ち関係なし')
 
 
-CHECKS = {'deadlock': deadlock_wait_graph,
+def lstm_gates(page, expect):
+    root = page.locator('[data-gk-lstm]')
+    graph = root.locator('.lstm-flow')
+
+    def check(cell, hidden, retained, added):
+        expect(graph.locator('[data-lstm-value="cell"]')).to_have_text(cell)
+        expect(graph.locator('[data-lstm-value="hidden"]')).to_have_text(hidden)
+        expect(graph.locator('[data-lstm-value="retained"]')).to_have_text('残す：' + retained)
+        expect(graph.locator('[data-lstm-value="added"]')).to_have_text('追加：' + added)
+        expect(root.locator('[data-lstm-calc="cell"]')).to_contain_text(cell)
+        expect(root.locator('[data-lstm-calc="hidden"]')).to_contain_text(hidden)
+        expect(root.locator('[data-result]')).to_contain_text(hidden)
+        assert graph.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+        assert root.locator('.lstm-calculations').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+
+    check('0.680', '0.414', '0.480', '0.200')
+    forget = root.locator('[data-forget]')
+    forget.press('Home')
+    expect(root.locator('[data-value-forget]')).to_have_text('0%')
+    check('0.200', '0.138', '0.000', '0.200')
+    root.locator('[data-output]').press('Home')
+    check('0.200', '0.000', '0.000', '0.200')
+    root.locator('[data-input]').press('Home')
+    check('0.000', '0.000', '0.000', '0.000')
+    root.locator('[data-lstm-reset]').click()
+    check('0.680', '0.414', '0.480', '0.200')
+    root.locator('[data-candidate]').press('End')
+    check('0.980', '0.527', '0.480', '0.500')
+    root.locator('[data-lstm-reset]').click()
+    check('0.680', '0.414', '0.480', '0.200')
+    contained(page, '[data-gk-lstm]')
+
+
+CHECKS = {'lstm': lstm_gates,
+          'deadlock': deadlock_wait_graph,
           'conditional-probability': conditional_first_step,
           'markov-process': markov_first_step,
           'full-adder': adder_first_step,
