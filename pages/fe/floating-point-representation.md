@@ -60,7 +60,7 @@ $$
 
 <div class="fe-learning-demo fe-float-demo" data-fe-float-demo>
   <p class="fe-learning-demo__title">触って覚える：仮数・基数・指数</p>
-  <p class="fe-learning-demo__lead">まず「指数＋1」を押して、計算結果が10倍になることを確かめましょう。</p>
+  <p class="fe-learning-demo__lead">まず「指数＋1」を押して、計算結果が<span data-float-guide-factor>10</span>倍になることを確かめましょう。</p>
   <div class="fe-float-demo__formula" aria-label="仮数、基数、指数の対応">
     <span class="fe-float-demo__mantissa"><strong data-float-mantissa>1.25</strong><small>仮数 f</small></span>
     <span aria-hidden="true">×</span>
@@ -68,7 +68,7 @@ $$
   </div>
   <p class="fe-float-demo__notation" data-float-notation>仮数は10進数で表示しています。</p>
   <div data-float-controls hidden>
-    <label for="fe-float-mantissa">仮数 f（数の値）</label>
+    <label for="fe-float-mantissa">仮数 f（10進数で指定）</label>
     <select id="fe-float-mantissa" data-float-input><option value="1">1</option><option value="1.25" selected>1.25</option><option value="1.5">1.5</option><option value="1.75">1.75</option></select>
     <label for="fe-float-base">基数 r</label>
     <select id="fe-float-base" data-float-radix><option value="10" selected>10（10進数）</option><option value="2">2（2進数）</option></select>
