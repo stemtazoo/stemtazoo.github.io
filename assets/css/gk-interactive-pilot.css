@@ -17,3 +17,24 @@
 }
 /* CNN invalid inputs: make the unavailable advance action visible as such. */
 [data-gk-cnn-demo] [data-next]:disabled{opacity:.45;cursor:not-allowed}
+
+/* LSTM only: gate values, flow and calculation cards. */
+[data-gk-lstm] .gk-demo-slider{grid-template-columns:minmax(0,1fr) 3.5rem;gap:.25rem .5rem}
+[data-gk-lstm] .gk-demo-slider span{grid-column:1/-1}
+[data-gk-lstm] .gk-demo-slider input{min-width:0;box-sizing:border-box}
+[data-gk-lstm] [data-lstm-reset]{margin:.4rem 0;max-width:100%}
+[data-gk-lstm] .lstm-flow{margin:.7rem 0;padding:.4rem;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#263746}
+[data-gk-lstm] .lstm-flow svg{display:block;margin:auto;max-width:420px}
+[data-gk-lstm] .lstm-flow-edge{fill:none;stroke:#475569;stroke-width:1.6;stroke-linejoin:round}
+[data-gk-lstm] .lstm-flow-node rect{fill:#f1f5f9;stroke:#64748b}
+[data-gk-lstm] .lstm-flow-label{fill:#263746;font-size:13px;text-anchor:middle}
+[data-gk-lstm] .lstm-flow-value{font-size:16px;font-weight:700}
+[data-gk-lstm] .lstm-flow-node .lstm-forget{fill:#e2eefb;stroke:#527ba5}
+[data-gk-lstm] .lstm-flow-node .lstm-input{fill:#e2f2e9;stroke:#4c806d}
+[data-gk-lstm] .lstm-flow-node .lstm-output{fill:#fff0ce;stroke:#ad8848}
+[data-gk-lstm] .lstm-calc{display:grid;gap:.2rem;padding:.6rem;margin:.45rem 0;border:1px solid #cbd5e1;border-radius:7px;background:#f1f5f9;color:#263746;overflow-wrap:anywhere}
+[data-gk-lstm] .lstm-calc.lstm-forget{background:#e2eefb}
+[data-gk-lstm] .lstm-calc.lstm-input{background:#e2f2e9}
+[data-gk-lstm] .lstm-calc.lstm-output{background:#fff0ce}
+[data-gk-lstm] .lstm-calc span{font-variant-numeric:tabular-nums}
+[data-gk-lstm] .lstm-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
