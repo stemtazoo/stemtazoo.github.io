@@ -1,0 +1,26 @@
+.fe-fmt-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem; margin:1rem 0; }
+.fe-fmt-field { min-width:0; border-radius:8px; padding:.65rem; text-align:center; display:flex; flex-direction:column; gap:.35rem; overflow-wrap:anywhere; }
+.fe-fmt-field strong { font-size:1rem; }
+.fe-fmt-field code { color:inherit; background:transparent; font-weight:700; font-size:1.05rem; overflow-wrap:anywhere; }
+.fe-fmt-field small { font-size:.85rem; }
+.fe-fmt-sign { background:#e4eaf2; color:#24384d; }
+.fe-fmt-exp { background:#fff0db; color:#92520c; }
+.fe-fmt-mant { background:#e6f0ff; color:#215e96; }
+.fe-fmt-hex { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; margin:1rem 0; }
+.fe-fmt-hex > div { display:flex; flex-direction:column; align-items:center; border:1px solid #aabdc9; border-radius:8px; padding:.5rem .1rem; }
+.fe-fmt-hex code { color:inherit; font-size:1rem; }
+.fe-fmt-demo[hidden] { display:none; }
+.fe-fmt-demo { min-width:0; }
+.fe-fmt-demo .fe-fmt-field { margin:.65rem 0; }
+.fe-fmt-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; }
+.fe-fmt-buttons--mant { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+.fe-fmt-buttons button { min-width:0; min-height:44px; width:44px; max-width:100%; padding:0; border:1px solid currentColor; border-radius:6px; color:inherit; background:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.fe-fmt-buttons--mant button { width:100%; }
+.fe-fmt-buttons button[aria-pressed="true"] { background:#24384d; color:#fff; }
+.fe-fmt-exp .fe-fmt-buttons button[aria-pressed="true"] { background:#92520c; }
+.fe-fmt-mant .fe-fmt-buttons button[aria-pressed="true"] { background:#215e96; }
+.fe-fmt-demo button:focus-visible { outline:3px solid #0b6fae; outline-offset:2px; }
+.fe-fmt-demo .fe-learning-demo__button { min-height:44px; }
+.fe-fmt-demo .fe-learning-demo__result { overflow-wrap:anywhere; }
+@media(max-width:360px) { .fe-fmt-buttons--mant { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(min-width:700px) { .fe-fmt-fields { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,2.4fr); } .fe-fmt-hex { grid-template-columns:repeat(6,minmax(0,1fr)); } .fe-fmt-buttons--mant { grid-template-columns:repeat(11,minmax(0,1fr)); } }
