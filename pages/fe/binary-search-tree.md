@@ -3,12 +3,17 @@ layout: page
 title: 2分探索木とは？左右の大小関係と探索・挿入手順【基本情報技術者試験】
 description: 2分探索木の左右の部分木全体の大小関係を整理。探索・挿入に加え、削除時に候補9・10・13・14を試して違反箇所を図解し、1個だけ移動できる条件と木の再構成を科目Aの判断につなげます。
 permalink: /fe/binary-search-tree/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/binary-search-tree.png
+  width: 1200
+  height: 630
+  alt: "根50に対して左部分木の30・20・40はすべて50未満、右部分木の70・60はすべて50より大きいことを示す2分探索木の図。"
 tags: [fe, fe-technology, data-structure, algorithm]
 fe_section: 科目B対策
 fe_subsection: データ構造
 fe_order: 40
 date: 2026-07-13
-last_modified_at: 2026-10-31
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
@@ -16,6 +21,15 @@ last_modified_at: 2026-10-31
 **2分探索木**は、各節点について、**左部分木のすべての値がその節点より小さく、右部分木のすべての値が大きい**という関係を保つ木構造です。
 
 探索や挿入では、根から始めて、現在の節点より小さければ左、大きければ右へ進みます。**直接の子だけでなく、部分木全体で大小関係を満たすこと**が重要です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/binary-search-tree.png"
+       width="1200" height="630"
+       alt="根50に対して左部分木の30・20・40はすべて50未満、右部分木の70・60はすべて50より大きいことを示す2分探索木の図。"
+       loading="lazy"
+       decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 英語では binary search tree（BST）と呼びます。このページでは重複しない値を扱い、挿入後の回転などによる自動的な平衡化は行わないものとします。
 
