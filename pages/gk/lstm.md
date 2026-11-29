@@ -64,6 +64,11 @@ LSTMは、過去情報について、
 <label class="gk-demo-slider"><span>入力ゲート</span><input type="range" data-input data-input-field="input" min="0" max="100" step="1" value="50"><output data-value-input>50%</output></label>
 <label class="gk-demo-slider"><span>候補情報</span><input type="range" data-candidate data-candidate-field="candidate" min="0" max="100" step="1" value="40"><output data-value-candidate>40%</output></label>
 <label class="gk-demo-slider"><span>出力ゲート</span><input type="range" data-output data-output-field="output" min="0" max="100" step="1" value="70"><output data-value-output>70%</output></label>
+<div class="lstm-summary" aria-label="現在の計算結果">
+  <div><span>新しいセル状態</span><strong data-lstm-summary="cell">0.680</strong></div>
+  <div><span>隠れ状態（出力）</span><strong data-lstm-summary="hidden">0.414</strong></div>
+</div>
+<p class="lstm-summary-note">出力ゲートだけを動かすと、セル状態は変わらず、出力だけが変わります。</p>
 <button type="button" data-lstm-reset>最初の設定に戻す</button>
 <figure class="lstm-flow">
 <figcaption><strong>セル状態の更新と出力</strong></figcaption>

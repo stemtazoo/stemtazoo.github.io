@@ -1402,9 +1402,23 @@ def lstm_gates(page, expect):
         expect(root.locator('[data-lstm-calc="cell"]')).to_contain_text(cell)
         expect(root.locator('[data-lstm-calc="hidden"]')).to_contain_text(hidden)
         expect(root.locator('[data-result]')).to_contain_text(hidden)
+        expect(root.locator('[data-lstm-summary="cell"]')).to_have_text(cell)
+        expect(root.locator('[data-lstm-summary="hidden"]')).to_have_text(hidden)
+        assert root.locator('.lstm-summary').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
         assert graph.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
         assert root.locator('.lstm-calculations').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
 
+    check('0.680', '0.414', '0.480', '0.200')
+    assert root.locator('.lstm-summary').evaluate("""el => Boolean(
+        el.compareDocumentPosition(el.closest('[data-gk-lstm]').querySelector('.lstm-flow'))
+        & Node.DOCUMENT_POSITION_FOLLOWING)""")
+    for gate, color in [('forget', 'rgb(82, 123, 165)'), ('input', 'rgb(76, 128, 109)'),
+                        ('candidate', 'rgb(100, 116, 139)'), ('output', 'rgb(148, 107, 25)')]:
+        assert root.locator(f'[data-{gate}]').evaluate(
+            'el => getComputedStyle(el).accentColor') == color
+    root.locator('[data-output]').press('Home')
+    check('0.680', '0.000', '0.480', '0.200')
+    root.locator('[data-lstm-reset]').click()
     check('0.680', '0.414', '0.480', '0.200')
     forget = root.locator('[data-forget]')
     forget.press('Home')
