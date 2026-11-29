@@ -3,17 +3,31 @@ layout: page
 title: 隣接行列とは？行列からグラフの辺を読み取る方法【基本情報技術者試験】
 description: 隣接行列を、行と列に対応する頂点同士の接続を0と1で表す行列として整理します。無向グラフで対称になる理由、自己ループ、辺の本数、有向グラフや隣接リストとの違いをFE科目A向けに解説します。
 permalink: /fe/adjacency-matrix/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/adjacency-matrix.png
+  width: 1200
+  height: 630
+  alt: "無向グラフの頂点間の接続と、対応する隣接行列の0と1を比較する図。"
 tags: [fe, fe-technology, basic-theory, graph]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 120
 date: 2026-08-05
-last_modified_at: 2026-11-02
+last_modified_at: 2026-11-29
 ---
 
 ## まず結論
 
 隣接行列とは、**頂点どうしを結ぶ辺があるかどうかを、0と1で表した行列**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/adjacency-matrix.png"
+       width="1200" height="630"
+       alt="無向グラフの頂点間の接続と、対応する隣接行列の0と1を比較する図。"
+       loading="lazy"
+       decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 第i行・第j列の値は、次のように読みます。
 
