@@ -3,16 +3,22 @@ layout: page
 title: アクティビティ図とは？処理の流れ・分岐を表すUML図【基本情報技術者試験】
 description: UMLのアクティビティ図について、処理の実行順序や条件分岐、ワークフローを表す図という役割を整理し、シーケンス図・ユースケース図・状態遷移図との違いをFE科目Aで切り分ける視点から解説します。
 permalink: /fe/uml-activity-diagram/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/uml-activity-diagram.png
+  width: 1734
+  height: 907
+  alt: "注文を受け、在庫があれば出荷する、なければ入荷を待つ。どちらか一方の処理後に合流して終了するアクティビティ図。"
 tags: [fe, fe-technology, software-engineering, uml]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 70
 date: 2026-10-05
-last_modified_at: 2026-11-27
+last_modified_at: 2026-11-30
 ---
 
 <style>
 .activity-flow {
+  display: none;
   margin: 1.2rem 0;
   padding: .5rem;
   border: 1px solid #d8dee4;
@@ -37,6 +43,10 @@ last_modified_at: 2026-11-27
   border: 1px solid #d8dee4;
   border-radius: 8px;
 }
+@media (max-width: 640px) {
+  .activity-eyecatch { display: none; }
+  .activity-flow { display: block; }
+}
 @media (max-width: 600px) {
   .uml-judge {
     grid-template-columns: 1fr;
@@ -59,6 +69,10 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 アクティビティ図は、処理の流れを追う図です。
 
 例えば、注文を受けて在庫を確認する業務を考えてみます。
+
+<figure class="activity-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/uml-activity-diagram.png" width="1734" height="907" alt="注文を受け、在庫があれば出荷する、なければ入荷を待つ。どちらか一方の処理後に合流して終了するアクティビティ図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 <div class="activity-flow">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" width="300" height="352" role="img" aria-labelledby="activity-order-title activity-order-desc">
