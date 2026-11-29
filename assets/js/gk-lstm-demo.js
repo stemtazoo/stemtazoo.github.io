@@ -25,6 +25,8 @@ document.querySelectorAll('[data-gk-lstm]').forEach(root => {
       hidden: format(hidden)
     };
     Object.entries(values).forEach(([key, value]) => set('data-lstm-value', key, value));
+    set('data-lstm-summary', 'cell', format(next));
+    set('data-lstm-summary', 'hidden', format(hidden));
     const formulas = {
       retained: '0.60 × ' + f.toFixed(2) + ' = ' + format(retained),
       added: g.toFixed(2) + ' × ' + i.toFixed(2) + ' = ' + format(added),
