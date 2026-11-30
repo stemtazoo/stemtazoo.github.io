@@ -111,31 +111,34 @@ SG試験では「なりすまし防止と改ざん検知の両方」を判断さ
 ### ② 受信側
 
 <figure style="box-sizing:border-box;margin:1rem 0;padding:.5rem;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#263746;">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 245" width="300" height="245" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;" role="img" aria-labelledby="sg-verify-title sg-verify-desc">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 232" width="320" height="232" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;" role="img" aria-labelledby="sg-verify-title sg-verify-desc">
     <title id="sg-verify-title">公開鍵による電子署名の検証</title>
-    <desc id="sg-verify-desc">受信メッセージ、署名、信頼できる公開鍵を使い署名を検証する。検証結果は成功または失敗。</desc>
-    <g fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round">
-      <path d="M75 43 V63 m-4 -7 l4 7 l4 -7"/>
-      <path d="M75 101 V121 H150 V135 m-4 -7 l4 7 l4 -7"/>
-      <path d="M275 43 H298 V115 H150 V121"/>
-      <path d="M225 101 V155 H220 m5 -4 l-5 4 l5 4"/>
-      <path d="M150 175 V188 H75 V203 m-4 -7 l4 7 l4 -7"/>
-      <path d="M150 188 H225 V203 m-4 -7 l4 7 l4 -7"/>
+    <desc id="sg-verify-desc">受信メッセージのハッシュ値、受信した署名、信頼できる公開鍵がそれぞれ独立した矢印で署名検証処理につながる。検証結果は成功または失敗。</desc>
+    <g fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M57 48 V68 m-4 -7 l4 7 l4 -7"/>
+      <path d="M57 104 V138 H87 m-7 -4 l7 4 l-7 4"/>
+      <path d="M160 48 V118 m-4 -7 l4 7 l4 -7"/>
+      <path d="M263 48 V138 H233 m7 -4 l-7 4 l7 4"/>
+      <path d="M160 160 V177 H82 V190 m-4 -7 l4 7 l4 -7"/>
+      <path d="M160 177 H238 V190 m-4 -7 l4 7 l4 -7"/>
     </g>
     <g stroke="#64748b" fill="#f1f5f9">
-      <rect x="5" y="5" width="140" height="38" rx="6"/>
-      <rect x="155" y="5" width="140" height="38" rx="6"/>
-      <rect x="5" y="63" width="140" height="38" rx="6"/>
-      <rect x="155" y="63" width="140" height="38" rx="6" fill="#fff0ce" stroke="#ad8848"/>
-      <rect x="80" y="135" width="140" height="40" rx="6" fill="#e2eefb" stroke="#527ba5"/>
-      <rect x="5" y="203" width="140" height="36" rx="6" fill="#e2f2e9" stroke="#4c806d"/>
-      <rect x="155" y="203" width="140" height="36" rx="6" fill="#fbe5e2" stroke="#a43d36"/>
+      <rect x="5" y="6" width="104" height="42" rx="5"/>
+      <rect x="118" y="6" width="84" height="42" rx="5"/>
+      <rect x="218" y="6" width="90" height="42" rx="5" fill="#fff0ce" stroke="#ad8848"/>
+      <rect x="5" y="68" width="104" height="36" rx="5"/>
+      <rect x="87" y="118" width="146" height="42" rx="6" fill="#e2eefb" stroke="#527ba5"/>
+      <rect x="17" y="190" width="130" height="35" rx="6" fill="#e2f2e9" stroke="#4c806d"/>
+      <rect x="173" y="190" width="130" height="35" rx="6" fill="#fbe5e2" stroke="#a43d36"/>
     </g>
     <g fill="#263746" text-anchor="middle" font-size="14">
-      <text x="75" y="29">受信メッセージ</text><text x="225" y="29">受信した署名</text>
-      <text x="75" y="87">ハッシュ化</text><text x="225" y="87" font-weight="700">公開鍵</text>
-      <text x="150" y="160" font-weight="700">署名を検証</text>
-      <text x="75" y="226" font-weight="700">検証成功</text><text x="225" y="226" font-weight="700">検証失敗</text>
+      <text x="57" y="22">受信</text><text x="57" y="39">メッセージ</text>
+      <text x="160" y="22">受信した</text><text x="160" y="39">署名</text>
+      <text x="263" y="32" font-weight="700">公開鍵</text>
+      <text x="57" y="91">ハッシュ化</text>
+      <text x="160" y="144" font-weight="700">署名を検証</text>
+      <text x="82" y="212" font-weight="700">検証成功</text>
+      <text x="238" y="212" font-weight="700">検証失敗</text>
     </g>
   </svg>
   <figcaption style="font-size:.9rem;line-height:1.6;">受信したメッセージと署名を、送信者の信頼できる公開鍵で検証します。</figcaption>
