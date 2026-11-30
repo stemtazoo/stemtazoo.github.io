@@ -291,5 +291,14 @@
       "selector": "noscript p",
       "text": "DはAとBの両方の完了が必要"
     }
+  },
+  "gru": {
+    "source": "pages/gk/gru.md",
+    "root": "[data-gk-gru]",
+    "url": "/gk/gru/",
+    "static": {
+      "selector": "noscript p",
+      "text": "前の隠れ状態0.60"
+    }
   }
 }
