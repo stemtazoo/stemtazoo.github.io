@@ -6,7 +6,7 @@ permalink: /gk/rnn/
 tags: [gk, neural_network, rnn]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 1
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 ---
 
 ## まず結論
@@ -38,9 +38,9 @@ RNNは、
 
 代表的な単純RNNでは、
 
-$
+$$
 h_t = f(Wx_t + Uh_{t-1} + b)
-$
+$$
 
 のように、現在の入力 $x_t$ と前時刻の隠れ状態 $h_{t-1}$ から新しい隠れ状態 $h_t$ を計算します。
 
