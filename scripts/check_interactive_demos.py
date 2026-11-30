@@ -1470,7 +1470,41 @@ def dummy_activity(page, expect):
     contained(page, '#sg-dummy-demo')
 
 
-CHECKS = {'dummy-activity': dummy_activity,
+def gru_gates(page, expect):
+    root = page.locator('[data-gk-gru]')
+    z = root.locator('[data-gru-z]')
+    r = root.locator('[data-gru-r]')
+    def check(candidate, hidden, past, keep, mix):
+        for key, value in [('candidate', candidate), ('hidden', hidden)]:
+            expect(root.locator(f'[data-gru-value="{key}"]')).to_have_text(value)
+            expect(root.locator(f'[data-gru-svg="{key}"]')).to_contain_text(value)
+            expect(root.locator(f'[data-gru-calc="{key}"]')).to_contain_text(value)
+        for key, value in [('past', past), ('keep', keep), ('mix', mix)]:
+            expect(root.locator(f'[data-gru-svg="{key}"]')).to_have_text(value)
+            expect(root.locator(f'[data-gru-calc="{key}"]')).to_contain_text(value)
+        expect(root.locator('[data-gru-live]')).to_contain_text(hidden)
+        for selector in ['.gru-summary', '.gru-flow', '.gru-calculations']:
+            assert root.locator(selector).evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    check('0.604', '0.601', '0.300', '0.420', '0.181')
+    r.press('Home')
+    check('0.380', '0.534', '0.000', '0.420', '0.114')
+    r.press('End')
+    check('0.762', '0.648', '0.600', '0.420', '0.228')
+    z.press('End')
+    check('0.762', '0.600', '0.600', '0.600', '0.000')
+    r.press('Home')
+    check('0.380', '0.600', '0.000', '0.600', '0.000')
+    z.press('Home')
+    check('0.380', '0.380', '0.000', '0.000', '0.380')
+    root.locator('[data-gru-reset]').click()
+    check('0.604', '0.601', '0.300', '0.420', '0.181')
+    expect(z).to_have_value('70')
+    expect(r).to_have_value('50')
+    contained(page, '[data-gk-gru]')
+
+
+CHECKS = {'gru': gru_gates,
+          'dummy-activity': dummy_activity,
           'lstm': lstm_gates,
           'deadlock': deadlock_wait_graph,
           'conditional-probability': conditional_first_step,
