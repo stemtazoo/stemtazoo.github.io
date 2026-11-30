@@ -30,12 +30,33 @@ IPv4とIPv6は、**アドレスの長さと表記方法**で見分けると迷�
 
 基本情報技術者試験では、まず次の対応を押さえます。
 
-| 項目 | IPv4 | IPv6 |
-|---|---|---|
-| アドレス長 | 32ビット | 128ビット |
-| 主な表記 | 10進数 | 16進数 |
-| 区切り記号 | `.`（ドット） | `:`（コロン） |
-| 表記例 | `192.168.1.10` | `2001:db8::1` |
+<table id="ipv4-ipv6-comparison" class="study-comparison study-comparison--pair" role="table" aria-label="IPv4とIPv6の特徴比較">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader">項目</th><th scope="col" role="columnheader" id="ipv4-comparison-col">IPv4</th><th scope="col" role="columnheader" id="ipv6-comparison-col">IPv6</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ipv4-ipv6-row-1">アドレス長</th>
+      <td role="cell" headers="ipv4-ipv6-row-1 ipv4-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv4</span>32ビット</td>
+      <td role="cell" headers="ipv4-ipv6-row-1 ipv6-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv6</span>128ビット</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ipv4-ipv6-row-2">主な表記</th>
+      <td role="cell" headers="ipv4-ipv6-row-2 ipv4-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv4</span>10進数</td>
+      <td role="cell" headers="ipv4-ipv6-row-2 ipv6-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv6</span>16進数</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ipv4-ipv6-row-3">区切り記号</th>
+      <td role="cell" headers="ipv4-ipv6-row-3 ipv4-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv4</span><code>.</code>（ドット）</td>
+      <td role="cell" headers="ipv4-ipv6-row-3 ipv6-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv6</span><code>:</code>（コロン）</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ipv4-ipv6-row-4">表記例</th>
+      <td role="cell" headers="ipv4-ipv6-row-4 ipv4-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv4</span><code>192.168.1.10</code></td>
+      <td role="cell" headers="ipv4-ipv6-row-4 ipv6-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv6</span><code>2001:db8::1</code></td>
+    </tr>
+  </tbody>
+</table>
 
 試験中は、次の一言に置き換えると判断しやすくなります。
 
