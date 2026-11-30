@@ -2,6 +2,10 @@
 
 Read for site troubleshooting, content-architecture changes, metadata repairs, or repository updates. Section-specific navigation rules control whether prev/next changes are allowed.
 
+## Safe browser verification (AdSense)
+
+For owner/agent development, screenshot and repeated interaction checks, prefer a local or isolated preview build without AdSense. For production URL checks use a dedicated browser profile with ad network blocking enabled before navigation. Automated browser contexts must block ad requests before the first navigation (including service-worker bypass where supported); verify network evidence rather than just absence of visible ads. If blocking cannot be verified, use source/static HTML checks or an ad-free local build and mark live browser checks pending. Never click live ads, deliberately reload to generate impressions, or hide loaded ad units with CSS. Do not modify production AdSense code, canonical URLs, or crawler behavior merely to enable test mode. Ordinary reader traffic is unchanged. Record environment, blocking method, actual checks and limitations; an ad-free check is not proof of live ad layout. See [Google invalid traffic FAQ](https://support.google.com/adsense/answer/1348754?hl=ja) and [ad code policy](https://support.google.com/adsense/answer/1354736?hl=ja).
+
 ## Editing Strategy
 
 When fixing site issues:
