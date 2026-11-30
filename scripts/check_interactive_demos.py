@@ -1503,7 +1503,33 @@ def gru_gates(page, expect):
     contained(page, '[data-gk-gru]')
 
 
-CHECKS = {'gru': gru_gates,
+def hierarchical_linkage(page, expect):
+    root = page.locator('#ds-linkage-demo')
+    select = root.locator('select')
+    for mode, value, endpoints in [
+        ('single', '3.00', ['112', '134', '208', '134']),
+        ('complete', '7.00', ['48', '166', '272', '166']),
+        ('centroid', '5.00', ['80', '134', '240', '134']),
+        ('ward', '37.50', None),
+    ]:
+        select.select_option(mode)
+        expect(root.locator('[data-linkage-number]')).to_have_text(value)
+        expect(root.locator('[data-linkage-formula]')).to_contain_text(value)
+        expect(root.locator('[data-linkage-line]')).to_have_attribute('visibility', 'hidden' if mode == 'ward' else 'visible')
+        expect(root.locator('[data-linkage-ward-lines]')).to_have_attribute('visibility', 'visible' if mode == 'ward' else 'hidden')
+        expect(root.locator('[data-linkage-centers]')).to_have_attribute('visibility', 'visible' if mode == 'centroid' else 'hidden')
+        if endpoints:
+            for attr, coord in zip(['x1', 'y1', 'x2', 'y2'], endpoints):
+                expect(root.locator('[data-linkage-line]')).to_have_attribute(attr, coord)
+        assert root.locator('figure').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    root.locator('[data-linkage-reset]').click()
+    expect(select).to_have_value('single')
+    expect(root.locator('[data-linkage-number]')).to_have_text('3.00')
+    contained(page, '#ds-linkage-demo')
+
+
+CHECKS = {'hierarchical-clustering': hierarchical_linkage,
+          'gru': gru_gates,
           'dummy-activity': dummy_activity,
           'lstm': lstm_gates,
           'deadlock': deadlock_wait_graph,
