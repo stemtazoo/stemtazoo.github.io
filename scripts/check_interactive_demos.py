@@ -1528,7 +1528,50 @@ def hierarchical_linkage(page, expect):
     contained(page, '#ds-linkage-demo')
 
 
-CHECKS = {'hierarchical-clustering': hierarchical_linkage,
+def virtual_memory_flow(page, expect):
+    root = page.locator('#fe-vmem-demo')
+    def check(event, removed, transfer, faults, hits, replacements):
+        expect(root.locator('[data-vmem-event]')).to_contain_text(event)
+        expect(root.locator('[data-vmem-removed]')).to_contain_text(removed)
+        expect(root.locator('[data-vmem-transfer]')).to_have_attribute('visibility', 'visible' if transfer else 'hidden')
+        for key, count in [('faults', faults), ('hits', hits), ('replacements', replacements)]:
+            expect(root.locator('#fe-vmem-' + key)).to_have_text(str(count) + '回')
+        assert root.locator('.fe-vmem-demo__flow').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    next_button = root.locator('#fe-vmem-next')
+    check('まだ参照', 'RAMは空', False, 0, 0, 0)
+    root.locator('input[value="fault"]').check()
+    next_button.click()
+    check('P0を読み込み', '空き枠', True, 1, 0, 0)
+    expect(root.locator('[data-vmem-slot="0"] text')).to_have_text('P0')
+    next_button.click()
+    next_button.click()
+    root.locator('input[value="hit"]').check()
+    next_button.click()
+    check('ヒット', '置換なし', False, 3, 1, 0)
+    next_button.click()
+    next_button.click()
+    check('P3を読み込み', 'P0をRAMから', True, 4, 2, 1)
+    expect(root.locator('[data-vmem-slot="2"] text')).to_have_text('P3')
+    root.locator('#fe-vmem-prev').click()
+    check('ヒット', '置換なし', False, 3, 2, 0)
+    root.locator('#fe-vmem-all').click()
+    check('P1を読み込み', 'P3をRAMから', True, 7, 2, 4)
+    expect(next_button).to_be_disabled()
+    root.locator('#fe-vmem-reset').click()
+    check('まだ参照', 'RAMは空', False, 0, 0, 0)
+    root.locator('#fe-vmem-frames').select_option('4')
+    expect(root.locator('[data-vmem-slot="3"]')).to_have_attribute('visibility', 'visible')
+    root.locator('#fe-vmem-frames').select_option('2')
+    expect(root.locator('[data-vmem-slot="2"]')).to_have_attribute('visibility', 'hidden')
+    root.locator('#fe-vmem-sequence').fill('9')
+    root.locator('#fe-vmem-sequence').press('Tab')
+    expect(next_button).to_be_disabled()
+    check('まだ参照', 'RAMは空', False, 0, 0, 0)
+    contained(page, '#fe-vmem-demo')
+
+
+CHECKS = {'virtual-memory': virtual_memory_flow,
+          'hierarchical-clustering': hierarchical_linkage,
           'gru': gru_gates,
           'dummy-activity': dummy_activity,
           'lstm': lstm_gates,
