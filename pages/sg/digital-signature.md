@@ -6,7 +6,7 @@ permalink: /sg/digital-signature/
 prev: /sg/mac-message-authentication-code/
 next: /sg/xml-signature/
 tags: [sg, sg-security-overview, crypto_auth, it_security_operations]
-last_modified_at: 2026-10-20
+last_modified_at: 2026-11-30
 ---
 
 ## まず結論
@@ -54,7 +54,7 @@ SG試験では「なりすまし防止と改ざん検知の両方」を判断さ
 「実印＋改ざん防止の封印」をイメージすると分かりやすいです。
 
 - 実印 → 本人が押した証明（本人性）
-- 封印 → 開けられていない証明（改ざん防止）
+- 封印 → 開けられた形跡を確認（改ざん検知）
 
 👉  
 **誰が送ったか + 中身が変わっていないか**を同時に確認できる仕組みです。
@@ -69,23 +69,92 @@ SG試験では「なりすまし防止と改ざん検知の両方」を判断さ
 
 を組み合わせて実現します。
 
-基本の流れ：
+基本の流れを、署名と検証に分けて確認しましょう。
 
 ### ① 送信側
-1. メッセージをハッシュ化  
-2. ハッシュ値を**秘密鍵で暗号化（署名）**  
-3. メッセージと署名を送る  
+
+<figure style="box-sizing:border-box;margin:1rem 0;padding:.5rem;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#263746;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 255" width="300" height="255" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;" role="img" aria-labelledby="sg-sign-title sg-sign-desc">
+    <title id="sg-sign-title">秘密鍵で電子署名を生成する流れ</title>
+    <desc id="sg-sign-desc">メッセージをハッシュ化し、署名生成処理に秘密鍵を使う。元のメッセージと生成した署名を送る。秘密鍵は送らない。</desc>
+    <g fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M90 43 V65 m-4 -7 l4 7 l4 -7"/>
+      <path d="M90 105 V135 m-4 -7 l4 7 l4 -7"/>
+      <path d="M195 155 H160 m7 -4 l-7 4 l7 4"/>
+      <path d="M90 175 V205 m-4 -7 l4 7 l4 -7"/>
+      <path d="M20 24 H9 V225 H20 m-7 -4 l7 4 l-7 4"/>
+    </g>
+    <g stroke="#64748b" fill="#f1f5f9">
+      <rect x="20" y="5" width="140" height="38" rx="6"/>
+      <rect x="20" y="65" width="140" height="40" rx="6"/>
+      <rect x="20" y="135" width="140" height="40" rx="6" fill="#e2eefb" stroke="#527ba5"/>
+      <rect x="195" y="135" width="100" height="40" rx="6" fill="#fff0ce" stroke="#ad8848"/>
+      <rect x="20" y="205" width="260" height="42" rx="6" fill="#e2f2e9" stroke="#4c806d"/>
+    </g>
+    <g text-anchor="middle" fill="#263746" font-size="14">
+      <text x="90" y="29">メッセージ</text><text x="90" y="90">ハッシュ化</text>
+      <text x="90" y="160" font-weight="700">署名を生成</text>
+      <text x="245" y="160" font-weight="700">秘密鍵</text>
+      <text x="150" y="231">送信：メッセージ ＋ 署名</text>
+      <text x="90" y="121" font-size="12" text-anchor="start" dx="8">ハッシュ値</text>
+    </g>
+  </svg>
+  <figcaption style="font-size:.9rem;line-height:1.6;">秘密鍵は送信者が安全に管理し、受信者には渡しません。メッセージ自体は署名によって暗号化されません。</figcaption>
+</figure>
+
+1. メッセージのハッシュ値を求める（方式によって署名処理内部で行う）。
+2. 送信者の**秘密鍵で署名を生成**する。
+3. メッセージと署名を送る。
 
 ---
 
 ### ② 受信側
-1. メッセージをハッシュ化  
-2. 署名を**公開鍵で復号**  
-3. 両者を比較  
 
-👉 一致すれば  
-- 改ざんされていない  
-- 本人が送った  
+<figure style="box-sizing:border-box;margin:1rem 0;padding:.5rem;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#263746;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 245" width="300" height="245" style="display:block;width:100%;height:auto;max-width:420px;margin:auto;" role="img" aria-labelledby="sg-verify-title sg-verify-desc">
+    <title id="sg-verify-title">公開鍵による電子署名の検証</title>
+    <desc id="sg-verify-desc">受信メッセージ、署名、信頼できる公開鍵を使い署名を検証する。検証結果は成功または失敗。</desc>
+    <g fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M75 43 V63 m-4 -7 l4 7 l4 -7"/>
+      <path d="M75 101 V121 H150 V135 m-4 -7 l4 7 l4 -7"/>
+      <path d="M275 43 H298 V115 H150 V121"/>
+      <path d="M225 101 V155 H220 m5 -4 l-5 4 l5 4"/>
+      <path d="M150 175 V188 H75 V203 m-4 -7 l4 7 l4 -7"/>
+      <path d="M150 188 H225 V203 m-4 -7 l4 7 l4 -7"/>
+    </g>
+    <g stroke="#64748b" fill="#f1f5f9">
+      <rect x="5" y="5" width="140" height="38" rx="6"/>
+      <rect x="155" y="5" width="140" height="38" rx="6"/>
+      <rect x="5" y="63" width="140" height="38" rx="6"/>
+      <rect x="155" y="63" width="140" height="38" rx="6" fill="#fff0ce" stroke="#ad8848"/>
+      <rect x="80" y="135" width="140" height="40" rx="6" fill="#e2eefb" stroke="#527ba5"/>
+      <rect x="5" y="203" width="140" height="36" rx="6" fill="#e2f2e9" stroke="#4c806d"/>
+      <rect x="155" y="203" width="140" height="36" rx="6" fill="#fbe5e2" stroke="#a43d36"/>
+    </g>
+    <g fill="#263746" text-anchor="middle" font-size="14">
+      <text x="75" y="29">受信メッセージ</text><text x="225" y="29">受信した署名</text>
+      <text x="75" y="87">ハッシュ化</text><text x="225" y="87" font-weight="700">公開鍵</text>
+      <text x="150" y="160" font-weight="700">署名を検証</text>
+      <text x="75" y="226" font-weight="700">検証成功</text><text x="225" y="226" font-weight="700">検証失敗</text>
+    </g>
+  </svg>
+  <figcaption style="font-size:.9rem;line-height:1.6;">受信したメッセージと署名を、送信者の信頼できる公開鍵で検証します。</figcaption>
+</figure>
+
+1. 受信したメッセージのハッシュ値を求める（方式によって検証処理内部で行う）。
+2. メッセージ、署名、送信者の公開鍵を使って**署名を検証**する。
+3. 検証が成功したか確認する。
+
+RSA署名の説明では、秘密鍵による署名と公開鍵による確認を「暗号化・復号」にたとえることがあります。ただし実際には署名方式に応じた署名生成・検証処理を行います。すべての署名方式で署名からハッシュ値を復号するわけではありません。
+
+### 改ざんがある場合とない場合
+
+| 受信した内容 | 検証結果 |
+|---|---|
+| 元のメッセージと元の署名 | 成功 |
+| メッセージだけ変更、署名は元のまま | 失敗 |
+
+正しい公開鍵を使い、署名生成・検証が正常に行われる例です。検証成功は、対応する秘密鍵で署名されたことと、署名対象の完全性を確認する根拠になります。本人性の判断には公開鍵の信頼性と秘密鍵の適切な管理も必要です。検証失敗時は改ざんだけでなく、鍵や署名の誤りなども考えられるため、内容を信頼せず原因を確認します。
 
 ---
 
@@ -102,7 +171,7 @@ SG試験では
 - ソフトウェア配布（正当性確認）
 
 👉 現場では  
-**「なりすまし防止」と「改ざん防止」を同時に満たす必要があるとき**
+**署名者の確認と改ざん検知を同時に行う必要があるとき**
 
 ---
 
@@ -138,7 +207,7 @@ SG試験の超重要ポイントです。
 
 ### ❌ ハッシュだけで十分
 → ⭕  
-- ハッシュ：改ざん検知のみ  
+- ハッシュ：信頼できる比較用ハッシュ値があれば改ざん検知  
 - 電子署名：**本人証明もできる**
 
 ---
@@ -224,7 +293,7 @@ SG試験の超重要ポイントです。
 
 👉 判断基準  
 **本人証明＋改ざん検知 → 電子署名  
-改ざん検知のみ → MAC / ハッシュ  
+共有鍵での改ざん検知・送信者確認 → MAC  
 機密性 → 暗号化**
 
 ## 公式情報・参考リンク
