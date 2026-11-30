@@ -3,17 +3,30 @@ layout: page
 title: EVMとは？EV・PV・ACで進捗とコストを判断する方法【基本情報技術者試験】
 description: EVMを「作業の進捗を金額価値に置き換えて、スケジュールとコストを定量的に管理する手法」として整理し、EV、PV、AC、SV、CV、SPI、CPIの違いと、品質・リスクとの切り分けをFE試験向けに解説します。
 permalink: /fe/evm/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/evm.png
+  width: 1734
+  height: 907
+  alt: "PV（計画）100万円、EV（成果）80万円、AC（実費）100万円を比較すると、SVとCVはともにマイナス20万円で、進捗遅れとコスト超過を示す。"
 tags: [fe, fe-management, project-management]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 20
 date: 2026-07-10
-last_modified_at: 2026-09-23
+last_modified_at: 2026-11-30
 ---
 
 ## まず結論
 
 EVMとは、**プロジェクトで完了した作業を価値として捉え、計画・実績・コストを比較して、進捗とコストを定量的に管理する手法**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/evm.png"
+       width="1734" height="907"
+       alt="PV（計画）100万円、EV（成果）80万円、AC（実費）100万円を比較すると、SVとCVはともにマイナス20万円で、進捗遅れとコスト超過を示す。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 PMIでは、EVMをプロジェクトのパフォーマンスを客観的に測定するための標準として体系化しています。また、米国エネルギー省（DOE）でも、作業スコープの実績と、それに対応するコスト・スケジュールを承認済みのベースラインと比較する管理手法としてEVMを扱っています。
 
