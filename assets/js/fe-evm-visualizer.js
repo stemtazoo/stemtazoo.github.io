@@ -23,8 +23,11 @@
       el(key).dataset.status = status(delta);
       el(key+"-calc").textContent = calc;
       el(key+"-judge").textContent = judge(delta,progress);
+      el("summary-"+key).textContent = key.toUpperCase()+" "+value;
+      el("summary-"+key).dataset.status = status(delta);
     });
-    el("summary").textContent = "進捗：SV "+signed(sv)+"万円（"+judge(sv,true)+"）／コスト：CV "+signed(cv)+"万円（"+judge(cv,false)+"）";
+    el("summary-progress").textContent = judge(sv,true);
+    el("summary-cost").textContent = judge(cv,false);
   }
   ["pv","ev","ac"].forEach(key => el(key).addEventListener("input",render));
   el("reset").addEventListener("click",() => {
