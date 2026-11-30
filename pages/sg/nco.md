@@ -3,8 +3,13 @@ layout: page
 title: "NCOとは？国家サイバー統括室の役割とJPCERT/CCとの違い【SG試験】"
 description: NCO（国家サイバー統括室）は、内閣官房に置かれ、政府のサイバーセキュリティ施策の企画・立案・総合調整や監視・分析、重大事象の調査、監査・支援を担う組織です。JPCERT/CCやCSIRTとの違いと、SG試験での判断基準を整理します。
 permalink: /sg/nco/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/nco.png
+  width: 1200
+  height: 630
+  alt: "NCOは政府全体の施策調整・監視分析、JPCERT/CCは外部の対応支援、CSIRTは自組織内のインシデント対応を担うことを比較した図。"
 tags: [sg, sg-security-management, incident_management]
-last_modified_at: 2026-10-21
+last_modified_at: 2026-11-30
 ---
 
 ## まず結論
@@ -18,6 +23,13 @@ SG試験では、まず次のように切り分けます。
 - **国内外のインシデント対応支援や情報提供** → JPCERT/CC
 
 NCOを単に「現場対応をしない司令塔」とだけ覚えるのは不十分です。実際には、行政各部の情報システムに対する不正活動の監視・分析や、重大事象の原因究明調査、監査・支援なども担います。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/nco.png"
+       alt="NCOは政府全体の施策調整・監視分析、JPCERT/CCは外部の対応支援、CSIRTは自組織内のインシデント対応を担うことを比較した図。"
+       width="1200" height="630" loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
