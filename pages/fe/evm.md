@@ -125,7 +125,18 @@ CVは −20万円なので、**コスト超過**です。
       <span class="fe-evm-track" aria-hidden="true"><span id="fe-evm-ac-bar"></span></span>
     </label>
   </div>
-  <p class="fe-evm-summary" id="fe-evm-summary" role="status" aria-live="polite"></p>
+  <div class="fe-evm-summary" id="fe-evm-summary" role="status" aria-live="polite" aria-atomic="true">
+    <div class="fe-evm-summary-group">
+      <strong>進捗</strong>
+      <span class="fe-evm-summary-values"><span id="fe-evm-summary-sv"></span><span id="fe-evm-summary-spi"></span></span>
+      <span id="fe-evm-summary-progress"></span>
+    </div>
+    <div class="fe-evm-summary-group">
+      <strong>コスト</strong>
+      <span class="fe-evm-summary-values"><span id="fe-evm-summary-cv"></span><span id="fe-evm-summary-cpi"></span></span>
+      <span id="fe-evm-summary-cost"></span>
+    </div>
+  </div>
   <div class="fe-evm-results">
     <div class="fe-evm-result"><strong>SV：スケジュール差異</strong><output id="fe-evm-sv"></output><span id="fe-evm-sv-calc"></span><span id="fe-evm-sv-judge"></span></div>
     <div class="fe-evm-result"><strong>CV：コスト差異</strong><output id="fe-evm-cv"></output><span id="fe-evm-cv-calc"></span><span id="fe-evm-cv-judge"></span></div>
