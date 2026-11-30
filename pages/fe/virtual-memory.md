@@ -84,8 +84,19 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
     </label>
   </div>
   <p class="fe-vmem-demo__note">参照順序を変えたり、RAMのページ枠数を増減して違いを確かめられます。入力を変更すると初期状態に戻ります。</p>
+  <div class="fe-vmem-demo__context">
+    <div id="fe-vmem-trace" class="fe-vmem-demo__trace" aria-label="参照列の進み具合"></div>
+    <p id="fe-vmem-progress">処理済み：0 / 9</p>
+    <p class="fe-vmem-demo__note">オレンジ枠と「次」：次に参照するページ</p>
+    <div class="fe-vmem-demo__next" role="status">
+      <span>次に参照するページ</span>
+      <strong id="fe-vmem-target">P0</strong>
+    </div>
+    <strong>現在のRAM</strong>
+    <div id="fe-vmem-before" class="fe-vmem-demo__pages" aria-label="予想時点のRAM">空き・空き・空き</div>
+  </div>
   <fieldset class="fe-vmem-demo__predict">
-    <legend>予想：次の参照は？</legend>
+    <legend id="fe-vmem-question">予想：P0はRAMにありますか？</legend>
     <label><input type="radio" name="fe-vmem-guess" value="hit">ヒット（すでにRAMにある）</label>
     <label><input type="radio" name="fe-vmem-guess" value="fault">ページフォールト（RAMにない）</label>
   </fieldset>
@@ -158,7 +169,17 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
 .fe-vmem-demo__controls,.fe-vmem-demo__two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.8rem 0}
 .fe-vmem-demo__controls label{display:flex;flex-direction:column;gap:.35rem}
 .fe-vmem-demo input[type=text],.fe-vmem-demo select{min-width:0;max-width:100%;padding:.45rem;border:1px solid #64748b;border-radius:6px;background:var(--background-color,#fff);color:var(--text-color,#172033)}
-.fe-vmem-demo__predict{display:flex;flex-wrap:wrap;gap:.65rem;border:1px solid #94a3b8;border-radius:8px;padding:.65rem}
+.fe-vmem-demo__context{border:1px solid #94a3b8;border-radius:8px;padding:.65rem;margin:.8rem 0;min-width:0}
+.fe-vmem-demo__context p{margin:.35rem 0}
+.fe-vmem-demo__trace{display:flex;flex-wrap:wrap;gap:.35rem}
+.fe-vmem-demo__trace-item{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:2rem;min-height:2.6rem;padding:.15rem .25rem;border:1px solid #94a3b8;border-radius:5px;background:#f1f5f9;color:#334155;font-variant-numeric:tabular-nums}
+.fe-vmem-demo__trace-item.is-done{background:#e2e8f0;color:#475569}
+.fe-vmem-demo__trace-item.is-next{border:2px solid #94601e;background:#fff0ce;color:#78551e;font-weight:700}
+.fe-vmem-demo__trace-item small{font-size:.7rem;line-height:1}
+.fe-vmem-demo__next{display:flex;flex-direction:column;align-items:center;border-block:1px solid #cbd5e1;margin:.65rem 0;padding:.45rem;text-align:center}
+.fe-vmem-demo__next strong{font-size:1.65rem;font-variant-numeric:tabular-nums}
+.fe-vmem-demo__context .fe-vmem-demo__pages{margin-top:.35rem}
+.fe-vmem-demo__predict{min-width:0;display:flex;flex-wrap:wrap;gap:.65rem;border:1px solid #94a3b8;border-radius:8px;padding:.65rem}
 .fe-vmem-demo__predict legend{font-weight:700}
 .fe-vmem-demo__actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
 .fe-vmem-demo button{padding:.5rem .75rem;border-radius:6px;border:1px solid #64748b;background:#e2e8f0;color:#172033;cursor:pointer}
@@ -250,6 +271,24 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
   }
   function render(){
     const state=stateAt(step),next=sequence[step],capacity=Number($("fe-vmem-frames").value);
+    const trace=$("fe-vmem-trace");
+    trace.replaceChildren();
+    sequence.forEach((p,i)=>{
+      const item=document.createElement("span");
+      item.className="fe-vmem-demo__trace-item";
+      item.textContent="P"+p;
+      if(i===step){
+        item.classList.add("is-next");
+        item.setAttribute("aria-current","step");
+        const tag=document.createElement("small");tag.textContent="次";item.appendChild(tag);
+      }else if(i<step){item.classList.add("is-done");}
+      trace.appendChild(item);
+    });
+    $("fe-vmem-progress").textContent=valid?"処理済み："+step+" / "+sequence.length:"参照列を修正してください。";
+    $("fe-vmem-target").textContent=!valid?"入力エラー":next===undefined?"参照完了":"P"+next;
+    $("fe-vmem-question").textContent=!valid?"予想：入力を修正してください":next===undefined?"予想：参照完了":"予想：P"+next+"はRAMにありますか？";
+    renderPages($("fe-vmem-before"),state.ram.concat(Array(capacity-state.ram.length).fill(null)),null,undefined);
+    $("fe-vmem-before").querySelectorAll(".fe-vmem-demo__page").forEach(node=>{if(node.textContent!=="空き")node.textContent="P"+node.textContent;});
     renderFlow(state,capacity);
     $("fe-vmem-faults").textContent=state.faults+"回";
     $("fe-vmem-hits").textContent=state.hits+"回";
