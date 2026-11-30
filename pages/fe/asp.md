@@ -3,17 +3,30 @@ layout: page
 title: ASPとは？SaaSとの違いと提供サービスの切り分け【基本情報技術者試験】
 description: ASPを「業務用アプリケーションをネットワーク経由で提供する事業者・サービス形態」として整理し、SaaS、ホスティング、ハウジング、アウトソーシングとの違いを、何を提供しているかという判断軸で解説します。
 permalink: /fe/asp/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/asp.png
+  width: 1200
+  height: 630
+  alt: "利用者がネットワーク経由で提供者のサーバ上にある業務用アプリケーションの機能を利用するASPの仕組み。"
 tags: [fe, fe-strategy, system-strategy, cloud]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 50
 date: 2026-07-28
-last_modified_at: 2026-10-17
+last_modified_at: 2026-11-30
 ---
 
 ## まず結論
 
 **ASP（Application Service Provider）は、業務用アプリケーションをネットワーク経由で利用者に提供する事業者、またはそのサービス形態です。**
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/asp.png"
+       width="1200" height="630"
+       alt="利用者がネットワーク経由で提供者のサーバ上にある業務用アプリケーションの機能を利用するASPの仕組み。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 基本情報技術者試験では、次の判断軸を先に覚えると選択肢を切りやすくなります。
 
