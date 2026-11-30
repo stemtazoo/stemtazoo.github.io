@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 250
 date: 2026-10-02
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-01
 related_articles:
   - /fe/memory-management-methods/
   - /fe/paging/
@@ -101,6 +101,33 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
     <div>ヒット<strong id="fe-vmem-hits">0回</strong></div>
     <div>ページ置換<strong id="fe-vmem-replacements">0回</strong></div>
   </div>
+  <figure class="fe-vmem-demo__flow">
+    <figcaption><strong>RAMと補助記憶のページ移動</strong></figcaption>
+    <svg viewBox="0 0 320 300" width="320" height="300" role="img" aria-labelledby="vmem-flow-title vmem-flow-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="vmem-flow-title">ページ参照とRAMへの読み込み</title>
+      <desc id="vmem-flow-desc">RAMのページ枠と補助記憶から読み込めるページを表示する。フォールト時は読込み矢印を表示する。図の下にテキストでも結果を示す。</desc>
+      <defs><marker id="vmem-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#94601e"/></marker></defs>
+      <text x="160" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#263746" data-vmem-ref>参照前</text>
+      <rect x="7" y="33" width="306" height="86" rx="8" fill="#e2eefb" stroke="#527ba5"/>
+      <text x="160" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#263746">主記憶（RAM）</text>
+      <g data-vmem-slot="0"><rect x="56" y="66" width="64" height="42" rx="5" fill="#fff" stroke="#527ba5"/><text x="88" y="92" text-anchor="middle" font-size="15" fill="#263746">空き</text></g>
+      <g data-vmem-slot="1"><rect x="128" y="66" width="64" height="42" rx="5" fill="#fff" stroke="#527ba5"/><text x="160" y="92" text-anchor="middle" font-size="15" fill="#263746">空き</text></g>
+      <g data-vmem-slot="2"><rect x="200" y="66" width="64" height="42" rx="5" fill="#fff" stroke="#527ba5"/><text x="232" y="92" text-anchor="middle" font-size="15" fill="#263746">空き</text></g>
+      <g data-vmem-slot="3" visibility="hidden"><rect x="272" y="66" width="64" height="42" rx="5" fill="#fff" stroke="#527ba5"/><text x="304" y="92" text-anchor="middle" font-size="15" fill="#263746">空き</text></g>
+      <rect x="7" y="185" width="306" height="70" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="160" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#263746">補助記憶（読込み元）</text>
+      <g data-vmem-source="0"><rect x="15" y="212" width="45" height="34" rx="4" fill="#fff" stroke="#64748b"/><text x="37.5" y="234" text-anchor="middle" font-size="14" fill="#263746">P0</text></g>
+      <g data-vmem-source="1"><rect x="64" y="212" width="45" height="34" rx="4" fill="#fff" stroke="#64748b"/><text x="86.5" y="234" text-anchor="middle" font-size="14" fill="#263746">P1</text></g>
+      <g data-vmem-source="2"><rect x="113" y="212" width="45" height="34" rx="4" fill="#fff" stroke="#64748b"/><text x="135.5" y="234" text-anchor="middle" font-size="14" fill="#263746">P2</text></g>
+      <g data-vmem-source="3"><rect x="162" y="212" width="45" height="34" rx="4" fill="#fff" stroke="#64748b"/><text x="184.5" y="234" text-anchor="middle" font-size="14" fill="#263746">P3</text></g>
+      <g data-vmem-source="4"><rect x="211" y="212" width="45" height="34" rx="4" fill="#fff" stroke="#64748b"/><text x="233.5" y="234" text-anchor="middle" font-size="14" fill="#263746">P4</text></g>
+      <g data-vmem-source="5"><rect x="260" y="212" width="45" height="34" rx="4" fill="#fff" stroke="#64748b"/><text x="282.5" y="234" text-anchor="middle" font-size="14" fill="#263746">P5</text></g>
+      <g data-vmem-transfer visibility="hidden"><path data-vmem-arrow d="M37.5 185 V150 H88 V119" stroke="#94601e" stroke-width="2.5" fill="none" marker-end="url(#vmem-arrow)"/></g>
+      <g text-anchor="middle" fill="#263746" font-size="13"><text x="160" y="275" data-vmem-event>まだ参照していません</text><text x="160" y="293" data-vmem-removed>RAMは空です</text></g>
+    </svg>
+    <p id="fe-vmem-flow-text">RAMは空です。補助記憶から全ページを読み込める例です。</p>
+    <figcaption>RAMの枠はFIFOの古い順に並べています（物理アドレス順ではありません）。茶色の矢印は直前の読み込みを表します。補助記憶は読み込み元の模式図で、各ページの保存位置を示すものではありません。書戻し不要の例なので、取り除いたページの書込み矢印は表示しません。</figcaption>
+  </figure>
   <div class="fe-vmem-demo__two">
     <section>
       <h4>仮想ページ（プログラム側）</h4>
@@ -145,9 +172,13 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
 .fe-vmem-demo__page{padding:.5rem .65rem;border:1px solid #64748b;border-radius:6px;background:#dbeafe;color:#1e3a8a;font-weight:700}
 .fe-vmem-demo__page.is-missing{background:#e2e8f0;color:#334155}
 .fe-vmem-demo__page.is-current{outline:3px solid #b45309;outline-offset:2px}
+.fe-vmem-demo__flow{margin:.6rem 0;padding:.35rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#263746}
+.fe-vmem-demo__flow svg{display:block;width:100%;height:auto;max-width:480px;margin:auto}
+.fe-vmem-demo__flow figcaption,.fe-vmem-demo__flow p{font-size:.85rem;line-height:1.6;margin:.4rem 0}
 .fe-vmem-demo__note{font-size:.9rem}
 .fe-vmem-demo :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media(max-width:560px){.fe-vmem-demo{padding:.65rem}.fe-vmem-demo__controls,.fe-vmem-demo__two,.fe-vmem-demo__stats{grid-template-columns:1fr}.fe-vmem-demo__actions button{flex:1 1 43%}}
+@media(max-width:360px){.fe-vmem-demo .fe-vmem-demo__actions button{flex:1 1 100%}}
 </style>
 <script>
 (function(){
@@ -186,8 +217,40 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
       container.appendChild(node);
     });
   }
+  function renderFlow(state,capacity){
+    const last=state.last,flow=root.querySelector(".fe-vmem-demo__flow");
+    const find=s=>flow.querySelector(s);
+    const write=(key,value)=>{find("[data-vmem-"+key+"]").textContent=value;};
+    const fault=!!last&&last.kind==="fault";
+    const slot=last?state.ram.indexOf(last.page):-1;
+    for(let i=0;i<4;i++){
+      const g=find('[data-vmem-slot="'+i+'"]');
+      g.setAttribute("visibility",i<capacity?"visible":"hidden");
+      const x=160-capacity*36+i*72;
+      g.querySelector("rect").setAttribute("x",x+4);
+      g.querySelector("text").setAttribute("x",x+36);
+      g.querySelector("text").textContent=state.ram[i]===undefined?"空き":"P"+state.ram[i];
+      g.querySelector("rect").setAttribute("fill",i===slot?"#e2f2e9":"#fff");
+      g.querySelector("rect").setAttribute("stroke-width",i===slot?"2.5":"1");
+    }
+    for(let i=0;i<6;i++){
+      const rect=find('[data-vmem-source="'+i+'"] rect');
+      rect.setAttribute("fill",fault&&last.page===i?"#fff0ce":"#fff");
+      rect.setAttribute("stroke-width",fault&&last.page===i?"2.5":"1");
+    }
+    find("[data-vmem-transfer]").setAttribute("visibility",fault?"visible":"hidden");
+    if(fault){
+      const x=160-capacity*36+slot*72+36,source=37.5+last.page*49;
+      find("[data-vmem-arrow]").setAttribute("d","M"+source+" 185 V151 H"+x+" V119");
+    }
+    write("ref",last?"直前の参照：P"+last.page:"参照前");
+    write("event",!last?"まだ参照していません":fault?"ページフォールト：P"+last.page+"を読み込み":"ヒット：P"+last.page+"はRAMにある");
+    write("removed",!last?"RAMは空です":last.removed!==null?"P"+last.removed+"をRAMから取り除いた":fault?"空き枠に読み込み":"読み込み・置換なし");
+    $("fe-vmem-flow-text").textContent=!last?"RAMは空です。補助記憶から全ページを読み込める例です。":(fault?"P"+last.page+"を補助記憶からRAMへ読み込みました。":"P"+last.page+"はRAMにあり、補助記憶からの読み込みはありません。")+(last.removed!==null?" FIFOでP"+last.removed+"を取り除きました。":"");
+  }
   function render(){
     const state=stateAt(step),next=sequence[step],capacity=Number($("fe-vmem-frames").value);
+    renderFlow(state,capacity);
     $("fe-vmem-faults").textContent=state.faults+"回";
     $("fe-vmem-hits").textContent=state.hits+"回";
     $("fe-vmem-replacements").textContent=state.replacements+"回";
@@ -220,8 +283,8 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
     root.querySelectorAll('input[name="fe-vmem-guess"]').forEach(r=>r.checked=false);
     render();
   });
-  $("fe-vmem-prev").addEventListener("click",()=>{if(step>0)step--;feedback="1ステップ戻しました。次の参照を予想してください。";render();});
-  $("fe-vmem-all").addEventListener("click",()=>{step=sequence.length;feedback="全参照を処理しました。RAMの枠数を変えて比べてください。";render();});
+  $("fe-vmem-prev").addEventListener("click",()=>{if(step>0)step--;root.querySelectorAll('input[name="fe-vmem-guess"]').forEach(r=>r.checked=false);feedback="1ステップ戻しました。次の参照を予想してください。";render();});
+  $("fe-vmem-all").addEventListener("click",()=>{step=sequence.length;root.querySelectorAll('input[name="fe-vmem-guess"]').forEach(r=>r.checked=false);feedback="全参照を処理しました。RAMの枠数を変えて比べてください。";render();});
   $("fe-vmem-reset").addEventListener("click",reset);
   ["fe-vmem-frames","fe-vmem-sequence"].forEach(id=>$(id).addEventListener("change",reset));
   reset();
