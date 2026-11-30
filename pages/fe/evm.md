@@ -13,7 +13,7 @@ fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 20
 date: 2026-07-10
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 ---
 
 ## まず結論
@@ -34,55 +34,50 @@ FEでは、この考え方を **「スケジュールとコストを一緒に管
 
 基本情報技術者試験では、まず次の対応を押さえると選択肢を切りやすくなります。
 
-```text
-EVMが管理する中心対象
-→ スケジュール + コスト
-```
+**EVMの中心対象：スケジュールとコスト**
 
 品質やリスクもプロジェクトマネジメントでは重要ですが、**EVMの中心的な管理対象ではありません**。
 
 まずは次の2つを切り分けます。
 
-| 式 | 見るもの | 判断 |
-|---|---|---|
-| EV − PV | 進捗・スケジュール | 負なら遅れ |
-| EV − AC | コスト | 負ならコスト超過 |
+- **EV − PV（進捗）：** 負なら遅れ
+- **EV − AC（コスト）：** 負ならコスト超過
 
 ## 直感的な説明
 
 EVMでは、次の3つを比べます。
 
-この3つを同じ金額ベースの指標で比較することで、**予定どおり進んでいるか**と**費用を使い過ぎていないか**を同時に確認できます。
+- **PV（計画）：** どこまで進む予定だったか
+- **EV（成果）：** 実際にどこまで終わったか（予算で評価した作業価値）
+- **AC（実費）：** 実際にいくら使ったか
 
-```text
-PV：計画ではどこまで進む予定だったか
-EV：実際にどこまで終わったか
-AC：実際にいくら使ったか
-```
+3つを同じ金額ベースで比較することで、**予定どおり進んでいるか**と**費用を使い過ぎていないか**を同時に確認できます。
 
 例えば、計画では100万円分終わる予定だったのに、実際には80万円分しか終わっていなければ、進捗は遅れています。
 
-```text
-EV − PV = 80 − 100 = -20
-→ 進捗遅れ
-```
+$
+SV = EV-PV = 80-100 = -20
+$
+
+SVは −20万円なので、現時点で**進捗遅れ**です。
 
 一方、80万円分の成果を得るために100万円使っていれば、コスト超過です。
 
-```text
-EV − AC = 80 − 100 = -20
-→ コスト超過
-```
+$
+CV = EV-AC = 80-100 = -20
+$
+
+CVは −20万円なので、**コスト超過**です。
 
 つまり、EVMは一つの仕組みで、**進み具合と使ったお金の両方**を確認できるのが特徴です。
 
 ## 定義・仕組み
 
-| 指標 | 意味 | ざっくり |
-|---|---|---|
-| PV | Planned Value | 予定していた作業価値 |
-| EV | Earned Value | 実際に完了した作業価値 |
-| AC | Actual Cost | 実際にかかった費用 |
+| 指標 | 正式名称と意味 |
+|---|---|
+| PV | Planned Value<br>予定していた作業価値 |
+| EV | Earned Value<br>実際に完了した作業価値（予算ベース） |
+| AC | Actual Cost<br>実際にかかった費用 |
 
 ここから、次の指標を求めます。
 
@@ -95,19 +90,53 @@ EV − AC = 80 − 100 = -20
 
 差異は0を基準に判断します。
 
-```text
-正 → 良い方向
-0  → 計画どおり
-負 → 悪い方向
-```
+- 正：良い方向
+- 0：計画どおり（コスト差異なら成果と実費が一致）
+- 負：悪い方向
 
 効率指数は1を基準に判断します。
 
-```text
-1より大きい → 良い
-1             → 計画どおり
-1より小さい → 悪い
-```
+- 1より大きい：良い
+- 1：基準どおり
+- 1より小さい：悪い
+
+### 触って覚える：EVMの判断
+
+**EV（成果）を増やすと、進捗とコストの評価はどう変わるでしょうか？**
+
+まず「EV（成果）」のスライダーを80万円から100万円へ動かしましょう。棒の長さ、SV・CVの差、SPI・CPIの比率が連動します。PVだけ、ACだけを変えると、どちらの評価に影響するかも確認できます。
+
+この教材では、同じ評価時点のPV・EV・ACを個別に変更します。PVとACは10万円以上に限定し、0で割る場合は扱いません。EVは0万円から変更できます。
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-evm-visualizer.css' | relative_url }}">
+
+<div id="fe-evm-demo" class="fe-evm-demo" hidden>
+  <div class="fe-evm-controls">
+    <label class="fe-evm-pv" for="fe-evm-pv">PV（計画）：<output id="fe-evm-pv-value" for="fe-evm-pv">100万円</output>
+      <input type="range" id="fe-evm-pv" min="10" max="200" step="10" value="100">
+      <span class="fe-evm-track" aria-hidden="true"><span id="fe-evm-pv-bar"></span></span>
+    </label>
+    <label class="fe-evm-ev" for="fe-evm-ev">EV（成果）：<output id="fe-evm-ev-value" for="fe-evm-ev">80万円</output>
+      <input type="range" id="fe-evm-ev" min="0" max="200" step="10" value="80">
+      <span class="fe-evm-track" aria-hidden="true"><span id="fe-evm-ev-bar"></span></span>
+    </label>
+    <label class="fe-evm-ac" for="fe-evm-ac">AC（実費）：<output id="fe-evm-ac-value" for="fe-evm-ac">100万円</output>
+      <input type="range" id="fe-evm-ac" min="10" max="200" step="10" value="100">
+      <span class="fe-evm-track" aria-hidden="true"><span id="fe-evm-ac-bar"></span></span>
+    </label>
+  </div>
+  <p class="fe-evm-summary" id="fe-evm-summary" role="status" aria-live="polite"></p>
+  <div class="fe-evm-results">
+    <div class="fe-evm-result"><strong>SV：スケジュール差異</strong><output id="fe-evm-sv"></output><span id="fe-evm-sv-calc"></span><span id="fe-evm-sv-judge"></span></div>
+    <div class="fe-evm-result"><strong>CV：コスト差異</strong><output id="fe-evm-cv"></output><span id="fe-evm-cv-calc"></span><span id="fe-evm-cv-judge"></span></div>
+    <div class="fe-evm-result"><strong>SPI：スケジュール効率</strong><output id="fe-evm-spi"></output><span id="fe-evm-spi-calc"></span><span id="fe-evm-spi-judge"></span></div>
+    <div class="fe-evm-result"><strong>CPI：コスト効率</strong><output id="fe-evm-cpi"></output><span id="fe-evm-cpi-calc"></span><span id="fe-evm-cpi-judge"></span></div>
+  </div>
+  <p>見るポイント：PVを変えると進捗の評価だけが変わり、ACを変えるとコストの評価だけが変わります。</p>
+  <button type="button" id="fe-evm-reset">初期値に戻す</button>
+</div>
+<noscript><p>初期例ではPV=100万円、EV=80万円、AC=100万円です。SVとCVは−20万円、SPIとCPIは0.80です。EVを100万円にすると、差異は0万円、効率指数は1になります。</p></noscript>
+<script src="{{ '/assets/js/fe-evm-visualizer.js' | relative_url }}" defer></script>
 
 ## 科目Aでどう出る？
 
@@ -115,18 +144,13 @@ EV − AC = 80 − 100 = -20
 
 用語問題では、EVMの管理対象そのものを問われることがあります。
 
-```text
-コスト + スケジュール
-→ EVM
-```
+**コストとスケジュール → EVM**
 
 反対に、次のような組合せはEVMの中心的な管理対象ではありません。
 
-```text
-コスト + リスク
-スケジュール + 品質
-品質 + リスク
-```
+- コストとリスク
+- スケジュールと品質
+- 品質とリスク
 
 **品質やリスクという言葉が入っているだけで、EVMと判断しない**ことがポイントです。
 
@@ -134,44 +158,30 @@ EV − AC = 80 − 100 = -20
 
 まず、何と何を比較しているかを見ます。
 
-```text
-EV と PV を比べる
-→ 進捗を見る
-
-EV と AC を比べる
-→ コストを見る
-```
+- EVとPVを比べる：進捗を見る
+- EVとACを比べる：コストを見る
 
 判断は次のとおりです。
 
-```text
-EV < PV → 予定より成果が少ない → 進捗遅れ
-EV > PV → 予定より成果が多い → 進捗前倒し
-EV < AC → 成果より費用が多い → コスト超過
-EV > AC → 成果より費用が少ない → コスト効率が良い
-```
+- $EV < PV$：予定より成果が少ない → 進捗遅れ
+- $EV > PV$：予定より成果が多い → 進捗前倒し
+- $EV < AC$：成果より費用が多い → コスト超過
+- $EV > AC$：成果より費用が少ない → コスト効率が良い
 
 ### 差と比率を混同しない
 
-```text
-SV・CV
-→ 差を表す
-
-SPI・CPI
-→ 効率を比率で表す
-```
+- **SV・CV：** 差を表す
+- **SPI・CPI：** 効率を比率で表す
 
 科目Aでは、英字だけで覚えず、日本語へ置き換えると判断しやすくなります。
 
-```text
-PV：予定
-EV：成果
-AC：実費
-```
+- PV：予定
+- EV：成果
+- AC：実費
 
 ### 現時点と完了時点を分ける
 
-`EV < PV` から分かるのは、**現時点で予定より進捗が遅れていること**です。
+$EV < PV$ から分かるのは、**現時点で予定より進捗が遅れていること**です。
 
 その後に挽回できる可能性もあるため、追加条件なしに「必ず完了日も遅れる」とは断定できません。
 
@@ -182,13 +192,8 @@ EVMは、プロジェクトの途中で、次の2点を同時に確認すると�
 - 計画に対して作業がどこまで進んでいるか
 - 得られた成果に対して費用を使い過ぎていないか
 
-```text
-PVとEVを比較
-→ スケジュール状況を確認
-
-EVとACを比較
-→ コスト状況を確認
-```
+- PVとEVを比較：スケジュール状況を確認
+- EVとACを比較：コスト状況を確認
 
 単に「予定日を過ぎたか」や「予算をいくら使ったか」だけでなく、完了した作業の価値を基準に比較できる点が特徴です。
 
@@ -200,13 +205,8 @@ EVとACを比較
 
 EVMは、**コストとスケジュールの両方**を管理します。
 
-```text
-EV と PV
-→ スケジュール
-
-EV と AC
-→ コスト
-```
+- EVとPV：スケジュール
+- EVとAC：コスト
 
 ### EVMは品質やリスクを直接管理する
 
@@ -226,13 +226,8 @@ EV と AC
 
 誤りです。比率なので1を基準に判断します。
 
-```text
-差異（SV・CV）
-→ 0が基準
-
-効率（SPI・CPI）
-→ 1が基準
-```
+- 差異（SV・CV）：0が基準
+- 効率（SPI・CPI）：1が基準
 
 ### EV − PVが負なら、必ず完了も遅れる
 
