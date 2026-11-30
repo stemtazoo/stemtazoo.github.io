@@ -52,3 +52,21 @@
 [data-gk-lstm] .lstm-summary strong{font-size:1.3rem;font-variant-numeric:tabular-nums}
 [data-gk-lstm] .lstm-summary-note{font-size:.88rem;margin:.3rem 0}
 [data-gk-lstm] [data-lstm-reset]{width:100%}
+
+/* GRU: scoped gate controls and immediate feedback, following LSTM layout. */
+.gk-pilot[data-gk-gru] .gk-demo-slider{grid-template-columns:minmax(0,1fr) 3.5rem;gap:.1rem .5rem;margin:.35rem 0}
+[data-gk-gru] .gk-demo-slider span{grid-column:1/-1}
+.gk-pilot[data-gk-gru] .gk-demo-slider input[type=range]{min-width:0;min-height:28px;box-sizing:border-box;padding:0}
+.gk-pilot[data-gk-gru] input[data-gru-z]{accent-color:#4c806d}
+.gk-pilot[data-gk-gru] input[data-gru-r]{accent-color:#527ba5}
+[data-gk-gru] .gru-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.65rem 0}
+[data-gk-gru] .gru-summary>div{display:grid;gap:.2rem;min-width:0;padding:.5rem;border:1px solid #94a3b8;border-radius:7px;background:#fff;color:#263746}
+[data-gk-gru] .gru-summary span{font-size:.85rem;overflow-wrap:anywhere}
+[data-gk-gru] .gru-summary strong{font-size:1.3rem;font-variant-numeric:tabular-nums}
+[data-gk-gru] [data-gru-reset]{width:100%;min-height:44px}
+[data-gk-gru] .gru-flow{margin:.7rem 0;padding:.4rem;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#263746}
+[data-gk-gru] .gru-flow svg{display:block;margin:auto;max-width:420px}
+[data-gk-gru] .gru-calc{display:grid;gap:.2rem;padding:.6rem;margin:.45rem 0;border:1px solid #cbd5e1;border-radius:7px;background:#f1f5f9;color:#263746;overflow-wrap:anywhere}
+[data-gk-gru] .gru-reset-color{background:#e2eefb}
+[data-gk-gru] .gru-update-color{background:#e2f2e9}
+[data-gk-gru] .gru-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
