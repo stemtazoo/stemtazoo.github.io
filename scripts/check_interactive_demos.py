@@ -1542,15 +1542,15 @@ def virtual_memory_flow(page, expect):
         expect(root.locator('#fe-vmem-before .fe-vmem-demo__page')).to_have_text(ram)
         if processed is not None:
             expect(root.locator('#fe-vmem-progress')).to_have_text(processed)
-        current = root.locator('#fe-vmem-trace [aria-current="step"]')
         if target.startswith('P'):
-            expect(current).to_have_count(1)
-            expect(current).to_have_text(target + '次')
             expect(root.locator('#fe-vmem-question')).to_have_text('予想：' + target + 'はRAMにありますか？')
         else:
-            expect(current).to_have_count(0)
+            expect(root.locator('#fe-vmem-question')).to_have_text('予想：参照完了' if target == '参照完了' else '予想：入力を修正してください')
         assert root.locator('.fe-vmem-demo__context').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     next_button = root.locator('#fe-vmem-next')
+    for selector in ['#fe-vmem-trace', '#fe-vmem-virtual', '#fe-vmem-ram', '#fe-vmem-pending']:
+        expect(root.locator(selector)).to_have_count(0)
+    assert root.locator('.fe-vmem-demo__stats').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     context('P0', '処理済み：0 / 9', ['空き', '空き', '空き'])
     check('まだ参照', 'RAMは空', False, 0, 0, 0)
     root.locator('input[value="fault"]').check()
