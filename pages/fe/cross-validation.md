@@ -3,17 +3,30 @@ layout: page
 title: 交差検証とは？k分割の学習・検証件数と平均正解率の求め方【基本情報技術者試験】
 description: k分割交差検証の入替え表から、1回の学習・検証件数、各データの利用回数、平均正解率を求めます。最終テスト200件を除いた800件を5分割する例で、実際のデータ数と延べ利用件数を区別。科目Aで間違えやすい学習用と検証用の逆転、最高の成績だけを採用する誤りを確認します。
 permalink: /fe/cross-validation/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cross-validation.png
+  width: 1200
+  height: 630
+  alt: "5分割交差検証ではA〜Eの5組のうち検証用の1組を順番に替え、毎回残り4組で学習する。各組を検証に1回、学習に4回使い、5回の評価を平均で比較する。"
 tags: [fe, fe-technology, basic-theory, ai]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 115
 date: 2026-10-04
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
 
 **交差検証（Cross-validation）は、データの学習用・検証用の分け方を変えて学習と評価を繰り返し、モデルの性能を見積もる方法です。** 代表的な方法が、データをk個の組に分ける**k分割交差検証**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cross-validation.png"
+       width="1200" height="630"
+       alt="5分割交差検証ではA〜Eの5組のうち検証用の1組を順番に替え、毎回残り4組で学習する。各組を検証に1回、学習に4回使い、5回の評価を平均で比較する。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 科目Aでは、次の手順を押さえます。
 
