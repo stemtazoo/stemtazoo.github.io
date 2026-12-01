@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 85
 date: 2026-07-02
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-02
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cache-hit-rate-average-access-time.png
   width: 1200
@@ -279,8 +279,8 @@ $$
 
 $$
 \begin{aligned}
-60P+300(1-P) \\
-&=20P+420(1-P)
+&60P+300(1-P) \\
+&\quad=20P+420(1-P)
 \end{aligned}
 $$
 
@@ -288,8 +288,15 @@ $$
 
 $$
 \begin{aligned}
-60P+300-300P \\
-&=20P+420-420P \\
+&60P+300-300P \\
+&\quad=20P+420-420P
+\end{aligned}
+$$
+
+同類項をまとめて、ヒット率を求めます。
+
+$$
+\begin{aligned}
 300-240P&=420-400P \\
 160P&=120 \\
 P&=0.75
@@ -343,10 +350,18 @@ $$
 ## まとめ（試験直前用）
 
 - ヒット率は、目的のデータがキャッシュにある割合
-- ミス率は `1 - ヒット率`
+- ヒット率を $P$ とすると、ミス率は $1-P$
 - 平均アクセス時間は、キャッシュ時間と主記憶時間の重み付き平均
-- 基本式は `キャッシュ時間 × P + 主記憶時間 × (1 - P)`
 - 2つのCPUの処理時間が同じなら、平均アクセス時間の式を等号で結ぶ
-- `90%` は計算では `0.90` として扱う
+- 90% は計算では 0.90 として扱う
+
+平均アクセス時間 $T$ の基本式は次のとおりです。
+
+$$
+\begin{aligned}
+T&=\text{キャッシュ時間}\times P \\
+ &\quad+\text{主記憶時間}\times(1-P)
+\end{aligned}
+$$
 
 {% include fe_article_footer.html %}
