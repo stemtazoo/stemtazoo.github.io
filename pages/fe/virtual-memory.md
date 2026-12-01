@@ -85,9 +85,7 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
   </div>
   <p class="fe-vmem-demo__note">参照順序を変えたり、RAMのページ枠数を増減して違いを確かめられます。入力を変更すると初期状態に戻ります。</p>
   <div class="fe-vmem-demo__context">
-    <div id="fe-vmem-trace" class="fe-vmem-demo__trace" aria-label="参照列の進み具合"></div>
     <p id="fe-vmem-progress">処理済み：0 / 9</p>
-    <p class="fe-vmem-demo__note">オレンジ枠と「次」：次に参照するページ</p>
     <div class="fe-vmem-demo__next" role="status">
       <span>次に参照するページ</span>
       <strong id="fe-vmem-target">P0</strong>
@@ -141,17 +139,6 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
   </figure>
   <div class="fe-vmem-demo__two">
     <section>
-      <h4>仮想ページ（プログラム側）</h4>
-      <div id="fe-vmem-virtual" class="fe-vmem-demo__pages" aria-label="仮想ページ一覧">0 1 2 3 4 5</div>
-    </section>
-    <section>
-      <h4>RAM（物理ページ枠）</h4>
-      <div id="fe-vmem-ram" class="fe-vmem-demo__pages" aria-label="現在RAMにあるページ">空き</div>
-    </section>
-  </div>
-  <p id="fe-vmem-pending">未処理：0, 1, 2, 0, 1, 3, 0, 4, 1</p>
-  <div class="fe-vmem-demo__two">
-    <section>
       <h4>RAMを増やすと？</h4>
       <p>同時に置けるページが増えます。ページフォールトを減らせる場合があります。</p>
     </section>
@@ -171,11 +158,6 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
 .fe-vmem-demo input[type=text],.fe-vmem-demo select{min-width:0;max-width:100%;padding:.45rem;border:1px solid #64748b;border-radius:6px;background:var(--background-color,#fff);color:var(--text-color,#172033)}
 .fe-vmem-demo__context{border:1px solid #94a3b8;border-radius:8px;padding:.65rem;margin:.8rem 0;min-width:0}
 .fe-vmem-demo__context p{margin:.35rem 0}
-.fe-vmem-demo__trace{display:flex;flex-wrap:wrap;gap:.35rem}
-.fe-vmem-demo__trace-item{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:2rem;min-height:2.6rem;padding:.15rem .25rem;border:1px solid #94a3b8;border-radius:5px;background:#f1f5f9;color:#334155;font-variant-numeric:tabular-nums}
-.fe-vmem-demo__trace-item.is-done{background:#e2e8f0;color:#475569}
-.fe-vmem-demo__trace-item.is-next{border:2px solid #94601e;background:#fff0ce;color:#78551e;font-weight:700}
-.fe-vmem-demo__trace-item small{font-size:.7rem;line-height:1}
 .fe-vmem-demo__next{display:flex;flex-direction:column;align-items:center;border-block:1px solid #cbd5e1;margin:.65rem 0;padding:.45rem;text-align:center}
 .fe-vmem-demo__next strong{font-size:1.65rem;font-variant-numeric:tabular-nums}
 .fe-vmem-demo__context .fe-vmem-demo__pages{margin-top:.35rem}
@@ -192,13 +174,12 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
 .fe-vmem-demo__pages{display:flex;gap:.35rem;flex-wrap:wrap}
 .fe-vmem-demo__page{padding:.5rem .65rem;border:1px solid #64748b;border-radius:6px;background:#dbeafe;color:#1e3a8a;font-weight:700}
 .fe-vmem-demo__page.is-missing{background:#e2e8f0;color:#334155}
-.fe-vmem-demo__page.is-current{outline:3px solid #b45309;outline-offset:2px}
 .fe-vmem-demo__flow{margin:.6rem 0;padding:.35rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#263746}
 .fe-vmem-demo__flow svg{display:block;width:100%;height:auto;max-width:480px;margin:auto}
 .fe-vmem-demo__flow figcaption,.fe-vmem-demo__flow p{font-size:.85rem;line-height:1.6;margin:.4rem 0}
 .fe-vmem-demo__note{font-size:.9rem}
 .fe-vmem-demo :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-@media(max-width:560px){.fe-vmem-demo{padding:.65rem}.fe-vmem-demo__controls,.fe-vmem-demo__two,.fe-vmem-demo__stats{grid-template-columns:1fr}.fe-vmem-demo__actions button{flex:1 1 43%}}
+@media(max-width:560px){.fe-vmem-demo{padding:.65rem}.fe-vmem-demo__controls,.fe-vmem-demo__two{grid-template-columns:1fr}.fe-vmem-demo__stats{grid-template-columns:1fr;gap:.25rem}.fe-vmem-demo__stats div{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.35rem .6rem}.fe-vmem-demo__stats strong{flex:none}.fe-vmem-demo__actions button{flex:1 1 43%}}
 @media(max-width:360px){.fe-vmem-demo .fe-vmem-demo__actions button{flex:1 1 100%}}
 </style>
 <script>
@@ -227,14 +208,12 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
     }
     return {ram,faults,hits,replacements,last};
   }
-  function renderPages(container,pages,present,current){
+  function renderPages(container,pages){
     container.replaceChildren();
     pages.forEach(page=>{
       const node=document.createElement("span");node.className="fe-vmem-demo__page";
       if(page===null)node.classList.add("is-missing");
-      if(present&&page!==null&&!present.includes(page))node.classList.add("is-missing");
-      if(page===current)node.classList.add("is-current");
-      node.textContent=page===null?"空き":String(page);
+      node.textContent=page===null?"空き":"P"+page;
       container.appendChild(node);
     });
   }
@@ -271,31 +250,14 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
   }
   function render(){
     const state=stateAt(step),next=sequence[step],capacity=Number($("fe-vmem-frames").value);
-    const trace=$("fe-vmem-trace");
-    trace.replaceChildren();
-    sequence.forEach((p,i)=>{
-      const item=document.createElement("span");
-      item.className="fe-vmem-demo__trace-item";
-      item.textContent="P"+p;
-      if(i===step){
-        item.classList.add("is-next");
-        item.setAttribute("aria-current","step");
-        const tag=document.createElement("small");tag.textContent="次";item.appendChild(tag);
-      }else if(i<step){item.classList.add("is-done");}
-      trace.appendChild(item);
-    });
     $("fe-vmem-progress").textContent=valid?"処理済み："+step+" / "+sequence.length:"参照列を修正してください。";
     $("fe-vmem-target").textContent=!valid?"入力エラー":next===undefined?"参照完了":"P"+next;
     $("fe-vmem-question").textContent=!valid?"予想：入力を修正してください":next===undefined?"予想：参照完了":"予想：P"+next+"はRAMにありますか？";
-    renderPages($("fe-vmem-before"),state.ram.concat(Array(capacity-state.ram.length).fill(null)),null,undefined);
-    $("fe-vmem-before").querySelectorAll(".fe-vmem-demo__page").forEach(node=>{if(node.textContent!=="空き")node.textContent="P"+node.textContent;});
+    renderPages($("fe-vmem-before"),state.ram.concat(Array(capacity-state.ram.length).fill(null)));
     renderFlow(state,capacity);
     $("fe-vmem-faults").textContent=state.faults+"回";
     $("fe-vmem-hits").textContent=state.hits+"回";
     $("fe-vmem-replacements").textContent=state.replacements+"回";
-    renderPages($("fe-vmem-virtual"),[0,1,2,3,4,5],state.ram,step?state.last.page:null);
-    renderPages($("fe-vmem-ram"),state.ram.concat(Array(capacity-state.ram.length).fill(null)),null,step?state.last.page:null);
-    $("fe-vmem-pending").textContent="未処理："+(sequence.slice(step).join(", ")||"なし");
     $("fe-vmem-result").textContent=feedback||(valid?(step===sequence.length?"参照列をすべて処理しました。":"次のページ"+next+"がRAMにあるか予想してください。"):"入力を修正してください。");
     $("fe-vmem-next").disabled=!valid||step>=sequence.length;
     $("fe-vmem-all").disabled=!valid||step>=sequence.length;
