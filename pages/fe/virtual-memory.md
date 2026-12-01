@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 250
 date: 2026-10-02
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-02
 related_articles:
   - /fe/memory-management-methods/
   - /fe/paging/
@@ -79,11 +79,15 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
     <label for="fe-vmem-frames">RAMのページ枠数
       <select id="fe-vmem-frames"><option value="2">2枠</option><option value="3" selected>3枠</option><option value="4">4枠</option></select>
     </label>
+  </div>
+  <details id="fe-vmem-advanced" class="fe-vmem-demo__advanced">
+    <summary>詳細設定（参照順序の変更）</summary>
     <label for="fe-vmem-sequence">仮想ページの参照列（0〜5、カンマ区切り）
       <input id="fe-vmem-sequence" type="text" value="0,1,2,0,1,3,0,4,1">
     </label>
-  </div>
-  <p class="fe-vmem-demo__note">参照順序を変えたり、RAMのページ枠数を増減して違いを確かめられます。入力を変更すると初期状態に戻ります。</p>
+    <p class="fe-vmem-demo__note">ページ番号を1〜20個入力できます。参照列やRAMのページ枠数を変更すると初期状態に戻ります。</p>
+    <button type="button" id="fe-vmem-default-sequence">標準の参照列に戻す</button>
+  </details>
   <div class="fe-vmem-demo__context">
     <p id="fe-vmem-progress">処理済み：0 / 9</p>
     <div class="fe-vmem-demo__next" role="status">
@@ -154,7 +158,13 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
 <style>
 .fe-vmem-demo{border:1px solid #94a3b8;border-radius:12px;padding:1rem;margin:1rem 0}
 .fe-vmem-demo__controls,.fe-vmem-demo__two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.8rem 0}
-.fe-vmem-demo__controls label{display:flex;flex-direction:column;gap:.35rem}
+.fe-vmem-demo__controls{grid-template-columns:minmax(0,1fr)}
+.fe-vmem-demo__advanced{margin:.4rem 0 .8rem;border:1px solid #94a3b8;border-radius:8px;padding:.35rem .65rem;min-width:0}
+.fe-vmem-demo__advanced summary{cursor:pointer;box-sizing:border-box;min-height:44px;padding:.45rem 0;overflow-wrap:anywhere}
+.fe-vmem-demo__advanced label{margin:.5rem 0}
+.fe-vmem-demo__advanced input{width:100%;box-sizing:border-box}
+.fe-vmem-demo__advanced button{width:100%;min-height:44px}
+.fe-vmem-demo__controls label,.fe-vmem-demo__advanced label{display:flex;flex-direction:column;gap:.35rem}
 .fe-vmem-demo input[type=text],.fe-vmem-demo select{min-width:0;max-width:100%;padding:.45rem;border:1px solid #64748b;border-radius:6px;background:var(--background-color,#fff);color:var(--text-color,#172033)}
 .fe-vmem-demo__context{border:1px solid #94a3b8;border-radius:8px;padding:.65rem;margin:.8rem 0;min-width:0}
 .fe-vmem-demo__context p{margin:.35rem 0}
@@ -267,6 +277,7 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
   function reset(){
     try{sequence=readSequence();valid=true;feedback="ページ"+sequence[0]+"がRAMにあるか予想してください。";}
     catch(error){sequence=[];valid=false;feedback=error.message;}
+    if(!valid)$("fe-vmem-advanced").open=true;
     step=0;
     root.querySelectorAll('input[name="fe-vmem-guess"]').forEach(r=>r.checked=false);
     render();
@@ -287,6 +298,10 @@ FE科目Aでは、**仮想記憶のための領域を増やすことと、RAMを
   $("fe-vmem-prev").addEventListener("click",()=>{if(step>0)step--;root.querySelectorAll('input[name="fe-vmem-guess"]').forEach(r=>r.checked=false);feedback="1ステップ戻しました。次の参照を予想してください。";render();});
   $("fe-vmem-all").addEventListener("click",()=>{step=sequence.length;root.querySelectorAll('input[name="fe-vmem-guess"]').forEach(r=>r.checked=false);feedback="全参照を処理しました。RAMの枠数を変えて比べてください。";render();});
   $("fe-vmem-reset").addEventListener("click",reset);
+  $("fe-vmem-default-sequence").addEventListener("click",()=>{
+    $("fe-vmem-sequence").value=$("fe-vmem-sequence").defaultValue;
+    reset();
+  });
   ["fe-vmem-frames","fe-vmem-sequence"].forEach(id=>$(id).addEventListener("change",reset));
   reset();
 })();
