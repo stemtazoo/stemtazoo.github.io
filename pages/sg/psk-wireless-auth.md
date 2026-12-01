@@ -3,14 +3,26 @@ layout: page
 title: "事前共有鍵（PSK）とは？無線LANの接続制御の基本【SG試験】"
 description: "事前共有鍵（PSK）方式は、無線LANのアクセスポイントと利用端末に同じ秘密情報を設定し、接続を認証する仕組みです。全利用者で鍵を共有すると退職者や紛失端末だけを個別に無効化しにくい点を押さえ、端末ごとの認証が必要な場面ではIEEE 802.1Xを選べます。"
 permalink: /sg/psk-wireless-auth/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/psk-wireless-auth.png
+  width: 1200
+  height: 630
+  alt: "利用端末とアクセスポイントが共通の鍵を事前に共有し、鍵で認証して無線LANへの接続を許可する仕組みの図。"
 tags: [sg, access_control, network, sg-security-measures]
 prev: /sg/project-lifecycle-characteristics/
 next: /sg/ransomware/
-last_modified_at: 2026-07-27
+last_modified_at: 2026-12-01
 ---
 
 ## まず結論
 事前共有鍵（PSK）は、無線LANに接続できる端末を制限するための「共通パスワード」であり、SG試験では「接続そのものを制御する仕組みかどうか」を判断させる問題でよく問われます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/psk-wireless-auth.png"
+       alt="利用端末とアクセスポイントが共通の鍵を事前に共有し、鍵で認証して無線LANへの接続を許可する仕組みの図。"
+       width="1200" height="630" loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
