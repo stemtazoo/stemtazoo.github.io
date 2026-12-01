@@ -3,17 +3,30 @@ layout: page
 title: リンカ（Linker）とは？静的リンキングと動的リンキングの違い【基本情報技術者試験】
 description: リンカを「目的モジュールやライブラリを結合する仕組み」として整理し、静的リンキングは実行前、動的リンキングは実行時という判断基準を中心に、インタプリタ・オーバレイ・ローダとの違いまでFE科目A向けに切り分けます。
 permalink: /fe/linker/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/linker.png
+  width: 1200
+  height: 630
+  alt: "静的リンキングは実行前に結合してから実行し、動的リンキングは実行開始後に必要なライブラリを結合する。"
 tags: [fe, fe-technology, programming, linker]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 42
 date: 2026-07-05
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
 
 リンカ（Linker）とは、**複数の目的モジュールやライブラリを結合して、実行できる形にまとめるソフトウェア**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/linker.png"
+       width="1200" height="630"
+       alt="静的リンキングは実行前に結合してから実行し、動的リンキングは実行開始後に必要なライブラリを結合する。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 基本情報技術者試験では、まず次の2つを切り分けます。
 
