@@ -3,13 +3,18 @@ layout: page
 title: 行列の掛け算とは？（行列同士の掛け算）【DS検定リテラシー】
 description: "行列の掛け算の意味をDS検定向けに整理します。行と列の対応、内積による計算、次元の整合性、データ変換や機械学習での利用場面を押さえ、計算手順の混同を防ぎます。定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。"
 permalink: /ds/matrix-multiplication/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/matrix-multiplication.png
+  width: 1200
+  height: 630
+  alt: "左の行列の1行と右の行列の1列から結果の1マスを求める仕組みと、内側の次元が一致する条件を示す図"
 categories: [data-science]
 tags: [ds, linear-algebra, math]
 ds_area: datascience
 ds_section: linear-algebra
 prev: /ds/inverse-matrix/
 next: /ds/pca/
-last_modified_at: 2026-06-21
+last_modified_at: 2026-12-01
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -20,6 +25,10 @@ last_modified_at: 2026-06-21
 
 行列同士の掛け算は、**「左の行」と「右の列」を組み合わせて、新しい表を作る計算**です。
 DS検定では「掛け算できる条件（サイズ）」と「順番で結果が変わる」を判断させたい問題が多いです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/matrix-multiplication.png" width="1200" height="630" alt="左の行列の1行と右の行列の1列から結果の1マスを求める仕組みと、内側の次元が一致する条件を示す図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
