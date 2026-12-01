@@ -3,17 +3,30 @@ layout: page
 title: ベイズの定理とは？検査の件数表から事後確率を求める【基本情報技術者試験】
 description: ベイズの定理の計算を、不良率・検出率・誤警報率から件数表を埋める手順で確認します。警報が出た列を分母にして事後確率を求め、検出率や同時確率との違いを比較。科目Aで条件を逆に読む誤りや、良品への誤警報を分母から落とす誤りを、式と数値の対応から見抜きます。
 permalink: /fe/bayes-theorem/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/bayes-theorem.png
+  width: 1200
+  height: 630
+  alt: "不良品への警報90個と良品への誤警報495個を合わせた585個が分母となり、警報後の不良品の確率は90÷585で約15.4%となる。"
 tags: [fe, fe-technology, probability, statistics]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 125
 date: 2026-10-04
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
 
 **ベイズの定理は、観測した結果を条件として、仮説や原因側の確率を求め直すための関係式です。** 例えば、「不良品なら警報が出る確率」などから、「警報が出た製品が不良品である確率」を計算できます。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/bayes-theorem.png"
+       width="1200" height="630"
+       alt="不良品への警報90個と良品への誤警報495個を合わせた585個が分母となり、警報後の不良品の確率は90÷585で約15.4%となる。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 科目Aでは、次の違いに注意します。
 
