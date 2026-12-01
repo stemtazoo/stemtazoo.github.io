@@ -6,16 +6,16 @@ permalink: /gk/accuracy/
 tags: [gk, machine_learning, metrics, frequent]
 gk_section: 機械学習の概要/モデルの選択・評価/分類の評価指標
 gk_order: 2
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
 
 Accuracy（正解率）は、**全データのうち、正しく分類できた割合**です。
 
-```text
-Accuracy = (TP + TN) / (TP + TN + FP + FN)
-```
+$$
+\mathrm{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}
+$$
 
 G検定では、次の判断が重要です。
 
@@ -89,7 +89,7 @@ Accuracyは二値分類だけでなく、多クラス分類でも **正解数 ÷
 ## まとめ（試験直前用）
 
 - Accuracy = **全体の正解数 ÷ 全件数**
-- 二値分類では `(TP + TN) / 全件数`
+- 二値分類では $\frac{TP+TN}{\text{全件数}}$（全件数が正の場合）
 - クラス不均衡では高く見えることがある
 - 見逃し重視ならRecall、誤検知重視ならPrecision
 - 高いAccuracyだけでモデル性能を断定しない
