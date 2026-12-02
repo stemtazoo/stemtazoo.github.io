@@ -318,5 +318,14 @@
       "selector": "noscript p",
       "text": "最後の0はヒット"
     }
+  },
+  "lru": {
+    "source": "pages/fe/lru.md",
+    "root": "#fe-lru-compare",
+    "url": "/fe/lru/",
+    "static": {
+      "selector": "#fe-lru-compare #fe-lru-result",
+      "text": "置換対象：C"
+    }
   }
 }
