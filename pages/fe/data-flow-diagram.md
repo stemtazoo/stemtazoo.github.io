@@ -3,17 +3,30 @@ layout: page
 title: DFDとは？プロセス・データフロー・データストアの記号を整理【基本情報技術者試験】
 description: DFDを「業務やシステム内でデータがどこから来て、どこで処理され、どこへ流れるかを表す図」として整理し、プロセス・データフロー・データストア・外部実体の4要素と、E-R図との違いを科目Aの選択肢判断につなげて解説します。
 permalink: /fe/data-flow-diagram/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/data-flow-diagram.png
+  width: 1200
+  height: 630
+  alt: "DFDの4つの記号と役割。丸はプロセス（処理）、矢印はデータフロー（流れ）、平行線はデータストア（保存）、四角は外部実体（発生源・行き先）。"
 tags: [fe, fe-technology, programming]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア開発
 fe_order: 50
 date: 2026-08-16
-last_modified_at: 2026-09-28
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
 
 DFD（Data Flow Diagram：データフローダイアグラム）とは、**業務やシステムの中で、データがどこから来て、どこで処理され、どこへ流れるかを表す図**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/data-flow-diagram.png"
+       width="1200" height="630"
+       alt="DFDの4つの記号と役割。丸はプロセス（処理）、矢印はデータフロー（流れ）、平行線はデータストア（保存）、四角は外部実体（発生源・行き先）。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 基本情報技術者試験では、まず次の4つをセットで覚えると判断しやすくなります。
 
