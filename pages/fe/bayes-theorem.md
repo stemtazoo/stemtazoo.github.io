@@ -7,7 +7,7 @@ image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/bayes-theorem.png
   width: 1200
   height: 630
-  alt: "不良品への警報90個と良品への誤警報495個を合わせた585個が分母となり、警報後の不良品の確率は90÷585で約15.4%となる。"
+  alt: "事前確率に観測情報を反映し、観測後の事後確率を求め直すベイズの定理の考え方。"
 tags: [fe, fe-technology, probability, statistics]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
@@ -22,17 +22,17 @@ last_modified_at: 2026-12-02
 
 科目Aでは、条件付き確率の向きを入れ替えることと、観測した結果全体を分母にすることが重要です。
 
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/bayes-theorem.png"
+       width="1200" height="630"
+       alt="事前確率に観測情報を反映し、観測後の事後確率を求め直すベイズの定理の考え方。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
+
 ## 直感的な説明
 
 何かを判断するとき、新しい情報が得られると、それまでの見積りが変わることがあります。ベイズの定理では、この変化を確率として計算します。
-
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:1rem 0;text-align:center;">
-  <div style="flex:1 1 100px;padding:10px 6px;border:1px solid #3475b5;border-radius:8px;background:#e8f2fc;color:#164b80;"><strong>事前確率</strong><div>情報を得る前</div></div>
-  <div aria-hidden="true" style="font-weight:bold;">→</div>
-  <div style="flex:1 1 100px;padding:10px 6px;border:1px solid #818a96;border-radius:8px;background:#f0f1f4;color:#334155;"><strong>観測情報</strong><div>新しい証拠</div></div>
-  <div aria-hidden="true" style="font-weight:bold;">→</div>
-  <div style="flex:1 1 100px;padding:10px 6px;border:1px solid #188575;border-radius:8px;background:#e2f4ef;color:#11685c;"><strong>事後確率</strong><div>情報を得た後</div></div>
-</div>
 
 例えば、設備に異常がある可能性を考えているとき、警報が出たという情報が加わると、その可能性を見直せます。ただし、警報が別の理由でも出るなら、その可能性も考慮する必要があります。
 
@@ -101,7 +101,7 @@ $$
 警報が出る585個のうち、不良品は90個なので、求める確率は次のとおりです。
 
 <picture>
-  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/bayes-theorem.png"
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/bayes-theorem-example.png"
        width="1200" height="630"
        alt="不良品への警報90個と良品への誤警報495個を合わせた585個が分母となり、警報後の不良品の確率は90÷585で約15.4%となる。"
        loading="lazy" decoding="async"
