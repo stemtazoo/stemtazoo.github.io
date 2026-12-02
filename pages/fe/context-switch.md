@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: オペレーティングシステム
 fe_order: 63
 date: 2026-11-17
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-03
 related_articles:
   - /fe/cpu-scheduling/
   - /fe/program-counter-interrupt/
@@ -54,12 +54,15 @@ related_articles:
 
 代表的には、次のようなCPUの状態を保存・復元します。
 
-| 情報 | 役割 |
-|---|---|
-| プログラムカウンタ（PC） | 次に実行する命令の位置を示す |
-| CPUレジスタ | 計算途中の値などを保持する |
-| スタックポインタ（SP） | スタックの現在位置を示す |
-| その他の実行コンテキスト | CPUやOSが切替えに必要とする情報 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th id="context-table-1-term" scope="col" role="columnheader">情報</th><th id="context-table-1-detail" scope="col" role="columnheader">役割</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="context-table-1-row-0" scope="row" role="rowheader" headers="context-table-1-term">プログラムカウンタ（PC）</th><td role="cell" headers="context-table-1-row-0 context-table-1-detail"><span class="study-comparison__label" aria-hidden="true">役割</span>次に実行する命令の位置を示す</td></tr>
+    <tr role="row"><th id="context-table-1-row-1" scope="row" role="rowheader" headers="context-table-1-term">CPUレジスタ</th><td role="cell" headers="context-table-1-row-1 context-table-1-detail"><span class="study-comparison__label" aria-hidden="true">役割</span>計算途中の値などを保持する</td></tr>
+    <tr role="row"><th id="context-table-1-row-2" scope="row" role="rowheader" headers="context-table-1-term">スタックポインタ（SP）</th><td role="cell" headers="context-table-1-row-2 context-table-1-detail"><span class="study-comparison__label" aria-hidden="true">役割</span>スタックの現在位置を示す</td></tr>
+    <tr role="row"><th id="context-table-1-row-3" scope="row" role="rowheader" headers="context-table-1-term">その他の実行コンテキスト</th><td role="cell" headers="context-table-1-row-3 context-table-1-detail"><span class="study-comparison__label" aria-hidden="true">役割</span>CPUやOSが切替えに必要とする情報</td></tr>
+  </tbody>
+</table>
 
 実際の保存先や保存する情報の範囲は、CPUとOSの実装によって異なります。「すべてのプログラム変数を毎回コピーする」という意味ではありません。
 
@@ -67,17 +70,22 @@ related_articles:
 
 ### 実行・実行可能・待ちの状態を区別する
 
-| 状態 | 意味 |
-|---|---|
-| **実行状態（Running）** | 今まさにCPUを使って処理している |
-| **実行可能状態（Ready）** | CPUの割当てを待っている |
-| **待ち状態（Waiting / Blocked）** | 入出力完了など、特定の事象を待っている |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th id="context-table-2-term" scope="col" role="columnheader">状態</th><th id="context-table-2-detail" scope="col" role="columnheader">意味</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="context-table-2-row-0" scope="row" role="rowheader" headers="context-table-2-term">実行状態（Running）</th><td role="cell" headers="context-table-2-row-0 context-table-2-detail"><span class="study-comparison__label" aria-hidden="true">意味</span>今まさにCPUを使って処理している</td></tr>
+    <tr role="row"><th id="context-table-2-row-1" scope="row" role="rowheader" headers="context-table-2-term">実行可能状態（Ready）</th><td role="cell" headers="context-table-2-row-1 context-table-2-detail"><span class="study-comparison__label" aria-hidden="true">意味</span>CPUの割当てを待っている</td></tr>
+    <tr role="row"><th id="context-table-2-row-2" scope="row" role="rowheader" headers="context-table-2-term">待ち状態（Waiting / Blocked）</th><td role="cell" headers="context-table-2-row-2 context-table-2-detail"><span class="study-comparison__label" aria-hidden="true">意味</span>入出力完了など、特定の事象を待っている</td></tr>
+  </tbody>
+</table>
 
 今回のような**タイムスライス満了での切替え**では、Aは実行状態から実行可能状態へ移ります。**割込みが起きたら必ず待ち状態になるわけではありません。** 一方、入出力を要求して完了を待つ場合には、待ち状態へ移ることがあります。
 
 ### 切替えで何が起こる？
 
 ここではCPUが1個で、AとBがともに実行可能な状況を単純化して考えます。Aの次の命令位置を「120」、Bの保存済みの次の命令位置を「320」とします。これらは**説明用の架空の命令位置**です。
+
+横にスクロールすると、各段階のA・Bの状態を比較できます。
 
 | 段階 | CPUの状況 | Aの状況 | Bの状況 |
 |---|---|---|---|
@@ -98,8 +106,24 @@ OS自身の切替え処理を簡略化した表であり、CPUが実際に何も
 <link rel="stylesheet" href="{{ '/assets/css/fe-context-switch-demo.css' | relative_url }}">
 
 <section class="fe-context-demo" data-fe-context-demo aria-label="コンテキストスイッチのステップ教材">
-  <p>最初はAが実行中です。操作前に次の段階を予想しましょう。</p>
+  <p>「次へ」でCPUと保存されたPCの変化を見てみましょう。</p>
   <div class="fe-context-demo__step" data-context-step aria-live="polite">開始前：プロセスAがCPUで実行中</div>
+  <div class="fe-context-demo__visual" aria-hidden="true">
+    <div class="fe-context-demo__route">
+      <span data-context-phase="0" class="is-current">A実行</span><span data-context-phase="1">退避</span><span data-context-phase="2">選択</span><span data-context-phase="3">回復</span><span data-context-phase="4">B実行</span>
+    </div>
+    <div class="fe-context-demo__chip" data-context-chip data-owner="a"><strong>CPU</strong><span data-context-chip-value>A・PC=120</span></div>
+    <div class="fe-context-demo__transfer" data-context-transfer>Aを実行中・BはCPU待ち</div>
+    <div class="fe-context-demo__storage">
+      <div data-context-store-a data-kind="a"><strong>プロセスA</strong><span data-context-store-a-value>未退避</span></div>
+      <div data-context-store-b data-kind="b"><strong>プロセスB</strong><span data-context-store-b-value>保存 PC=320</span></div>
+    </div>
+  </div>
+  <div class="fe-context-demo__actions">
+    <button type="button" data-context-next>次へ：Aの退避</button>
+    <button type="button" data-context-back disabled>一つ戻る</button>
+    <button type="button" data-context-reset>最初に戻す</button>
+  </div>
   <div class="fe-context-demo__grid">
     <div class="fe-context-demo__panel">
       <h4>CPUとOS</h4>
@@ -111,11 +135,6 @@ OS自身の切替え処理を簡略化した表であり、CPUが実際に何も
       <p data-context-a>A：実行状態（PC=120）</p>
       <p data-context-b>B：実行可能状態（保存済みPC=320）</p>
     </div>
-  </div>
-  <div class="fe-context-demo__actions">
-    <button type="button" data-context-next>次へ：Aの退避</button>
-    <button type="button" data-context-back disabled>一つ戻る</button>
-    <button type="button" data-context-reset>最初に戻す</button>
   </div>
   <p class="fe-context-demo__note" data-context-note>見るポイント：切替え前にAの状態を保存し、Bの保存済み状態を復元します。</p>
   <noscript><p>JavaScriptが無効でも、直前の手順表と次の流れで学習できます：Aが実行中 → Aを退避 → Bを選択 → Bの状態を回復 → Bが実行中。Aの再開位置は保存されます。</p></noscript>
@@ -134,11 +153,14 @@ OS自身の切替え処理を簡略化した表であり、CPUが実際に何も
 
 「プロセスAの実行中に割込みが発生し、プロセスBへCPU使用権を移す」という条件なら、次の順を基本として判断します。
 
-| 処理 | なぜ必要？ |
-|---|---|
-| **退避（Save）** | Aをあとから再開できるようにする |
-| **選択（Select）** | 次にCPUを割り当てるBを決める |
-| **回復（Restore）** | Bの続きから実行できる状態にする |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th id="context-table-3-term" scope="col" role="columnheader">処理</th><th id="context-table-3-detail" scope="col" role="columnheader">なぜ必要？</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="context-table-3-row-0" scope="row" role="rowheader" headers="context-table-3-term">退避（Save）</th><td role="cell" headers="context-table-3-row-0 context-table-3-detail"><span class="study-comparison__label" aria-hidden="true">なぜ必要？</span>Aをあとから再開できるようにする</td></tr>
+    <tr role="row"><th id="context-table-3-row-1" scope="row" role="rowheader" headers="context-table-3-term">選択（Select）</th><td role="cell" headers="context-table-3-row-1 context-table-3-detail"><span class="study-comparison__label" aria-hidden="true">なぜ必要？</span>次にCPUを割り当てるBを決める</td></tr>
+    <tr role="row"><th id="context-table-3-row-2" scope="row" role="rowheader" headers="context-table-3-term">回復（Restore）</th><td role="cell" headers="context-table-3-row-2 context-table-3-detail"><span class="study-comparison__label" aria-hidden="true">なぜ必要？</span>Bの続きから実行できる状態にする</td></tr>
+  </tbody>
+</table>
 
 現実のOSでは、割込み入口でのレジスタ保存・スケジューラによる選択・切替え処理の詳細は実装によって異なることがあります。**上の順序は基本的な学習用の整理**であり、すべてのOSの命令実行順序を規定するものではありません。
 

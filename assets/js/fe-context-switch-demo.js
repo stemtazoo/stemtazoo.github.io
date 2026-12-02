@@ -32,16 +32,36 @@
       note: "結論：Aを退避 → Bを選択 → Bを回復。Bが実行を再開しました。"
     }
   ];
+  // PC values match the article's simplified single-CPU example.
+  const visualStates = [
+    {owner:"a", chip:"A・PC=120", a:"未退避", b:"保存 PC=320", transfer:"Aを実行中・BはCPU待ち", target:""},
+    {owner:"os", chip:"OSが退避処理中", a:"保存 PC=120", b:"保存 PC=320", transfer:"↓ CPUからAへ状態を保存", target:"a"},
+    {owner:"os", chip:"OSが選択中", a:"保存 PC=120", b:"選択・PC=320", transfer:"Bを次の実行対象に選択", target:"b"},
+    {owner:"os", chip:"BのPC=320を復元", a:"保存 PC=120", b:"保存 PC=320", transfer:"↑ BからCPUへ状態を回復", target:"b"},
+    {owner:"b", chip:"B・PC=320", a:"保存 PC=120", b:"実行中", transfer:"Bが再開・AはCPU待ち", target:""}
+  ];
   function start(root) {
     const el = (name) => root.querySelector("[data-context-" + name + "]");
     const step = el("step"), cpu = el("cpu"), a = el("a"), b = el("b");
     const action = el("action"), note = el("note");
     const next = el("next"), back = el("back"), reset = el("reset");
-    if ([step,cpu,a,b,action,note,next,back,reset].some((e) => !e)) return;
+    if ([step,cpu,a,b,action,note,next,back,reset,el('chip'),el('chip-value'),el('store-a'),el('store-b'),el('store-a-value'),el('store-b-value'),el('transfer')].some((e) => !e)) return;
     let index = 0;
     const render = () => {
       const item = steps[index];
       step.textContent = "段階 " + (index + 1) + " / " + steps.length + "： " + item.label;
+      const v = visualStates[index];
+      el("chip").dataset.owner = v.owner;
+      el("chip-value").textContent = v.chip;
+      el("store-a-value").textContent = v.a;
+      el("store-b-value").textContent = v.b;
+      el("transfer").textContent = v.transfer;
+      el("store-a").classList.toggle("is-target", v.target === "a");
+      el("store-b").classList.toggle("is-target", v.target === "b");
+      root.querySelectorAll("[data-context-phase]").forEach((node, i) => {
+        node.classList.toggle("is-current", i === index);
+        node.classList.toggle("is-done", i < index);
+      });
       cpu.textContent = item.cpu;
       a.textContent = item.a;
       b.textContent = item.b;
