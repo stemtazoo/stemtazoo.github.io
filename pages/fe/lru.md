@@ -266,12 +266,25 @@ LRUは、この性質を前提に置換対象を決めます。
 </script>
 <noscript><p>LRUはC、FIFOはA、LFUはBが置換対象です。上の表と本文で理由を確認できます。</p></noscript>
 
-| 方式 | 比較する列 | 置換するブロックと理由 |
-|---|---|---|
-| **FIFO** | **読み込んだ時刻** | **A**：09:00が最も古い |
-| **LFU** | **参照回数** | **B**：2回が最も少ない |
-| **LRU** | **最終参照時刻** | **C**：09:11が最も古い |
-| LIFO | 読み込んだ時刻 | D：09:12が最も新しい |
+<section class="fe-lru-review" aria-labelledby="fe-lru-review-title">
+  <h3 id="fe-lru-review-title">置換方式ごとの判断基準</h3>
+  <table>
+    <thead><tr><th scope="col">方式</th><th scope="col">置換対象の選び方</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">LRU</th><td>最終参照時刻が最も古い</td></tr>
+      <tr><th scope="row">FIFO</th><td>読込み時刻が最も古い</td></tr>
+      <tr><th scope="row">LFU</th><td>参照回数が最も少ない</td></tr>
+      <tr><th scope="row">LIFO</th><td>読込み時刻が最も新しい</td></tr>
+    </tbody>
+  </table>
+</section>
+<style>
+.fe-lru-review{margin-top:24px;min-width:0;max-width:100%}
+.fe-lru-review h3{margin-top:0}
+.fe-lru-review table{display:table;width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.fe-lru-review th,.fe-lru-review td{white-space:normal;overflow-wrap:anywhere;padding:.45rem .4rem;box-sizing:border-box}
+.fe-lru-review th:first-child{width:26%}
+</style>
 
 **LRUなら「最終参照時刻」の列だけを確認すればよく、読み込んだ時刻や参照回数に引っ張られない**のがポイントです。例えば、Aは最も早く読み込まれていますが、09:18にも使われたため、LRUでは置換されません。
 
