@@ -1,0 +1,72 @@
+/* FE Bayes only: keep the numerical table and compact the controls. */
+table.fe-bayes-counts,
+.post-content table.fe-bayes-counts,
+.page-content table.fe-bayes-counts,
+.content table.fe-bayes-counts {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  white-space: normal;
+  margin-bottom: .25rem;
+}
+table.fe-bayes-counts th,
+table.fe-bayes-counts td {
+  padding: .35em .2em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+table.fe-bayes-counts th { font-weight: 600; }
+table.fe-bayes-counts th:nth-child(3),
+table.fe-bayes-counts td:nth-child(3) {
+  background: #e8f2fc;
+  color: #164d80;
+}
+.fe-bayes-counts-note { text-align: right; margin: 0 0 1rem; font-size: .9em; }
+.first-step-demo[data-fe-bayes] .fe-bayes-settings {
+  border: 0;
+  margin: 0 0 .4rem;
+  padding: 0;
+}
+.first-step-demo[data-fe-bayes] .fe-bayes-settings legend {
+  font-weight: 600;
+  margin: 0 0 .25rem;
+  padding: 0;
+}
+.first-step-demo[data-fe-bayes] .fe-bayes-control { margin: 0 0 .15rem; }
+.first-step-demo[data-fe-bayes] .fe-bayes-control label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 0;
+  margin: 0;
+  gap: .35rem;
+  line-height: 1.4;
+}
+.first-step-demo[data-fe-bayes] .fe-bayes-control output { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.first-step-demo[data-fe-bayes] .fe-bayes-control input[type="range"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  accent-color: #164d80;
+}
+.first-step-demo[data-fe-bayes] .fe-bayes-posterior {
+  padding: .55rem;
+  border-radius: .5rem;
+  background: #e8f2fc;
+  color: #164d80;
+  text-align: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.first-step-demo[data-fe-bayes] [data-posterior] { font-size: 1.65em; }
+.first-step-demo[data-fe-bayes] [data-bar][hidden] { display: none !important; }
