@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 85
 date: 2026-08-02
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
@@ -160,12 +160,111 @@ LRUは、この性質を前提に置換対象を決めます。
 
 次は説明用の独自例です。キャッシュの4ブロックはすべて使用中で、新たなブロックを一つ読み込むため、どれかを置き換えるとします。時刻はすべて同日のものです。
 
-| ブロック | 読み込んだ時刻 | 最終参照時刻 | 参照回数 |
-|---|---|---|---:|
-| A | **09:00** | 09:18 | 8 |
-| B | 09:05 | 09:14 | **2** |
-| C | 09:09 | **09:11** | 5 |
-| D | 09:12 | 09:20 | 4 |
+### 触って覚える：置換方式によって見る列が変わる
+
+満杯のキャッシュに新しいブロックEを入れるとします。「置換方式」でFIFO・LRU・LFUを切り替え、強調される列と置換対象を比べましょう。各方式は同じ置換前の状態で比較します。
+
+<div id="fe-lru-compare">
+  <label for="fe-lru-mode">置換方式</label>
+  <select id="fe-lru-mode" disabled>
+    <option value="LRU">LRU（最終参照時刻）</option>
+    <option value="FIFO">FIFO（読込み時刻）</option>
+    <option value="LFU">LFU（参照回数）</option>
+  </select>
+  <p id="fe-lru-criterion">見る列：最終参照時刻</p>
+  <table class="fe-lru-table">
+    <thead><tr><th scope="col">ブロック</th><th scope="col">読込み時刻</th><th scope="col" class="is-criterion">最終参照時刻</th><th scope="col">参照回数</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A</th><td>09:00</td><td class="is-criterion">09:18</td><td>8回</td></tr>
+      <tr><th scope="row">B</th><td>09:05</td><td class="is-criterion">09:14</td><td>2回</td></tr>
+      <tr class="is-target"><th scope="row">C</th><td>09:09</td><td class="is-criterion is-answer">09:11</td><td>5回</td></tr>
+      <tr><th scope="row">D</th><td>09:12</td><td class="is-criterion">09:20</td><td>4回</td></tr>
+    </tbody>
+  </table>
+  <div class="fe-lru-result" aria-live="polite">
+    <strong id="fe-lru-result">置換対象：C</strong>
+    <p id="fe-lru-reason">最終参照時刻09:11が最も古いためです。</p>
+  </div>
+  <figure class="fe-lru-flow">
+    <svg viewBox="0 0 320 158" width="320" height="158" role="img" aria-labelledby="fe-lru-title fe-lru-desc">
+      <title id="fe-lru-title">キャッシュの置換前と置換後</title>
+      <desc id="fe-lru-desc">Cを取り除きEを格納する例。</desc>
+      <g fill="#263746" font-size="14" text-anchor="middle">
+        <text x="160" y="17" font-weight="700">置換前（満杯）</text>
+        <text x="160" y="102" font-weight="700">置換後</text>
+        <g data-lru-before="0"><rect x="8" y="25" width="70" height="32" rx="5" fill="#e2eefb" stroke="#527ba5" stroke-width="1"/><text x="43" y="46" font-weight="700">A</text></g>
+        <g data-lru-after="0"><rect x="8" y="111" width="70" height="32" rx="5" fill="#e2eefb" stroke="#527ba5" stroke-width="1"/><text x="43" y="132" font-weight="700">A</text></g>
+        <g data-lru-before="1"><rect x="86" y="25" width="70" height="32" rx="5" fill="#e2eefb" stroke="#527ba5" stroke-width="1"/><text x="121" y="46" font-weight="700">B</text></g>
+        <g data-lru-after="1"><rect x="86" y="111" width="70" height="32" rx="5" fill="#e2eefb" stroke="#527ba5" stroke-width="1"/><text x="121" y="132" font-weight="700">B</text></g>
+        <g data-lru-before="2"><rect x="164" y="25" width="70" height="32" rx="5" fill="#fbe5e2" stroke="#a43d36" stroke-width="2"/><text x="199" y="46" font-weight="700">C</text></g>
+        <g data-lru-after="2"><rect x="164" y="111" width="70" height="32" rx="5" fill="#e2f2e9" stroke="#4c806d" stroke-width="2"/><text x="199" y="132" font-weight="700">E</text></g>
+        <g data-lru-before="3"><rect x="242" y="25" width="70" height="32" rx="5" fill="#e2eefb" stroke="#527ba5" stroke-width="1"/><text x="277" y="46" font-weight="700">D</text></g>
+        <g data-lru-after="3"><rect x="242" y="111" width="70" height="32" rx="5" fill="#e2eefb" stroke="#527ba5" stroke-width="1"/><text x="277" y="132" font-weight="700">D</text></g>
+        <text x="160" y="79" id="fe-lru-transition">↓ Cを取り除きEを格納</text>
+      </g>
+    </svg>
+    <figcaption>赤枠は置換対象、緑枠は新しく格納したブロックです。書戻し処理は省略しています。</figcaption>
+  </figure>
+</div>
+<style>
+#fe-lru-compare{border:1px solid #94a3b8;border-radius:8px;padding:.65rem;min-width:0}
+#fe-lru-compare label{display:block;font-weight:700}
+#fe-lru-mode{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;margin:.35rem 0;font:inherit}
+#fe-lru-mode:focus-visible{outline:2px solid #1764a0;outline-offset:2px}
+#fe-lru-compare .fe-lru-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9em}
+#fe-lru-compare .fe-lru-table th,#fe-lru-compare .fe-lru-table td{padding:.35rem .15rem;text-align:center;overflow-wrap:anywhere;border:1px solid #94a3b8}
+#fe-lru-compare .fe-lru-table th:first-child{width:18%}
+#fe-lru-compare .is-criterion{background:#e2eefb;color:#263746}
+#fe-lru-compare .is-target th,#fe-lru-compare .is-answer{background:#fff0ce;color:#78551e;font-weight:700}
+#fe-lru-compare .fe-lru-result{margin:.6rem 0}
+#fe-lru-compare .fe-lru-result p{margin:.2rem 0}
+#fe-lru-compare .fe-lru-flow{margin:.6rem 0 0;padding:.35rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#263746}
+#fe-lru-compare svg{display:block;width:100%;height:auto;max-width:420px;margin:auto}
+#fe-lru-compare figcaption{font-size:.85em;line-height:1.6}
+</style>
+<script>
+(function(){
+  const root=document.getElementById("fe-lru-compare");
+  if(!root)return;
+  const select=root.querySelector("#fe-lru-mode");
+  const table=root.querySelector("table");
+  const rows=Array.from(table.tBodies[0].rows);
+  const criteria={LRU:{col:2,label:"最終参照時刻",suffix:"が最も古いためです。"},FIFO:{col:1,label:"読込み時刻",suffix:"が最も古いためです。"},LFU:{col:3,label:"参照回数",suffix:"が最も少ないためです。"}};
+  function render(){
+    const c=criteria[select.value];
+    const value=row=>c.col===3?parseInt(row.cells[c.col].textContent,10):Number(row.cells[c.col].textContent.replace(":",""));
+    const target=rows.reduce((best,row,i)=>value(row)<value(rows[best])?i:best,0);
+    const name=rows[target].cells[0].textContent;
+    Array.from(table.rows).forEach((row,i)=>{
+      row.classList.toggle("is-target",i===target+1);
+      Array.from(row.cells).forEach((cell,j)=>{
+        cell.classList.toggle("is-criterion",j===c.col);
+        cell.classList.toggle("is-answer",i===target+1&&j===c.col);
+      });
+    });
+    root.querySelector("#fe-lru-criterion").textContent="見る列："+c.label;
+    root.querySelector("#fe-lru-result").textContent="置換対象："+name;
+    root.querySelector("#fe-lru-reason").textContent=c.label+rows[target].cells[c.col].textContent+c.suffix;
+    root.querySelector("#fe-lru-transition").textContent="↓ "+name+"を取り除きEを格納";
+    root.querySelector("#fe-lru-desc").textContent=name+"を取り除きEを格納する例。";
+    rows.forEach((row,i)=>{
+      const before=root.querySelector('[data-lru-before="'+i+'"] rect');
+      const after=root.querySelector('[data-lru-after="'+i+'"] rect');
+      before.setAttribute("fill",i===target?"#fbe5e2":"#e2eefb");
+      before.setAttribute("stroke",i===target?"#a43d36":"#527ba5");
+      before.setAttribute("stroke-width",i===target?"2":"1");
+      after.setAttribute("fill",i===target?"#e2f2e9":"#e2eefb");
+      after.setAttribute("stroke",i===target?"#4c806d":"#527ba5");
+      after.setAttribute("stroke-width",i===target?"2":"1");
+      root.querySelector('[data-lru-after="'+i+'"] text').textContent=i===target?"E":row.cells[0].textContent;
+    });
+  }
+  select.disabled=false;
+  select.addEventListener("change",render);
+  render();
+})();
+</script>
+<noscript><p>LRUはC、FIFOはA、LFUはBが置換対象です。上の表と本文で理由を確認できます。</p></noscript>
 
 | 方式 | 比較する列 | 置換するブロックと理由 |
 |---|---|---|
