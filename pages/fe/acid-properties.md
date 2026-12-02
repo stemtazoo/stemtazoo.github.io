@@ -3,17 +3,30 @@ layout: page
 title: ACID特性とは？トランザクションの4つの性質をわかりやすく解説【基本情報技術者試験】
 description: ACID特性を原子性・一貫性・独立性・永続性（耐久性）の4つに分け、トランザクション処理で選択肢を切る判断基準をFE試験向けに解説します。
 permalink: /fe/acid-properties/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/acid-properties.png
+  width: 1200
+  height: 630
+  alt: "ACID特性の4つの性質。原子性は全部成功か全部取消、一貫性はデータのルールを守ること、独立性は同時実行でも安全であること、永続性は確定結果を失わないこと。"
 tags: [fe, fe-technology, database]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 30
 date: 2026-06-29
-last_modified_at: 2026-09-22
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
 
 ACID特性とは、**データベースのトランザクション処理を安全に行うための4つの性質**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/acid-properties.png"
+       width="1200" height="630"
+       alt="ACID特性の4つの性質。原子性は全部成功か全部取消、一貫性はデータのルールを守ること、独立性は同時実行でも安全であること、永続性は確定結果を失わないこと。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 基本情報技術者試験では、次のように切り分けると判断しやすくなります。
 
