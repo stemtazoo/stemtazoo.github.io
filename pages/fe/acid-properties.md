@@ -30,12 +30,32 @@ ACID特性とは、**データベースのトランザクション処理を安�
 
 基本情報技術者試験では、次のように切り分けると判断しやすくなります。
 
-| 性質 | 英語 | 判断の合図 |
-|---|---|---|
-| 原子性 | Atomicity | 全部実行するか、全く実行しない |
-| 一貫性 | Consistency | データの矛盾を残さない |
-| 独立性 | Isolation | 同時に実行しても互いに影響しない |
-| 永続性（耐久性） | Durability | 確定した結果が失われない |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="acid-term" scope="col" role="columnheader">性質</th>
+      <th id="acid-clue" scope="col" role="columnheader">判断の合図</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="acid-a" scope="row" headers="acid-term" role="rowheader">原子性<br><span lang="en">Atomicity</span></th>
+      <td headers="acid-a acid-clue" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>全部実行するか、全く実行しない</td>
+    </tr>
+    <tr role="row">
+      <th id="acid-c" scope="row" headers="acid-term" role="rowheader">一貫性<br><span lang="en">Consistency</span></th>
+      <td headers="acid-c acid-clue" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>データの矛盾を残さない</td>
+    </tr>
+    <tr role="row">
+      <th id="acid-i" scope="row" headers="acid-term" role="rowheader">独立性<br><span lang="en">Isolation</span></th>
+      <td headers="acid-i acid-clue" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>同時に実行しても互いに影響しない</td>
+    </tr>
+    <tr role="row">
+      <th id="acid-d" scope="row" headers="acid-term" role="rowheader">永続性（耐久性）<br><span lang="en">Durability</span></th>
+      <td headers="acid-d acid-clue" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>確定した結果が失われない</td>
+    </tr>
+  </tbody>
+</table>
 
 FE試験では、**完全に行うか、全く処理しなかったように取り消す** とあれば、**原子性**を選びます。
 
