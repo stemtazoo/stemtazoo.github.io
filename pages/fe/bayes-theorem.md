@@ -137,6 +137,49 @@ $
 
 件数表でも確率の式でも、**分母に同じ結果へ至るすべての経路を含める**点は共通です。
 
+### 触って覚える：観測情報で確率を更新する
+
+検出率を90%にしたまま、まず「事前確率（不良率）」を1%から10%に変えてみましょう。警報後の不良品の確率（事後確率）はどう変わるでしょうか。
+
+<link rel="stylesheet" href="{{ '/assets/css/first-step-demos.css' | relative_url }}">
+<div class="first-step-demo" data-fe-bayes hidden>
+  <p style="margin-top:0;">製品10,000個に換算して計算します。</p>
+  <fieldset>
+    <legend>確率の設定</legend>
+    <label for="fe-bayes-prior" style="display:flex;justify-content:space-between;margin:0;">事前確率（不良率）<output data-prior-value for="fe-bayes-prior">1%</output></label>
+    <input id="fe-bayes-prior" data-prior type="range" min="1" max="99" step="1" value="1" style="width:100%;max-width:100%;min-height:44px;box-sizing:border-box;">
+    <label for="fe-bayes-detection" style="display:flex;justify-content:space-between;margin:0;">不良品の検出率<output data-detection-value for="fe-bayes-detection">90%</output></label>
+    <input id="fe-bayes-detection" data-detection type="range" min="0" max="100" step="1" value="90" style="width:100%;max-width:100%;min-height:44px;box-sizing:border-box;">
+    <label for="fe-bayes-false" style="display:flex;justify-content:space-between;margin:0;">良品への誤警報率<output data-false-value for="fe-bayes-false">5%</output></label>
+    <input id="fe-bayes-false" data-false type="range" min="0" max="100" step="1" value="5" style="width:100%;max-width:100%;min-height:44px;box-sizing:border-box;">
+  </fieldset>
+  <div style="padding:.65rem;border-radius:.5rem;background:#e2f4ef;color:#11665c;text-align:center;" role="status" aria-live="polite">
+    <div>事後確率（警報後の不良率）</div>
+    <strong data-posterior style="font-size:1.65em;">約15.4%</strong>
+    <div data-change>事前確率 1% → 事後確率 15.4%</div>
+  </div>
+  <p style="font-weight:700;margin:.8rem 0 .3rem;">警報が出る二つの経路</p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;">
+    <div style="background:#e8f2fc;color:#164d80;border:1px solid #3475b5;border-radius:.5rem;padding:.5rem;overflow-wrap:anywhere;">
+      <strong>不良品への警報</strong><div data-true-calc>100 × 90%</div><strong data-true-count>90個</strong>
+    </div>
+    <div style="background:#e2f4ef;color:#11665c;border:1px solid #188575;border-radius:.5rem;padding:.5rem;overflow-wrap:anywhere;">
+      <strong>良品への誤警報</strong><div data-false-calc>9,900 × 5%</div><strong data-false-count>495個</strong>
+    </div>
+  </div>
+  <p style="margin:.6rem 0 .25rem;">警報の内訳（分母）</p>
+  <div data-bar aria-hidden="true" style="display:flex;height:20px;border-radius:5px;overflow:hidden;border:1px solid #64748b;">
+    <div data-bar-true style="width:15.384615%;background:#164d80;"></div>
+    <div data-bar-false style="width:84.615385%;background:#188575;"></div>
+  </div>
+  <p data-total style="margin:.5rem 0;">警報の合計：90 + 495 = 585個</p>
+  <p data-calculation style="font-weight:700;margin:.5rem 0;">90 ÷ 585 ≒ 15.4%</p>
+  <p data-explanation style="margin:.5rem 0;">検出率90%は不良品を分母とする確率です。事後確率は警報全体を分母とします。</p>
+  <div class="first-step-demo__actions"><button type="button" data-reset>初期値に戻す</button></div>
+</div>
+<noscript><p>不良率1%、検出率90%、誤警報率5%なら90÷585≒15.4%。不良率だけ10%に変えると900÷1,350≒66.7%になります。</p></noscript>
+<script defer src="{{ '/assets/js/fe-bayes-visualizer.js' | relative_url }}"></script>
+
 ## 科目Aでどう出る？
 
 ### 計算を三つに分ける
