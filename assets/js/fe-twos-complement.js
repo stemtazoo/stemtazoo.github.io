@@ -5,9 +5,21 @@
   const $ = (q) => root.querySelector(q);
   const bits = $("#fe-twos-input"), preset = $("#fe-twos-preset"), prediction = $("#fe-twos-prediction");
   const next = $("#fe-twos-next"), back = $("#fe-twos-back"), reset = $("#fe-twos-reset");
-  const display = $("#fe-twos-bits"), stageText = $("#fe-twos-stage"), reason = $("#fe-twos-reason");
+  const display = $("#fe-twos-bits"), reason = $("#fe-twos-reason");
   const output = $("#fe-twos-output"), result = $("#fe-twos-result"), feedback = $("#fe-twos-feedback");
   const error = $("#fe-twos-error");
+  const sourceRow = $("#fe-twos-source"), invertedRow = $("#fe-twos-inverted");
+  const inversion = $("#fe-twos-inversion"), addition = $("#fe-twos-addition");
+  function draw(row, value, previous) {
+    row.replaceChildren(...value.split("").map((b, i) => {
+      const span = document.createElement("span");
+      span.className = "fe-twos-demo__bit";
+      span.textContent = b;
+      span.setAttribute("data-sign", String(i === 0));
+      span.setAttribute("data-changed", String(previous !== null && previous[i] !== b));
+      return span;
+    }));
+  }
   let stage = 0;
   const valid = (s) => /^[01]{8}$/.test(s);
   const binary = (n) => (n & 255).toString(2).padStart(8, "0");
@@ -26,8 +38,15 @@
     prediction.disabled = !ok || stage === 2;
     next.textContent = stage === 0 ? "次へ：全ビット反転" : stage === 1 ? "次へ：1を加える" : "完了";
     if (!ok) {
+      sourceRow.replaceChildren();
+      invertedRow.replaceChildren();
       display.replaceChildren();
-      stageText.textContent = "入力を確認してください。";
+      inversion.hidden = true;
+      addition.hidden = true;
+      $("#fe-twos-source-text").textContent = "";
+      $("#fe-twos-predict-source").textContent = "元のビット列：入力を確認してください。";
+      $("#fe-twos-inverted-text").textContent = "";
+      $("#fe-twos-carry").textContent = "";
       output.textContent = "—";
       reason.textContent = "8ビットの入力がそろうと、操作できます。";
       result.textContent = "—";
@@ -37,15 +56,27 @@
     const first = invert(source);
     const final = transformed(source);
     const shown = stage === 0 ? source : stage === 1 ? first : final;
-    display.replaceChildren(...shown.split("").map((b, i) => {
-      const span = document.createElement("span");
-      span.className = "fe-twos-demo__bit";
-      span.textContent = b;
-      span.setAttribute("data-sign", String(i === 0));
-      span.setAttribute("data-changed", String(stage > 0 && source[i] !== b));
-      return span;
-    }));
-    stageText.textContent = ["① 元の8ビット", "② 全ビットを反転した結果（1の補数）", "③ 1を加えた結果（2の補数）"][stage];
+    draw(sourceRow, source, null);
+    $("#fe-twos-source-text").textContent = "元のビット列：" + source;
+    $("#fe-twos-predict-source").textContent = "元のビット列：" + source;
+    inversion.hidden = stage < 1;
+    addition.hidden = stage < 2;
+    invertedRow.replaceChildren();
+    display.replaceChildren();
+    $("#fe-twos-inverted-text").textContent = "";
+    $("#fe-twos-carry").textContent = "";
+    if (stage >= 1) {
+      draw(invertedRow, first, source);
+      $("#fe-twos-inverted-text").textContent = "反転後：" + first;
+    }
+    if (stage === 2) {
+      draw(display, final, first);
+      const trailing = (first.match(/1+$/) || [""])[0].length;
+      $("#fe-twos-carry").textContent = trailing === 8
+        ? "8桁すべてで桁上がり。9ビット目の1は捨てます。"
+        : trailing === 0 ? "右端の0が1に変わります。桁上がりはありません。"
+        : "右端から" + trailing + "桁の1が0になり、その左の0が1になります。";
+    }
     output.textContent = shown;
     const originalSigned = signed(parseInt(source, 2));
     if (stage === 0) {
