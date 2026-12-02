@@ -1643,7 +1643,41 @@ def lru_criteria(page, expect):
     contained(page, '#fe-lru-compare')
 
 
-CHECKS = {'lru': lru_criteria,
+def roc_auc_threshold(page, expect):
+    root = page.locator('#gk-roc-demo')
+    slider = root.locator('#gk-roc-threshold')
+    curve = root.locator('#gk-roc-curve').get_attribute('d')
+    for value, tp, fp, x, y, labels in [
+        (80, 1, 0, 48, 129, ['陽性（TP）','陰性（TN）','陰性（FN）','陰性（TN）']),
+        (100, 0, 0, 48, 234, ['陰性（FN）','陰性（TN）','陰性（FN）','陰性（TN）']),
+        (90, 1, 0, 48, 129, ['陽性（TP）','陰性（TN）','陰性（FN）','陰性（TN）']),
+        (70, 1, 1, 153, 129, ['陽性（TP）','陽性（FP）','陰性（FN）','陰性（TN）']),
+        (69, 1, 1, 153, 129, ['陽性（TP）','陽性（FP）','陰性（FN）','陰性（TN）']),
+        (60, 2, 1, 153, 24, ['陽性（TP）','陽性（FP）','陽性（TP）','陰性（TN）']),
+        (20, 2, 2, 258, 24, ['陽性（TP）','陽性（FP）','陽性（TP）','陽性（FP）']),
+        (0, 2, 2, 258, 24, ['陽性（TP）','陽性（FP）','陽性（TP）','陽性（FP）']),
+    ]:
+        slider.fill(str(value))
+        expect(root.locator('#gk-roc-value')).to_have_text(f'{value/100:.2f}')
+        expect(root.locator('#gk-roc-tpr')).to_have_text(f'{tp*50}%')
+        expect(root.locator('#gk-roc-fpr')).to_have_text(f'{fp*50}%')
+        expect(root.locator('#gk-roc-point')).to_have_attribute('cx', str(x))
+        expect(root.locator('#gk-roc-point')).to_have_attribute('cy', str(y))
+        expect(root.locator('[data-result]')).to_have_text(labels)
+        expect(root.locator('#gk-roc-curve')).to_have_attribute('d', curve)
+        expect(root.locator('svg')).to_contain_text('AUC = 0.75')
+    root.locator('#gk-roc-reset').click()
+    expect(slider).to_have_value('80')
+    expect(root.locator('#gk-roc-fpr')).to_have_text('0%')
+    slider.focus()
+    slider.press('ArrowLeft')
+    expect(slider).to_have_value('79')
+    assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    contained(page, '#gk-roc-demo')
+
+
+CHECKS = {'roc-auc': roc_auc_threshold,
+          'lru': lru_criteria,
           'virtual-memory': virtual_memory_flow,
           'hierarchical-clustering': hierarchical_linkage,
           'gru': gru_gates,

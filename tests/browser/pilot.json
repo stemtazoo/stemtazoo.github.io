@@ -327,5 +327,14 @@
       "selector": "#fe-lru-compare #fe-lru-result",
       "text": "置換対象：C"
     }
+  },
+  "roc-auc": {
+    "source": "pages/gk/roc-auc.md",
+    "root": "#gk-roc-demo",
+    "url": "/gk/roc-auc/",
+    "static": {
+      "selector": "#gk-roc-tpr",
+      "text": "50%"
+    }
   }
 }
