@@ -1616,7 +1616,35 @@ def virtual_memory_flow(page, expect):
     contained(page, '#fe-vmem-demo')
 
 
-CHECKS = {'virtual-memory': virtual_memory_flow,
+def lru_criteria(page, expect):
+    root = page.locator('#fe-lru-compare')
+    select = root.locator('#fe-lru-mode')
+    for mode, col, target, reason, after in [
+        ('LRU', 2, 'C', '09:11', ['A', 'B', 'E', 'D']),
+        ('FIFO', 1, 'A', '09:00', ['E', 'B', 'C', 'D']),
+        ('LFU', 3, 'B', '2回', ['A', 'E', 'C', 'D']),
+        ('LRU', 2, 'C', '09:11', ['A', 'B', 'E', 'D']),
+    ]:
+        select.select_option(mode)
+        expect(root.locator('#fe-lru-result')).to_have_text('置換対象：' + target)
+        expect(root.locator('#fe-lru-reason')).to_contain_text(reason)
+        expect(root.locator('tbody tr.is-target th')).to_have_text(target)
+        expect(root.locator('tbody td.is-answer')).to_contain_text(reason)
+        assert root.locator('thead th.is-criterion').evaluate('el => el.cellIndex') == col
+        expect(root.locator('[data-lru-after] text')).to_have_text(after)
+        expect(root.locator('#fe-lru-transition')).to_contain_text(target + 'を取り除きE')
+        expect(root.locator('[data-lru-before] rect[stroke="#a43d36"]')).to_have_count(1)
+        expect(root.locator('[data-lru-after] rect[stroke="#4c806d"]')).to_have_count(1)
+        assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    select.focus()
+    select.press('ArrowDown')
+    expect(select).to_have_value('FIFO')
+    expect(root.locator('#fe-lru-result')).to_have_text('置換対象：A')
+    contained(page, '#fe-lru-compare')
+
+
+CHECKS = {'lru': lru_criteria,
+          'virtual-memory': virtual_memory_flow,
           'hierarchical-clustering': hierarchical_linkage,
           'gru': gru_gates,
           'dummy-activity': dummy_activity,
