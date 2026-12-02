@@ -3,12 +3,17 @@ layout: page
 title: クリティカルパスとは？アローダイアグラムから最短所要日数を求める方法【基本情報技術者試験】
 description: クリティカルパスを「開始から終了までの経路のうち、所要日数が最も長い経路」として整理し、アローダイアグラム、ダミー作業、最短所要日数、余裕時間をFE科目A向けに解説します。
 permalink: /fe/critical-path/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/critical-path.png
+  width: 1200
+  height: 630
+  alt: "経路Aは20日、Bは25日、Cは31日。最長の経路Cがクリティカルパスで、プロジェクトの最短所要日数は31日。"
 tags: [fe, fe-management, project-management]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 10
 date: 2026-06-25
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-02
 ---
 
 ## まず結論
@@ -30,6 +35,14 @@ last_modified_at: 2026-09-20
 ここでの最大のひっかけは、**最短所要日数を求めるのに、最長の経路を見る**ことです。
 
 このページでは、**アローダイアグラムからクリティカルパスと最短所要日数を求める計算**を中心に扱います。資源制約まで含めたクリティカルチェーンとの比較は、[クリティカルパスとクリティカルチェーンの違い](/fe/critical-path-vs-critical-chain/) を参照してください。 期間をさらに短縮する方法は[クラッシングとファストトラッキングの違い](/fe/crashing-vs-fast-tracking/)で整理しています。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/critical-path.png"
+       width="1200" height="630"
+       alt="経路Aは20日、Bは25日、Cは31日。最長の経路Cがクリティカルパスで、プロジェクトの最短所要日数は31日。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
