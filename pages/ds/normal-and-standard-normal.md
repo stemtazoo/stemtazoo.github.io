@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/interpret-statistics/
 next: /ds/pearson-correlation/
-last_modified_at: 2026-07-14
+last_modified_at: 2026-12-02
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -138,8 +138,8 @@ DS検定ではこの考え方が問われます。
 
 ### ② 異常値の判断
 
-- |Z| > 2 → やや珍しい  
-- |Z| > 3 → かなり珍しい  
+- $\lvert Z\rvert>2$：やや珍しい
+- $\lvert Z\rvert>3$：かなり珍しい
 
 品質管理や異常検知で使います。
 

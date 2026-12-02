@@ -6,7 +6,7 @@ permalink: /gk/linear-algebra-basics/
 tags: [gk, linear_algebra]
 gk_section: AIに必要な数理・統計知識
 gk_order: 7
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-02
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/linear-algebra-basics.png
   width: 1200
@@ -78,7 +78,7 @@ G検定の線形代数は、細かな手計算より**役割**を押さえます
 - v → 固有ベクトル
 - λ → 固有値
 
-です。実数の固有値では、λが正なら同じ向き、負なら逆向きになり、長さは |λ| 倍です。λが0なら変換結果は零ベクトルです。たとえば `Av = -2v` なら逆向きで長さは2倍です。
+です。実数の固有値 $\lambda$ が正なら同じ向き、負なら逆向きになり、固有ベクトルの長さは $\lvert\lambda\rvert$ 倍になります。$\lambda=0$ なら変換結果は零ベクトルです。たとえば $Av=-2v$ なら逆向きで長さは2倍です。
 
 ### PCAとの関係
 
