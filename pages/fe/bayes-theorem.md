@@ -90,11 +90,19 @@ $$
 
 割合を理解しやすくするため、10,000個に換算して表を作ります。表の件数は確率から求めた説明用の値であり、実際に10,000個を調べたとき必ずこの件数になるという意味ではありません。
 
-| 製品の状態 | 換算した総数 | 警報が出る | 警報が出ない |
-|---|---:|---:|---:|
-| 不良品 | 100個 | 90個 | 10個 |
-| 良品 | 9,900個 | 495個 | 9,405個 |
-| 合計 | 10,000個 | 585個 | 9,415個 |
+<link rel="stylesheet" href="{{ '/assets/css/fe-bayes-visualizer.css' | relative_url }}">
+
+<table class="fe-bayes-counts" aria-label="製品10,000個に換算した検査結果（単位：個）">
+  <thead>
+    <tr><th scope="col">製品の<br>状態</th><th scope="col">換算<br>総数</th><th scope="col">警報<br>あり</th><th scope="col">警報<br>なし</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">不良品</th><td>100</td><td>90</td><td>10</td></tr>
+    <tr><th scope="row">良品</th><td>9,900</td><td>495</td><td>9,405</td></tr>
+    <tr><th scope="row">合計</th><td>10,000</td><td><strong>585</strong></td><td>9,415</td></tr>
+  </tbody>
+</table>
+<p class="fe-bayes-counts-note">単位：個</p>
 
 不良品100個の90%が90個、良品9,900個の5%が495個です。
 
@@ -144,18 +152,24 @@ $
 <link rel="stylesheet" href="{{ '/assets/css/first-step-demos.css' | relative_url }}">
 <div class="first-step-demo" data-fe-bayes hidden>
   <p style="margin-top:0;">製品10,000個に換算して計算します。</p>
-  <fieldset>
+  <fieldset class="fe-bayes-settings">
     <legend>確率の設定</legend>
-    <label for="fe-bayes-prior" style="display:flex;justify-content:space-between;margin:0;">事前確率（不良率）<output data-prior-value for="fe-bayes-prior">1%</output></label>
-    <input id="fe-bayes-prior" data-prior type="range" min="1" max="99" step="1" value="1" style="width:100%;max-width:100%;min-height:44px;box-sizing:border-box;">
-    <label for="fe-bayes-detection" style="display:flex;justify-content:space-between;margin:0;">不良品の検出率<output data-detection-value for="fe-bayes-detection">90%</output></label>
-    <input id="fe-bayes-detection" data-detection type="range" min="0" max="100" step="1" value="90" style="width:100%;max-width:100%;min-height:44px;box-sizing:border-box;">
-    <label for="fe-bayes-false" style="display:flex;justify-content:space-between;margin:0;">良品への誤警報率<output data-false-value for="fe-bayes-false">5%</output></label>
-    <input id="fe-bayes-false" data-false type="range" min="0" max="100" step="1" value="5" style="width:100%;max-width:100%;min-height:44px;box-sizing:border-box;">
+    <div class="fe-bayes-control">
+      <label for="fe-bayes-prior">事前確率（不良率）<output data-prior-value for="fe-bayes-prior">1%</output></label>
+      <input id="fe-bayes-prior" data-prior type="range" min="1" max="99" step="1" value="1">
+    </div>
+    <div class="fe-bayes-control">
+      <label for="fe-bayes-detection">不良品の検出率<output data-detection-value for="fe-bayes-detection">90%</output></label>
+      <input id="fe-bayes-detection" data-detection type="range" min="0" max="100" step="1" value="90">
+    </div>
+    <div class="fe-bayes-control">
+      <label for="fe-bayes-false">良品への誤警報率<output data-false-value for="fe-bayes-false">5%</output></label>
+      <input id="fe-bayes-false" data-false type="range" min="0" max="100" step="1" value="5">
+    </div>
   </fieldset>
-  <div style="padding:.65rem;border-radius:.5rem;background:#e2f4ef;color:#11665c;text-align:center;" role="status" aria-live="polite">
+  <div class="fe-bayes-posterior" role="status" aria-live="polite">
     <div>事後確率（警報後の不良率）</div>
-    <strong data-posterior style="font-size:1.65em;">約15.4%</strong>
+    <strong data-posterior>約15.4%</strong>
     <div data-change>事前確率 1% → 事後確率 15.4%</div>
   </div>
   <p style="font-weight:700;margin:.8rem 0 .3rem;">警報が出る二つの経路</p>
