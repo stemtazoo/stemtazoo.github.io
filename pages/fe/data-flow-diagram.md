@@ -30,19 +30,10 @@ DFD（Data Flow Diagram：データフローダイアグラム）とは、**業�
 
 基本情報技術者試験では、まず次の4つをセットで覚えると判断しやすくなります。
 
-```text
-丸・円
-→ プロセス（処理）
-
-矢印
-→ データフロー（データの流れ）
-
-平行線
-→ データストア（データの保管場所）
-
-四角
-→ 外部実体（データの発生源・行き先）
-```
+- **丸・円：** プロセス（処理）
+- **矢印：** データフロー（データの流れ）
+- **平行線：** データストア（データの保管場所）
+- **四角：** 外部実体（データの発生源・行き先）
 
 一番大切なのは、**DFDは「データの流れ」に着目する図**だということです。
 
@@ -211,6 +202,35 @@ DFDでは、**矢印の向き**を見ると、データストアからデータ�
 ```
 
 つまり、**データストアの名前を直接当てようとするのではなく、処理に必要なデータから逆算する**のがポイントです。
+
+### 触って覚える：矢印の向きで読み出しと書き込みを見分ける
+
+**見るポイント：** 売上計算の例で、読み出しと書き込みを切り替え、矢印がどちらを向くか確認しましょう。DFDの矢印は処理順序ではなく、データの移動方向を示します。
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-dfd-demo.css' | relative_url }}">
+
+<section class="fe-dfd-demo" data-fe-dfd-demo aria-label="DFDのデータ読み出しと書き込みの教材">
+  <div class="fe-dfd-demo__controls" data-dfd-controls hidden>
+    <button type="button" data-dfd-mode="read" aria-pressed="true">読み出し</button>
+    <button type="button" data-dfd-mode="write" aria-pressed="false">書き込み</button>
+    <button type="button" data-dfd-reset>初期状態に戻す</button>
+  </div>
+  <svg class="fe-dfd-demo__diagram" viewBox="0 0 300 160" role="img" aria-labelledby="fe-dfd-title fe-dfd-desc">
+    <title id="fe-dfd-title">売上計算とデータストア間のDFD（一部）</title>
+    <desc id="fe-dfd-desc" data-dfd-desc>単価データから売上計算へ単価が流れる。</desc>
+    <defs><marker id="fe-dfd-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#087e79"/></marker></defs>
+    <circle cx="150" cy="34" r="30" fill="#e8f2fc" stroke="#32658b" stroke-width="2"/>
+    <text x="150" y="39" text-anchor="middle" font-size="13" fill="#17334b" font-weight="bold">売上計算</text>
+    <path data-dfd-arrow d="M150 108 V65" fill="none" stroke="#087e79" stroke-width="3" marker-end="url(#fe-dfd-head)"/>
+    <text data-dfd-label x="164" y="92" font-size="15" fill="#17334b">単価</text>
+    <path d="M80 110 H220 M80 143 H220" stroke="#087e79" stroke-width="2"/>
+    <text data-dfd-store x="150" y="132" text-anchor="middle" font-size="16" fill="#17334b" font-weight="bold">単価データ</text>
+  </svg>
+  <p class="fe-dfd-demo__result" data-dfd-result role="status" aria-live="polite">読み出し：データストアからプロセスへ単価が流れます。売上計算に必要な入力です。</p>
+  <noscript><p>書き込みの場合は、売上計算から売上データの保管場所へ売上高が流れます。矢印の向きは読み出しと逆です。</p></noscript>
+</section>
+
+<script src="{{ '/assets/js/fe-dfd-demo.js' | relative_url }}" defer></script>
 
 ### 問題文のキーワードからDFDを判断する
 
