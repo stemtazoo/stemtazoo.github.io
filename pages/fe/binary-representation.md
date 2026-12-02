@@ -89,23 +89,69 @@ $$
 
 2進小数は、**小数点から右へ進むほど各桁の値が半分になる**と考えます。
 
-| 小数第1位 | 小数第2位 | 小数第3位 | 小数第4位 | 小数第5位 |
-|---|---|---|---|---|
-| 1/2 | 1/4 | 1/8 | 1/16 | 1/32 |
-| 0 | 0 | **1** | **1** | **1** |
+<figure class="fe-binary-fraction-diagram" style="margin:1.2rem auto;max-width:480px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" role="img" aria-labelledby="fe-binary-fraction-title fe-binary-fraction-desc" style="display:block;width:100%;height:auto;">
+    <title id="fe-binary-fraction-title">2進小数 0.00111 の各桁の重み</title>
+    <desc id="fe-binary-fraction-desc">小数第1位と第2位は0なので2分の1と4分の1は足さない。第3位から第5位は1なので8分の1、16分の1、32分の1を足す。</desc>
+    <rect x="1" y="1" width="318" height="188" rx="10" fill="#f7f9fb" stroke="#b8c5ce"/>
+    <g font-family="sans-serif" text-anchor="middle">
+      <text x="18" y="65" font-size="21" font-weight="bold" fill="#223744">0.</text>
+      <text x="64" y="22" font-size="12" fill="#223744">第1位</text>
+      <rect x="41" y="34" width="46" height="45" rx="5" fill="#e5e7eb" stroke="#475569"/>
+      <text x="64" y="64" font-size="23" font-weight="bold" fill="#475569">0</text>
+      <path d="M64 84v16" stroke="#475569" stroke-width="1.5"/>
+      <text x="64" y="117" font-size="17" fill="#475569">1</text>
+      <path d="M52 123h24" stroke="#475569" stroke-width="1.4"/>
+      <text x="64" y="142" font-size="17" fill="#475569">2</text>
+      <text x="64" y="165" font-size="11" font-weight="bold" fill="#475569">足さない</text>
+      <text x="118" y="22" font-size="12" fill="#223744">第2位</text>
+      <rect x="95" y="34" width="46" height="45" rx="5" fill="#e5e7eb" stroke="#475569"/>
+      <text x="118" y="64" font-size="23" font-weight="bold" fill="#475569">0</text>
+      <path d="M118 84v16" stroke="#475569" stroke-width="1.5"/>
+      <text x="118" y="117" font-size="17" fill="#475569">1</text>
+      <path d="M106 123h24" stroke="#475569" stroke-width="1.4"/>
+      <text x="118" y="142" font-size="17" fill="#475569">4</text>
+      <text x="118" y="165" font-size="11" font-weight="bold" fill="#475569">足さない</text>
+      <text x="172" y="22" font-size="12" fill="#223744">第3位</text>
+      <rect x="149" y="34" width="46" height="45" rx="5" fill="#dceee4" stroke="#166534"/>
+      <text x="172" y="64" font-size="23" font-weight="bold" fill="#166534">1</text>
+      <path d="M172 84v16" stroke="#166534" stroke-width="1.5"/>
+      <text x="172" y="117" font-size="17" fill="#166534">1</text>
+      <path d="M160 123h24" stroke="#166534" stroke-width="1.4"/>
+      <text x="172" y="142" font-size="17" fill="#166534">8</text>
+      <text x="172" y="165" font-size="11" font-weight="bold" fill="#166534">足す</text>
+      <text x="226" y="22" font-size="12" fill="#223744">第4位</text>
+      <rect x="203" y="34" width="46" height="45" rx="5" fill="#dceee4" stroke="#166534"/>
+      <text x="226" y="64" font-size="23" font-weight="bold" fill="#166534">1</text>
+      <path d="M226 84v16" stroke="#166534" stroke-width="1.5"/>
+      <text x="226" y="117" font-size="17" fill="#166534">1</text>
+      <path d="M214 123h24" stroke="#166534" stroke-width="1.4"/>
+      <text x="226" y="142" font-size="17" fill="#166534">16</text>
+      <text x="226" y="165" font-size="11" font-weight="bold" fill="#166534">足す</text>
+      <text x="280" y="22" font-size="12" fill="#223744">第5位</text>
+      <rect x="257" y="34" width="46" height="45" rx="5" fill="#dceee4" stroke="#166534"/>
+      <text x="280" y="64" font-size="23" font-weight="bold" fill="#166534">1</text>
+      <path d="M280 84v16" stroke="#166534" stroke-width="1.5"/>
+      <text x="280" y="117" font-size="17" fill="#166534">1</text>
+      <path d="M268 123h24" stroke="#166534" stroke-width="1.4"/>
+      <text x="280" y="142" font-size="17" fill="#166534">32</text>
+      <text x="280" y="165" font-size="11" font-weight="bold" fill="#166534">足す</text>
+    </g>
+  </svg>
+  <figcaption>2進小数の第1・第2位は0、第3〜第5位は1。1の桁の重みだけを足します。</figcaption>
+</figure>
 
-上の1がある位置だけを足すと、次の値になります。
+小数第1位と第2位は0なので足さず、第3〜第5位の重みを足します。
 
-```text
-0 . 0 0 1 1 1 ₂
-    │ │ │ │ └─ 1/32
-    │ │ │ └─── 1/16
-    │ │ └───── 1/8
-    │ └─────── 1/4（0なので足さない）
-    └───────── 1/2（0なので足さない）
-```
+$$
+\frac18+\frac1{16}+\frac1{32}=\frac7{32}
+$$
 
-$\frac18+\frac1{16}+\frac1{32}=\frac7{32}$ なので、`0.00111₂` と確認できます。
+したがって、2進小数の値は次のようになります。
+
+$$
+0.00111_2=\frac7{32}
+$$
 
 ### 2の累乗で割るときの別解
 
