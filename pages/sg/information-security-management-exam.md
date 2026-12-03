@@ -7,7 +7,7 @@ prev: /sg/incident-response/
 next: /sg/ip-spoofing/
 categories: [business]
 tags: [sg, sg-security-overview, sg-exam-outline]
-last_modified_at: 2026-08-13
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -73,7 +73,9 @@ IPAでは、特に次のような人に受験を勧めています。
 
 ## 試験実施の概要
 
-IPAの案内では、情報セキュリティマネジメント試験は CBT（Computer Based Testing）方式で年間を通じて随時実施されています。
+IPAの案内では、情報セキュリティマネジメント試験は CBT（Computer Based Testing）方式で原則として年間を通じて随時実施されます。
+
+**年末年始の受験案内：** 2026年12月28日からCBT試験は一時休止します。申込受付は2027年1月中旬以降、試験は1月下旬に再開予定です。会場ごとの年内最終日や予約変更などの詳細は、[IPAの公式案内](https://www.ipa.go.jp/shiken/2026/cbt-202701-yotei.html)をご確認ください。
 
 また、身体の不自由などによりCBT方式での受験が難しい場合には、筆記による特別措置試験も用意されています。
 
