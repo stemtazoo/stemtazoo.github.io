@@ -1,0 +1,47 @@
+name: SG statistics initial registration
+on:
+  push:
+    branches:
+      - feat/sg-statistics-data
+    paths:
+      - '.github/workflows/sg-statistics-register-once.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  register:
+    if: github.repository == 'stemtazoo/stemtazoo.github.io' && github.ref == 'refs/heads/feat/sg-statistics-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Retrieve the exact previously verified artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/stemtazoo/stemtazoo.github.io/actions/artifacts/15700743929/zip > /tmp/sg-candidate.zip
+          echo "bbef925eecf88897d5e726ff64b09248b825d5a8a689c7d76bf34795e20cec13  /tmp/sg-candidate.zip" | sha256sum -c -
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          kinds = ['age','company-size','education','experience','industry-prefecture','industry','occupation','monthly','prefecture','student']
+          expected = {f'data/ipa-statistics/sg/{k}.json' for k in kinds} | {'docs/ipa-statistics-sg-202610.sha256'}
+          with zipfile.ZipFile('/tmp/sg-candidate.zip') as z:
+              assert len(z.namelist()) == len(expected) and set(z.namelist()) == expected
+              for name in sorted(expected):
+                  p = Path(name)
+                  p.parent.mkdir(parents=True, exist_ok=True)
+                  p.write_bytes(z.read(name))
+          PY
+          python scripts/validate_ipa_fe_statistics.py --exam SG
+          python scripts/validate_ipa_fe_statistics.py
+      - name: Commit verified candidate and remove one-time workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ipa-statistics/sg docs/ipa-statistics-sg-202610.sha256
+          git rm .github/workflows/sg-statistics-register-once.yml
+          git commit -m "Register validated SG datasets through October 2026"
+          git push origin HEAD:refs/heads/feat/sg-statistics-data
