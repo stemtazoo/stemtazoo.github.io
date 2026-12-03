@@ -127,6 +127,55 @@ A → 1010
 → 2進数の小数点を左へnビット
 ```
 
+### 触って覚える：小数点の移動
+
+「2倍」を押して、数字の並びは変わらず、小数点が右へ1ビット移動することを確認しましょう。元の値は2進数の1.01（10進数の1.25）です。ここでは桁数の制限や丸めを考えません。
+
+<link rel="stylesheet" href="{{ '/assets/css/first-step-demos.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/fe-radix-point-visualizer.css' | relative_url }}">
+<div class="first-step-demo fe-radix-point" data-fe-radix-point>
+  <div class="first-step-demo__actions" data-point-controls hidden role="group" aria-label="倍率を選ぶ">
+    <button type="button" data-shift="0" aria-pressed="true">1倍</button>
+    <button type="button" data-shift="1" aria-pressed="false">2倍</button>
+    <button type="button" data-shift="2" aria-pressed="false">4倍</button>
+    <button type="button" data-shift="3" aria-pressed="false">8倍</button>
+  </div>
+  <svg viewBox="0 0 300 140" role="img" aria-labelledby="radix-point-title radix-point-desc">
+    <title id="radix-point-title">2進数の小数点の移動</title>
+    <desc id="radix-point-desc" data-point-desc>1.0100、移動なし。数字の並びは固定です。</desc>
+    <g class="point-digits">
+      <rect x="23" y="30" width="38" height="42" rx="4"/>
+      <text x="42" y="57">1</text>
+      <rect x="75" y="30" width="38" height="42" rx="4"/>
+      <text x="94" y="57">0</text>
+      <rect x="127" y="30" width="38" height="42" rx="4"/>
+      <text x="146" y="57">1</text>
+      <rect x="179" y="30" width="38" height="42" rx="4"/>
+      <text x="198" y="57">0</text>
+      <rect x="231" y="30" width="38" height="42" rx="4"/>
+      <text x="250" y="57">0</text>
+    </g>
+    <line x1="68" y1="23" x2="68" y2="76" stroke="#64748b" stroke-dasharray="3 3"/>
+    <text x="68" y="15" class="point-origin">元の位置</text>
+    <g data-point-marker transform="translate(68 0)">
+      <circle cx="0" cy="67" r="4.5" fill="#a65d06"/>
+      <path d="M0 76 L-5 84 H5 Z" fill="#a65d06"/>
+      <text x="0" y="98" class="point-label">小数点</text>
+    </g>
+    <path data-point-arrow d="" stroke="#a65d06" stroke-width="2" fill="none"/>
+    <text x="150" y="131" data-point-direction class="point-direction">移動なし</text>
+  </svg>
+  <div class="point-results" aria-live="polite" aria-atomic="true">
+    <div>2進数：<strong data-point-binary>1.0100</strong></div>
+    <div>10進数：<strong data-point-decimal>1.25</strong></div>
+    <p data-point-calc>1.25 × 1 = 1.25</p>
+    <p data-point-reason>1倍では小数点は移動しません。</p>
+  </div>
+</div>
+<script defer src="{{ '/assets/js/fe-radix-point-visualizer.js' | relative_url }}"></script>
+
+小数点が右へ1ビット進むたびに値は2倍になります。小数部の末尾の0は値を変えません。例えば4倍では101.00（2進数）、5（10進数）になります。
+
 ### 計算例：16進小数を4倍する
 
 16進数 `0.A6` を4倍してみます。
