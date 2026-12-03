@@ -9,6 +9,11 @@ fe_subsection: コンピュータ構成要素
 fe_order: 182
 date: 2026-09-20
 last_modified_at: 2026-12-03
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cpi-clock-cycle-cpu-time.png
+  width: 1200
+  height: 630
+  alt: "クロック周期が2ns、CPIが3の場合、1命令の平均処理時間は6ns。CPU実行時間は命令数とCPIとクロック周期の積で求める。"
 ---
 
 ## まず結論
@@ -37,6 +42,13 @@ $$
 > **クロックだけで速さを決めず、CPIとセットで見る。**
 
 これが最初の判断基準です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cpi-clock-cycle-cpu-time.png"
+       width="1200" height="630" loading="lazy" decoding="async"
+       alt="クロック周期が2ns、CPIが3の場合、1命令の平均処理時間は6ns。CPU実行時間は命令数とCPIとクロック周期の積で求める。"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
