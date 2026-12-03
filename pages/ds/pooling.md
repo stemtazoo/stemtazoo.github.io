@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: modeling
 prev: /ds/ml-tasks/
 next: /ds/random-forest/
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-03
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -54,7 +54,7 @@ CNNでも、細かい情報をすべて残すのではなく、**重要な特徴
 5 1
 ```
 
-なら、最大値の `5` を代表値として使います。
+なら、最大値の5 を代表値として使います。
 
 **強く反応した特徴を残す**イメージです。
 
@@ -64,9 +64,9 @@ CNNでも、細かい情報をすべて残すのではなく、**重要な特徴
 
 同じ例なら、
 
-```text
-(2 + 3 + 5 + 1) / 4 = 2.75
-```
+$$
+\frac{2+3+5+1}{4}=2.75
+$$
 
 となります。
 
