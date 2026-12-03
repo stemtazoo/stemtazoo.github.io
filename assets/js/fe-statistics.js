@@ -343,6 +343,30 @@
     [year,school,metric,sort].forEach(control=>{control.disabled=false;control.addEventListener("change",render);});
     render();
   }
+  function companySizes(data) {
+    const year=$("company-year"), metric=$("company-metric"), sort=$("company-sort");
+    options(year,data.years.map(y=>y.fiscal_year));
+    const render=()=>{
+      const y=data.years.find(y=>y.fiscal_year===Number(year.value)), k=metric.value;
+      const groups=y.sheets[0].groups, total=groups.find(g=>g.role==="total");
+      const categories=groups.filter(g=>g.role==="category");
+      const missing=categories.find(g=>g.label==="無記入");
+      const answered=sum(categories.filter(g=>g.label!=="無記入").map(g=>g.total));
+      $("company-period").textContent=y.fiscal_year+"年度 "+period(y.months)+" ／ 社会人";
+      bars($("company"),[{label:"社会人全体",v:total.total},{label:"従業員数の回答あり",v:answered,current:true}],k,"社会人全体と回答ありの比較");
+      if(missing&&total.total[1])$("company").append(el("p","受験者の無記入割合："+(100*missing.total[1]/total.total[1]).toFixed(1)+"%","fs-note"));
+      const rows=categories.map(g=>({label:g.label,v:g.total,current:g.label==="無記入"}));
+      if(sort.value!=="source")rows.sort((a,b)=>{
+        const av=value(a.v,k),bv=value(b.v,k);
+        if(av==null)return bv==null?0:1;
+        if(bv==null)return -1;
+        return sort.value==="desc"?bv-av:av-bv;
+      });
+      bars($("company-breakdown"),rows,k,"従業員数別"+names[k]);
+    };
+    [year,metric,sort].forEach(control=>{control.disabled=false;control.addEventListener("change",render);});
+    render();
+  }
   const failure=(target,error)=>{
     target.replaceChildren(el("p","統計データの読み込みに失敗しました。公式資料をご確認ください。","fs-note"));
     console.error(error);
@@ -355,4 +379,5 @@
   get("occupation").then(occupations).catch(e=>{failure($("occ"),e);$("occ-period").textContent="業務別データを読み込めませんでした。";$("occ-breakdown").textContent="内訳データを表示できません。";});
   get("student").then(d=>schoolBackground(d,"student","学生")).catch(e=>{failure($("student"),e);$("student-period").textContent="学校別データを読み込めませんでした。";$("student-breakdown").textContent="内訳データを表示できません。";});
   get("education").then(d=>schoolBackground(d,"education","社会人")).catch(e=>{failure($("education"),e);$("education-period").textContent="最終学歴別データを読み込めませんでした。";$("education-breakdown").textContent="内訳データを表示できません。";});
+  get("company-size").then(companySizes).catch(e=>{failure($("company"),e);$("company-period").textContent="従業員数別データを読み込めませんでした。";$("company-breakdown").textContent="内訳データを表示できません。";});
 })();
