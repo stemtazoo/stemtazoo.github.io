@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 250
 date: 2026-08-14
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -145,15 +145,29 @@ $$
   </div>
   <p class="fe-twos-demo__error" id="fe-twos-error" role="alert" hidden></p>
   <p class="fe-twos-demo__step">② 変換後のビット列を予想する</p>
+  <p id="fe-twos-predict-source">元のビット列：00110110</p>
   <div class="fe-twos-demo__controls">
     <label for="fe-twos-prediction">予想（8桁、入力しなくてもOK）
-      <input id="fe-twos-prediction" type="text" inputmode="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="例：11001010">
+      <input id="fe-twos-prediction" type="text" inputmode="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="8桁の0と1">
     </label>
   </div>
   <p class="fe-twos-demo__step">③ 反転と加算を1ステップずつ確認する</p>
-  <p id="fe-twos-stage" class="fe-twos-demo__caption">① 元の8ビット</p>
-  <div class="fe-twos-demo__bits" id="fe-twos-bits" aria-hidden="true">
-    <span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span>
+  <div class="fe-twos-demo__trace">
+    <p class="fe-twos-demo__caption">元の8ビット（左端は符号ビット）</p>
+    <div class="fe-twos-demo__bits" id="fe-twos-source" aria-hidden="true"><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span></div>
+    <p id="fe-twos-source-text" class="fe-twos-demo__sr">元のビット列：00110110</p>
+    <div id="fe-twos-inversion" hidden>
+      <p class="fe-twos-demo__caption">↓ 全ビット反転</p>
+      <div class="fe-twos-demo__bits" id="fe-twos-inverted" aria-hidden="true"></div>
+      <p id="fe-twos-inverted-text" class="fe-twos-demo__sr"></p>
+    </div>
+    <div id="fe-twos-addition" hidden>
+      <p class="fe-twos-demo__caption">↓ 1を加える（右端から桁上がり）</p>
+      <div class="fe-twos-demo__bits fe-twos-demo__operand" aria-hidden="true"><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span></div>
+      <p id="fe-twos-carry" class="fe-twos-demo__caption"></p>
+      <p id="fe-twos-stage" class="fe-twos-demo__caption">③ 1を加えた結果（2の補数）</p>
+      <div class="fe-twos-demo__bits" id="fe-twos-bits" aria-hidden="true"></div>
+    </div>
   </div>
   <div class="fe-twos-demo__actions">
     <button type="button" class="fe-twos-demo__primary" id="fe-twos-next">次へ：全ビット反転</button>
@@ -161,7 +175,7 @@ $$
     <button type="button" id="fe-twos-reset">最初から</button>
   </div>
   <div class="fe-twos-demo__result">
-    <p><strong>現在のビット列：</strong><output id="fe-twos-output">00110110</output></p>
+    <p class="fe-twos-demo__sr"><strong>現在のビット列：</strong><output id="fe-twos-output">00110110</output></p>
     <p id="fe-twos-feedback" class="fe-twos-demo__notice" role="status" aria-live="polite">次の結果を予想して進みましょう。</p>
     <p id="fe-twos-reason">まず各ビットの0と1を入れ替えます。</p>
     <p id="fe-twos-result">符号付き整数としての元の値：54</p>
