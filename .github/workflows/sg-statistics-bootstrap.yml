@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/*ipa_fe_statistics.py'
+      - 'scripts/bootstrap_ipa_sg_statistics.py'
       - '.github/workflows/sg-statistics-bootstrap.yml'
       - 'docs/ipa-statistics-sg.md'
   workflow_dispatch:
