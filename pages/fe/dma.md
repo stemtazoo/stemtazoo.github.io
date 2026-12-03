@@ -3,12 +3,17 @@ layout: page
 title: DMAとは？CPUを介さないデータ転送と他の方式との違い【基本情報技術者試験】
 description: DMAの仕組みを、CPU・主記憶・入出力装置の関係から整理します。直接制御方式、メモリマップドI/O、パイプライン制御との違いを比較し、基本情報技術者試験で選択肢を切る判断軸を解説します。
 permalink: /fe/dma/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/dma.png
+  width: 1734
+  height: 907
+  alt: "CPUがDMAコントローラに転送条件を設定し、入出力装置から主記憶へのデータ転送を任せ、完了通知を受ける例。"
 tags: [fe, fe-technology, computer-architecture, io-control]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 70
 date: 2026-08-05
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -35,6 +40,14 @@ CPU
 DMAコントローラ
 → 実際のデータ転送を担当
 ```
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/dma.png"
+       width="1734" height="907"
+       alt="CPUがDMAコントローラに転送条件を設定し、入出力装置から主記憶へのデータ転送を任せ、完了通知を受ける例。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
