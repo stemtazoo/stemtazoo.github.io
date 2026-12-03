@@ -83,13 +83,33 @@ DNSは、ドメイン名からIPアドレスを調べる仕組みです。
 
 権威DNSサーバには、次のような情報が登録されます。
 
-| レコード | 内容 |
-|---|---|
-| Aレコード | ドメイン名に対応するIPv4アドレス |
-| AAAAレコード | ドメイン名に対応するIPv6アドレス |
-| MXレコード | メール配送先のメールサーバ |
-| NSレコード | そのドメインを管理するDNSサーバ |
-| TXTレコード | SPFなどの文字列情報 |
+<table class="study-comparison study-comparison--stack" id="dns-record-types" role="table" aria-label="DNSレコードの種類">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="dns-record-types-col-1">レコード</th><th scope="col" role="columnheader" id="dns-record-types-col-2">内容</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-record-types-row-1">Aレコード</th>
+      <td role="cell" headers="dns-record-types-row-1 dns-record-types-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>ドメイン名に対応するIPv4アドレス</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-record-types-row-2">AAAAレコード</th>
+      <td role="cell" headers="dns-record-types-row-2 dns-record-types-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>ドメイン名に対応するIPv6アドレス</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-record-types-row-3">MXレコード</th>
+      <td role="cell" headers="dns-record-types-row-3 dns-record-types-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>メール配送先のメールサーバ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-record-types-row-4">NSレコード</th>
+      <td role="cell" headers="dns-record-types-row-4 dns-record-types-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>そのドメインを管理するDNSサーバ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-record-types-row-5">TXTレコード</th>
+      <td role="cell" headers="dns-record-types-row-5 dns-record-types-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>SPFなどの文字列情報</td>
+    </tr>
+  </tbody>
+</table>
 
 権威DNSサーバは、ドメインの「公式な情報源」と考えるとわかりやすいです。
 
@@ -114,10 +134,21 @@ TTLが残っている間は、キャッシュDNSサーバは保存済みの結�
 
 TTLが切れると、キャッシュDNSサーバは改めて問い合わせを行います。
 
-| 用語 | 内容 |
-|---|---|
-| キャッシュ | 過去の問い合わせ結果を一時的に保存すること |
-| TTL | キャッシュを保持してよい時間 |
+<table class="study-comparison study-comparison--stack" id="dns-cache-ttl" role="table" aria-label="キャッシュとTTL">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="dns-cache-ttl-col-1">用語</th><th scope="col" role="columnheader" id="dns-cache-ttl-col-2">内容</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-cache-ttl-row-1">キャッシュ</th>
+      <td role="cell" headers="dns-cache-ttl-row-1 dns-cache-ttl-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>過去の問い合わせ結果を一時的に保存すること</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-cache-ttl-row-2">TTL</th>
+      <td role="cell" headers="dns-cache-ttl-row-2 dns-cache-ttl-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>キャッシュを保持してよい時間</td>
+    </tr>
+  </tbody>
+</table>
 
 キャッシュによって名前解決は速くなりますが、古い情報が一時的に残ることもあります。
 
@@ -229,14 +260,37 @@ SG試験では、DNS関連の選択肢で次のような言葉が出ることが
 
 特に、次の切り分けが重要です。
 
-| 問われている内容 | 関連する用語 |
-|---|---|
-| 正式なDNS情報を持つ | 権威DNSサーバ |
-| 利用者の代わりに名前解決する | キャッシュDNSサーバ |
-| 結果を一時保存する | キャッシュDNSサーバ |
-| DNS応答の正当性と完全性を検証する | DNSSEC |
-| DNSの可用性を高めるために複数台構成にする | セカンダリDNSサーバなど |
-| 不特定多数からの再帰問い合わせを受ける | オープンリゾルバ |
+<table class="study-comparison study-comparison--stack" id="dns-exam-decisions" role="table" aria-label="DNS関連の試験判断基準">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="dns-exam-decisions-col-1">問われている内容</th><th scope="col" role="columnheader" id="dns-exam-decisions-col-2">関連する用語</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-decisions-row-1">正式なDNS情報を持つ</th>
+      <td role="cell" headers="dns-exam-decisions-row-1 dns-exam-decisions-col-2"><span class="study-comparison__label" aria-hidden="true">関連する用語</span>権威DNSサーバ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-decisions-row-2">利用者の代わりに名前解決する</th>
+      <td role="cell" headers="dns-exam-decisions-row-2 dns-exam-decisions-col-2"><span class="study-comparison__label" aria-hidden="true">関連する用語</span>キャッシュDNSサーバ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-decisions-row-3">結果を一時保存する</th>
+      <td role="cell" headers="dns-exam-decisions-row-3 dns-exam-decisions-col-2"><span class="study-comparison__label" aria-hidden="true">関連する用語</span>キャッシュDNSサーバ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-decisions-row-4">DNS応答の正当性と完全性を検証する</th>
+      <td role="cell" headers="dns-exam-decisions-row-4 dns-exam-decisions-col-2"><span class="study-comparison__label" aria-hidden="true">関連する用語</span>DNSSEC</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-decisions-row-5">DNSの可用性を高めるために複数台構成にする</th>
+      <td role="cell" headers="dns-exam-decisions-row-5 dns-exam-decisions-col-2"><span class="study-comparison__label" aria-hidden="true">関連する用語</span>セカンダリDNSサーバなど</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-decisions-row-6">不特定多数からの再帰問い合わせを受ける</th>
+      <td role="cell" headers="dns-exam-decisions-row-6 dns-exam-decisions-col-2"><span class="study-comparison__label" aria-hidden="true">関連する用語</span>オープンリゾルバ</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
