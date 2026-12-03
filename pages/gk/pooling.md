@@ -39,11 +39,65 @@ last_modified_at: 2026-12-03
 
 局所領域の最大値を出力します。
 
+例えば、2、3、5、1の4つの値から最大値の5を取り出します。
+
+<figure style="margin:1rem 0;">
+  <svg viewBox="0 0 300 116" role="img" aria-labelledby="pool-max-title" style="display:block;width:100%;height:auto;max-width:360px;margin:auto;">
+    <title id="pool-max-title">入力2、3、5、1の最大値は5</title>
+    <g font-family="sans-serif" text-anchor="middle">
+      <text x="58" y="14" font-size="13" fill="currentColor">入力（2×2）</text>
+      <rect x="15" y="23" width="40" height="40" rx="4" fill="#f1f5f9" stroke="#8797a6" stroke-width="1"/>
+      <text x="35" y="49" font-size="20" fill="#173b55">2</text>
+      <rect x="59" y="23" width="40" height="40" rx="4" fill="#f1f5f9" stroke="#8797a6" stroke-width="1"/>
+      <text x="79" y="49" font-size="20" fill="#173b55">3</text>
+      <rect x="15" y="67" width="40" height="40" rx="4" fill="#dcebf7" stroke="#23658c" stroke-width="2.5"/>
+      <text x="35" y="93" font-size="20" fill="#173b55">5</text>
+      <rect x="59" y="67" width="40" height="40" rx="4" fill="#f1f5f9" stroke="#8797a6" stroke-width="1"/>
+      <text x="79" y="93" font-size="20" fill="#173b55">1</text>
+      <path d="M111 65 H174 M165 57 L174 65 L165 73" fill="none" stroke="#64748b" stroke-width="2"/>
+      <text x="143" y="46" font-size="12" fill="currentColor">最大</text>
+      <text x="237" y="25" font-size="13" fill="currentColor">出力（1×1）</text>
+      <rect x="197" y="35" width="80" height="60" rx="6" fill="#14598b"/>
+      <text x="237" y="73" font-size="23" font-weight="700" fill="#fff">5</text>
+    </g>
+  </svg>
+  <figcaption style="text-align:center;font-size:.9rem;">最大値5を選ぶ</figcaption>
+</figure>
+
 強く反応した特徴を残す代表的な方法です。
 
 ### Average Pooling
 
 局所領域の平均値を出力します。
+
+同じ4つの値を使うと、平均値は2.75になります。
+
+<figure style="margin:1rem 0;">
+  <svg viewBox="0 0 300 116" role="img" aria-labelledby="pool-avg-title" style="display:block;width:100%;height:auto;max-width:360px;margin:auto;">
+    <title id="pool-avg-title">入力2、3、5、1の平均値は2.75</title>
+    <g font-family="sans-serif" text-anchor="middle">
+      <text x="58" y="14" font-size="13" fill="currentColor">入力（2×2）</text>
+      <rect x="15" y="23" width="40" height="40" rx="4" fill="#dcebf7" stroke="#23658c" stroke-width="1"/>
+      <text x="35" y="49" font-size="20" fill="#173b55">2</text>
+      <rect x="59" y="23" width="40" height="40" rx="4" fill="#dcebf7" stroke="#23658c" stroke-width="1"/>
+      <text x="79" y="49" font-size="20" fill="#173b55">3</text>
+      <rect x="15" y="67" width="40" height="40" rx="4" fill="#dcebf7" stroke="#23658c" stroke-width="1"/>
+      <text x="35" y="93" font-size="20" fill="#173b55">5</text>
+      <rect x="59" y="67" width="40" height="40" rx="4" fill="#dcebf7" stroke="#23658c" stroke-width="1"/>
+      <text x="79" y="93" font-size="20" fill="#173b55">1</text>
+      <path d="M111 65 H174 M165 57 L174 65 L165 73" fill="none" stroke="#64748b" stroke-width="2"/>
+      <text x="143" y="46" font-size="12" fill="currentColor">平均</text>
+      <text x="237" y="25" font-size="13" fill="currentColor">出力（1×1）</text>
+      <rect x="197" y="35" width="80" height="60" rx="6" fill="#14598b"/>
+      <text x="237" y="73" font-size="23" font-weight="700" fill="#fff">2.75</text>
+    </g>
+  </svg>
+  <figcaption style="text-align:center;font-size:.9rem;">4つすべての値から平均を求める</figcaption>
+</figure>
+
+$$
+\frac{2+3+5+1}{4}=2.75
+$$
 
 領域全体の平均的な反応を残します。
 
