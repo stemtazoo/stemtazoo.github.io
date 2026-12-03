@@ -65,3 +65,5 @@ GitHub Actions の FE statistics validation は関連ファイルの変更時に
 手動実行は create_pr=false が既定で、mainの作業コピーに候補を生成して検証するだけでpushしない。ローカルでは python scripts/update_ipa_fe_statistics.py で取得・比較のみ、--apply で候補を書き込む。更新時は静的年度表とSHA-256一覧も同期する。元Excelは一時ディレクトリに保存し、リポジトリには追加しない。
 
 定期実行または create_pr=true では対象年月ごとのブランチでmain向けPRを作る。既存PRや同名ブランチを上書きしない。再訂正がある場合は既存ブランチを確認して手動対応する。GitHubの設定でActionsによるPR作成が許可されている必要がある。GITHUB_TOKENで作成したPRは通常のpull_request CIを自動起動しないため、レビュー担当者が FE statistics validation と FE statistics dashboard checks を対象ブランチで手動実行し、成功を確認する。自動マージはしない。初回の実ネットワーク取得・同一データの再現性・権限・CIの確認が必要。
+
+自動更新ワークフローは読み取り専用の verify ジョブで単体テスト、公式資料取得、JSON検証、Jekyllビルド、ブラウザテストを実施する。公開候補作成時のみ検証済みファイルとベースコミットを短期保存のArtifactとして引き渡し、書き込み権限のある update ジョブで同じmainコミットとSHA-256を再確認する。途中でmainが変化した場合は停止する。PR上では検証のみ行い、更新PRを作成しない。
