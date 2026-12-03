@@ -1,0 +1,114 @@
+name: FE statistics update
+on:
+  pull_request:
+    paths:
+      - 'scripts/update_ipa_fe_statistics.py'
+      - 'scripts/test_update_ipa_fe_statistics.py'
+      - '.github/workflows/fe-statistics-update.yml'
+  schedule:
+    - cron: '15 23 * * *'
+  workflow_dispatch:
+    inputs:
+      create_pr:
+        description: Create review PR if data changed
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: fe-statistics-update
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_update_ipa_fe_statistics.py
+      - run: python scripts/update_ipa_fe_statistics.py --apply
+      - run: python scripts/validate_ipa_fe_statistics.py
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser/fe-statistics.cjs
+      - run: git diff --stat
+      - name: Package verified candidate
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+        run: |
+          git rev-parse HEAD > /tmp/fe-base-sha
+          tar -czf /tmp/fe-candidate.tar.gz data/ipa-statistics/fe docs/ipa-statistics-fe-*.sha256 pages/fe/statistics.md
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+        with:
+          name: verified-fe-candidate
+          path: |
+            /tmp/fe-base-sha
+            /tmp/fe-candidate.tar.gz
+          retention-days: 3
+  update:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+    needs: verify
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-fe-candidate
+          path: /tmp/fe-verified
+      - name: Restore exact verified candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$(cat /tmp/fe-verified/fe-base-sha)"
+          tar -xzf /tmp/fe-verified/fe-candidate.tar.gz
+          python scripts/validate_ipa_fe_statistics.py
+      - name: Prepare review summary
+        run: |
+          git diff --stat
+          git status --short
+          git diff --stat >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish review PR (never merge)
+        if: github.event_name == 'schedule' || inputs.create_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/ipa-statistics/fe docs/ipa-statistics-fe-*.sha256 pages/fe/statistics.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          period=$(python -c 'import json; print(json.load(open("data/ipa-statistics/fe/monthly.json"))["as_of"])')
+          branch="automation/fe-statistics-$period"
+          existing=$(gh pr list --state open --base main --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Existing review PR #$existing; do not overwrite pending changes" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "Existing branch requires manual review"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Update IPA FE statistics through $period"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "FE統計データ更新 $period" --body "IPA公式資料を取得し、全10種類のJSONと静的集計表、SHA-256を生成・検証しました。過去データとの差分と出典をレビューし、必要なCIを手動実行してからマージしてください。"
