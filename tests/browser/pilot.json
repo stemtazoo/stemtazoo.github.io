@@ -345,5 +345,14 @@
       "selector": "#gk-pool-summary",
       "text": "出力（上段・下段）：7, 8 ／ 8, 7"
     }
+  },
+  "variance-standard-deviation": {
+    "source": "pages/ds/variance-standard-deviation.md",
+    "root": "#sigma-viz",
+    "url": "/ds/variance-standard-deviation/",
+    "static": {
+      "selector": "#sigma-viz-value",
+      "text": "約95.45%"
+    }
   }
 }
