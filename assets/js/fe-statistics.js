@@ -22,7 +22,9 @@
   const period = ms => ms.length === 12 ? "4月〜翌年3月（通年）" : "4〜"+month(ms[ms.length-1])+"（年度途中）";
   const periodShort = ms => ms.length === 12 ? "通年" : "4〜"+month(ms[ms.length-1]);
   const get = async name => {
-    const res = await fetch(root.dataset.source+name+".json");
+    const url = root.dataset.source+name+".json";
+    const revision = root.dataset.revision;
+    const res = await fetch(url+(revision?"?v="+encodeURIComponent(revision):""));
     if (!res.ok) throw new Error(name+": "+res.status);
     const d = await res.json();
     if (d.schema_version !== 1 || d.exam !== "FE") throw new Error("Unsupported data");
@@ -289,6 +291,34 @@
     });
     render();
   }
+  function occupations(data) {
+    const year=$("occ-year"), metric=$("occ-metric"), group=$("occ-group"), sort=$("occ-sort");
+    options(year,data.years.map(y=>y.fiscal_year));
+    const labels={34:"システム関連業務（第1小計）",61:"その他の業務（第2小計）"};
+    const render=()=>{
+      const y=data.years.find(y=>y.fiscal_year===Number(year.value)), k=metric.value;
+      const groups=y.sheets[0].groups;
+      const total=groups.find(g=>g.role==="total");
+      const subtotals=[34,61].map(row=>{
+        const g=groups.find(g=>g.role==="subtotal"&&g.source_row===row);
+        if(!g)throw new Error("Missing occupation subtotal "+row);
+        return {label:labels[row],v:g.total,current:group.value===String(row)};
+      });
+      $("occ-period").textContent=y.fiscal_year+"年度 "+period(y.months)+" ／ 社会人";
+      bars($("occ"),[{label:"社会人全体",v:total.total},...subtotals],k,"社会人の業務区分比較");
+      const rows=groups.filter(g=>g.role==="category"&&(group.value==="all"||g.parent==="小計（行"+group.value+"）"))
+        .map(g=>({label:g.label,v:g.total,current:g.parent==="小計（行61）"}));
+      if(sort.value!=="source")rows.sort((a,b)=>{
+        const av=value(a.v,k),bv=value(b.v,k);
+        if(av==null)return bv==null?0:1;
+        if(bv==null)return -1;
+        return sort.value==="desc"?bv-av:av-bv;
+      });
+      bars($("occ-breakdown"),rows,k,"業務別"+names[k]);
+    };
+    [year,metric,group,sort].forEach(control=>{control.disabled=false;control.addEventListener("change",render);});
+    render();
+  }
   const failure=(target,error)=>{
     target.replaceChildren(el("p","統計データの読み込みに失敗しました。公式資料をご確認ください。","fs-note"));
     console.error(error);
@@ -298,4 +328,5 @@
   get("experience").then(d=>attributes(d,"exp",false)).catch(e=>failure($("exp"),e));
   get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));
   get("industry").then(industries).catch(e=>{failure($("industry"),e);$("industry-breakdown").textContent="内訳データを表示できません。";});
+  get("occupation").then(occupations).catch(e=>{failure($("occ"),e);$("occ-period").textContent="業務別データを読み込めませんでした。";$("occ-breakdown").textContent="内訳データを表示できません。";});
 })();
