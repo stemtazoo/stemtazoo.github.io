@@ -10,7 +10,7 @@ fe_order: 44
 date: 2026-09-17
 last_modified_at: 2026-12-03
 image:
-  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/pcm-sampling-quantization-encoding(1).png"
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/pcm-sampling-quantization-encoding.png"
   width: 1200
   height: 630
   alt: "PCMの3つの処理。標本化で一定時間ごとに値を取り出し、量子化で近い段階値に丸める（5.7から6）、符号化で0と1のビット列にする（6から110）。"
@@ -29,7 +29,7 @@ PCM（Pulse Code Modulation）では、アナログ信号をデジタル化す�
 ```
 
 <figure style="margin:16px 0 20px;">
-  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/pcm-sampling-quantization-encoding(1).png"
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/pcm-sampling-quantization-encoding.png"
        width="1200" height="630" loading="lazy" decoding="async"
        alt="PCMの3つの処理。標本化で一定時間ごとに値を取り出し、量子化で近い段階値に丸める（5.7から6）、符号化で0と1のビット列にする（6から110）。"
        style="display:block;width:100%;max-width:100%;height:auto;">
