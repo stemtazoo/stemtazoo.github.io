@@ -228,7 +228,7 @@
       region.replaceChildren(...labels.map(label=>{
         const option=el("option",label);option.value=label;return option;
       }));
-      region.value=labels.includes(previous)?previous:labels.includes("愛媛県")?"愛媛県":labels[0];
+      region.value=labels.includes(previous)?previous:labels.includes("東京都")?"東京都":labels[0];
     }
     const render=()=>{
       const y=entry(), k=metric.value, groups=categories(y);
