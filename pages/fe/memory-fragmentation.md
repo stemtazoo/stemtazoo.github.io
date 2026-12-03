@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 230
 date: 2026-10-07
-last_modified_at: 2026-11-01
+last_modified_at: 2026-12-03
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/memory-fragmentation.png
+  width: 1200
+  height: 630
+  alt: "内部フラグメンテーションは確保した領域の中に余りが生じ、外部フラグメンテーションは使用中の領域の間に空きが分散することを示す比較図。"
 related_articles:
   - /fe/memory-management-methods/
   - /fe/variable-partition-memory-allocation/
@@ -34,6 +39,13 @@ FEでは、まず次の2種類を区別します。
 そして、**外部フラグメンテーションで散らばった空き領域をまとめる操作がメモリコンパクション**です。
 
 主記憶をどう分けて割り当てるかは[主記憶管理方式の全体像](/fe/memory-management-methods/)で確認できます。外部断片化を理解したら、[コンパクションの移動時間計算](/fe/memory-compaction/)へ進むと、現象と処理コストをつなげられます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/memory-fragmentation.png"
+       width="1200" height="630" loading="lazy" decoding="async"
+       alt="内部フラグメンテーションは確保した領域の中に余りが生じ、外部フラグメンテーションは使用中の領域の間に空きが分散することを示す比較図。"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
