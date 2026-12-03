@@ -9,6 +9,11 @@ fe_subsection: 基礎理論
 fe_order: 36
 date: 2026-09-20
 last_modified_at: 2026-12-03
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/huffman-coding.png
+  width: 1200
+  height: 630
+  alt: "ハフマン符号では出現頻度の高い記号に短い符号を割り当てる。出現頻度50%、30%、10%、10%の記号a、b、c、dに0、10、110、111を割り当てる例では、平均符号長が固定長の2ビットから1.7ビットになる。"
 ---
 
 ## まず結論
@@ -32,6 +37,13 @@ FE試験では、まず次の順で考えると判断しやすくなります。
 ```
 
 という対応が重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/huffman-coding.png"
+       width="1200" height="630" loading="lazy" decoding="async"
+       alt="ハフマン符号では出現頻度の高い記号に短い符号を割り当てる。出現頻度50%、30%、10%、10%の記号a、b、c、dに0、10、110、111を割り当てる例では、平均符号長が固定長の2ビットから1.7ビットになる。"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
