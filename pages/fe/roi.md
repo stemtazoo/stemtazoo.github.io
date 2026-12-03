@@ -9,6 +9,11 @@ fe_subsection: 経営戦略
 fe_order: 30
 date: 2026-07-13
 last_modified_at: 2026-12-03
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/roi.png
+  width: 1200
+  height: 630
+  alt: "ROIは利益を投資額で割って比較する。案件Aは投資額100万円、利益120万円でROI120%、案件Bは投資額200万円、利益200万円でROI100%。利益総額はBの方が大きいが、投資効率はAの方が高い。"
 ---
 
 ## まず結論
@@ -32,6 +37,13 @@ $$
 $$
 \text{年間利益} = \frac{\text{投資額}}{\text{回収期間}}
 $$
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/roi.png"
+       width="1200" height="630" loading="lazy" decoding="async"
+       alt="ROIは利益を投資額で割って比較する。案件Aは投資額100万円、利益120万円でROI120%、案件Bは投資額200万円、利益200万円でROI100%。利益総額はBの方が大きいが、投資効率はAの方が高い。"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
