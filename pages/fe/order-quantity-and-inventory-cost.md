@@ -3,6 +3,11 @@ layout: page
 title: 発注量と在庫費用とは？年間総費用を比較する計算方法【基本情報技術者試験】
 description: 1回の発注量を変えたときに、仕入額・発注費・在庫保管費が年間でどう変化するかを整理します。平均在庫量を発注量の半分とする考え方や、数量割引を含む総費用の比較手順を科目A向けに解説します。
 permalink: /fe/order-quantity-and-inventory-cost/
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/order-quantity-and-inventory-cost(1).png"
+  width: 1200
+  height: 630
+  alt: "発注量を増やすと年間発注費は減り、年間保管費用は増える。年間仕入額、年間発注費、年間保管費用を合計して比較する。"
 tags: [fe, fe-strategy, business-strategy, inventory-management]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
@@ -41,6 +46,14 @@ last_modified_at: 2026-12-03
 数量割引がある場合は、単価だけで判断せず、3種類の費用を合計して比較することが重要です。
 
 このページでは、**数量割引も含めた複数の発注案の年間総費用を比較する計算**を扱います。発注費と保管費の合計が最小になる発注量の考え方は、[経済的発注量（EOQ）](/fe/economic-order-quantity/) で確認できます。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/order-quantity-and-inventory-cost(1).png"
+       width="1200" height="630"
+       alt="発注量を増やすと年間発注費は減り、年間保管費用は増える。年間仕入額、年間発注費、年間保管費用を合計して比較する。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
