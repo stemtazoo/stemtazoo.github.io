@@ -43,6 +43,19 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser/fe-statistics.cjs
       - run: git diff --stat
+      - name: Package verified candidate
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+        run: |
+          git rev-parse HEAD > /tmp/fe-base-sha
+          tar -czf /tmp/fe-candidate.tar.gz data/ipa-statistics/fe docs/ipa-statistics-fe-*.sha256 pages/fe/statistics.md
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+        with:
+          name: verified-fe-candidate
+          path: |
+            /tmp/fe-base-sha
+            /tmp/fe-candidate.tar.gz
+          retention-days: 3
   update:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
     needs: verify
@@ -58,9 +71,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download and validate candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-fe-candidate
+          path: /tmp/fe-verified
+      - name: Restore exact verified candidate
         run: |
-          python scripts/update_ipa_fe_statistics.py --apply
+          test "$(git rev-parse HEAD)" = "$(cat /tmp/fe-verified/fe-base-sha)"
+          tar -xzf /tmp/fe-verified/fe-candidate.tar.gz
           python scripts/validate_ipa_fe_statistics.py
       - name: Prepare review summary
         run: |
