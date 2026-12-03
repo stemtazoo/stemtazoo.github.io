@@ -91,7 +91,7 @@
       svg.append(svgNode("line",{x1:left,x2:w-right,y1:yy,y2:yy,class:"fs-gridline"}),
         svgNode("text",{x:left-5,y:yy+4,"text-anchor":"end",class:"fs-axis"},metric==="rate"?v+"%":fmt(Math.round(v))));
     }
-    labels.forEach((label,i)=>svg.append(svgNode("text",{x:x(i),y:h-bottom+16,"text-anchor":"middle",class:"fs-axis"},label)));
+    labels.forEach((label,i)=>svg.append(svgNode("text",{x:x(i),y:h-bottom+16,"text-anchor":"middle",class:"fs-axis",...(barMode?{}:{"font-size":"9","style":"font-size:9px"})},label)));
     series.forEach(s=>{
       if(barMode){
         s.values.forEach((v,i)=>{
@@ -106,16 +106,16 @@
           if(v==null){open=false;return;}
           path+=(open?" L":" M")+x(i)+" "+y(v);open=true;
         });
-        svg.append(svgNode("path",{d:path,class:"fs-line "+s.cls}));
+        svg.append(svgNode("path",{d:path,class:"fs-line "+s.cls,...(s.color?{stroke:s.color,"stroke-dasharray":s.dash}:{}),"data-year":s.label}));
         s.values.forEach((v,i)=>{
-          if(v!=null)svg.append(svgNode("circle",{cx:x(i),cy:y(v),r:2.8,class:s.cls}));
+          if(v!=null)svg.append(svgNode("circle",{cx:x(i),cy:y(v),r:2.8,class:s.cls,...(s.color?{fill:s.color,stroke:s.color}:{}),"data-year":s.label}));
         });
       }
     });
     target.replaceChildren(svg);
     if(!barMode){
       const legend=el("div",null,"fs-legend");
-      series.forEach((s,i)=>legend.append(el("span",(i?"破線：":"実線：")+s.label)));
+      series.forEach(s=>{const item=el("span",null,"fs-legend-item"); const line=el("span",null,"fs-year-swatch");line.style.color=s.color;line.style.borderTopStyle=s.dash==="none"?"solid":s.dash==="2 3"?"dotted":"dashed";line.setAttribute("aria-hidden","true");item.append(line,el("span",s.label));legend.append(item);});
       target.append(legend);
     }
   }
@@ -142,19 +142,57 @@
     graph($("annual"),[{values:annual.map(r=>rate(r.v)),classes:annual.map(r=>r.year===last&&r.months.length<12?"fs-current":"fs-past")}],years.map(String),"rate","年度別合格率",true);
     $("annual").append(el("p",annual.map(r=>r.year+"年度："+periodShort(r.months)).join(" ／ "),"fs-note"),
       table(["年度","期間","受験者数","合格者数","合格率"],annual.map(r=>[r.year+"年度",periodShort(r.months),fmt(r.v[1]),fmt(r.v[2]),format(rate(r.v),"rate")]),"年度別合格率"));
-    options($("year"),years); $("metric").disabled=false;
-    const render=()=>{
-      const y=Number($("year").value), k=$("metric").value, rows=by.get(y), prev=by.get(y-1)||[];
-      const n=rows.length;
-      const series=[{label:y+"年度",cls:"fs-current",values:rows.map(r=>value(vector(r),k))}];
-      if(prev.length)series.push({label:(y-1)+"年度",cls:"fs-previous",values:rows.map((r,i)=>prev[i]?value(vector(prev[i]),k):null)});
-      graph($("monthly"),series,rows.map(r=>month(r.month)),k,names[k]+"の月別推移");
-      const common=Math.min(n,prev.length), a=sum(rows.slice(0,common||n).map(vector));
-      const b=sum(prev.slice(0,common).map(vector));
-      $("period-comparison").textContent=y+"年度 "+period(rows.map(r=>r.month))+"："+format(value(a,k),k)+(common?" ／ 前年度同期間："+format(value(b,k),k):"（前年度データなし）");
-      $("monthly").append(table(["月",y+"年度 "+names[k],(y-1)+"年度 "+names[k]],rows.map((r,i)=>[month(r.month),format(value(vector(r),k),k),prev[i]?format(value(vector(prev[i]),k),k):"—"]),"月別"+names[k]));
+    const palette = ["#8054a0","#a35d10","#245e99","#087b73","#a23d61","#52647a"];
+    const dashes = ["2 3","8 3","5 3","none","8 3 2 3","3 2 1 2"];
+    const styleFor = y => {
+      const i=(y-years[0])%palette.length;
+      return {color:palette[i],dash:dashes[i]};
     };
-    $("year").addEventListener("change",render); $("metric").addEventListener("change",render);render();
+    const selected=new Set(years);
+    const checks=new Map();
+    years.forEach(y=>{
+      const label=el("label",null,"fs-year-option");
+      const check=el("input"); check.type="checkbox"; check.value=y; check.checked=true;
+      const swatch=el("span",null,"fs-year-swatch");
+      const st=styleFor(y);
+      swatch.style.color=st.color;
+      swatch.style.borderTopStyle=st.dash==="none"?"solid":st.dash==="2 3"?"dotted":"dashed";
+      swatch.setAttribute("aria-hidden","true");
+      label.append(check,swatch,el("span",y+"年度"));
+      $("year-options").append(label); checks.set(y,check);
+      check.addEventListener("change",()=>{
+        if(check.checked) selected.add(y);
+        else if(selected.size>1) selected.delete(y);
+        else check.checked=true;
+        render();
+      });
+    });
+    $("years").disabled=false; $("metric").disabled=false;
+    const labels=Array.from({length:12},(_,i)=>((i+3)%12+1)+"月");
+    const render=()=>{
+      const ys=years.filter(y=>selected.has(y)), k=$("metric").value;
+      checks.forEach((check,y)=>{check.checked=selected.has(y);check.disabled=selected.size===1&&check.checked;});
+      const series=ys.map(y=>({
+        label:y+"年度",...styleFor(y),cls:"fs-year-series",
+        values:labels.map((_,i)=>by.get(y)[i]?value(vector(by.get(y)[i]),k):null)
+      }));
+      graph($("monthly"),series,labels,k,names[k]+"の月別推移");
+      const common=Math.min(...ys.map(y=>by.get(y).length));
+      const totals=ys.map(y=>({year:y,v:sum(by.get(y).slice(0,common).map(vector))}));
+      $("period-comparison").textContent="共通集計期間：4月〜"+(common===12?"翌年3月":labels[common-1])+"（"+common+"か月）";
+      const summary=el("div",null,"fs-year-totals");
+      totals.forEach(r=>{
+        const item=el("div",null,"fs-year-total");
+        item.append(el("span",r.year+"年度"),el("strong",format(value(r.v,k),k)));
+        item.style.borderLeftColor=styleFor(r.year).color; summary.append(item);
+      });
+      $("monthly").append(summary,table(["月",...ys.map(y=>y+"年度")],
+        labels.map((m,i)=>[m,...ys.map(y=>by.get(y)[i]?format(value(vector(by.get(y)[i]),k),k):"—")]),"月別"+names[k]));
+    };
+    const choose=ys=>{selected.clear();ys.forEach(y=>selected.add(y));render();};
+    $("all-years").addEventListener("click",()=>choose(years));
+    $("recent-years").addEventListener("click",()=>choose(years.slice(-2)));
+    $("metric").addEventListener("change",render);render();
   }
   function ageRows(groups,mode) {
     if(mode==="single")return groups.map(g=>({label:g.label.replace("才","歳"),v:g.total}));
