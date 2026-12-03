@@ -1597,3 +1597,38 @@ table.study-comparison.study-comparison--stack .study-comparison__label { displa
     vertical-align: top;
   }
 }
+
+/* Opt-in compact two-column traces: short state values only.
+   Keep the operation and its resulting state visible together at all widths.
+   Wide matrices and other trace tables retain their original scrolling. */
+table.study-trace-table {
+  display: table;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  table-layout: fixed;
+  white-space: normal;
+  overflow-x: visible;
+}
+table.study-trace-table th,
+table.study-trace-table td {
+  box-sizing: border-box;
+  min-width: 0;
+  white-space: normal;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  vertical-align: top;
+}
+table.study-trace-table thead th:first-child { width: 60%; }
+table.study-trace-table thead th:nth-child(2) { width: 40%; }
+table.study-trace-table tbody th {
+  text-align: left;
+  font-weight: normal;
+}
+@media (max-width: 640px) {
+  table.study-trace-table th,
+  table.study-trace-table td {
+    padding: 8px;
+  }
+}

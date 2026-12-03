@@ -107,16 +107,21 @@ DFSでGの次にEが記録されるとき、実際にはGからD、Bへ戻って
 
 上の木で、キューの左端を取り出し側として、先頭の頂点を取り出した後、その未訪問の子を左から末尾に追加すると、次のようになります。
 
-| 操作 | 操作後のキュー（左が先頭） |
-|---|---|
-| 最初にAを入れる | A |
-| Aを取り出し、B・Cを追加 | B、C |
-| Bを取り出し、D・Eを追加 | C、D、E |
-| Cを取り出し、Fを追加 | D、E、F |
-| Dを取り出し、Gを追加 | E、F、G |
-| Eを取り出す | F、G |
-| Fを取り出す | G |
-| Gを取り出す | 空 |
+<table class="study-trace-table" id="bfs-queue-trace" aria-label="幅優先探索のキュー操作">
+  <thead>
+    <tr><th scope="col" id="bfs-queue-trace-operation">操作</th><th scope="col" id="bfs-queue-trace-state">操作後のキュー（左が先頭）</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row" id="bfs-queue-trace-row-1">最初にAを入れる</th><td headers="bfs-queue-trace-row-1 bfs-queue-trace-state">A</td></tr>
+    <tr><th scope="row" id="bfs-queue-trace-row-2">Aを取り出し、B・Cを追加</th><td headers="bfs-queue-trace-row-2 bfs-queue-trace-state">B、C</td></tr>
+    <tr><th scope="row" id="bfs-queue-trace-row-3">Bを取り出し、D・Eを追加</th><td headers="bfs-queue-trace-row-3 bfs-queue-trace-state">C、D、E</td></tr>
+    <tr><th scope="row" id="bfs-queue-trace-row-4">Cを取り出し、Fを追加</th><td headers="bfs-queue-trace-row-4 bfs-queue-trace-state">D、E、F</td></tr>
+    <tr><th scope="row" id="bfs-queue-trace-row-5">Dを取り出し、Gを追加</th><td headers="bfs-queue-trace-row-5 bfs-queue-trace-state">E、F、G</td></tr>
+    <tr><th scope="row" id="bfs-queue-trace-row-6">Eを取り出す</th><td headers="bfs-queue-trace-row-6 bfs-queue-trace-state">F、G</td></tr>
+    <tr><th scope="row" id="bfs-queue-trace-row-7">Fを取り出す</th><td headers="bfs-queue-trace-row-7 bfs-queue-trace-state">G</td></tr>
+    <tr><th scope="row" id="bfs-queue-trace-row-8">Gを取り出す</th><td headers="bfs-queue-trace-row-8 bfs-queue-trace-state">空</td></tr>
+  </tbody>
+</table>
 
 Gが追加されても、既に待っているE・Fが先に処理されます。この順番待ちによって、浅い層を先に調べられます。
 
