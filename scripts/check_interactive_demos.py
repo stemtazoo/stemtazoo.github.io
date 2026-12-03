@@ -1706,7 +1706,39 @@ def roc_auc_threshold(page, expect):
     contained(page, '#gk-roc-demo')
 
 
-CHECKS = {'roc-auc': roc_auc_threshold,
+def pooling_comparison(page, expect):
+    root = page.locator('#gk-pooling-demo')
+    mode = root.locator('#gk-pool-mode')
+    region = root.locator('#gk-pool-region')
+    expect(mode).to_have_value('max')
+    for kind, outputs, calcs in [
+        ('max', ['7','8','8','7'], ['max(1, 3, 5, 7) = 7','max(2, 4, 6, 8) = 8','max(2, 4, 6, 8) = 8','max(1, 3, 5, 7) = 7']),
+        ('avg', ['4','5','5','4'], ['(1 + 3 + 5 + 7) ÷ 4 = 4','(2 + 4 + 6 + 8) ÷ 4 = 5','(2 + 4 + 6 + 8) ÷ 4 = 5','(1 + 3 + 5 + 7) ÷ 4 = 4']),
+    ]:
+        mode.select_option(kind)
+        expect(root.locator('[data-pool-output] text')).to_have_text(outputs)
+        for i in range(4):
+            region.select_option(str(i))
+            expect(root.locator('#gk-pool-calc')).to_have_text(calcs[i])
+            expect(root.locator('#gk-pool-window')).to_have_attribute('x', str(62 + i % 2 * 76))
+            expect(root.locator('#gk-pool-window')).to_have_attribute('y', str(26 + i // 2 * 68))
+            expect(root.locator('[data-pool-output] rect[stroke="#94601e"]')).to_have_count(1)
+            expect(root.locator(f'[data-pool-output="{i}"] rect')).to_have_attribute('stroke', '#94601e')
+            expect(root.locator('[data-pool-input] text[font-weight="700"]')).to_have_count(1 if kind == 'max' else 0)
+    root.locator('#gk-pool-reset').click()
+    expect(mode).to_have_value('max')
+    expect(region).to_have_value('0')
+    expect(root.locator('[data-pool-output] text')).to_have_text(['7','8','8','7'])
+    mode.focus()
+    mode.press('ArrowDown')
+    expect(mode).to_have_value('avg')
+    expect(root.locator('#gk-pool-calc')).to_have_text('(1 + 3 + 5 + 7) ÷ 4 = 4')
+    assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    contained(page, '#gk-pooling-demo')
+
+
+CHECKS = {'pooling': pooling_comparison,
+          'roc-auc': roc_auc_threshold,
           'lru': lru_criteria,
           'virtual-memory': virtual_memory_flow,
           'hierarchical-clustering': hierarchical_linkage,

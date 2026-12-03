@@ -6,7 +6,7 @@ permalink: /gk/pooling/
 tags: [gk, neural_network, cnn, pooling]
 gk_section: ディープラーニングの要素技術/ネットワークの構成要素
 gk_order: 3
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -65,6 +65,67 @@ last_modified_at: 2026-09-24
 とは言いません。
 
 小さな位置変化に対して表現が変わりにくくなる場合がある、と整理します。
+
+### 触って覚える：最大値と平均値を比較する
+
+4 × 4の特徴マップを、2 × 2の窓でまとめます。ストライド（窓を動かす間隔）は2、パディングはなしとします。重ならない4領域から1値ずつ取り出すので、出力は2 × 2です。
+
+まず「プーリング方式」をAverage Poolingに切り替え、同じ領域から取り出す値がどう変わるかを見てください。「確認する領域」で計算の内訳も比較できます。
+
+<link rel="stylesheet" href="{{ '/assets/css/gk-interactive-pilot.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/gk-pooling-visualizer.css' | relative_url }}">
+<div class="gk-pilot" id="gk-pooling-demo" data-gk-pooling>
+  <label for="gk-pool-mode">プーリング方式
+    <select id="gk-pool-mode" disabled><option value="max">Max Pooling（最大値）</option><option value="avg">Average Pooling（平均値）</option></select>
+  </label>
+  <label for="gk-pool-region">確認する領域
+    <select id="gk-pool-region" disabled><option value="0">左上</option><option value="1">右上</option><option value="2">左下</option><option value="3">右下</option></select>
+  </label>
+  <figure class="gk-pool-figure">
+    <svg viewBox="0 0 280 286" width="280" height="286" role="img" aria-labelledby="gk-pool-title gk-pool-desc">
+      <title id="gk-pool-title">入力領域と出力値の対応</title>
+      <desc id="gk-pool-desc">入力4行4列。最大値による出力は7、8、8、7。左上の領域を選択中。</desc>
+      <g font-size="14" text-anchor="middle" fill="#263746">
+        <text x="140" y="18" font-weight="700">入力（4 × 4）</text>
+        <g data-pool-input="0" data-region="0" data-value="1"><rect x="65" y="29" width="36" height="32" rx="3" fill="#e2eefb" stroke="#94a3b8"/><text x="83" y="50">1</text></g>
+        <g data-pool-input="1" data-region="0" data-value="3"><rect x="103" y="29" width="36" height="32" rx="3" fill="#e2eefb" stroke="#94a3b8"/><text x="121" y="50">3</text></g>
+        <g data-pool-input="2" data-region="1" data-value="2"><rect x="141" y="29" width="36" height="32" rx="3" fill="#e2f2e9" stroke="#94a3b8"/><text x="159" y="50">2</text></g>
+        <g data-pool-input="3" data-region="1" data-value="4"><rect x="179" y="29" width="36" height="32" rx="3" fill="#e2f2e9" stroke="#94a3b8"/><text x="197" y="50">4</text></g>
+        <g data-pool-input="4" data-region="0" data-value="5"><rect x="65" y="63" width="36" height="32" rx="3" fill="#e2eefb" stroke="#94a3b8"/><text x="83" y="84">5</text></g>
+        <g data-pool-input="5" data-region="0" data-value="7"><rect x="103" y="63" width="36" height="32" rx="3" fill="#e2eefb" stroke="#94a3b8"/><text x="121" y="84" font-weight="700">7</text></g>
+        <g data-pool-input="6" data-region="1" data-value="6"><rect x="141" y="63" width="36" height="32" rx="3" fill="#e2f2e9" stroke="#94a3b8"/><text x="159" y="84">6</text></g>
+        <g data-pool-input="7" data-region="1" data-value="8"><rect x="179" y="63" width="36" height="32" rx="3" fill="#e2f2e9" stroke="#94a3b8"/><text x="197" y="84">8</text></g>
+        <g data-pool-input="8" data-region="2" data-value="2"><rect x="65" y="97" width="36" height="32" rx="3" fill="#fff0ce" stroke="#94a3b8"/><text x="83" y="118">2</text></g>
+        <g data-pool-input="9" data-region="2" data-value="4"><rect x="103" y="97" width="36" height="32" rx="3" fill="#fff0ce" stroke="#94a3b8"/><text x="121" y="118">4</text></g>
+        <g data-pool-input="10" data-region="3" data-value="1"><rect x="141" y="97" width="36" height="32" rx="3" fill="#eee6f5" stroke="#94a3b8"/><text x="159" y="118">1</text></g>
+        <g data-pool-input="11" data-region="3" data-value="3"><rect x="179" y="97" width="36" height="32" rx="3" fill="#eee6f5" stroke="#94a3b8"/><text x="197" y="118">3</text></g>
+        <g data-pool-input="12" data-region="2" data-value="6"><rect x="65" y="131" width="36" height="32" rx="3" fill="#fff0ce" stroke="#94a3b8"/><text x="83" y="152">6</text></g>
+        <g data-pool-input="13" data-region="2" data-value="8"><rect x="103" y="131" width="36" height="32" rx="3" fill="#fff0ce" stroke="#94a3b8"/><text x="121" y="152">8</text></g>
+        <g data-pool-input="14" data-region="3" data-value="5"><rect x="141" y="131" width="36" height="32" rx="3" fill="#eee6f5" stroke="#94a3b8"/><text x="159" y="152">5</text></g>
+        <g data-pool-input="15" data-region="3" data-value="7"><rect x="179" y="131" width="36" height="32" rx="3" fill="#eee6f5" stroke="#94a3b8"/><text x="197" y="152">7</text></g>
+        <rect id="gk-pool-window" x="62" y="26" width="80" height="72" rx="5" fill="none" stroke="#94601e" stroke-width="2.5"/>
+        <path d="M140 168 V190 M135 184 L140 190 L145 184" fill="none" stroke="#475569" stroke-width="1.8"/>
+        <text x="140" y="207" font-weight="700">出力（2 × 2）</text>
+        <g data-pool-output="0"><rect x="101" y="216" width="38" height="30" rx="3" fill="#e2eefb" stroke="#94601e" stroke-width="2.5"/><text x="120" y="236" font-weight="700">7</text></g>
+        <g data-pool-output="1"><rect x="141" y="216" width="38" height="30" rx="3" fill="#e2f2e9" stroke="#94a3b8" stroke-width="1"/><text x="160" y="236" font-weight="700">8</text></g>
+        <g data-pool-output="2"><rect x="101" y="248" width="38" height="30" rx="3" fill="#fff0ce" stroke="#94a3b8" stroke-width="1"/><text x="120" y="268" font-weight="700">8</text></g>
+        <g data-pool-output="3"><rect x="141" y="248" width="38" height="30" rx="3" fill="#eee6f5" stroke="#94a3b8" stroke-width="1"/><text x="160" y="268" font-weight="700">7</text></g>
+      </g>
+    </svg>
+    <figcaption>同じ色の入力領域と出力マスが対応します。太い茶色の枠は確認中の領域です。</figcaption>
+  </figure>
+  <div class="gk-pool-calculation" aria-live="polite">
+    <strong id="gk-pool-selected">左上の領域：最大値</strong>
+    <p id="gk-pool-calc">max(1, 3, 5, 7) = 7</p>
+    <p id="gk-pool-summary">出力（上段・下段）：7, 8 ／ 8, 7</p>
+  </div>
+  <button type="button" id="gk-pool-reset" disabled>最初の設定に戻す</button>
+</div>
+<script defer src="{{ '/assets/js/gk-pooling-visualizer.js' | relative_url }}"></script>
+
+この例では、Max Poolingの出力は上段が7、8、下段が8、7です。Average Poolingでは上段が4、5、下段が5、4になります。どちらも4 × 4から2 × 2へ縮小しますが、残す情報が異なります。
+
+**見るポイント：** Max Poolingは強い反応、Average Poolingは領域全体の平均的な反応を残します。どちらも、この例では学習によって重みを更新する処理ではありません。
 
 ## いつ使う？（得意・不得意）
 

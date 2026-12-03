@@ -336,5 +336,14 @@
       "selector": "#gk-roc-tpr",
       "text": "50%"
     }
+  },
+  "pooling": {
+    "source": "pages/gk/pooling.md",
+    "root": "#gk-pooling-demo",
+    "url": "/gk/pooling/",
+    "static": {
+      "selector": "#gk-pool-summary",
+      "text": "出力（上段・下段）：7, 8 ／ 8, 7"
+    }
   }
 }
