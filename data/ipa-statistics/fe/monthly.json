@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "exam": "FE",
+  "as_of": "2026-10",
+  "published_on": "2026-11-20",
+  "source": {
+    "publisher": "IPA",
+    "page_url": "https://www.ipa.go.jp/shiken/reports/toukei_fe.html",
+    "file_url": "https://www.ipa.go.jp/shiken/reports/ps6vr70000016ew6-att/202610_fe_toukei.pdf",
+    "printed_page": 1,
+    "method": "manual transcription; reconciled against published fiscal totals"
+  },
+  "records": [
+    {
+      "month": "2023-04",
+      "fiscal_year": 2023,
+      "applicants": 11294,
+      "examinees": 10513,
+      "passed": 5928
+    },
+    {
+      "month": "2023-05",
+      "fiscal_year": 2023,
+      "applicants": 10933,
+      "examinees": 9724,
+      "passed": 5322
+    },
+    {
+      "month": "2023-06",
+      "fiscal_year": 2023,
+      "applicants": 10557,
+      "examinees": 9141,
+      "passed": 4802
+    },
+    {
+      "month": "2023-07",
+      "fiscal_year": 2023,
+      "applicants": 10980,
+      "examinees": 9506,
+      "passed": 4712
+    },
+    {
+      "month": "2023-08",
+      "fiscal_year": 2023,
+      "applicants": 9225,
+      "examinees": 7812,
+      "passed": 3779
+    },
+    {
+      "month": "2023-09",
+      "fiscal_year": 2023,
+      "applicants": 11322,
+      "examinees": 9523,
+      "passed": 4542
+    },
+    {
+      "month": "2023-10",
+      "fiscal_year": 2023,
+      "applicants": 14259,
+      "examinees": 12361,
+      "passed": 5235
+    },
+    {
+      "month": "2023-11",
+      "fiscal_year": 2023,
+      "applicants": 11750,
+      "examinees": 9974,
+      "passed": 4472
+    },
+    {
+      "month": "2023-12",
+      "fiscal_year": 2023,
+      "applicants": 12589,
+      "examinees": 10919,
+      "passed": 4556
+    },
+    {
+      "month": "2024-01",
+      "fiscal_year": 2023,
+      "applicants": 10026,
+      "examinees": 8526,
+      "passed": 3737
+    },
+    {
+      "month": "2024-02",
+      "fiscal_year": 2023,
+      "applicants": 11383,
+      "examinees": 9801,
+      "passed": 4390
+    },
+    {
+      "month": "2024-03",
+      "fiscal_year": 2023,
+      "applicants": 16456,
+      "examinees": 13811,
+      "passed": 5803
+    },
+    {
+      "month": "2024-04",
+      "fiscal_year": 2024,
+      "applicants": 12256,
+      "examinees": 10394,
+      "passed": 4235
+    },
+    {
+      "month": "2024-05",
+      "fiscal_year": 2024,
+      "applicants": 10802,
+      "examinees": 9132,
+      "passed": 4137
+    },
+    {
+      "month": "2024-06",
+      "fiscal_year": 2024,
+      "applicants": 12216,
+      "examinees": 10435,
+      "passed": 4467
+    },
+    {
+      "month": "2024-07",
+      "fiscal_year": 2024,
+      "applicants": 11005,
+      "examinees": 9296,
+      "passed": 3877
+    },
+    {
+      "month": "2024-08",
+      "fiscal_year": 2024,
+      "applicants": 11853,
+      "examinees": 9950,
+      "passed": 4379
+    },
+    {
+      "month": "2024-09",
+      "fiscal_year": 2024,
+      "applicants": 13626,
+      "examinees": 11570,
+      "passed": 4788
+    },
+    {
+      "month": "2024-10",
+      "fiscal_year": 2024,
+      "applicants": 14609,
+      "examinees": 12716,
+      "passed": 4990
+    },
+    {
+      "month": "2024-11",
+      "fiscal_year": 2024,
+      "applicants": 12299,
+      "examinees": 10520,
+      "passed": 4332
+    },
+    {
+      "month": "2024-12",
+      "fiscal_year": 2024,
+      "applicants": 13242,
+      "examinees": 11171,
+      "passed": 4389
+    },
+    {
+      "month": "2025-01",
+      "fiscal_year": 2024,
+      "applicants": 10779,
+      "examinees": 8978,
+      "passed": 3588
+    },
+    {
+      "month": "2025-02",
+      "fiscal_year": 2024,
+      "applicants": 13888,
+      "examinees": 11869,
+      "passed": 4641
+    },
+    {
+      "month": "2025-03",
+      "fiscal_year": 2024,
+      "applicants": 20684,
+      "examinees": 17701,
+      "passed": 6678
+    },
+    {
+      "month": "2025-04",
+      "fiscal_year": 2025,
+      "applicants": 13281,
+      "examinees": 11341,
+      "passed": 4295
+    },
+    {
+      "month": "2025-05",
+      "fiscal_year": 2025,
+      "applicants": 13220,
+      "examinees": 11326,
+      "passed": 4719
+    },
+    {
+      "month": "2025-06",
+      "fiscal_year": 2025,
+      "applicants": 13437,
+      "examinees": 11427,
+      "passed": 4604
+    },
+    {
+      "month": "2025-07",
+      "fiscal_year": 2025,
+      "applicants": 12360,
+      "examinees": 10513,
+      "passed": 4254
+    },
+    {
+      "month": "2025-08",
+      "fiscal_year": 2025,
+      "applicants": 13684,
+      "examinees": 11615,
+      "passed": 4848
+    },
+    {
+      "month": "2025-09",
+      "fiscal_year": 2025,
+      "applicants": 13097,
+      "examinees": 11149,
+      "passed": 4411
+    },
+    {
+      "month": "2025-10",
+      "fiscal_year": 2025,
+      "applicants": 15258,
+      "examinees": 13187,
+      "passed": 5017
+    },
+    {
+      "month": "2025-11",
+      "fiscal_year": 2025,
+      "applicants": 13461,
+      "examinees": 11449,
+      "passed": 4363
+    },
+    {
+      "month": "2025-12",
+      "fiscal_year": 2025,
+      "applicants": 14403,
+      "examinees": 12243,
+      "passed": 4292
+    },
+    {
+      "month": "2026-01",
+      "fiscal_year": 2025,
+      "applicants": 11436,
+      "examinees": 9754,
+      "passed": 3491
+    },
+    {
+      "month": "2026-02",
+      "fiscal_year": 2025,
+      "applicants": 13858,
+      "examinees": 11910,
+      "passed": 4456
+    },
+    {
+      "month": "2026-03",
+      "fiscal_year": 2025,
+      "applicants": 24722,
+      "examinees": 21272,
+      "passed": 7620
+    },
+    {
+      "month": "2026-04",
+      "fiscal_year": 2026,
+      "applicants": 16489,
+      "examinees": 12765,
+      "passed": 4262
+    },
+    {
+      "month": "2026-05",
+      "fiscal_year": 2026,
+      "applicants": 13013,
+      "examinees": 11489,
+      "passed": 4628
+    },
+    {
+      "month": "2026-06",
+      "fiscal_year": 2026,
+      "applicants": 11229,
+      "examinees": 9849,
+      "passed": 3967
+    },
+    {
+      "month": "2026-07",
+      "fiscal_year": 2026,
+      "applicants": 11618,
+      "examinees": 9922,
+      "passed": 4098
+    },
+    {
+      "month": "2026-08",
+      "fiscal_year": 2026,
+      "applicants": 12953,
+      "examinees": 11257,
+      "passed": 4699
+    },
+    {
+      "month": "2026-09",
+      "fiscal_year": 2026,
+      "applicants": 13249,
+      "examinees": 11315,
+      "passed": 4744
+    },
+    {
+      "month": "2026-10",
+      "fiscal_year": 2026,
+      "applicants": 14484,
+      "examinees": 12561,
+      "passed": 4992
+    }
+  ],
+  "source_totals": [
+    {
+      "fiscal_year": 2023,
+      "applicants": 140774,
+      "examinees": 121611,
+      "passed": 57278
+    },
+    {
+      "fiscal_year": 2024,
+      "applicants": 157259,
+      "examinees": 133732,
+      "passed": 54501
+    },
+    {
+      "fiscal_year": 2025,
+      "applicants": 172217,
+      "examinees": 147186,
+      "passed": 56370
+    },
+    {
+      "fiscal_year": 2026,
+      "applicants": 93035,
+      "examinees": 79158,
+      "passed": 31390
+    }
+  ]
+}
