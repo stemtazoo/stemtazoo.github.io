@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: オペレーティングシステム
 fe_order: 20
 date: 2026-07-05
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-03
 related_articles:
   - /fe/job-vs-task/
   - /fe/preemptive-scheduling/
@@ -96,13 +96,42 @@ OSの判断で切り替える
 
 「次に実行するタスクを決めること」と「実際にCPUを割り当てること」は、別の役割です。
 
-| 用語 | 役割 | 試験での目印 |
-|---|---|---|
-| スケジューリング | 次に実行するタスクを選ぶ | 実行順序、優先度、時間片 |
-| ディスパッチ | 選ばれた実行可能タスクにCPUを割り当て、実行へ移す | CPUの使用権を割り当てる |
-| コンテキスト | タスクを再開するために必要な実行状態の情報 | レジスタの値など |
-| コンテキストスイッチ | 切替えに伴って実行状態を保存・復元する | 保存、復元、タスク切替え |
-| マルチタスク | 複数タスクを並行して進める仕組み | 同時に動いているように見える |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="スケジューリング関連用語の役割と試験での目印">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="fe-task-scheduling-role-c0">用語</th>
+      <th role="columnheader" scope="col" id="fe-task-scheduling-role-c1">役割</th>
+      <th role="columnheader" scope="col" id="fe-task-scheduling-role-c2">試験での目印</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-role-r0" headers="fe-task-scheduling-role-c0">スケジューリング</th>
+      <td role="cell" headers="fe-task-scheduling-role-r0 fe-task-scheduling-role-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>次に実行するタスクを選ぶ</td>
+      <td role="cell" headers="fe-task-scheduling-role-r0 fe-task-scheduling-role-c2"><span class="study-comparison__label" aria-hidden="true">試験での目印</span>実行順序、優先度、時間片</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-role-r1" headers="fe-task-scheduling-role-c0">ディスパッチ</th>
+      <td role="cell" headers="fe-task-scheduling-role-r1 fe-task-scheduling-role-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>選ばれた実行可能タスクにCPUを割り当て、実行へ移す</td>
+      <td role="cell" headers="fe-task-scheduling-role-r1 fe-task-scheduling-role-c2"><span class="study-comparison__label" aria-hidden="true">試験での目印</span>CPUの使用権を割り当てる</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-role-r2" headers="fe-task-scheduling-role-c0">コンテキスト</th>
+      <td role="cell" headers="fe-task-scheduling-role-r2 fe-task-scheduling-role-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>タスクを再開するために必要な実行状態の情報</td>
+      <td role="cell" headers="fe-task-scheduling-role-r2 fe-task-scheduling-role-c2"><span class="study-comparison__label" aria-hidden="true">試験での目印</span>レジスタの値など</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-role-r3" headers="fe-task-scheduling-role-c0">コンテキストスイッチ</th>
+      <td role="cell" headers="fe-task-scheduling-role-r3 fe-task-scheduling-role-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>切替えに伴って実行状態を保存・復元する</td>
+      <td role="cell" headers="fe-task-scheduling-role-r3 fe-task-scheduling-role-c2"><span class="study-comparison__label" aria-hidden="true">試験での目印</span>保存、復元、タスク切替え</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-role-r4" headers="fe-task-scheduling-role-c0">マルチタスク</th>
+      <td role="cell" headers="fe-task-scheduling-role-r4 fe-task-scheduling-role-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>複数タスクを並行して進める仕組み</td>
+      <td role="cell" headers="fe-task-scheduling-role-r4 fe-task-scheduling-role-c2"><span class="study-comparison__label" aria-hidden="true">試験での目印</span>同時に動いているように見える</td>
+    </tr>
+  </tbody>
+</table>
 
 例えば、実行可能状態のタスクA・B・Cがあるとします。
 

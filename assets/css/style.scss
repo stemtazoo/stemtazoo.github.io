@@ -1486,7 +1486,7 @@ table.study-comparison.study-comparison--pair .study-comparison__label { display
 /* Opt-in stacked term/description tables. Keep numeric and trace tables unchanged. */
 table.study-comparison.study-comparison--stack .study-comparison__label { display: none; }
 /* Keep prose tables within the article width on desktop without shrinking text. */
-@media (min-width: 641px) {
+@media not all and (max-width: 640px) {
   table.study-comparison.study-comparison--stack {
     display: table;
     width: auto;
