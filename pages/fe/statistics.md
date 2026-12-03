@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 基本情報技術者試験の合格率・受験者数の推移
-description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別・勤務先別・業務別の傾向を比較できます。
+description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別・勤務先別・業務別・在学中の学校別の傾向を比較できます。
 permalink: /fe/statistics/
 tags: [fe-statistics]
 article_toc: true
@@ -109,6 +109,20 @@ last_modified_at: 2026-12-03
     <p class="fs-note">小計は内訳に重複して含めません。第2小計にはIT関連の営業・販売なども含まれます。少人数の区分の合格率には注意してください。</p>
     <div id="fs-occ-breakdown"></div>
   </section>
+  <section aria-labelledby="fs-student-title">
+    <h2 id="fs-student-title">在学中の学校・専攻別の受験者数・合格率</h2>
+    <p>集計対象：学生。勤務先別一覧表の学校区分より詳しい、在学中の学校別一覧表の18区分を使用します。大学では理工系・文系と情報系の違いも確認できます。</p>
+    <div class="fs-controls">
+      <label>年度 <select id="fs-student-year" disabled></select></label>
+      <label>学校区分 <select id="fs-student-school" disabled><option value="大学">大学</option><option value="大学院">大学院</option><option value="短大">短大</option><option value="高専">高専</option><option value="専門学校">専門学校</option><option value="高校">高校</option><option value="小・中学校">小・中学校</option><option value="その他無記入">その他無記入</option><option value="all">全区分</option></select></label>
+      <label>表示項目 <select id="fs-student-metric" disabled><option value="rate">合格率</option><option value="examinees">受験者数</option><option value="applicants">応募者数</option><option value="passed">合格者数</option></select></label>
+      <label>並び順 <select id="fs-student-sort" disabled><option value="source">原資料の順</option><option value="desc">表示項目の多い順・高い順</option><option value="asc">表示項目の少ない順・低い順</option></select></label>
+    </div>
+    <p id="fs-student-period" aria-live="polite">統計データを読み込んでいます。</p>
+    <div id="fs-student"></div>
+    <p class="fs-note">学生全体は比較用の基準です。内訳には合計を含めません。無記入や少人数の区分も保持します。専攻と合格率の差は因果関係を示すものではありません。</p>
+    <div id="fs-student-breakdown"></div>
+  </section>
 </div>
 <script defer src="{{ '/assets/js/fe-statistics.js?v=' | append: site.github.build_revision | relative_url }}"></script>
 
@@ -131,5 +145,5 @@ last_modified_at: 2026-12-03
 
 ## 出典
 
-- [IPA 統計情報（基本情報技術者試験）](https://www.ipa.go.jp/shiken/reports/toukei_fe.html)：推移表、年齢別一覧表、経験年数別一覧表、都道府県別一覧表、勤務先別一覧表、業務別一覧表を使用。IPA公式資料を当サイトで加工・集計しています。本ページはIPAの公式ページではありません。
+- [IPA 統計情報（基本情報技術者試験）](https://www.ipa.go.jp/shiken/reports/toukei_fe.html)：推移表、年齢別一覧表、経験年数別一覧表、都道府県別一覧表、勤務先別一覧表、業務別一覧表、在学中の学校別一覧表を使用。IPA公式資料を当サイトで加工・集計しています。本ページはIPAの公式ページではありません。
 - [基本情報技術者試験 学習まとめ]({{ '/fe/' | relative_url }})：科目A・科目Bの学習に戻る。
