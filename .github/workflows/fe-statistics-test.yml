@@ -1,0 +1,40 @@
+name: FE statistics validation
+
+on:
+  pull_request:
+    paths:
+      - 'data/ipa-statistics/fe/**'
+      - 'scripts/*ipa_fe_statistics.py'
+      - 'docs/ipa-statistics-fe*'
+      - '.github/workflows/fe-statistics-test.yml'
+  push:
+    paths:
+      - 'data/ipa-statistics/fe/**'
+      - 'scripts/*ipa_fe_statistics.py'
+      - 'docs/ipa-statistics-fe*'
+      - '.github/workflows/fe-statistics-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify published data checksums and structure
+        run: python scripts/validate_ipa_fe_statistics.py
+      - name: Build Jekyll preview (no deployment)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify statistics files are published unchanged
+        run: |
+          for file in data/ipa-statistics/fe/*.json; do
+            cmp "$file" "_site/$file"
+          done
