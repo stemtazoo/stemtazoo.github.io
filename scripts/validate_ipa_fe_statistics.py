@@ -1,4 +1,5 @@
 """Check committed FE statistics, independent of the original Excel files."""
+import argparse
 import hashlib
 import json
 import math
@@ -7,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from check_ipa_fe_statistics import validate
-from import_ipa_fe_statistics import FIELDS, SCOPE, PAGE, KINDS, total
+from import_ipa_fe_statistics import FIELDS, SCOPE, KINDS, total
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "data/ipa-statistics/fe"
@@ -18,10 +19,10 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def source(obj, period, kind):
+def source(obj, period, kind, exam):
     suffix = next(k for k, v in KINDS.items() if v == kind)
-    require(obj["file"] == f"{period.replace('-', '')}_fe_{suffix}.xlsx"
-            and obj["page_url"] == PAGE
+    require(obj["file"] == f"{period.replace('-', '')}_{exam.lower()}_{suffix}.xlsx"
+            and obj["page_url"] == f"https://www.ipa.go.jp/shiken/reports/toukei_{exam.lower()}.html"
             and re.fullmatch(r"[0-9a-f]{64}", obj["sha256"]),
             f"Invalid provenance: {period} {kind}")
 
@@ -72,14 +73,15 @@ def check_sheet(sheet, n, kind):
     return ts[0]["monthly"]
 
 
-def verify():
+def verify(exam='FE'):
+    directory = ROOT / 'data/ipa-statistics' / exam.lower()
     kinds = {"monthly", *SCOPE}
-    files = {p.stem: p for p in DIRECTORY.glob("*.json")}
+    files = {p.stem: p for p in directory.glob("*.json")}
     require(set(files) == kinds, "Missing or unexpected dataset")
     data = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in files.items()}
     monthly = data["monthly"]
     # The manifest corresponds to the current release, not a hard-coded month.
-    manifest = ROOT / "docs" / f"ipa-statistics-fe-{monthly['as_of'].replace('-', '')}.sha256"
+    manifest = ROOT / "docs" / f"ipa-statistics-{exam.lower()}-{monthly['as_of'].replace('-', '')}.sha256"
     expected = {}
     for line in manifest.read_text(encoding="utf-8").splitlines():
         digest, name = line.split()
@@ -91,21 +93,21 @@ def verify():
         require(hashlib.sha256(p.read_bytes()).hexdigest() == expected[p.relative_to(ROOT).as_posix()],
                 f"Checksum mismatch: {p.name}")
         print(f"SHA-256 OK: {p.name}")
-    validate(monthly)
-    source(monthly["source"], monthly["as_of"], "monthly")
+    validate(monthly, exam)
+    source(monthly["source"], monthly["as_of"], "monthly", exam)
     history = defaultdict(list)
     for row in monthly["records"]:
         history[row["fiscal_year"]].append(row)
     for kind, scope in SCOPE.items():
         d = data[kind]
-        require(d["schema_version"] == 1 and d["exam"] == "FE" and d["dataset"] == kind
+        require(d["schema_version"] == 1 and d["exam"] == exam and d["dataset"] == kind
                 and d["scope"] == scope and d["fields"] == list(FIELDS), f"Invalid schema: {kind}")
         require([y["fiscal_year"] for y in d["years"]] == list(history), f"Year coverage: {kind}")
         for entry in d["years"]:
             rows = history[entry["fiscal_year"]]
             months = [r["month"] for r in rows]
             require(entry["months"] == months and entry["as_of"] == months[-1], f"Months: {kind}")
-            source(entry["source"], entry["as_of"], kind)
+            source(entry["source"], entry["as_of"], kind, exam)
             sheets = entry["sheets"]
             require(len(sheets) == (47 if kind == "industry-prefecture" else 1)
                     and len({s["name"] for s in sheets}) == len(sheets), f"Sheets: {kind}")
@@ -145,4 +147,6 @@ def verify():
 
 
 if __name__ == "__main__":
-    verify()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--exam', choices=('FE','SG'), default='FE')
+    verify(parser.parse_args().exam)
