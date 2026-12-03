@@ -117,7 +117,7 @@ $$
 
 **8ビットの値を反転して1を加えると、どのビット列になるでしょうか？**
 
-1. 8桁の2進数を入力するか、例を選びます。
+1. 「例を選ぶ」で8ビットの値を選びます。任意の値を試す場合は詳細設定を開きます。
 2. 最後にできる8ビットの値を予想します（省略しても進められます）。
 3. 「次へ」で**全ビット反転 → 1を加える**の順に進め、結果を確認します。
 4. 元の値を変えて、0・負数・最小値 -128 でも試します。
@@ -137,25 +137,29 @@ $$
         <option value="00000000">00000000（0）</option>
         <option value="11111111">11111111（-1）</option>
         <option value="01111111">01111111（127）</option>
+        <option value="">任意の値（詳細設定）</option>
       </select>
     </label>
-    <label for="fe-twos-input">変更したい8ビットの値
+  </div>
+  <details id="fe-twos-advanced" class="fe-twos-demo__advanced">
+    <summary>詳細設定（任意の8ビットを入力）</summary>
+    <label for="fe-twos-input">任意の8ビットの値
       <input id="fe-twos-input" type="text" inputmode="text" value="00110110" maxlength="8" pattern="[01]{8}" autocomplete="off" spellcheck="false">
     </label>
-  </div>
-  <p class="fe-twos-demo__error" id="fe-twos-error" role="alert" hidden></p>
+    <p class="fe-twos-demo__caption">0と1を8桁入力してください。値を変更すると最初の状態に戻ります。</p>
+    <p class="fe-twos-demo__error" id="fe-twos-error" role="alert" hidden></p>
+  </details>
   <p class="fe-twos-demo__step">② 変換後のビット列を予想する</p>
-  <p id="fe-twos-predict-source">元のビット列：00110110</p>
+  <div class="fe-twos-demo__trace">
+    <p class="fe-twos-demo__caption">元の8ビット（左端は符号ビット）</p>
+    <div class="fe-twos-demo__bits" id="fe-twos-source" aria-hidden="true"><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span></div>
+    <p id="fe-twos-source-text" class="fe-twos-demo__sr">元のビット列：00110110</p>
   <div class="fe-twos-demo__controls">
     <label for="fe-twos-prediction">予想（8桁、入力しなくてもOK）
       <input id="fe-twos-prediction" type="text" inputmode="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="8桁の0と1">
     </label>
   </div>
-  <p class="fe-twos-demo__step">③ 反転と加算を1ステップずつ確認する</p>
-  <div class="fe-twos-demo__trace">
-    <p class="fe-twos-demo__caption">元の8ビット（左端は符号ビット）</p>
-    <div class="fe-twos-demo__bits" id="fe-twos-source" aria-hidden="true"><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">1</span><span class="fe-twos-demo__bit">0</span></div>
-    <p id="fe-twos-source-text" class="fe-twos-demo__sr">元のビット列：00110110</p>
+    <p class="fe-twos-demo__step">③ 反転と加算を1ステップずつ確認する</p>
     <div id="fe-twos-inversion" hidden>
       <p class="fe-twos-demo__caption">↓ 全ビット反転</p>
       <div class="fe-twos-demo__bits" id="fe-twos-inverted" aria-hidden="true"></div>
