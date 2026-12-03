@@ -1,4 +1,4 @@
-"""Convert supplied IPA FE Excel/ZIP files to validated, compact JSON. Standard library only."""
+"""Convert supplied IPA FE or SG Excel/ZIP files to validated, compact JSON. Standard library only."""
 import argparse
 import hashlib
 import io
@@ -12,7 +12,14 @@ from xml.etree import ElementTree as ET
 
 NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 REL = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
+EXAM = 'FE'
 PAGE = 'https://www.ipa.go.jp/shiken/reports/toukei_fe.html'
+
+def configure(exam):
+    global EXAM, PAGE
+    if exam not in ('FE', 'SG'): raise ValueError('Unsupported exam')
+    EXAM = exam
+    PAGE = f'https://www.ipa.go.jp/shiken/reports/toukei_{exam.lower()}.html'
 KINDS = {'01_suiihyo':'monthly','02_kenbetsu':'prefecture','03_kinmusakibetsu':'industry','03_kinmusaki_pref_betsu':'industry-prefecture','04_gyomubetsu':'occupation','05_keikennensubetsu':'experience','06_jyugyoinsubetsu':'company-size','07_zaigakutyugakko':'student','08_saisyugakurekibetsu':'education','09_nenreibetsu':'age'}
 FIELDS = ('applicants','examinees','passed')
 SCOPE = {'prefecture':'all','industry':'all','industry-prefecture':'all','occupation':'working_adults','experience':'working_adults','company-size':'working_adults','student':'students','education':'working_adults','age':'all'}
@@ -93,14 +100,14 @@ def load_inputs(directory):
     found={}
     def add(name,raw):
         name=Path(name).name
-        m=re.fullmatch(r'(\d{6})_fe_(.+)\.xlsx',name)
+        m=re.fullmatch(rf'(\d{{6}})_{EXAM.lower()}_(.+)\.xlsx',name)
         if not m or m[2] not in KINDS: raise ValueError(f'Unexpected Excel: {name}')
         key=(m[1],KINDS[m[2]])
         if key in found and found[key]!=(name,raw): raise ValueError(f'Conflicting duplicate {name}')
         found[key]=(name,raw)
     for p in sorted(directory.iterdir()):
         if p.suffix.lower()=='.xlsx': add(p.name,p.read_bytes())
-        elif p.suffix.lower()=='.zip' and re.fullmatch(r'\d{6}_fe_toukei\.zip',p.name):
+        elif p.suffix.lower()=='.zip' and re.fullmatch(rf'\d{{6}}_{EXAM.lower()}_toukei\.zip',p.name):
             with zipfile.ZipFile(p) as z:
                 for name in z.namelist():
                     if name.endswith('.xlsx'): add(name,z.read(name))
@@ -118,7 +125,7 @@ def parse_monthly(period,name,raw):
         records.extend(dict(month=month,fiscal_year=fy,**dict(zip(FIELDS,v))) for month,v in zip(months(fy,n),values))
         totals.append(dict(fiscal_year=fy,**dict(zip(FIELDS,t))))
     if [r['month'] for r in records] != [m for y in range(2023,fy_end+1) for m in months(y,(int(period[4:])-4)%12+1 if y==fy_end else 12)]: raise ValueError('Missing monthly history')
-    return {'schema_version':1,'exam':'FE','as_of':period[:4]+'-'+period[4:],'source':source(name,raw),'records':records,'source_totals':totals}
+    return {'schema_version':1,'exam':EXAM,'as_of':period[:4]+'-'+period[4:],'source':source(name,raw),'records':records,'source_totals':totals}
 
 def parse_sheet(rows,kind,fy,n):
     start=3 if kind.startswith('industry') else 2
@@ -171,7 +178,7 @@ def parse_sheet(rows,kind,fy,n):
 
 def build(inputs):
     periods=sorted({p for p,k in inputs})
-    if not periods: raise ValueError('No IPA FE source files found')
+    if not periods: raise ValueError('No IPA source files found')
     latest=periods[-1]; datasets={}
     for period in periods:
         if not 1<=int(period[4:])<=12: raise ValueError(f'Invalid source period: {period}')
@@ -194,7 +201,7 @@ def build(inputs):
             for name_,rows in workbook(raw):
                 entry['sheets'].append({'name':name_,'groups':parse_sheet(rows,kind,fy,n)})
             if len(entry['sheets'])!=(47 if kind=='industry-prefecture' else 1): raise ValueError(f'Unexpected sheet count: {kind}')
-            datasets.setdefault(kind,{'schema_version':1,'exam':'FE','dataset':kind,'scope':SCOPE[kind],'fields':list(FIELDS),'years':[]})['years'].append(entry)
+            datasets.setdefault(kind,{'schema_version':1,'exam':EXAM,'dataset':kind,'scope':SCOPE[kind],'fields':list(FIELDS),'years':[]})['years'].append(entry)
     for i,p in enumerate(periods):
         fy=int(p[:4])-(int(p[4:])<4)
         expected=[[r[k] for k in FIELDS] for r in monthly['records'] if r['fiscal_year']==fy]
@@ -223,7 +230,8 @@ def build(inputs):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input_dir',type=Path); parser.add_argument('output_dir',type=Path)
-    args=parser.parse_args(); inputs=load_inputs(args.input_dir); data=build(inputs)
+    parser.add_argument('--exam', choices=('FE','SG'), default='FE')
+    args=parser.parse_args(); configure(args.exam); inputs=load_inputs(args.input_dir); data=build(inputs)
     args.output_dir.mkdir(parents=True,exist_ok=True)
     for kind, obj in data.items():
         (args.output_dir/(kind+'.json')).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
