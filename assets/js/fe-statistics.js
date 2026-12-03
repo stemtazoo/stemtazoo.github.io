@@ -367,6 +367,67 @@
     [year,metric,sort].forEach(control=>{control.disabled=false;control.addEventListener("change",render);});
     render();
   }
+  function regionalIndustries(data) {
+    const year=$("regional-year"), region=$("regional-region"), group=$("regional-group");
+    const category=$("regional-category"), metric=$("regional-metric"), sort=$("regional-sort");
+    options(year,data.years.map(y=>y.fiscal_year));
+    const entry=()=>data.years.find(y=>y.fiscal_year===Number(year.value));
+    function fill(select,labels,fallback) {
+      const previous=select.value;
+      select.replaceChildren(...labels.map(label=>{const o=el("option",label);o.value=label;return o;}));
+      select.value=labels.includes(previous)?previous:labels.includes(fallback)?fallback:labels[0];
+    }
+    function refreshRegions(){fill(region,entry().sheets.map(s=>s.name),"東京都");}
+    function refreshCategories(){
+      const groups=entry().sheets[0].groups;
+      fill(category,groups.filter(g=>g.role==="category"&&g.parent===group.value).map(g=>g.label),group.value==="社会人"?"ソフトウェア業":"大学");
+    }
+    const render=()=>{
+      const y=entry(),k=metric.value;
+      const rows=y.sheets.map(s=>{
+        const g=s.groups.find(g=>g.role==="category"&&g.parent===group.value&&g.label===category.value);
+        if(!g)throw new Error("Missing regional category: "+s.name);
+        return {label:s.name,v:g.total,current:s.name===region.value};
+      });
+      const national=sum(rows.map(r=>r.v)), local=rows.find(r=>r.label===region.value);
+      $("regional-period").textContent=y.fiscal_year+"年度 "+period(y.months)+" ／ "+group.value+" ／ "+category.value;
+      bars($("regional"),[{label:"全国",v:national},local],k,"全国と"+local.label+"の勤務先別比較");
+      if(k==="rate"&&rate(local.v)!=null&&rate(national)!=null){
+        const diff=Number((rate(local.v)-rate(national)).toFixed(1));
+        $("regional").append(el("p",local.label+"と全国の合格率の差："+(diff>0?"+":"")+diff.toFixed(1)+"ポイント","fs-note"));
+      }
+      if(sort.value!=="source")rows.sort((a,b)=>{
+        const av=value(a.v,k),bv=value(b.v,k);
+        if(av==null)return bv==null?0:1;
+        if(bv==null)return -1;
+        return sort.value==="desc"?bv-av:av-bv;
+      });
+      bars($("regional-breakdown"),rows,k,"都道府県別・"+category.value+"の"+names[k]);
+    };
+    refreshRegions();refreshCategories();
+    year.addEventListener("change",()=>{refreshRegions();refreshCategories();render();});
+    group.addEventListener("change",()=>{refreshCategories();render();});
+    [region,category,metric,sort].forEach(control=>control.addEventListener("change",render));
+    render();
+    [year,region,group,category,metric,sort].forEach(control=>{control.disabled=false;});
+  }
+  function setupRegionalIndustries(){
+    const details=$("regional-load"), status=$("regional-status"), retry=$("regional-retry");
+    let loading=false,loaded=false;
+    const load=async()=>{
+      if(loading||loaded||!details.open)return;
+      loading=true;retry.hidden=true;status.textContent="詳細データを読み込んでいます。";
+      try{
+        const data=await get("industry-prefecture");
+        regionalIndustries(data);loaded=true;
+        status.textContent="詳細データの読み込みが完了しました。";
+      }catch(e){
+        status.textContent="詳細データを読み込めませんでした。再読み込みしてください。";
+        retry.hidden=false;console.error(e);
+      }finally{loading=false;}
+    };
+    details.addEventListener("toggle",load);retry.addEventListener("click",load);load();
+  }
   const failure=(target,error)=>{
     target.replaceChildren(el("p","統計データの読み込みに失敗しました。公式資料をご確認ください。","fs-note"));
     console.error(error);
@@ -380,4 +441,5 @@
   get("student").then(d=>schoolBackground(d,"student","学生")).catch(e=>{failure($("student"),e);$("student-period").textContent="学校別データを読み込めませんでした。";$("student-breakdown").textContent="内訳データを表示できません。";});
   get("education").then(d=>schoolBackground(d,"education","社会人")).catch(e=>{failure($("education"),e);$("education-period").textContent="最終学歴別データを読み込めませんでした。";$("education-breakdown").textContent="内訳データを表示できません。";});
   get("company-size").then(companySizes).catch(e=>{failure($("company"),e);$("company-period").textContent="従業員数別データを読み込めませんでした。";$("company-breakdown").textContent="内訳データを表示できません。";});
+  setupRegionalIndustries();
 })();
