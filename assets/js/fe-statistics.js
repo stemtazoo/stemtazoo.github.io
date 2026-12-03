@@ -260,6 +260,35 @@
     year.addEventListener("change",()=>{regions();render();});
     render();
   }
+  function industries(data) {
+    const year=$("industry-year"), metric=$("industry-metric");
+    const group=$("industry-group"), sort=$("industry-sort");
+    options(year,data.years.map(y=>y.fiscal_year));
+    const render=()=>{
+      const y=data.years.find(y=>y.fiscal_year===Number(year.value));
+      const k=metric.value, groups=y.sheets[0].groups;
+      const national=groups.find(g=>g.role==="total");
+      const subtotals=["社会人","学生"].map(parent=>{
+        const g=groups.find(g=>g.role==="subtotal"&&g.parent===parent);
+        return {label:parent,v:g.total,current:parent===group.value};
+      });
+      $("industry-period").textContent=y.fiscal_year+"年度 "+period(y.months)+" ／ 全体";
+      bars($("industry"),[{label:"全国",v:national.total},...subtotals],k,"社会人・学生と全国の比較");
+      const rows=groups.filter(g=>g.role==="category"&&g.parent===group.value)
+        .map(g=>({label:g.label,v:g.total,current:group.value==="学生"}));
+      if(sort.value!=="source")rows.sort((a,b)=>{
+        const av=value(a.v,k),bv=value(b.v,k);
+        if(av==null)return bv==null?0:1;
+        if(bv==null)return -1;
+        return sort.value==="desc"?bv-av:av-bv;
+      });
+      bars($("industry-breakdown"),rows,k,group.value+"の勤務先・学校別"+names[k]);
+    };
+    [year,metric,group,sort].forEach(control=>{
+      control.disabled=false;control.addEventListener("change",render);
+    });
+    render();
+  }
   const failure=(target,error)=>{
     target.replaceChildren(el("p","統計データの読み込みに失敗しました。公式資料をご確認ください。","fs-note"));
     console.error(error);
@@ -268,4 +297,5 @@
   get("age").then(d=>attributes(d,"age",true)).catch(e=>failure($("age"),e));
   get("experience").then(d=>attributes(d,"exp",false)).catch(e=>failure($("exp"),e));
   get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));
+  get("industry").then(industries).catch(e=>{failure($("industry"),e);$("industry-breakdown").textContent="内訳データを表示できません。";});
 })();
