@@ -27,7 +27,7 @@
     const res = await fetch(url+(revision?"?v="+encodeURIComponent(revision):""));
     if (!res.ok) throw new Error(name+": "+res.status);
     const d = await res.json();
-    if (d.schema_version !== 1 || d.exam !== "FE") throw new Error("Unsupported data");
+    if (d.schema_version !== 1 || d.exam !== (root.dataset.exam || "FE")) throw new Error("Unsupported data");
     return d;
   };
   function options(select, years) {
@@ -435,11 +435,11 @@
   get("monthly").then(d=>{latest(d);trends(d);}).catch(e=>failure($("status"),e));
   get("age").then(d=>attributes(d,"age",true)).catch(e=>failure($("age"),e));
   get("experience").then(d=>attributes(d,"exp",false)).catch(e=>failure($("exp"),e));
-  get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));
-  get("industry").then(industries).catch(e=>{failure($("industry"),e);$("industry-breakdown").textContent="内訳データを表示できません。";});
-  get("occupation").then(occupations).catch(e=>{failure($("occ"),e);$("occ-period").textContent="業務別データを読み込めませんでした。";$("occ-breakdown").textContent="内訳データを表示できません。";});
-  get("student").then(d=>schoolBackground(d,"student","学生")).catch(e=>{failure($("student"),e);$("student-period").textContent="学校別データを読み込めませんでした。";$("student-breakdown").textContent="内訳データを表示できません。";});
-  get("education").then(d=>schoolBackground(d,"education","社会人")).catch(e=>{failure($("education"),e);$("education-period").textContent="最終学歴別データを読み込めませんでした。";$("education-breakdown").textContent="内訳データを表示できません。";});
-  get("company-size").then(companySizes).catch(e=>{failure($("company"),e);$("company-period").textContent="従業員数別データを読み込めませんでした。";$("company-breakdown").textContent="内訳データを表示できません。";});
-  setupRegionalIndustries();
+  if ($("pref")) get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));
+  if ($("industry")) get("industry").then(industries).catch(e=>{failure($("industry"),e);$("industry-breakdown").textContent="内訳データを表示できません。";});
+  if ($("occ")) get("occupation").then(occupations).catch(e=>{failure($("occ"),e);$("occ-period").textContent="業務別データを読み込めませんでした。";$("occ-breakdown").textContent="内訳データを表示できません。";});
+  if ($("student")) get("student").then(d=>schoolBackground(d,"student","学生")).catch(e=>{failure($("student"),e);$("student-period").textContent="学校別データを読み込めませんでした。";$("student-breakdown").textContent="内訳データを表示できません。";});
+  if ($("education")) get("education").then(d=>schoolBackground(d,"education","社会人")).catch(e=>{failure($("education"),e);$("education-period").textContent="最終学歴別データを読み込めませんでした。";$("education-breakdown").textContent="内訳データを表示できません。";});
+  if ($("company")) get("company-size").then(companySizes).catch(e=>{failure($("company"),e);$("company-period").textContent="従業員数別データを読み込めませんでした。";$("company-breakdown").textContent="内訳データを表示できません。";});
+  if ($("regional-load")) setupRegionalIndustries();
 })();
