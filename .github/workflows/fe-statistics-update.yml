@@ -1,0 +1,63 @@
+name: FE statistics update
+on:
+  schedule:
+    - cron: '15 23 * * *'
+  workflow_dispatch:
+    inputs:
+      create_pr:
+        description: Create or update review PR if data changed
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: fe-statistics-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and validate candidate
+        run: |
+          python scripts/update_ipa_fe_statistics.py --apply
+          python scripts/validate_ipa_fe_statistics.py
+      - name: Prepare review summary
+        run: |
+          git diff --stat
+          git status --short
+          git diff --stat >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish review PR (never merge)
+        if: github.event_name == 'schedule' || inputs.create_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/ipa-statistics/fe docs/ipa-statistics-fe-*.sha256 pages/fe/statistics.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          period=$(python -c 'import json; print(json.load(open("data/ipa-statistics/fe/monthly.json"))["as_of"])')
+          branch="automation/fe-statistics-$period"
+          existing=$(gh pr list --state open --base main --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Existing review PR #$existing; do not overwrite pending changes" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "Existing branch requires manual review"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Update IPA FE statistics through $period"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "FE統計データ更新 $period" --body "IPA公式資料を取得し、全10種類のJSONと静的集計表、SHA-256を生成・検証しました。過去データとの差分と出典をレビューし、必要なCIを手動実行してからマージしてください。"
