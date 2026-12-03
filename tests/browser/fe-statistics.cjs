@@ -28,7 +28,7 @@ const server = http.createServer((req,res)=>{
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       await page.goto(origin+"/fe/statistics/");
-      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false && document.querySelector("#fs-student-school")?.disabled===false && document.querySelector("#fs-education-school")?.disabled===false);
+      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false && document.querySelector("#fs-student-school")?.disabled===false && document.querySelector("#fs-education-school")?.disabled===false && document.querySelector("#fs-company-year")?.disabled===false);
       await page.locator("#fs-annual svg").waitFor();
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
@@ -207,6 +207,24 @@ const server = http.createServer((req,res)=>{
       assert.equal(await page.locator("#fs-education .fs-bar-number").first().innerText(),eduPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
       await page.locator("#fs-education-breakdown details summary").click();
       assert.equal(await page.locator("#fs-education-breakdown table tbody tr").count(),18);
+      const company=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/fe/company-size.json"),"utf8"));
+      const coLatest=company.years.at(-1), coGroups=coLatest.sheets[0].groups;
+      const coTotal=coGroups.find(g=>g.role==="total"), coCats=coGroups.filter(g=>g.role==="category");
+      assert.equal(coCats.length,9);
+      assert.deepEqual(coTotal.total,industryTotals[1].total);
+      const answered=sumStudent(coCats.filter(g=>g.label!=="無記入"));
+      assert.deepEqual(await page.locator("#fs-company .fs-bar-number").allTextContents(),[coTotal.total,answered].map(displayRate));
+      assert.deepEqual(await page.locator("#fs-company-breakdown .fs-bar-number").allTextContents(),coCats.map(g=>displayRate(g.total)));
+      await page.selectOption("#fs-company-metric","examinees");
+      for(const order of ["desc","asc"]){
+        await page.selectOption("#fs-company-sort",order);
+        assert.deepEqual(await page.locator("#fs-company-breakdown .fs-bar-label").allTextContents(),[...coCats].sort((a,b)=>order==="desc"?b.total[1]-a.total[1]:a.total[1]-b.total[1]).map(g=>g.label));
+      }
+      const coPast=company.years.at(-2);
+      await page.selectOption("#fs-company-year",String(coPast.fiscal_year));
+      assert.equal(await page.locator("#fs-company .fs-bar-number").first().innerText(),coPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-company-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-company-breakdown table tbody tr").count(),9);
       const revision=await page.locator("#fe-statistics").getAttribute("data-revision");
       for(const selector of ['script[src*="/assets/js/fe-statistics.js"]','link[href*="/assets/css/fe-statistics.css"]']){
         const asset=page.locator(selector);
@@ -215,7 +233,7 @@ const server = http.createServer((req,res)=>{
       }
       if(revision){
         const requests=await page.evaluate(()=>performance.getEntriesByType("resource").map(r=>r.name));
-        for(const name of ["monthly","age","experience","prefecture","industry","occupation","student","education"]){
+        for(const name of ["monthly","age","experience","prefecture","industry","occupation","student","education","company-size"]){
           assert.ok(requests.some(url=>new URL(url).pathname.endsWith("/"+name+".json")&&new URL(url).searchParams.get("v")===revision),"Missing versioned JSON: "+name);
         }
       }
