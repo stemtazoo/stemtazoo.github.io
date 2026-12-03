@@ -6,7 +6,7 @@ permalink: /sg/authoritative-dns-vs-cache-dns/
 tags: [sg, sg-security-measures, network_security, dns]
 prev: /sg/dns-cache-poisoning/
 next: /sg/open-resolver/
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -191,15 +191,41 @@ DNSSECは「署名検証」、キャッシュDNSサーバは「問い合わせ�
 
 SG試験では、DNS関連の選択肢で次のような言葉が出ることがあります。
 
-| キーワード | 関連する内容 |
-|---|---|
-| 権威DNSサーバ | ドメインの正式なDNS情報を管理する |
-| コンテンツDNSサーバ | 権威DNSサーバとほぼ同じ意味で使われることがある |
-| キャッシュDNSサーバ | 利用者の問い合わせを代理し、結果を一時保存する |
-| リゾルバ | 名前解決を行う仕組み。文脈により端末側やキャッシュDNSサーバ側を指す |
-| 再帰問い合わせ | キャッシュDNSサーバが利用者の代わりに最終結果まで調べる問い合わせ |
-| オープンリゾルバ | 不特定多数からの再帰問い合わせを受け付ける危険な状態 |
-| TTL | DNSキャッシュの有効期限 |
+<table class="study-comparison study-comparison--stack" id="dns-exam-keywords" role="table" aria-label="DNS関連キーワード">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="dns-exam-keywords-col-1">キーワード</th><th scope="col" role="columnheader" id="dns-exam-keywords-col-2">関連する内容</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-keywords-row-1">権威DNSサーバ</th>
+      <td role="cell" headers="dns-exam-keywords-row-1 dns-exam-keywords-col-2"><span class="study-comparison__label" aria-hidden="true">関連する内容</span>ドメインの正式なDNS情報を管理する</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-keywords-row-2">コンテンツDNSサーバ</th>
+      <td role="cell" headers="dns-exam-keywords-row-2 dns-exam-keywords-col-2"><span class="study-comparison__label" aria-hidden="true">関連する内容</span>権威DNSサーバとほぼ同じ意味で使われることがある</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-keywords-row-3">キャッシュDNSサーバ</th>
+      <td role="cell" headers="dns-exam-keywords-row-3 dns-exam-keywords-col-2"><span class="study-comparison__label" aria-hidden="true">関連する内容</span>利用者の問い合わせを代理し、結果を一時保存する</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-keywords-row-4">リゾルバ</th>
+      <td role="cell" headers="dns-exam-keywords-row-4 dns-exam-keywords-col-2"><span class="study-comparison__label" aria-hidden="true">関連する内容</span>名前解決を行う仕組み。文脈により端末側やキャッシュDNSサーバ側を指す</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-keywords-row-5">再帰問い合わせ</th>
+      <td role="cell" headers="dns-exam-keywords-row-5 dns-exam-keywords-col-2"><span class="study-comparison__label" aria-hidden="true">関連する内容</span>キャッシュDNSサーバが利用者の代わりに最終結果まで調べる問い合わせ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-keywords-row-6">オープンリゾルバ</th>
+      <td role="cell" headers="dns-exam-keywords-row-6 dns-exam-keywords-col-2"><span class="study-comparison__label" aria-hidden="true">関連する内容</span>不特定多数からの再帰問い合わせを受け付ける危険な状態</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dns-exam-keywords-row-7">TTL</th>
+      <td role="cell" headers="dns-exam-keywords-row-7 dns-exam-keywords-col-2"><span class="study-comparison__label" aria-hidden="true">関連する内容</span>DNSキャッシュの有効期限</td>
+    </tr>
+  </tbody>
+</table>
 
 特に、次の切り分けが重要です。
 
