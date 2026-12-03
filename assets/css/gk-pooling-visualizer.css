@@ -1,0 +1,10 @@
+/* Pooling only: reuse the shared GK pilot container without changing other lessons. */
+#gk-pooling-demo label{margin:.4rem 0 .7rem;min-width:0}
+#gk-pooling-demo select{width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box;font:inherit}
+#gk-pooling-demo select:focus-visible,#gk-pooling-demo button:focus-visible{outline:2px solid #1764a0;outline-offset:2px}
+#gk-pooling-demo .gk-pool-figure{margin:.7rem 0;padding:.35rem;background:#fff;color:#263746;border:1px solid #cbd5e1;border-radius:8px}
+#gk-pooling-demo svg{display:block;margin:auto;width:100%;height:auto;max-width:350px}
+#gk-pooling-demo figcaption{font-size:.88em;line-height:1.6}
+#gk-pooling-demo .gk-pool-calculation{margin:.6rem 0;padding:.65rem;border:1px solid #94a3b8;border-radius:7px;overflow-wrap:anywhere}
+#gk-pooling-demo .gk-pool-calculation p{margin:.3rem 0}
+#gk-pool-reset{width:100%;min-height:44px;font:inherit}
