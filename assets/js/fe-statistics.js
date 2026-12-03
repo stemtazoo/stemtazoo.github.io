@@ -319,6 +319,30 @@
     [year,metric,group,sort].forEach(control=>{control.disabled=false;control.addEventListener("change",render);});
     render();
   }
+  function students(data) {
+    const year=$("student-year"), school=$("student-school"), metric=$("student-metric"), sort=$("student-sort");
+    options(year,data.years.map(y=>y.fiscal_year));
+    const render=()=>{
+      const y=data.years.find(y=>y.fiscal_year===Number(year.value)), k=metric.value;
+      const groups=y.sheets[0].groups, total=groups.find(g=>g.role==="total");
+      const categories=groups.filter(g=>g.role==="category");
+      const chosen=categories.filter(g=>school.value==="all"||g.label.split("(")[0]===school.value);
+      $("student-period").textContent=y.fiscal_year+"年度 "+period(y.months)+" ／ 学生";
+      const summary=[{label:"学生全体",v:total.total}];
+      if(school.value!=="all")summary.push({label:school.value,v:sum(chosen.map(g=>g.total)),current:true});
+      bars($("student"),summary,k,"学生全体と選択学校の比較");
+      const rows=chosen.map(g=>({label:g.label,v:g.total}));
+      if(sort.value!=="source")rows.sort((a,b)=>{
+        const av=value(a.v,k),bv=value(b.v,k);
+        if(av==null)return bv==null?0:1;
+        if(bv==null)return -1;
+        return sort.value==="desc"?bv-av:av-bv;
+      });
+      bars($("student-breakdown"),rows,k,"在学中の学校・専攻別"+names[k]);
+    };
+    [year,school,metric,sort].forEach(control=>{control.disabled=false;control.addEventListener("change",render);});
+    render();
+  }
   const failure=(target,error)=>{
     target.replaceChildren(el("p","統計データの読み込みに失敗しました。公式資料をご確認ください。","fs-note"));
     console.error(error);
@@ -329,4 +353,5 @@
   get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));
   get("industry").then(industries).catch(e=>{failure($("industry"),e);$("industry-breakdown").textContent="内訳データを表示できません。";});
   get("occupation").then(occupations).catch(e=>{failure($("occ"),e);$("occ-period").textContent="業務別データを読み込めませんでした。";$("occ-breakdown").textContent="内訳データを表示できません。";});
+  get("student").then(students).catch(e=>{failure($("student"),e);$("student-period").textContent="学校別データを読み込めませんでした。";$("student-breakdown").textContent="内訳データを表示できません。";});
 })();
