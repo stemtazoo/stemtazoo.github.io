@@ -40,3 +40,21 @@
   .fe-stats section { padding: .75rem; }
   .fe-stats .fs-controls { gap: .6rem; }
 }
+
+.fe-stats .fs-year-fieldset { flex: 1 0 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.fe-stats .fs-year-fieldset legend { font-weight: 600; margin-bottom: .5rem; }
+.fe-stats .fs-year-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem; }
+.fe-stats .fs-controls .fs-year-option { flex-direction: row; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; padding: .4rem; border: 1px solid var(--fs-line); border-radius: 6px; cursor: pointer; font-size: .9rem; box-sizing: border-box; }
+.fe-stats .fs-year-option:has(input:checked) { background: #f0f6fc; border-color: #7894ae; }
+.fe-stats .fs-year-option input { accent-color: var(--fs-blue); width: 1.1rem; height: 1.1rem; flex: 0 0 auto; margin: 0; }
+.fe-stats .fs-year-swatch { display: inline-block; width: 1.1rem; flex: 0 0 1.1rem; border-top: 3px solid currentColor; }
+.fe-stats .fs-year-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .65rem; }
+.fe-stats .fs-year-actions button { min-height: 44px; background: #fff; color: var(--fs-blue); border: 1px solid #7894ae; border-radius: 6px; font: inherit; padding: .35rem .85rem; cursor: pointer; }
+.fe-stats .fs-year-actions button:focus-visible, .fe-stats .fs-year-option input:focus-visible { outline: 3px solid #245e99; outline-offset: 3px; }
+.fe-stats .fs-legend-item { display: inline-flex; gap: .4rem; align-items: center; }
+.fe-stats .fs-year-totals { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin: 1rem 0; }
+.fe-stats .fs-year-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; border-left: 4px solid; padding: .5rem; background: #f5f8fc; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .fe-stats .fs-year-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .fe-stats .fs-year-total { flex-direction: column; }
+}
