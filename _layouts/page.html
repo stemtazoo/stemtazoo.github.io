@@ -2,27 +2,21 @@
 layout: default
 ---
 {% assign has_article_toc = false %}
-{% unless page.show_sidebar == false %}
-  {% if page.article_toc %}
+{% unless page.show_sidebar == false or page.article_toc == false %}
+  {% assign study_sections = "fe|sg|ds|gk" | split: "|" %}
+  {% assign source_parts = page.path | split: "/" %}
+  {% assign study_section = source_parts[1] %}
+  {% assign source_name = source_parts | last | downcase %}
+  {% if page.article_toc == true %}
     {% assign has_article_toc = true %}
+  {% elsif source_parts[0] == "pages" and study_sections contains study_section %}
+    {% if page.tags contains study_section and source_name != "index.md" and source_name != "index.html" %}
+      {% assign has_article_toc = true %}
+    {% endif %}
   {% endif %}
-  {% capture study_sidebar %}
-    <div class="site-sidebar">
-      {% if has_article_toc %}
-        <nav class="sidebar-card article-toc" aria-labelledby="article-toc-title" hidden>
-          <h2 class="sidebar-title" id="article-toc-title">この記事の目次</h2>
-          <ul class="sidebar-list article-toc__list"></ul>
-        </nav>
-      {% endif %}
-      {% include sidebar.html %}
-    </div>
-  {% endcapture %}
 {% endunless %}
-<div class="site-layout{% if page.show_sidebar == false %} site-layout--no-sidebar{% endif %}{% if has_article_toc %} site-layout--article-toc{% endif %}">
+<div class="site-layout{% if page.show_sidebar == false %} site-layout--no-sidebar{% endif %}">
   {% include mobile_study_nav.html %}
-  {% if has_article_toc %}
-    {{ study_sidebar }}
-  {% endif %}
   <main class="site-main">
     <article class="post{% if page.ux_readability_pilot %} post--readability-pilot{% endif %}">
       <header class="post-header">
@@ -71,8 +65,16 @@ layout: default
     </article>
   </main>
 
-  {% unless has_article_toc or page.show_sidebar == false %}
-    {{ study_sidebar }}
+  {% unless page.show_sidebar == false %}
+    <div class="site-sidebar">
+      {% if has_article_toc %}
+        <nav class="sidebar-card article-toc" aria-labelledby="article-toc-title" hidden>
+          <h2 class="sidebar-title" id="article-toc-title">この記事の目次</h2>
+          <ul class="sidebar-list article-toc__list"></ul>
+        </nav>
+      {% endif %}
+      {% include sidebar.html %}
+    </div>
   {% endunless %}
 </div>
 {% if has_article_toc %}
