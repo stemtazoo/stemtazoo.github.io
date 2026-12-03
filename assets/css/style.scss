@@ -1451,6 +1451,24 @@ table.study-comparison.study-comparison--pair .study-comparison__label { display
 
 /* Opt-in stacked term/description tables. Keep numeric and trace tables unchanged. */
 table.study-comparison.study-comparison--stack .study-comparison__label { display: none; }
+/* Keep prose tables within the article width on desktop without shrinking text. */
+@media (min-width: 641px) {
+  table.study-comparison.study-comparison--stack {
+    display: table;
+    width: auto;
+    max-width: 100%;
+    table-layout: auto;
+    white-space: normal;
+  }
+  table.study-comparison.study-comparison--stack th,
+  table.study-comparison.study-comparison--stack td {
+    white-space: normal;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+}
 @media (max-width: 640px) {
   table.study-comparison.study-comparison--stack {
     display: block;
