@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 基本情報技術者試験の合格率・受験者数の推移
-description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別の傾向を比較できます。
+description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別の傾向を比較できます。
 permalink: /fe/statistics/
 tags: [fe-statistics]
 date: 2026-12-03
 last_modified_at: 2026-12-03
 ---
 
-基本情報技術者試験（FE）の合格率はどのくらい？ 年度や月、年齢、経験年数によってどのような違いがあるのでしょうか。このページでは、IPAが公表する2023年度以降の統計を独自に集計・グラフ化しています。
+基本情報技術者試験（FE）の合格率はどのくらい？ 年度や月、年齢、経験年数、都道府県によってどのような違いがあるのでしょうか。このページでは、IPAが公表する2023年度以降の統計を独自に集計・グラフ化しています。
 
 <link rel="stylesheet" href="{{ '/assets/css/fe-statistics.css' | relative_url }}">
 <div class="fe-stats" id="fe-statistics" data-source="{{ '/data/ipa-statistics/fe/' | relative_url }}">
@@ -55,6 +55,25 @@ last_modified_at: 2026-12-03
     <p id="fs-exp-period" aria-live="polite"></p>
     <div id="fs-exp"></div>
   </section>
+  <section aria-labelledby="fs-pref-title">
+    <h2 id="fs-pref-title">都道府県別の受験者数・合格率</h2>
+    <p>集計対象：全体。選択した都道府県と全国の統計を同じ年度・期間で比較できます。地域別の人数は人口で補正していません。</p>
+    <div class="fs-controls">
+      <label>年度 <select id="fs-pref-year" disabled></select></label>
+      <label>都道府県 <select id="fs-pref-region" disabled></select></label>
+      <label>表示項目 <select id="fs-pref-metric" disabled><option value="rate">合格率</option><option value="examinees">受験者数</option><option value="applicants">応募者数</option><option value="passed">合格者数</option></select></label>
+    </div>
+    <p id="fs-pref-period" aria-live="polite"></p>
+    <div id="fs-pref"></div>
+    <details id="fs-pref-all">
+      <summary>全47都道府県を比較する</summary>
+      <div class="fs-controls">
+        <label>並び順 <select id="fs-pref-sort" disabled><option value="source">地域順</option><option value="desc">表示項目の多い順・高い順</option><option value="asc">表示項目の少ない順・低い順</option></select></label>
+      </div>
+      <p class="fs-note">全国合計は一覧に含めません。人数が少ない地域の合格率は変動しやすく、合格率の差は試験の難易度や個人の合格可能性を示すものではありません。</p>
+      <div id="fs-pref-list"></div>
+    </details>
+  </section>
 </div>
 <script defer src="{{ '/assets/js/fe-statistics.js' | relative_url }}"></script>
 
@@ -77,5 +96,5 @@ last_modified_at: 2026-12-03
 
 ## 出典
 
-- [IPA 統計情報（基本情報技術者試験）](https://www.ipa.go.jp/shiken/reports/toukei_fe.html)：推移表、年齢別一覧表、経験年数別一覧表を使用。IPA公式資料を当サイトで加工・集計しています。本ページはIPAの公式ページではありません。
+- [IPA 統計情報（基本情報技術者試験）](https://www.ipa.go.jp/shiken/reports/toukei_fe.html)：推移表、年齢別一覧表、経験年数別一覧表、都道府県別一覧表を使用。IPA公式資料を当サイトで加工・集計しています。本ページはIPAの公式ページではありません。
 - [基本情報技術者試験 学習まとめ]({{ '/fe/' | relative_url }})：科目A・科目Bの学習に戻る。

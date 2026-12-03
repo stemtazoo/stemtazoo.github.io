@@ -217,6 +217,49 @@
     };
     [id+"-year",id+"-metric",...(isAge?["age-mode"]:[])].forEach(k=>$(k).addEventListener("change",render));render();
   }
+  function prefectures(data) {
+    const year=$("pref-year"), region=$("pref-region"), metric=$("pref-metric"), sort=$("pref-sort");
+    options(year,data.years.map(y=>y.fiscal_year));
+    const entry=()=>data.years.find(y=>y.fiscal_year===Number(year.value));
+    const categories=y=>y.sheets[0].groups.filter(g=>g.role==="category");
+    function regions() {
+      const previous=region.value;
+      const labels=categories(entry()).map(g=>g.label);
+      region.replaceChildren(...labels.map(label=>{
+        const option=el("option",label);option.value=label;return option;
+      }));
+      region.value=labels.includes(previous)?previous:labels.includes("愛媛県")?"愛媛県":labels[0];
+    }
+    const render=()=>{
+      const y=entry(), k=metric.value, groups=categories(y);
+      const national=y.sheets[0].groups.find(g=>g.role==="total");
+      const local=groups.find(g=>g.label===region.value);
+      $("pref-period").textContent=y.fiscal_year+"年度 "+period(y.months)+" ／ 全体";
+      bars($("pref"),[
+        {label:"全国",v:national.total},
+        {label:local.label,v:local.total,current:true}
+      ],k,"全国と"+local.label+"の比較");
+      if(k==="rate"&&rate(local.total)!=null&&rate(national.total)!=null){
+        const diff=rate(local.total)-rate(national.total);
+        const rounded=Number(diff.toFixed(1));
+        $("pref").append(el("p",local.label+"と全国の合格率の差："+(rounded>0?"+":"")+rounded.toFixed(1)+"ポイント","fs-note"));
+      }
+      const rows=groups.map(g=>({label:g.label,v:g.total,current:g.label===local.label}));
+      if(sort.value!=="source"){
+        rows.sort((a,b)=>{
+          const av=value(a.v,k),bv=value(b.v,k);
+          if(av==null)return bv==null?0:1;
+          if(bv==null)return -1;
+          return sort.value==="desc"?bv-av:av-bv;
+        });
+      }
+      bars($("pref-list"),rows,k,"都道府県別"+names[k]);
+    };
+    regions();
+    [region,metric,sort].forEach(control=>{control.disabled=false;control.addEventListener("change",render);});
+    year.addEventListener("change",()=>{regions();render();});
+    render();
+  }
   const failure=(target,error)=>{
     target.replaceChildren(el("p","統計データの読み込みに失敗しました。公式資料をご確認ください。","fs-note"));
     console.error(error);
@@ -224,4 +267,5 @@
   get("monthly").then(d=>{latest(d);trends(d);}).catch(e=>failure($("status"),e));
   get("age").then(d=>attributes(d,"age",true)).catch(e=>failure($("age"),e));
   get("experience").then(d=>attributes(d,"exp",false)).catch(e=>failure($("exp"),e));
+  get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));
 })();
