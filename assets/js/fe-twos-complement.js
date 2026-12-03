@@ -7,7 +7,7 @@
   const next = $("#fe-twos-next"), back = $("#fe-twos-back"), reset = $("#fe-twos-reset");
   const display = $("#fe-twos-bits"), reason = $("#fe-twos-reason");
   const output = $("#fe-twos-output"), result = $("#fe-twos-result"), feedback = $("#fe-twos-feedback");
-  const error = $("#fe-twos-error");
+  const error = $("#fe-twos-error"), advanced = $("#fe-twos-advanced");
   const sourceRow = $("#fe-twos-source"), invertedRow = $("#fe-twos-inverted");
   const inversion = $("#fe-twos-inversion"), addition = $("#fe-twos-addition");
   function draw(row, value, previous) {
@@ -44,7 +44,7 @@
       inversion.hidden = true;
       addition.hidden = true;
       $("#fe-twos-source-text").textContent = "";
-      $("#fe-twos-predict-source").textContent = "元のビット列：入力を確認してください。";
+      advanced.open = true;
       $("#fe-twos-inverted-text").textContent = "";
       $("#fe-twos-carry").textContent = "";
       output.textContent = "—";
@@ -58,7 +58,6 @@
     const shown = stage === 0 ? source : stage === 1 ? first : final;
     draw(sourceRow, source, null);
     $("#fe-twos-source-text").textContent = "元のビット列：" + source;
-    $("#fe-twos-predict-source").textContent = "元のビット列：" + source;
     inversion.hidden = stage < 1;
     addition.hidden = stage < 2;
     invertedRow.replaceChildren();
@@ -103,8 +102,17 @@
     prediction.value = "";
     render("最初の状態です。変換後のビット列を予想しましょう。");
   }
-  preset.addEventListener("change", () => { bits.value = preset.value; restart(); });
-  bits.addEventListener("input", () => { preset.value = ""; restart(); });
+  preset.addEventListener("change", () => {
+    if (preset.value === "") { advanced.open = true; bits.focus(); return; }
+    bits.value = preset.value;
+    advanced.open = false;
+    restart();
+  });
+  bits.addEventListener("input", () => {
+    const value = bits.value.trim();
+    preset.value = Array.from(preset.options).some(option => option.value === value) ? value : "";
+    restart();
+  });
   prediction.addEventListener("input", () => { if (stage < 2) render(); });
   next.addEventListener("click", () => {
     if (!valid(bits.value.trim()) || stage === 2) return;
