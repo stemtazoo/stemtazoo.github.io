@@ -500,11 +500,18 @@ def twos_complement(page, expect):
         ('01111111', '10000000', '10000001', '-127'),
     ]
     expect(page.locator('#fe-twos-back')).to_be_disabled()
+    advanced = page.locator('#fe-twos-advanced')
+    expect(page.locator('#fe-twos-input')).to_be_hidden()
+    advanced.locator('summary').press('Enter')
+    expect(page.locator('#fe-twos-input')).to_be_visible()
+    advanced.locator('summary').press('Enter')
+    expect(page.locator('#fe-twos-input')).to_be_hidden()
     for source, inverted, final, signed in cases:
         page.locator('#fe-twos-preset').select_option(source)
         expect(page.locator('#fe-twos-output')).to_have_text(source)
         expect(page.locator('#fe-twos-source .fe-twos-demo__bit')).to_have_text(list(source))
-        expect(page.locator('#fe-twos-predict-source')).to_contain_text(source)
+        expect(page.locator('#fe-twos-predict-source')).to_have_count(0)
+        assert page.locator('#fe-twos-source').evaluate('el => !!(el.compareDocumentPosition(document.getElementById("fe-twos-prediction")) & Node.DOCUMENT_POSITION_FOLLOWING)')
         expect(page.locator('#fe-twos-inversion')).to_be_hidden()
         expect(page.locator('#fe-twos-addition')).to_be_hidden()
         page.locator('#fe-twos-prediction').fill(final)
@@ -548,6 +555,8 @@ def twos_complement(page, expect):
     page.locator('#fe-twos-next').press('Enter')
     expect(page.locator('#fe-twos-output')).to_have_text('11001001')
     page.locator('#fe-twos-reset').click()
+    advanced.locator('summary').click()
+    expect(page.locator('#fe-twos-input')).to_be_visible()
     page.locator('#fe-twos-input').fill('0000012')
     expect(page.locator('#fe-twos-next')).to_be_disabled()
     expect(page.locator('#fe-twos-error')).to_be_visible()
@@ -557,6 +566,13 @@ def twos_complement(page, expect):
     page.locator('#fe-twos-next').click()
     expect(page.locator('#fe-twos-output')).to_have_text('11111111')
     expect(page.locator('#fe-twos-feedback')).to_contain_text('予想を省略')
+    advanced.locator('summary').click()
+    expect(page.locator('#fe-twos-input')).to_be_hidden()
+    expect(page.locator('#fe-twos-output')).to_have_text('11111111')
+    expect(page.locator('#fe-twos-preset')).to_have_value('')
+    page.locator('#fe-twos-preset').select_option('11001101')
+    expect(page.locator('#fe-twos-output')).to_have_text('11001101')
+    expect(page.locator('#fe-twos-input')).to_be_hidden()
     contained(page, root)
 
 
