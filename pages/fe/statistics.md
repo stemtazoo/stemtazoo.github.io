@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 基本情報技術者試験の合格率・受験者数の推移
-description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別・勤務先別・業務別・在学中の学校別・最終学歴別の傾向を比較できます。
+description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別・勤務先別・業務別・在学中の学校別・最終学歴別・従業員数別・都道府県ごとの勤務先別の傾向を比較できます。
 permalink: /fe/statistics/
 tags: [fe-statistics]
 article_toc: true
@@ -137,6 +137,43 @@ last_modified_at: 2026-12-03
     <p class="fs-note">社会人全体は比較用の基準です。内訳には合計を含めません。「その他」は原資料の区分です。学歴・専攻と合格率の差は因果関係を示すものではありません。</p>
     <div id="fs-education-breakdown"></div>
   </section>
+  <section aria-labelledby="fs-company-title">
+    <h2 id="fs-company-title">従業員数別の受験者数・合格率</h2>
+    <p>集計対象：社会人。IPAの従業員数別一覧表に基づき、勤務先の規模別に比較します。企業数ではなく受験者などの人数を集計しています。</p>
+    <div class="fs-controls">
+      <label>年度 <select id="fs-company-year" disabled></select></label>
+      <label>表示項目 <select id="fs-company-metric" disabled><option value="rate">合格率</option><option value="examinees">受験者数</option><option value="applicants">応募者数</option><option value="passed">合格者数</option></select></label>
+      <label>並び順 <select id="fs-company-sort" disabled><option value="source">原資料の順</option><option value="desc">表示項目の多い順・高い順</option><option value="asc">表示項目の少ない順・低い順</option></select></label>
+    </div>
+    <p id="fs-company-period" aria-live="polite">統計データを読み込んでいます。</p>
+    <div id="fs-company"></div>
+    <p class="fs-note">「無記入」も原資料の区分として表示します。無記入の割合が大きいため、回答のある区分だけで社会人全体の傾向を判断することはできません。</p>
+    <div id="fs-company-breakdown"></div>
+  </section>
+  <section aria-labelledby="fs-regional-title">
+    <h2 id="fs-regional-title">都道府県×勤務先別の受験者数・合格率</h2>
+    <p>IPAの都道府県別勤務先一覧表から、同じ年度・勤務先区分で全国と各都道府県を比較します。社会人区分には「無職、その他無記入」も含まれます。</p>
+    <details id="fs-regional-load">
+      <summary>都道府県×勤務先別の詳細分析を開く</summary>
+      <p id="fs-regional-status" role="status">開くと詳細データを読み込みます（約1MB）。</p>
+      <button type="button" id="fs-regional-retry" hidden>再読み込み</button>
+      <div class="fs-controls">
+        <label>年度 <select id="fs-regional-year" disabled></select></label>
+        <label>都道府県 <select id="fs-regional-region" disabled></select></label>
+        <label>集計対象 <select id="fs-regional-group" disabled><option value="社会人">社会人</option><option value="学生">学生</option></select></label>
+        <label>勤務先・学校区分 <select id="fs-regional-category" disabled></select></label>
+        <label>表示項目 <select id="fs-regional-metric" disabled><option value="rate">合格率</option><option value="examinees">受験者数</option><option value="applicants">応募者数</option><option value="passed">合格者数</option></select></label>
+      </div>
+      <p id="fs-regional-period" aria-live="polite"></p>
+      <div id="fs-regional"></div>
+      <h3>選択区分の都道府県別比較</h3>
+      <div class="fs-controls">
+        <label>並び順 <select id="fs-regional-sort" disabled><option value="source">地域順</option><option value="desc">表示項目の多い順・高い順</option><option value="asc">表示項目の少ない順・低い順</option></select></label>
+      </div>
+      <p class="fs-note">全国合計は47都道府県の人数を合計してから合格率を算出します。受験者が0人の区分は「—」、少人数の区分には注意表示を付けます。人口補正はしていません。</p>
+      <div id="fs-regional-breakdown"></div>
+    </details>
+  </section>
 </div>
 <script defer src="{{ '/assets/js/fe-statistics.js?v=' | append: site.github.build_revision | relative_url }}"></script>
 
@@ -159,5 +196,5 @@ last_modified_at: 2026-12-03
 
 ## 出典
 
-- [IPA 統計情報（基本情報技術者試験）](https://www.ipa.go.jp/shiken/reports/toukei_fe.html)：推移表、年齢別一覧表、経験年数別一覧表、都道府県別一覧表、勤務先別一覧表、業務別一覧表、在学中の学校別一覧表、最終学歴別一覧表を使用。IPA公式資料を当サイトで加工・集計しています。本ページはIPAの公式ページではありません。
+- [IPA 統計情報（基本情報技術者試験）](https://www.ipa.go.jp/shiken/reports/toukei_fe.html)：推移表、年齢別一覧表、経験年数別一覧表、都道府県別一覧表、勤務先別一覧表、業務別一覧表、在学中の学校別一覧表、最終学歴別一覧表、従業員数別一覧表、都道府県別勤務先一覧表を使用。IPA公式資料を当サイトで加工・集計しています。本ページはIPAの公式ページではありません。
 - [基本情報技術者試験 学習まとめ]({{ '/fe/' | relative_url }})：科目A・科目Bの学習に戻る。
