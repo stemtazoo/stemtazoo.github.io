@@ -51,8 +51,11 @@
     if (!desktop.matches) return;
 
     const inset = parseFloat(getComputedStyle(sidebar).top);
-    const fits = sidebar.offsetHeight + inset * 2 <= window.innerHeight;
+    const gap = parseFloat(getComputedStyle(toc).marginBottom);
+    const minimumStudyNavHeight = 160;
+    const fits = toc.offsetHeight + gap + minimumStudyNavHeight + inset * 2 <= window.innerHeight;
     sidebar.classList.toggle("site-sidebar--static", !fits);
+    sidebar.classList.toggle("site-sidebar--bounded", fits);
   }
 
   let activeLink;
@@ -86,7 +89,7 @@
   window.addEventListener("resize", updateLayout);
   window.addEventListener("hashchange", scheduleCurrentSection);
   const observer = new ResizeObserver(updateLayout);
-  observer.observe(sidebar);
+  observer.observe(toc);
   observer.observe(content);
   updateLayout();
 })();
