@@ -1574,3 +1574,26 @@ table.study-comparison.study-comparison--stack .study-comparison__label { displa
     display: none;
   }
 }
+
+/* Opt-in prose tables: preserve row/column structure and mobile scrolling.
+   On desktop wrap explanatory text rather than extending beyond the article. */
+@media not all and (max-width: 640px) {
+  table.study-prose-table {
+    display: table;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: auto;
+    white-space: normal;
+    overflow-x: visible;
+  }
+  table.study-prose-table th,
+  table.study-prose-table td {
+    min-width: 0;
+    white-space: normal;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+}
