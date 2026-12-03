@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: マルチメディア
 fe_order: 44
 date: 2026-09-17
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-04
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/pcm-sampling-quantization-encoding.png"
   width: 1200
@@ -18,15 +18,7 @@ image:
 
 ## まず結論
 
-PCM（Pulse Code Modulation）では、アナログ信号をデジタル化するときに、基本的に次の順で処理します。
-
-```text
-標本化
-↓
-量子化
-↓
-符号化
-```
+PCM（Pulse Code Modulation）では、アナログ信号を**標本化 → 量子化 → 符号化**の順に処理して、デジタル化します。
 
 <figure style="margin:16px 0 20px;">
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/pcm-sampling-quantization-encoding.png"
