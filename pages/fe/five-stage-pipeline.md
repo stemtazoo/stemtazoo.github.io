@@ -10,7 +10,12 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 30
 date: 2026-08-16
-last_modified_at: 2026-11-03
+last_modified_at: 2026-12-03
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/five-stage-pipeline.png
+  width: 1734
+  height: 907
+  alt: "5段パイプラインはIF（命令取得）、ID（命令解読）、EX（演算・アドレス生成）、MEM（データ読み書き）、WB（レジスタ書戻し）の順に進む。IFは命令、MEMはデータを扱う。"
 ---
 
 ## まず結論
@@ -32,6 +37,13 @@ IF → ID → EX → MEM → WB
 ```
 
 基本情報技術者試験では、**IF → ID → EX → MEM → WB の順番**と、それぞれの役割を対応させられることが重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/five-stage-pipeline.png"
+       width="1734" height="907" loading="lazy" decoding="async"
+       alt="5段パイプラインはIF（命令取得）、ID（命令解読）、EX（演算・アドレス生成）、MEM（データ読み書き）、WB（レジスタ書戻し）の順に進む。IFは命令、MEMはデータを扱う。"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
