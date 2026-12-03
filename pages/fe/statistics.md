@@ -26,9 +26,9 @@ last_modified_at: 2026-12-03
   </section>
   <section aria-labelledby="fs-monthly-title">
     <h2 id="fs-monthly-title">月別の推移・年度比較</h2>
-    <p>年度と表示項目を選ぶと、前年度の同じ月と比較できます。未公表の月は表示しません。</p>
+    <p>比較したい年度と表示項目を選んでください。未公表の月は線を描かず、表では「—」と表示します。</p>
     <div class="fs-controls">
-      <label>年度 <select id="fs-year" disabled></select></label>
+      <fieldset class="fs-year-fieldset" id="fs-years" disabled><legend>比較する年度</legend><div class="fs-year-grid" id="fs-year-options"></div><div class="fs-year-actions"><button type="button" id="fs-all-years">全年度</button><button type="button" id="fs-recent-years">直近2年度</button></div></fieldset>
       <label>表示項目 <select id="fs-metric" disabled><option value="rate">合格率</option><option value="applicants">応募者数</option><option value="examinees">受験者数</option><option value="passed">合格者数</option></select></label>
     </div>
     <p id="fs-period-comparison" aria-live="polite"></p>
@@ -73,7 +73,7 @@ last_modified_at: 2026-12-03
 
 合格率は合格者数を受験者数で割った割合です。複数月や複数の年齢をまとめる場合は人数を合計してから合格率を計算しています。月別合格率の単純平均ではありません。受験者が0人の区分の合格率は「—」と表示します。
 
-年度全体の合格率と年度途中の合格率は対象期間が異なります。月別グラフの年度累計比較では共通して公表されている月だけを比較します。属性は応募時のアンケートに基づく集計であり、個人の合格確率や試験難易度、因果関係を表すものではありません。
+年度全体の合格率と年度途中の合格率は対象期間が異なります。月別グラフの選択年度の累計比較では共通して公表されている月だけを比較します。属性は応募時のアンケートに基づく集計であり、個人の合格確率や試験難易度、因果関係を表すものではありません。
 
 ## 出典
 
