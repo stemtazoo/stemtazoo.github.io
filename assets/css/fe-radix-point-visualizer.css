@@ -1,0 +1,9 @@
+.fe-radix-point [hidden] { display: none; }
+.fe-radix-point svg { height: auto; margin: .5rem auto; max-width: 360px; }
+.fe-radix-point .point-digits rect { fill: #edf5fc; stroke: #8797a6; }
+.fe-radix-point .point-digits text { font-size: 22px; font-weight: 700; fill: #173b55; }
+.fe-radix-point .point-origin { font-size: 12px; }
+.fe-radix-point .point-label { font-size: 12px; fill: #a65d06; font-weight: 700; }
+.fe-radix-point .point-direction { font-size: 14px; font-weight: 600; }
+.fe-radix-point .point-results { display: grid; gap: .35rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fe-radix-point .point-results p { margin: 0; }
