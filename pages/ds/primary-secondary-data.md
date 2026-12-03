@@ -14,7 +14,7 @@ ds_area: foundation
 ds_section: data-understanding
 prev: /ds/primary-data/
 next: /ds/publickey-vs-symmetric/
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -104,13 +104,42 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 
 ### 一覧で比較
 
-| 観点 | 一次データ | 二次データ |
-|---|---|---|
-| 収集主体 | 自分たち | 他者 |
-| 収集目的 | 自分たちの目的に合わせる | 別の目的で収集済み |
-| コスト・時間 | かかりやすい | 抑えやすい |
-| 目的への適合 | 高めやすい | 合わない場合がある |
-| 例 | 自社アンケート | 政府統計 |
+<table class="study-comparison study-comparison--pair" role="table" aria-label="一次データと二次データの比較">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="ds-primary-secondary-data-compare-c0">観点</th>
+      <th role="columnheader" scope="col" id="ds-primary-secondary-data-compare-c1">一次データ</th>
+      <th role="columnheader" scope="col" id="ds-primary-secondary-data-compare-c2">二次データ</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r0" headers="ds-primary-secondary-data-compare-c0">収集主体</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r0 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>自分たち</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r0 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>他者</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r1" headers="ds-primary-secondary-data-compare-c0">収集目的</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r1 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>自分たちの目的に合わせる</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r1 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>別の目的で収集済み</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r2" headers="ds-primary-secondary-data-compare-c0">コスト・時間</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r2 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>かかりやすい</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r2 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>抑えやすい</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r3" headers="ds-primary-secondary-data-compare-c0">目的への適合</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r3 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>高めやすい</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r3 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>合わない場合がある</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r4" headers="ds-primary-secondary-data-compare-c0">例</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r4 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>自社アンケート</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r4 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>政府統計</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 同じデータでも立場で変わる
 
