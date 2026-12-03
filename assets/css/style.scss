@@ -1367,6 +1367,40 @@
 
 /* Opt-in responsive comparison tables: FE / GK / DS / SG. */
 table.study-comparison.study-comparison--pair .study-comparison__label { display: none; }
+/* Desktop prose comparisons must fit the article, not the viewport.
+   Keep the mobile card rules and ordinary scrollable data tables unchanged. */
+@media not all and (max-width: 640px) {
+  table.study-comparison.study-comparison--pair {
+    display: table;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+    white-space: normal;
+    overflow-x: visible;
+  }
+  table.study-comparison.study-comparison--pair th,
+  table.study-comparison.study-comparison--pair td {
+    box-sizing: border-box;
+    min-width: 0;
+    white-space: normal;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+  table.study-comparison.study-comparison--pair thead th:first-child {
+    width: 22%;
+  }
+  table.study-comparison.study-comparison--pair thead th:nth-child(2),
+  table.study-comparison.study-comparison--pair thead th:nth-child(3) {
+    width: 39%;
+  }
+  table.study-comparison.study-comparison--pair td code {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
 @media (max-width: 640px) {
   table.study-comparison.study-comparison--pair {
     display: block;
