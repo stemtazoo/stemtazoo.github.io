@@ -3,12 +3,17 @@ layout: page
 title: ハミング符号方式とは？1ビット誤りを訂正できる考え方【基本情報技術者試験】
 description: ハミング符号方式を「検査ビットを追加して2ビット誤りを検出し、1ビット誤りを訂正できる方式」として整理し、CRC方式、パリティチェック方式、チェックサム方式との違いをFE試験向けに解説します。
 permalink: /fe/hamming-code/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/hamming-code.png
+  width: 1200
+  height: 630
+  alt: "検査ビットの結果から受信データ1001の左から3番目の誤りを特定し、0を1に反転して1011に訂正する例。"
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 20
 date: 2026-06-25
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -18,6 +23,14 @@ last_modified_at: 2026-11-26
 基本情報技術者試験では、ハミング符号方式は **「2ビット誤りを検出、1ビット誤りを訂正」** という組合せで判断しやすいです。
 
 CRC方式やパリティチェック方式は主に誤りを「検出」する方式ですが、ハミング符号方式は **誤りの位置を特定して訂正できる** 点が大きな違いです。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/hamming-code.png"
+       width="1200" height="630"
+       alt="検査ビットの結果から受信データ1001の左から3番目の誤りを特定し、0を1に反転して1011に訂正する例。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
