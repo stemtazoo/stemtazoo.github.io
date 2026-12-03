@@ -1,0 +1,36 @@
+name: SG statistics bootstrap
+on:
+  pull_request:
+    paths:
+      - 'scripts/*ipa_fe_statistics.py'
+      - 'scripts/bootstrap_ipa_sg_statistics.py'
+      - '.github/workflows/sg-statistics-bootstrap.yml'
+      - 'docs/ipa-statistics-sg.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download published SG workbooks
+        run: python scripts/bootstrap_ipa_sg_statistics.py
+      - name: Validate FE regression
+        run: python scripts/validate_ipa_fe_statistics.py
+      - name: Generate SG checksums
+        run: |
+          period=$(python -c 'import json; print(json.load(open("data/ipa-statistics/sg/monthly.json"))["as_of"].replace("-",""))')
+          sha256sum data/ipa-statistics/sg/*.json > "docs/ipa-statistics-sg-$period.sha256"
+          python scripts/validate_ipa_fe_statistics.py --exam SG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sg-statistics-candidate
+          path: |
+            data/ipa-statistics/sg/*.json
+            docs/ipa-statistics-sg-*.sha256
+          retention-days: 14

@@ -40,8 +40,8 @@ def discover():
     return sorted(parser.links)
 
 
-def validate(data):
-    if data["schema_version"] != 1 or data["exam"] != "FE":
+def validate(data, exam="FE"):
+    if data["schema_version"] != 1 or data["exam"] != exam:
         raise ValueError("Unsupported schema or exam")
     expected = date.fromisoformat("2023-04-01")
     sums = defaultdict(lambda: [0, 0, 0])
