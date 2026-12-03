@@ -1737,7 +1737,33 @@ def pooling_comparison(page, expect):
     contained(page, '#gk-pooling-demo')
 
 
-CHECKS = {'pooling': pooling_comparison,
+def sigma_probability_regions(page, expect):
+    root = page.locator('#sigma-viz')
+    expected = {1: ['68.27', '34.135', '15.865'], 2: ['95.45', '47.725', '2.275'], 3: ['99.73', '49.865', '0.135']}
+    curve = root.locator('#sigma-viz-curve').get_attribute('points')
+    for k, values in expected.items():
+        root.locator(f'[data-sigma="{k}"]').click()
+        for mode, value in zip(['center', 'half', 'tail'], values):
+            root.locator(f'[data-mode="{mode}"]').click()
+            expect(root.locator('#sigma-viz-value')).to_have_text('約' + value + '%')
+            expect(root.locator(f'[data-mode="{mode}"]')).to_have_attribute('aria-pressed', 'true')
+            expect(root.locator('#sigma-viz-curve')).to_have_attribute('points', curve)
+            bounds = root.locator('#sigma-viz-fill').get_attribute('points').split()
+            left = 180 - 40*k if mode == 'center' else (180 if mode == 'half' else 180 + 40*k)
+            right = 340 if mode == 'tail' else 180 + 40*k
+            assert float(bounds[0].split(',')[0]) == left
+            assert float(bounds[-1].split(',')[0]) == right
+            expect(root.locator('.sigma-viz__guide--active')).to_have_count(1 if mode == 'tail' else 2)
+    root.locator('#sigma-viz-reset').click()
+    expect(root.locator('#sigma-viz-value')).to_have_text('約95.45%')
+    root.locator('[data-mode="tail"]').press('Enter')
+    expect(root.locator('#sigma-viz-value')).to_have_text('約2.275%')
+    assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    contained(page, '#sigma-viz')
+
+
+CHECKS = {'variance-standard-deviation': sigma_probability_regions,
+          'pooling': pooling_comparison,
           'roc-auc': roc_auc_threshold,
           'lru': lru_criteria,
           'virtual-memory': virtual_memory_flow,
