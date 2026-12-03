@@ -28,7 +28,7 @@ const server = http.createServer((req,res)=>{
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       await page.goto(origin+"/fe/statistics/");
-      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false);
+      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false && document.querySelector("#fs-student-school")?.disabled===false);
       await page.locator("#fs-annual svg").waitFor();
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
@@ -144,6 +144,39 @@ const server = http.createServer((req,res)=>{
       assert.equal(await page.locator("#fs-occ .fs-bar-number").first().innerText(),occPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
       await page.locator("#fs-occ-breakdown details summary").click();
       assert.equal(await page.locator("#fs-occ-breakdown table tbody tr").count(),18);
+      const student=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/fe/student.json"),"utf8"));
+      const studentLatest=student.years.at(-1), studentGroups=studentLatest.sheets[0].groups;
+      const studentTotal=studentGroups.find(g=>g.role==="total");
+      const studentCategories=studentGroups.filter(g=>g.role==="category");
+      assert.equal(studentCategories.length,18);
+      assert.equal(await page.locator("#fs-student-school").inputValue(),"大学");
+      const university=studentCategories.filter(g=>g.label.split("(")[0]==="大学");
+      const sumStudent=gs=>gs.reduce((a,g)=>a.map((v,i)=>v+g.total[i]),[0,0,0]);
+      assert.equal(university.length,4);
+      assert.deepEqual(await page.locator("#fs-student .fs-bar-number").allTextContents(),[studentTotal.total,sumStudent(university)].map(displayRate));
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),university.map(g=>g.label));
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-number").allTextContents(),university.map(g=>displayRate(g.total)));
+      assert.deepEqual(studentTotal.total,industryTotals[2].total);
+      for(const school of ["大学院","短大","高専","専門学校","高校","小・中学校","その他無記入"]){
+        await page.selectOption("#fs-student-school",school);
+        const subset=studentCategories.filter(g=>g.label.split("(")[0]===school);
+        assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),subset.map(g=>g.label));
+        assert.deepEqual(sumStudent(subset),students.find(g=>g.label===school).total);
+      }
+      await page.selectOption("#fs-student-school","all");
+      assert.equal(await page.locator("#fs-student .fs-bar-row").count(),1);
+      assert.equal(await page.locator("#fs-student-breakdown .fs-bar-row").count(),18);
+      await page.selectOption("#fs-student-metric","examinees");
+      await page.selectOption("#fs-student-sort","desc");
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),[...studentCategories].sort((a,b)=>b.total[1]-a.total[1]).map(g=>g.label));
+      await page.selectOption("#fs-student-sort","asc");
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),[...studentCategories].sort((a,b)=>a.total[1]-b.total[1]).map(g=>g.label));
+      const studentPast=student.years.at(-2);
+      await page.selectOption("#fs-student-year",String(studentPast.fiscal_year));
+      assert.match(await page.locator("#fs-student-period").innerText(),new RegExp(studentPast.fiscal_year+"年度"));
+      assert.equal(await page.locator("#fs-student .fs-bar-number").first().innerText(),studentPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-student-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-student-breakdown table tbody tr").count(),18);
       const revision=await page.locator("#fe-statistics").getAttribute("data-revision");
       for(const selector of ['script[src*="/assets/js/fe-statistics.js"]','link[href*="/assets/css/fe-statistics.css"]']){
         const asset=page.locator(selector);
@@ -152,7 +185,7 @@ const server = http.createServer((req,res)=>{
       }
       if(revision){
         const requests=await page.evaluate(()=>performance.getEntriesByType("resource").map(r=>r.name));
-        for(const name of ["monthly","age","experience","prefecture","industry","occupation"]){
+        for(const name of ["monthly","age","experience","prefecture","industry","occupation","student"]){
           assert.ok(requests.some(url=>new URL(url).pathname.endsWith("/"+name+".json")&&new URL(url).searchParams.get("v")===revision),"Missing versioned JSON: "+name);
         }
       }
