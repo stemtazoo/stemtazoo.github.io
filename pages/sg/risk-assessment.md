@@ -11,7 +11,7 @@ image:
 prev: /sg/risk-management/
 next: /sg/risk-criteria/
 tags: [sg, sg-security-management, risk_assessment, isms]
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -154,12 +154,37 @@ SG試験では、リスク分析の作業順序を並べ替えさせる問題が
 
 SG試験では、リスクマネジメント用語を定義文で切り分ける問題が出ます。
 
-| 用語 | 定義文で出やすい表現 | 判断ポイント |
-|---|---|---|
-| リスク特定 | 起こり得るリスクを洗い出して文章化する | まずリスクを見つけて書き出す段階 |
-| リスク分析 | リスクの性質や原因・影響を見て大きさを見積もる | 発生可能性・影響度などから大きさを考える段階 |
-| リスク評価 | 見積もったリスクを判断基準に照らす | 受容できるか、対応が必要かを判断する段階 |
-| リスク対応 | 管理策などを選び、リスクの扱いを決める | 対策を決める段階 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="リスク特定・分析・評価・対応の見分け方">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="sg-risk-assessment-jis-c0">用語</th>
+      <th role="columnheader" scope="col" id="sg-risk-assessment-jis-c1">定義文で出やすい表現</th>
+      <th role="columnheader" scope="col" id="sg-risk-assessment-jis-c2">判断ポイント</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-risk-assessment-jis-r0" headers="sg-risk-assessment-jis-c0">リスク特定</th>
+      <td role="cell" headers="sg-risk-assessment-jis-r0 sg-risk-assessment-jis-c1"><span class="study-comparison__label" aria-hidden="true">定義文で出やすい表現</span>起こり得るリスクを洗い出して文章化する</td>
+      <td role="cell" headers="sg-risk-assessment-jis-r0 sg-risk-assessment-jis-c2"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>まずリスクを見つけて書き出す段階</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-risk-assessment-jis-r1" headers="sg-risk-assessment-jis-c0">リスク分析</th>
+      <td role="cell" headers="sg-risk-assessment-jis-r1 sg-risk-assessment-jis-c1"><span class="study-comparison__label" aria-hidden="true">定義文で出やすい表現</span>リスクの性質や原因・影響を見て大きさを見積もる</td>
+      <td role="cell" headers="sg-risk-assessment-jis-r1 sg-risk-assessment-jis-c2"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>発生可能性・影響度などから大きさを考える段階</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-risk-assessment-jis-r2" headers="sg-risk-assessment-jis-c0">リスク評価</th>
+      <td role="cell" headers="sg-risk-assessment-jis-r2 sg-risk-assessment-jis-c1"><span class="study-comparison__label" aria-hidden="true">定義文で出やすい表現</span>見積もったリスクを判断基準に照らす</td>
+      <td role="cell" headers="sg-risk-assessment-jis-r2 sg-risk-assessment-jis-c2"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>受容できるか、対応が必要かを判断する段階</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-risk-assessment-jis-r3" headers="sg-risk-assessment-jis-c0">リスク対応</th>
+      <td role="cell" headers="sg-risk-assessment-jis-r3 sg-risk-assessment-jis-c1"><span class="study-comparison__label" aria-hidden="true">定義文で出やすい表現</span>管理策などを選び、リスクの扱いを決める</td>
+      <td role="cell" headers="sg-risk-assessment-jis-r3 sg-risk-assessment-jis-c2"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>対策を決める段階</td>
+    </tr>
+  </tbody>
+</table>
 
 試験では、**リスクの性質を調べて大きさを見積もる表現**があれば、リスク分析を疑います。
 
