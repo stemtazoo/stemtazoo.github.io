@@ -9,6 +9,11 @@ fe_subsection: コンピュータ構成要素
 fe_order: 96
 date: 2026-08-02
 last_modified_at: 2026-12-03
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/magnetic-disk-average-wait-time.png
+  width: 1200
+  height: 630
+  alt: "磁気ディスクの平均回転待ち時間は1回転時間の半分。回転数rpmで60,000を割ると1回転時間（ms）が求まり、その半分に平均位置決め時間を足すと平均待ち時間になる。"
 ---
 
 ## まず結論
@@ -47,6 +52,13 @@ $$
 > **平均回転待ち時間は、1回転時間の半分。**
 
 このページでは、**rpmから1回転時間を求め、その半分を平均回転待ち時間とする計算**に絞って扱います。アクセス時間全体の式は、[磁気ディスクのアクセス時間とは？](/fe/magnetic-disk-access-time/) を参照してください。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/magnetic-disk-average-wait-time.png"
+       width="1200" height="630" loading="lazy" decoding="async"
+       alt="磁気ディスクの平均回転待ち時間は1回転時間の半分。回転数rpmで60,000を割ると1回転時間（ms）が求まり、その半分に平均位置決め時間を足すと平均待ち時間になる。"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
