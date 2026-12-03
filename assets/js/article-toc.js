@@ -12,7 +12,9 @@
   const relatedTitle = /^(?:🔗\s*)?(?:関連記事|関連リンク|次に読むなら)$/;
   const featuredSubheading = /^(?:触って覚える|(?:オリジナル)?確認問題)(?:$|\s|[：:（(])/;
 
-  const headings = [...content.querySelectorAll(":scope > h2, :scope > h3")];
+  const headings = [...content.querySelectorAll(
+    ":scope > h2, :scope > h3, :scope > [data-article-toc-sections] > section > h2"
+  )];
   if (content.querySelector("#markdown-toc, #toc, #table-of-contents, nav[role='doc-toc']") ||
       headings.some((heading) => tocTitle.test(heading.textContent.trim()))) return;
 
@@ -44,6 +46,7 @@
     const link = document.createElement("a");
     link.href = "#" + encodeURIComponent(heading.id);
     link.textContent = title;
+    heading.classList.add("article-toc-target");
     if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
     item.append(link);
     targetList.append(item);

@@ -4,6 +4,7 @@ title: 基本情報技術者試験の合格率・受験者数の推移
 description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別の傾向を比較できます。
 permalink: /fe/statistics/
 tags: [fe-statistics]
+article_toc: true
 date: 2026-12-03
 last_modified_at: 2026-12-03
 ---
@@ -11,7 +12,7 @@ last_modified_at: 2026-12-03
 基本情報技術者試験（FE）の合格率はどのくらい？ 年度や月、年齢、経験年数、都道府県によってどのような違いがあるのでしょうか。このページでは、IPAが公表する2023年度以降の統計を独自に集計・グラフ化しています。
 
 <link rel="stylesheet" href="{{ '/assets/css/fe-statistics.css' | relative_url }}">
-<div class="fe-stats" id="fe-statistics" data-source="{{ '/data/ipa-statistics/fe/' | relative_url }}">
+<div class="fe-stats" id="fe-statistics" data-article-toc-sections data-source="{{ '/data/ipa-statistics/fe/' | relative_url }}">
   <p class="fs-status" role="status" id="fs-status">統計データを読み込んでいます。表示されない場合は下の集計表または公式資料をご覧ください。</p>
   <section aria-labelledby="fs-latest-title">
     <h2 id="fs-latest-title">最新月の試験結果</h2>

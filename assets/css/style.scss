@@ -460,11 +460,11 @@
     font-size: 0.9em;
   }
 
-  .site-layout--article-toc .pagefind-content > :is(h2, h3)[tabindex="-1"] {
+  .site-layout--article-toc .article-toc-target {
     scroll-margin-top: 1rem;
   }
 
-  .site-layout--article-toc .pagefind-content > :is(h2, h3)[tabindex="-1"]:focus-visible {
+  .site-layout--article-toc .article-toc-target:focus-visible {
     outline: 2px solid #0b6fae;
     outline-offset: 3px;
   }
