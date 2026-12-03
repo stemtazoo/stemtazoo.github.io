@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: アルゴリズムとプログラミング
 fe_order: 45
 date: 2026-10-04
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-03
 ---
 
 ## まず結論
@@ -71,10 +71,23 @@ last_modified_at: 2026-11-28
 
 Aの子はBとC、Bの子はDとE、Cの子はF、Dの子はGです。これ以外の辺はありません。
 
-| 方法 | 初めて訪れる順序 | 読み方 |
-|---|---|---|
-| 深さ優先探索 | A → B → D → G → E → C → F | B側を深くたどり、戻って未訪問の枝へ進む |
-| 幅優先探索 | A → B → C → D → E → F → G | Aからの辺の数が0、1、2、3の層の順に調べる |
+<table class="study-prose-table" id="dfs-bfs-visit-order" role="table" aria-label="DFSとBFSの初回訪問順序">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="dfs-bfs-visit-order-col-1">方法</th><th scope="col" role="columnheader" id="dfs-bfs-visit-order-col-2">初めて訪れる順序</th><th scope="col" role="columnheader" id="dfs-bfs-visit-order-col-3">読み方</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dfs-bfs-visit-order-row-1">深さ優先探索</th>
+      <td role="cell" headers="dfs-bfs-visit-order-row-1 dfs-bfs-visit-order-col-2">A → B → D → G → E → C → F</td>
+      <td role="cell" headers="dfs-bfs-visit-order-row-1 dfs-bfs-visit-order-col-3">B側を深くたどり、戻って未訪問の枝へ進む</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="dfs-bfs-visit-order-row-2">幅優先探索</th>
+      <td role="cell" headers="dfs-bfs-visit-order-row-2 dfs-bfs-visit-order-col-2">A → B → C → D → E → F → G</td>
+      <td role="cell" headers="dfs-bfs-visit-order-row-2 dfs-bfs-visit-order-col-3">Aからの辺の数が0、1、2、3の層の順に調べる</td>
+    </tr>
+  </tbody>
+</table>
 
 **見るポイント：DFSはCより先にGへ進みます。BFSはGより先に、浅い層のC・E・Fを調べます。**
 
