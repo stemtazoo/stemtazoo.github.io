@@ -28,7 +28,7 @@ const server = http.createServer((req,res)=>{
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       await page.goto(origin+"/fe/statistics/");
-      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false);
+      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false);
       await page.locator("#fs-annual svg").waitFor();
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
@@ -116,6 +116,46 @@ const server = http.createServer((req,res)=>{
       assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-number").allTextContents(),pastStudents.map(g=>g.total[1].toLocaleString("ja-JP")+"人"));
       await page.locator("#fs-industry-breakdown details summary").click();
       assert.equal(await page.locator("#fs-industry-breakdown table tbody tr").count(),pastStudents.length);
+      const occupation=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/fe/occupation.json"),"utf8"));
+      const occLatest=occupation.years.at(-1), occGroups=occLatest.sheets[0].groups;
+      const occTotal=occGroups.find(g=>g.role==="total");
+      const occSub=[34,61].map(row=>occGroups.find(g=>g.role==="subtotal"&&g.source_row===row));
+      assert.deepEqual(await page.locator("#fs-occ .fs-bar-number").allTextContents(),[occTotal,...occSub].map(g=>displayRate(g.total)));
+      const occCategories=occGroups.filter(g=>g.role==="category");
+      assert.equal(occCategories.length,18);
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),occCategories.map(g=>g.label));
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-number").allTextContents(),occCategories.map(g=>displayRate(g.total)));
+      await page.selectOption("#fs-occ-metric","examinees");
+      for(const row of [34,61]){
+        await page.selectOption("#fs-occ-group",String(row));
+        const subset=occCategories.filter(g=>g.parent==="小計（行"+row+"）");
+        assert.equal(subset.length,row===34?10:8);
+        assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),subset.map(g=>g.label));
+        assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-number").allTextContents(),subset.map(g=>g.total[1].toLocaleString("ja-JP")+"人"));
+      }
+      await page.selectOption("#fs-occ-group","all");
+      await page.selectOption("#fs-occ-sort","desc");
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),[...occCategories].sort((a,b)=>b.total[1]-a.total[1]).map(g=>g.label));
+      await page.selectOption("#fs-occ-sort","asc");
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),[...occCategories].sort((a,b)=>a.total[1]-b.total[1]).map(g=>g.label));
+      const occPast=occupation.years.at(-2);
+      await page.selectOption("#fs-occ-year",String(occPast.fiscal_year));
+      assert.match(await page.locator("#fs-occ-period").innerText(),new RegExp(occPast.fiscal_year+"年度"));
+      assert.equal(await page.locator("#fs-occ .fs-bar-number").first().innerText(),occPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-occ-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-occ-breakdown table tbody tr").count(),18);
+      const revision=await page.locator("#fe-statistics").getAttribute("data-revision");
+      for(const selector of ['script[src*="/assets/js/fe-statistics.js"]','link[href*="/assets/css/fe-statistics.css"]']){
+        const asset=page.locator(selector);
+        const url=await asset.getAttribute(selector.startsWith("script")?"src":"href");
+        assert.equal(new URL(url,origin).searchParams.get("v"),revision);
+      }
+      if(revision){
+        const requests=await page.evaluate(()=>performance.getEntriesByType("resource").map(r=>r.name));
+        for(const name of ["monthly","age","experience","prefecture","industry","occupation"]){
+          assert.ok(requests.some(url=>new URL(url).pathname.endsWith("/"+name+".json")&&new URL(url).searchParams.get("v")===revision),"Missing versioned JSON: "+name);
+        }
+      }
       const overflow=await page.locator("#fe-statistics").evaluate(e=>e.scrollWidth>e.clientWidth+2);
       assert.equal(overflow,false,"dashboard overflow at "+width);
       assert.deepEqual(errors,[]);
