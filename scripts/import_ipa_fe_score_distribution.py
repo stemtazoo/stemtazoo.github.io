@@ -156,6 +156,34 @@ def validate_json(data, expected_period=None):
             raise ValueError("Invalid score totals")
 
 
+def validate_history(history, latest):
+    if history["schema_version"] != 1 or history["exam"] != "FE":
+        raise ValueError("Invalid history schema")
+    months = history["months"]
+    if not isinstance(months, list) or not months:
+        raise ValueError("Empty score history")
+    for entry in months:
+        validate_json(entry)
+    periods = [entry["as_of"] for entry in months]
+    if periods != sorted(set(periods)):
+        raise ValueError("Unsorted or duplicate score months")
+    if months[-1] != latest:
+        raise ValueError("Score history latest does not match latest JSON")
+
+
+def archive_candidate(output, old, data):
+    path = output.with_name("history.json")
+    history = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+        "schema_version": 1, "exam": "FE", "months": [old]}
+    validate_history(history, old)
+    entries = {entry["as_of"]: entry for entry in history["months"]}
+    entries[data["as_of"]] = data
+    candidate = {"schema_version": 1, "exam": "FE",
+                 "months": [entries[k] for k in sorted(entries)]}
+    validate_history(candidate, data)
+    return path, candidate
+
+
 def update(html=None, expected_period=None, apply=False, verify_current=False, output=None):
     """Use already retrieved FE HTML when called by adaptive scheduling."""
     output = OUTPUT if output is None else output
@@ -169,8 +197,12 @@ def update(html=None, expected_period=None, apply=False, verify_current=False, o
     print("Committed JSON matches:", data == old)
     if verify_current and data != old:
         raise ValueError("PDF differs from committed JSON")
-    if apply and data != old:
-        output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path, history = archive_candidate(output, old, data)
+    if apply:
+        if not path.exists() or json.loads(path.read_text(encoding="utf-8")) != history:
+            path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if data != old:
+            output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return data
 
 
@@ -183,7 +215,14 @@ def main():
     args = parser.parse_args()
     if args.validate_json:
         monthly = json.loads((ROOT / "data/ipa-statistics/fe/monthly.json").read_text(encoding="utf-8"))
-        validate_json(json.loads(OUTPUT.read_text(encoding="utf-8")), monthly["as_of"])
+        latest = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        validate_json(latest, monthly["as_of"])
+        history = json.loads(OUTPUT.with_name("history.json").read_text(encoding="utf-8"))
+        validate_history(history, latest)
+        known = {row["month"] for row in monthly["records"]}
+        if any(entry["as_of"] not in known for entry in history["months"]):
+            raise ValueError("Score history month missing from FE monthly records")
+        print("Validated score history:", len(history["months"]), "months")
         print("Validated FE score JSON for", monthly["as_of"])
     else:
         update(apply=args.apply, verify_current=args.verify_current)
