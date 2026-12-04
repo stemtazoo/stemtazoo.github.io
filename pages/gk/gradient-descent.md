@@ -6,7 +6,12 @@ permalink: /gk/gradient-descent/
 tags: [gk, neural_network, optimization]
 gk_section: ディープラーニングの概要/最適化手法
 gk_order: 1
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-04
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-descent.png"
+  width: 1672
+  height: 941
+  alt: "損失関数の曲線上で、勾配と逆方向への更新を繰り返して最小点へ近づく例と学習率を含む更新式の図"
 ---
 
 ## まず結論
@@ -21,6 +26,10 @@ Backprop → 勾配を計算
 ```
 
 と役割を分けると迷いにくくなります。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-descent.png" width="1672" height="941" alt="損失関数の曲線上で、勾配と逆方向への更新を繰り返して最小点へ近づく例と学習率を含む更新式の図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
