@@ -3,12 +3,17 @@ layout: page
 title: ページング方式とは？ページとフレームで主記憶を管理する考え方【基本情報技術者試験】
 description: ページング方式を「プログラムを固定長のページに分け、主記憶のフレームに割り当てる方式」として整理し、ページ、ページ枠、ページテーブル、ページフォールト、可変区画方式やセグメント方式との違いをFE試験向けに解説します。
 permalink: /fe/paging/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/paging.png
+  width: 1200
+  height: 630
+  alt: "固定長のページ1、2、3をページテーブルで主記憶のページ枠3、0、4に対応付け、連続しない場所に配置する例。"
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 260
 date: 2026-07-10
-last_modified_at: 2026-10-31
+last_modified_at: 2026-12-04
 related_articles:
   - /fe/virtual-memory/
   - /fe/dynamic-address-translation/
@@ -32,19 +37,13 @@ related_articles:
 
 ページング方式のポイントは、**プログラムを連続した領域に置かなくてもよい**ことです。
 
-<div class="paging-map" aria-label="ページとページフレームの対応">
-  <div class="paging-side">
-    <strong>仮想アドレス空間</strong>
-    <span>ページ0</span><span>ページ1</span><span>ページ2</span>
-  </div>
-  <div class="paging-arrow">ページテーブル<br>→ 対応付け →</div>
-  <div class="paging-side">
-    <strong>主記憶</strong>
-    <span>フレーム0</span><span>フレーム1</span><span>フレーム2</span>
-  </div>
-</div>
-
-この図では、**左の固定長領域が「ページ」／右の固定長領域が「フレーム」**です。
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/paging.png"
+       width="1200" height="630"
+       alt="固定長のページ1、2、3をページテーブルで主記憶のページ枠3、0、4に対応付け、連続しない場所に配置する例。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 また、必要なページが主記憶にないときは、まずページフォールトが発生します。
 
@@ -302,18 +301,6 @@ CPUがページにアクセス
 | セグメント方式 | プログラムを意味のある単位に分ける | 手続き、データ、スタックなどの単位 |
 
 試験では、**固定長ならページング、意味のある単位ならセグメント、空き領域を順に割り当てるなら可変区画方式** と切り分けます。
-
-<style>
-.paging-map { display:flex; align-items:center; justify-content:center; gap:1rem; margin:1.5rem 0; }
-.paging-side { min-width:145px; text-align:center; }
-.paging-side strong, .paging-side span { display:block; padding:.55rem; border:1px solid #bbb; }
-.paging-side strong { background:#f3f3f3; }
-.paging-arrow { text-align:center; font-size:.9rem; }
-@media (max-width:560px) {
-  .paging-map { flex-direction:column; }
-  .paging-arrow { transform:rotate(90deg); margin:.5rem 0; }
-}
-</style>
 
 ## 公式技術資料で確認する
 
