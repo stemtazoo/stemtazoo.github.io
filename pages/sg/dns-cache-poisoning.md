@@ -3,10 +3,15 @@ layout: page
 title: "DNSキャッシュポイズニングとは？偽サイトへ誘導する攻撃【SG試験】"
 description: DNSキャッシュポイズニングは、DNSのキャッシュへ偽の名前解決情報を混入させ、利用者を偽サイトへ誘導する攻撃です。フィッシングやDNS設定ミスとの違い、真正性を保つ対策をSG試験の判断軸で整理します。名前解決結果を汚染する点を押さえます。
 permalink: /sg/dns-cache-poisoning/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dns-cache-poisoning.png
+  width: 1200
+  height: 630
+  alt: "正常なDNSキャッシュでは正しいURLから本物のサイトへ、汚染されたDNSキャッシュでは同じ正しいURLから偽サイトへ誘導される比較図。"
 tags: [sg, unauthorized_access, network, sg-security-measures]
 prev: /sg/dns-attack-difference/
 next: /sg/dns-poisoning-vs-pharming/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -14,6 +19,14 @@ last_modified_at: 2026-09-26
 - DNSキャッシュポイズニングは、**DNSサーバのキャッシュに偽の名前解決情報を登録させる攻撃**
 - 利用者は正しいURLを入力していても、**本来とは異なるWebサーバへ誘導される**
 - SG試験では「DNSサーバ名を書き換える」「ワームを常駐させる」「メールアドレスを書き換える」との違いを切り分ける
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dns-cache-poisoning.png"
+       width="1200" height="630"
+       alt="正常なDNSキャッシュでは正しいURLから本物のサイトへ、汚染されたDNSキャッシュでは同じ正しいURLから偽サイトへ誘導される比較図。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ---
 
