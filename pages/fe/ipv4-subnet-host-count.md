@@ -3,12 +3,17 @@ layout: page
 title: IPv4のサブネットとは？CIDR表記とホスト数の計算【基本情報技術者試験】
 description: IPv4の/23や/24を32ビットの色分け図で理解し、サブネットマスク、ネットワークアドレス、ブロードキャストアドレスと使用可能ホスト数を計算する手順を整理します。
 permalink: /fe/ipv4-subnet-host-count/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ipv4-subnet-host-count.png
+  width: 1200
+  height: 630
+  alt: "IPv4の/23では全32ビットのうちネットワーク部が23ビット、ホスト部が9ビットで、通常の使用可能ホスト数は2の9乗から2を引いた510個。"
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 72
 date: 2026-10-11
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -24,23 +29,20 @@ IPv4のサブネットでは、**32ビットのうち何ビットをネットワ
 
 **「/の後ろはネットワーク部」「ホスト数を聞かれたら通常は2を引く」**が判断基準です。
 
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ipv4-subnet-host-count.png"
+       width="1200" height="630"
+       alt="IPv4の/23では全32ビットのうちネットワーク部が23ビット、ホスト部が9ビットで、通常の使用可能ホスト数は2の9乗から2を引いた510個。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
+
 ## 直感的な説明
 
 IPアドレスを、住所の「町名」と「家の番号」に分けるイメージです。
 
 - **ネットワーク部**：どのネットワーク（町）かを示す
 - **ホスト部**：そのネットワーク内のどの機器（家）かを示す
-
-IPv4は全部で32ビット。色分けすると、`/23` の意味が見えます。
-
-<div style="border:1px solid #d2d9de;border-radius:12px;padding:14px;margin:1em 0;background:#f8fafb;color:#24313b;">
-  <p style="margin:0 0 10px;font-weight:700;">192.168.0.0/23 の32ビット</p>
-  <div style="display:flex;gap:3px;width:100%;font-size:12px;line-height:1.4;text-align:center;">
-    <div style="flex:23;background:#477c94;color:#fff;border-radius:7px 0 0 7px;padding:10px 2px;">ネットワーク部<br><strong>23ビット</strong></div>
-    <div style="flex:9;background:#e5b978;color:#292b30;border-radius:0 7px 7px 0;padding:10px 2px;">ホスト部<br><strong>9ビット</strong></div>
-  </div>
-  <p style="text-align:center;margin:10px 0 0;"><strong>32 - 23 = 9ビット</strong></p>
-</div>
 
 ホスト部が1ビット増えると、表現できるアドレスの総数は**2倍**になります。
 
