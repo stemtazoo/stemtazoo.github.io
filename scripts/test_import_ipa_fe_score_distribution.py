@@ -1,8 +1,11 @@
 import json
 import unittest
-from import_ipa_fe_score_distribution import OUTPUT, discover, parse
+from import_ipa_fe_score_distribution import discover, parse, update, validate_json
+from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-DATA = json.loads(OUTPUT.read_text(encoding="utf-8"))
+DATA = json.loads("{\"schema_version\":1,\"exam\":\"FE\",\"as_of\":\"2026-10\",\"published_at\":\"2026-11-20\",\"source\":\"https://www.ipa.go.jp/shiken/reports/ps6vr70000016ew6-att/202610_fe_hyoukaten_bunpu.pdf\",\"totals\":{\"a\":10841,\"b\":12561},\"bins\":[{\"min\":0,\"max\":299,\"a\":33,\"b\":274},{\"min\":300,\"max\":349,\"a\":65,\"b\":306},{\"min\":350,\"max\":399,\"a\":187,\"b\":577},{\"min\":400,\"max\":449,\"a\":412,\"b\":785},{\"min\":450,\"max\":499,\"a\":680,\"b\":1238},{\"min\":500,\"max\":549,\"a\":1149,\"b\":1669},{\"min\":550,\"max\":599,\"a\":1779,\"b\":1894},{\"min\":600,\"max\":649,\"a\":2794,\"b\":2240},{\"min\":650,\"max\":699,\"a\":2274,\"b\":1684},{\"min\":700,\"max\":749,\"a\":1078,\"b\":964},{\"min\":750,\"max\":799,\"a\":329,\"b\":568},{\"min\":800,\"max\":849,\"a\":50,\"b\":244},{\"min\":850,\"max\":899,\"a\":7,\"b\":81},{\"min\":900,\"max\":1000,\"a\":4,\"b\":37}]}")
 SOURCE = DATA["source"]
 TEXT = "\n".join([
     "（令和 8年11月20日）",
@@ -16,7 +19,7 @@ TEXT = "\n".join([
 
 
 class TestImport(unittest.TestCase):
-    def test_matches_committed(self):
+    def test_matches_fixed_october_fixture(self):
         self.assertEqual(parse(TEXT, SOURCE), DATA)
 
     def test_link(self):
@@ -49,6 +52,39 @@ class TestImport(unittest.TestCase):
     def test_missing_row(self):
         with self.assertRaises(ValueError):
             parse("\n".join(line for line in TEXT.splitlines() if not line.startswith("850点")), SOURCE)
+
+    def test_candidate_validation(self):
+        validate_json(DATA, "2026-10")
+        with self.assertRaises(ValueError):
+            validate_json(DATA, "2026-11")
+        bad = json.loads(json.dumps(DATA))
+        bad["bins"][0]["a"] += 1
+        with self.assertRaises(ValueError):
+            validate_json(bad)
+
+    def test_update_reuses_html_and_does_not_write_on_mismatch(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "latest.json"
+            old = json.dumps(DATA)
+            path.write_text(old, encoding="utf-8")
+            html = f'<a href="{SOURCE}">PDF</a>'
+            with patch("import_ipa_fe_score_distribution.download", return_value=b"pdf") as download, patch("import_ipa_fe_score_distribution.extract", return_value=TEXT):
+                self.assertEqual(update(html=html, expected_period="2026-10", apply=True, output=path), DATA)
+                download.assert_called_once_with(SOURCE, 2_000_000)
+                with self.assertRaises(ValueError):
+                    update(html=html, expected_period="2026-11", apply=True, output=path)
+            self.assertEqual(path.read_text(encoding="utf-8"), old)
+
+    def test_new_month_candidate(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "latest.json"
+            path.write_text(json.dumps(DATA), encoding="utf-8")
+            new_source = SOURCE.replace("202610", "202611")
+            new_text = TEXT.replace("8年10月分", "8年11月分").replace("8年11月20日", "8年12月20日")
+            with patch("import_ipa_fe_score_distribution.download", return_value=b"pdf"), patch("import_ipa_fe_score_distribution.extract", return_value=new_text):
+                result = update(html=f'<a href="{new_source}">PDF</a>', expected_period="2026-11", apply=True, output=path)
+            self.assertEqual(result["as_of"], "2026-11")
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), result)
 
 
 if __name__ == "__main__":
