@@ -4,7 +4,7 @@ on:
     paths:
       - 'scripts/*ipa*statistics*.py'
       - 'scripts/*ipa_fe_score_distribution.py'
-      - 'data/ipa-score-distribution/fe/**'
+      - 'data/ipa-score-distribution/**'
       - '.github/workflows/fe-statistics-update.yml'
   schedule:
     - cron: '15 1 5,15-31 * *'
@@ -66,7 +66,7 @@ jobs:
       - name: Detect candidate changes
         id: diff
         run: |
-          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json data/ipa-score-distribution/sg/latest.json data/ipa-score-distribution/sg/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -85,7 +85,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           git rev-parse HEAD > /tmp/ipa-base-sha
-          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json data/ipa-score-distribution/sg/latest.json data/ipa-score-distribution/sg/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
       - uses: actions/upload-artifact@v4
         if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
@@ -117,6 +117,7 @@ jobs:
           python scripts/validate_ipa_fe_statistics.py
           python scripts/validate_ipa_fe_statistics.py --exam SG
           python scripts/import_ipa_fe_score_distribution.py --validate-json
+          python scripts/import_ipa_fe_score_distribution.py --exam SG --validate-json
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
@@ -164,11 +165,12 @@ jobs:
           python scripts/validate_ipa_fe_statistics.py
           python scripts/validate_ipa_fe_statistics.py --exam SG
           python scripts/import_ipa_fe_score_distribution.py --validate-json
+          python scripts/import_ipa_fe_score_distribution.py --exam SG --validate-json
       - name: Publish review PR (never merge)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json data/ipa-score-distribution/sg/latest.json data/ipa-score-distribution/sg/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
           if git diff --cached --quiet; then exit 0; fi
           existing=$(gh pr list --state open --base main --limit 100 --json number,headRefName --jq '.[] | select(.headRefName | startswith("automation/ipa-statistics-") or startswith("automation/fe-statistics-")) | .number')
           if [ -n "$existing" ]; then
@@ -181,4 +183,4 @@ jobs:
           git switch -c "$branch"
           git commit -m "Update verified IPA FE and SG statistics"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "IPA FE・SG統計データ更新" --body "公式資料を取得し、変更のある統計JSON・FE評価点分布・静的集計表・SHA-256を更新。両試験の整合性とブラウザテストを検証済み。差分とCIを確認して手動マージしてください。"
+          gh pr create --base main --head "$branch" --title "IPA FE・SG統計データ更新" --body "公式資料を取得し、変更のある統計JSON・FE/SG評価点分布・静的集計表・SHA-256を更新。両試験の整合性とブラウザテストを検証済み。差分とCIを確認して手動マージしてください。"

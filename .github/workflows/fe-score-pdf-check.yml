@@ -22,10 +22,10 @@ jobs:
       - run: python scripts/test_import_ipa_fe_score_distribution.py
       - run: python scripts/import_ipa_fe_score_distribution.py --validate-json
       - run: python scripts/import_ipa_fe_score_distribution.py --exam SG --validate-json
-      - name: Verify current SG official PDF during rollout
+      - name: Verify current official PDFs (manual only)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python scripts/import_ipa_fe_score_distribution.py --exam SG --verify-current
-      - if: github.event_name == 'workflow_dispatch'
-        run: python scripts/import_ipa_fe_score_distribution.py --verify-current
+          python scripts/import_ipa_fe_score_distribution.py --verify-current
       - run: git diff --exit-code
