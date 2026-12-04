@@ -1,6 +1,9 @@
 {% comment %}Keep the SEO plugin output authoritative for individual images. The exact summary-card markup is from jekyll-seo-tag 2.8.0; rendered regression tests guard this contract.{% endcomment %}
 {% assign exam_slug = page.url | split: "/" | slice: 1 | first %}
-{% assign default_ogp = site.data.exam_default_ogp[exam_slug] %}
+{% assign default_ogp = nil %}
+{% if site.data.exam_ogp_allowlist contains page.url %}
+  {% assign default_ogp = site.data.exam_default_ogp[exam_slug] %}
+{% endif %}
 {% if default_ogp and seo_markup contains 'property="og:image"' %}
   {{ seo_markup }}
 {% elsif default_ogp %}
