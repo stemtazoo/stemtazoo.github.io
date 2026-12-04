@@ -454,8 +454,12 @@
       const render=()=>{
         const subject=$("score-subject"), keys=subject.value==="both"?["a","b"]:[subject.value];
         status.textContent=dateLabel(d.as_of)+"分 ／ "+keys.map(k=>"科目"+k.toUpperCase()+" "+fmt(d.totals[k])+"人").join("・");
-        const chart=el("div",null,"fs-score-bars"), max=Math.max(1,...d.bins.flatMap(r=>[r.a,r.b]));
-        chart.setAttribute("role","list");chart.setAttribute("aria-label","評価点帯別の人数");
+        const share=$("score-metric").value==="share";
+        const val=(r,k)=>share?(d.totals[k]>0?100*r[k]/d.totals[k]:null):r[k];
+        const label=v=>v===null?"—":share?v.toFixed(1)+"%":fmt(v)+"人";
+        const max=Math.max(1,...d.bins.flatMap(r=>["a","b"].map(k=>val(r,k)??0)));
+        const chart=el("div",null,"fs-score-bars");
+        chart.setAttribute("role","list");chart.setAttribute("aria-label","評価点帯別の"+(share?"構成比":"人数"));
         d.bins.forEach(r=>{
           const item=el("div",null,"fs-score-bin");
           item.setAttribute("role","listitem");
@@ -464,20 +468,22 @@
             const row=el("div",null,"fs-score-pair");
             row.append(el("span",k.toUpperCase(),"fs-score-letter"));
             const track=el("div",null,"fs-bar-track"),fill=el("span",null,"fs-bar-fill"+(k==="b"?" fs-current":""));
-            track.setAttribute("aria-hidden","true");fill.style.width=(100*r[k]/max)+"%";
-            track.append(fill);row.append(track,el("span",fmt(r[k])+"人","fs-bar-number"));
+            track.setAttribute("aria-hidden","true");fill.style.width=(100*(val(r,k)??0)/max)+"%";
+            track.append(fill);row.append(track,el("span",label(val(r,k)),"fs-bar-number"));
             item.append(row);
           }
           chart.append(item);
         });
         const wasOpen=target.querySelector("details")?.open===true;
-        const scoreTable=table(["評価点",...keys.map(k=>"科目"+k.toUpperCase()+"試験")],[...d.bins.map(r=>[fmt(r.min)+"〜"+fmt(r.max),...keys.map(k=>fmt(r[k]))]),["合計",...keys.map(k=>fmt(d.totals[k]))]],"科目別評価点分布");
+        const scoreTable=table(["評価点",...keys.map(k=>"科目"+k.toUpperCase()+"試験")],[...d.bins.map(r=>[fmt(r.min)+"〜"+fmt(r.max),...keys.map(k=>share?label(val(r,k)):fmt(r[k]))]),["合計",...keys.map(k=>share?(d.totals[k]>0?"100.0%":"—"):fmt(d.totals[k]))]],"科目別評価点分布（"+(share?"構成比":"人数")+"）");
         scoreTable.open=wasOpen;
         target.replaceChildren(chart,scoreTable);
       };
       $("score-subject").addEventListener("change",render);
+      $("score-metric").addEventListener("change",render);
       render();
       $("score-subject").disabled=false;
+      $("score-metric").disabled=false;
     }catch(e){
       status.textContent="評価点分布を表示できません。公式資料をご確認ください。";
     }
