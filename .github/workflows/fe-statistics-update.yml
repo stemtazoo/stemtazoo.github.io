@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/*ipa*statistics*.py'
+      - 'scripts/*ipa_fe_score_distribution.py'
+      - 'data/ipa-score-distribution/fe/**'
       - '.github/workflows/fe-statistics-update.yml'
   schedule:
     - cron: '15 1 5,15-31 * *'
@@ -36,12 +38,13 @@ jobs:
       - run: |
           python scripts/test_update_ipa_fe_statistics.py
           python scripts/test_ipa_statistics_schedule.py
+          python scripts/test_import_ipa_fe_score_distribution.py
       - name: Restore latest scheduled observation history
         if: github.ref == 'refs/heads/main' && github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          id=$(gh api --paginate '/repos/${{ github.repository }}/actions/artifacts?name=ipa-statistics-history-v1&per_page=100' --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main") | .id' | sort -nr | head -n 1)
+          id=$(gh api --paginate '/repos/${{ github.repository }}/actions/artifacts?name=ipa-statistics-history-v1&per_page=100' --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main") | .id' | sort -nr | sed -n '1p')
           if [ -n "$id" ]; then
             gh api "/repos/${{ github.repository }}/actions/artifacts/$id/zip" > /tmp/ipa-history.zip
             python - <<'PY'
@@ -51,6 +54,8 @@ jobs:
               Path('.ipa-statistics-history.json').write_bytes(z.read('.ipa-statistics-history.json'))
           PY
           fi
+      - name: Ensure Poppler is available
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - name: Check due dates and generate candidate
         run: |
           if [ "${{ github.event_name }}" = schedule ]; then
@@ -61,7 +66,7 @@ jobs:
       - name: Detect candidate changes
         id: diff
         run: |
-          git add data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -80,7 +85,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           git rev-parse HEAD > /tmp/ipa-base-sha
-          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
       - uses: actions/upload-artifact@v4
         if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
@@ -111,6 +116,7 @@ jobs:
           tar -xzf /tmp/ipa-candidate/ipa-candidate.tar.gz
           python scripts/validate_ipa_fe_statistics.py
           python scripts/validate_ipa_fe_statistics.py --exam SG
+          python scripts/import_ipa_fe_score_distribution.py --validate-json
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
@@ -157,11 +163,12 @@ jobs:
           tar -xzf /tmp/ipa-verified/ipa-candidate.tar.gz
           python scripts/validate_ipa_fe_statistics.py
           python scripts/validate_ipa_fe_statistics.py --exam SG
+          python scripts/import_ipa_fe_score_distribution.py --validate-json
       - name: Publish review PR (never merge)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
           if git diff --cached --quiet; then exit 0; fi
           existing=$(gh pr list --state open --base main --limit 100 --json number,headRefName --jq '.[] | select(.headRefName | startswith("automation/ipa-statistics-") or startswith("automation/fe-statistics-")) | .number')
           if [ -n "$existing" ]; then
@@ -174,4 +181,4 @@ jobs:
           git switch -c "$branch"
           git commit -m "Update verified IPA FE and SG statistics"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "IPA FE・SG統計データ更新" --body "公式資料を取得し、変更のある統計JSON・静的集計表・SHA-256を更新。両試験の整合性とブラウザテストを検証済み。差分とCIを確認して手動マージしてください。"
+          gh pr create --base main --head "$branch" --title "IPA FE・SG統計データ更新" --body "公式資料を取得し、変更のある統計JSON・FE評価点分布・静的集計表・SHA-256を更新。両試験の整合性とブラウザテストを検証済み。差分とCIを確認して手動マージしてください。"
