@@ -3,12 +3,17 @@ layout: page
 title: シフトレジスタとは？クロック・立上りエッジ・ストローブの波形を読む【基本情報技術者試験】
 description: シフトレジスタを、クロックの立上りでビットを取り込みながら内容をずらすレジスタとして整理します。シリアル入力・パラレル出力、上位方向シフト、ストローブ、タイミング波形の読み方をFE試験向けに解説します。
 permalink: /fe/shift-register-timing/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/shift-register-timing.png
+  width: 1200
+  height: 630
+  alt: "クロックの8回の立上りで1ビットずつ取り込み、ストローブの立上りで10001101（16進数8D）を確定するタイミング図。"
 tags: [fe, fe-technology, computer-system, logic-circuit]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 55
 date: 2026-09-22
-last_modified_at: 2026-09-22
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -31,6 +36,14 @@ last_modified_at: 2026-09-22
 > **ストローブの立上り → その時点の値を確定する**
 
 のように、信号ごとの役割を分けることがポイントです。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/shift-register-timing.png"
+       width="1200" height="630"
+       alt="クロックの8回の立上りで1ビットずつ取り込み、ストローブの立上りで10001101（16進数8D）を確定するタイミング図。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
