@@ -6,12 +6,21 @@ permalink: /gk/gradient-vanishing-exploding/
 tags: [gk, neural_network, cheatsheet]
 gk_section: ディープラーニングの概要/ニューラルネットワークとディープラーニング
 gk_order: 6
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-04
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-vanishing-exploding.png"
+  width: 1200
+  height: 630
+  alt: "勾配消失では勾配が0に近づいて重みがほとんど更新されず学習が停滞し、勾配爆発では勾配が極端に大きくなって重みの更新が大きすぎるため学習が不安定になる比較図"
 ---
 
 ## まず結論
 
 勾配消失と勾配爆発は、どちらも誤差逆伝播で起こる**勾配の大きさの問題**です。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-vanishing-exploding.png" width="1200" height="630" alt="勾配消失では勾配が0に近づいて重みがほとんど更新されず学習が停滞し、勾配爆発では勾配が極端に大きくなって重みの更新が大きすぎるため学習が不安定になる比較図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 | 問題 | 勾配 | 学習への影響 | 代表的な対策 |
 |---|---|---|---|
