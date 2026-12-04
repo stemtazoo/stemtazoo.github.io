@@ -3,12 +3,17 @@ layout: page
 title: 動的アドレス変換（DAT）とは？仮想アドレスを物理アドレスへ変換する仕組み【基本情報技術者試験】
 description: 動的アドレス変換（DAT）を、実行時に仮想アドレスを物理アドレスへ変換する仕組みとして整理し、ページング、ページテーブル、MMU、TLBとの関係をFE試験向けに解説します。
 permalink: /fe/dynamic-address-translation/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/dynamic-address-translation.png
+  width: 1200
+  height: 630
+  alt: "プログラムが使う仮想アドレス1234を、実行時にDATで主記憶の物理アドレス5678へ変換する例。"
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 270
 date: 2026-10-07
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-04
 related_articles:
   - /fe/virtual-memory/
   - /fe/paging/
@@ -18,6 +23,14 @@ related_articles:
 ## まず結論
 
 **動的アドレス変換（DAT：Dynamic Address Translation）とは、プログラムの実行時に、仮想アドレスを実際の主記憶上の物理アドレスへ変換する仕組み**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/dynamic-address-translation.png"
+       width="1200" height="630"
+       alt="プログラムが使う仮想アドレス1234を、実行時にDATで主記憶の物理アドレス5678へ変換する例。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 まずは次の流れで覚えます。
 
