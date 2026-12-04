@@ -21,12 +21,13 @@ last_modified_at: 2026-12-04
     <p id="fs-latest-comparison"></p>
     <div id="fs-score-distribution" data-source="{{ '/data/ipa-score-distribution/fe/latest.json' | relative_url }}">
       <h3>最新月の評価点分布（科目A・科目B）</h3>
-      <p class="fs-note">評価点帯ごとの人数を比較します。0〜299点と900〜1,000点は他の区分と幅が異なります。棒の長さは人数を表します。</p>
+      <p class="fs-note">評価点帯ごとの人数を比較します。0〜299点と900〜1,000点は他の区分と幅が異なります。人数または科目ごとの構成比で比較できます。</p>
       <p id="fs-score-period" role="status">評価点分布を読み込んでいます。</p>
       <div class="fs-controls">
         <label>表示する科目 <select id="fs-score-subject" disabled><option value="both">科目A・科目B</option><option value="a">科目Aのみ</option><option value="b">科目Bのみ</option></select></label>
+        <label>表示項目 <select id="fs-score-metric" disabled><option value="count">人数</option><option value="share">構成比（%）</option></select></label>
       </div>
-      <p class="fs-note">表示科目を切り替えても、棒の長さの基準は変わりません。</p>
+      <p class="fs-note">構成比は各科目で評価点がある人数を分母として計算します。表示科目を切り替えても、同じ表示項目内では棒の長さの基準は変わりません。</p>
       <div id="fs-score-chart"></div>
       <p class="fs-note">科目ごとに評価点のある人数が異なります。欠席や退室により評価点がない人は含みません。科目別の分布から試験全体の合格率は求められません。</p>
       <p><a id="fs-score-source" href="https://www.ipa.go.jp/shiken/reports/toukei_fe.html">IPA公式の評価点分布資料</a></p>
