@@ -28,7 +28,7 @@ def plan(today, observations):
     by_month = {}
     for row in observations:
         published = row.get("official_date")
-        if not published:
+        if not published or not row.get("first_seen"):
             continue
         d = date.fromisoformat(published)
         if previous_month(d) == row["period"]:
@@ -94,13 +94,16 @@ def load_state(path):
 def due(today, history, committed, force=False):
     if force:
         return True
+    if today.day == 5:
+        return True
+    if committed >= previous_month(today):
+        return False
     days = plan(today, history)
     if today.day in days:
         return True
-    # When the previous month has not appeared, fall back to fixed
-    # checkpoints, including month end, even after learning.
+    # Recovery checkpoints AFTER the learned first attempt only.
     last = calendar.monthrange(today.year, today.month)[1]
-    return committed < previous_month(today) and today.day in {5,20,23,26,last}
+    return today.day > days[1] and today.day in {20,23,26,last}
 
 
 def run(state_path, force=False, apply=False):
@@ -131,6 +134,9 @@ def run(state_path, force=False, apply=False):
         row["full_audit"] = full
         if full:
             update(exam, apply=apply, links=links)
+        row["weekday"] = today.weekday()
+        row["days_to_month_end"] = calendar.monthrange(today.year,today.month)[1]-today.day
+        row["detection_delay_days"] = (today-date.fromisoformat(row["official_date"])).days if first and row["official_date"] else None
         history.append(row)
         print(json.dumps(row, ensure_ascii=False))
     # Retain ample history for the 12-month learning window.
