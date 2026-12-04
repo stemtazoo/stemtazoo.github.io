@@ -46,6 +46,7 @@ const server = http.createServer((req,res)=>{
         for(const [idx,key] of ["a","b"].entries()){
           await page.selectOption("#fs-score-subject",key);
           assert.equal(await scoreChart.locator(".fs-score-pair").count(),14);
+          assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),true);
           assert.equal(await scoreChart.locator("thead th").count(),2);
           assert.match(await scoreChart.locator("thead").innerText(),new RegExp("科目"+key.toUpperCase()+"試験"));
           assert.match(await page.locator("#fs-score-period").innerText(),new RegExp(score.totals[key].toLocaleString("ja-JP")));
@@ -56,6 +57,12 @@ const server = http.createServer((req,res)=>{
         await page.selectOption("#fs-score-subject","both");
         assert.equal(await scoreChart.locator(".fs-score-pair").count(),28);
         assert.equal(await scoreChart.locator("thead th").count(),3);
+        assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),true);
+        await scoreChart.locator("summary").click();
+        await page.selectOption("#fs-score-subject","a");
+        assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),false);
+        await page.selectOption("#fs-score-subject","both");
+        assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),false);
       }else{
         await page.waitForFunction(()=>document.querySelector("#fs-score-period").textContent.includes("未取得"));
         assert.equal(await page.locator("#fs-score-chart .fs-score-bin").count(),0);
