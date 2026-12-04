@@ -11,12 +11,22 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / 'tests/browser/pilot.json'
 
 
+# These page-specific assets and test scripts have their own FE/SG
+# dashboard workflow. All other assets remain conservatively shared.
+DASHBOARD_ONLY = {
+    'assets/css/fe-statistics.css',
+    'assets/js/fe-statistics.js',
+    'tests/browser/fe-statistics.cjs',
+    'tests/browser/sg-statistics.cjs',
+}
+
+
 def select(changed, registry):
-    shared = any(p.startswith(('assets/', '_includes/', '_layouts/', 'tests/browser/'))
+    shared = any(p not in DASHBOARD_ONLY and (p.startswith(('assets/', '_includes/', '_layouts/', 'tests/browser/'))
                  or p in {'_config.yml', 'Gemfile', 'Gemfile.lock',
                           'scripts/check_interactive_demos.py',
                           'scripts/select_interactive_checks.py',
-                          '.github/workflows/interactive-demo-test.yml'} for p in changed)
+                          '.github/workflows/interactive-demo-test.yml'}) for p in changed)
     sources = {v['source'] for v in registry.values()}
     return {
         'pages': [slug for slug, item in registry.items() if shared or item['source'] in changed],
