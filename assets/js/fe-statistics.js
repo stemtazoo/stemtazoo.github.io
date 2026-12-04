@@ -470,7 +470,10 @@
           }
           chart.append(item);
         });
-        target.replaceChildren(chart,table(["評価点",...keys.map(k=>"科目"+k.toUpperCase()+"試験")],[...d.bins.map(r=>[fmt(r.min)+"〜"+fmt(r.max),...keys.map(k=>fmt(r[k]))]),["合計",...keys.map(k=>fmt(d.totals[k]))]],"科目別評価点分布"));
+        const wasOpen=target.querySelector("details")?.open===true;
+        const scoreTable=table(["評価点",...keys.map(k=>"科目"+k.toUpperCase()+"試験")],[...d.bins.map(r=>[fmt(r.min)+"〜"+fmt(r.max),...keys.map(k=>fmt(r[k]))]),["合計",...keys.map(k=>fmt(d.totals[k]))]],"科目別評価点分布");
+        scoreTable.open=wasOpen;
+        target.replaceChildren(chart,scoreTable);
       };
       $("score-subject").addEventListener("change",render);
       render();
