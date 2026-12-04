@@ -23,6 +23,10 @@ last_modified_at: 2026-12-04
       <h3>最新月の評価点分布（科目A・科目B）</h3>
       <p class="fs-note">評価点帯ごとの人数を比較します。0〜299点と900〜1,000点は他の区分と幅が異なります。棒の長さは人数を表します。</p>
       <p id="fs-score-period" role="status">評価点分布を読み込んでいます。</p>
+      <div class="fs-controls">
+        <label>表示する科目 <select id="fs-score-subject" disabled><option value="both">科目A・科目B</option><option value="a">科目Aのみ</option><option value="b">科目Bのみ</option></select></label>
+      </div>
+      <p class="fs-note">表示科目を切り替えても、棒の長さの基準は変わりません。</p>
       <div id="fs-score-chart"></div>
       <p class="fs-note">科目ごとに評価点のある人数が異なります。欠席や退室により評価点がない人は含みません。科目別の分布から試験全体の合格率は求められません。</p>
       <p><a id="fs-score-source" href="https://www.ipa.go.jp/shiken/reports/toukei_fe.html">IPA公式の評価点分布資料</a></p>
