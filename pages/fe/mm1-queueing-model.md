@@ -3,12 +3,17 @@ layout: page
 title: M/M/1待ち行列モデルとは？前提条件と到着率・サービス率の見分け方【基本情報技術者試験】
 description: M/M/1待ち行列モデルを、到着過程・サービス時間・窓口数の3点から整理し、到着率λ、サービス率μ、利用率ρ、有限バッファとの違いを解説します。
 permalink: /fe/mm1-queueing-model/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/mm1-queueing-model.png
+  width: 1200
+  height: 630
+  alt: "コンビニのレジ1台を例に、ランダムに到着した客が待ち行列に並び、客ごとに異なる会計時間で処理されるM/M/1モデルの図。"
 tags: [fe, fe-technology, queueing-theory, system-performance]
 fe_section: テクノロジ系
 fe_subsection: システムの評価指標
 fe_order: 95
 date: 2026-08-02
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -42,6 +47,14 @@ M/M/1の3文字は、次の意味を持ちます。
 覚える一文はこれです。
 
 > **M/M/1は、ランダム到着・ランダム処理時間・窓口1つ。**
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/mm1-queueing-model.png"
+       width="1200" height="630"
+       alt="コンビニのレジ1台を例に、ランダムに到着した客が待ち行列に並び、客ごとに異なる会計時間で処理されるM/M/1モデルの図。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
