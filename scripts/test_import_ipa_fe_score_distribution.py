@@ -1,6 +1,6 @@
 import json
 import unittest
-from import_ipa_fe_score_distribution import discover, parse, update, validate_json
+from import_ipa_fe_score_distribution import discover, parse, update, validate_json, validate_history, archive_candidate
 from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -85,6 +85,26 @@ class TestImport(unittest.TestCase):
                 result = update(html=f'<a href="{new_source}">PDF</a>', expected_period="2026-11", apply=True, output=path)
             self.assertEqual(result["as_of"], "2026-11")
             self.assertEqual(json.loads(path.read_text(encoding="utf-8")), result)
+            history = json.loads(path.with_name("history.json").read_text(encoding="utf-8"))
+            self.assertEqual(history["months"], [DATA, result])
+            validate_history(history, result)
+            corrected = json.loads(json.dumps(result))
+            corrected["bins"][0]["a"] += 1
+            corrected["totals"]["a"] += 1
+            _, candidate = archive_candidate(path, result, corrected)
+            self.assertEqual(candidate["months"], [DATA, corrected])
+            with self.assertRaises(ValueError):
+                validate_history(candidate, result)
+            with self.assertRaises(ValueError):
+                validate_history({"schema_version": 1, "exam": "FE", "months": [DATA, DATA]}, DATA)
+
+    def test_read_only_does_not_create_archive(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "latest.json"
+            path.write_text(json.dumps(DATA), encoding="utf-8")
+            with patch("import_ipa_fe_score_distribution.download", return_value=b"pdf"), patch("import_ipa_fe_score_distribution.extract", return_value=TEXT):
+                update(html=f'<a href="{SOURCE}">PDF</a>', expected_period="2026-10", output=path)
+            self.assertFalse(path.with_name("history.json").exists())
 
 
 if __name__ == "__main__":
