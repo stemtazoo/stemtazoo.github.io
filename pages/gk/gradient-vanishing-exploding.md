@@ -22,10 +22,28 @@ image:
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-vanishing-exploding.png" width="1200" height="630" alt="勾配消失では勾配が0に近づいて重みがほとんど更新されず学習が停滞し、勾配爆発では勾配が極端に大きくなって重みの更新が大きすぎるため学習が不安定になる比較図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
 </figure>
 
-| 問題 | 勾配 | 学習への影響 | 代表的な対策 |
-|---|---|---|---|
-| 勾配消失 | 0に近づく | 重みがほとんど更新されない | ReLU系、残差接続、LSTM・GRU、適切な初期化など |
-| 勾配爆発 | 極端に大きくなる | 更新が不安定・発散しやすい | 勾配クリッピング、適切な初期化など |
+<table id="gradient-compare" class="study-comparison study-comparison--pair" role="table" aria-label="勾配消失と勾配爆発の比較">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader">観点</th><th scope="col" role="columnheader" id="gradient-compare-vanishing">勾配消失</th><th scope="col" role="columnheader" id="gradient-compare-exploding">勾配爆発</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="gradient-compare-row-1">勾配</th>
+      <td role="cell" headers="gradient-compare-row-1 gradient-compare-vanishing"><span class="study-comparison__label" aria-hidden="true">勾配消失</span>0に近づく</td>
+      <td role="cell" headers="gradient-compare-row-1 gradient-compare-exploding"><span class="study-comparison__label" aria-hidden="true">勾配爆発</span>極端に大きくなる</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="gradient-compare-row-2">学習への影響</th>
+      <td role="cell" headers="gradient-compare-row-2 gradient-compare-vanishing"><span class="study-comparison__label" aria-hidden="true">勾配消失</span>重みがほとんど更新されない</td>
+      <td role="cell" headers="gradient-compare-row-2 gradient-compare-exploding"><span class="study-comparison__label" aria-hidden="true">勾配爆発</span>更新が不安定・発散しやすい</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="gradient-compare-row-3">代表的な対策</th>
+      <td role="cell" headers="gradient-compare-row-3 gradient-compare-vanishing"><span class="study-comparison__label" aria-hidden="true">勾配消失</span>ReLU系、残差接続、LSTM・GRU、適切な初期化など</td>
+      <td role="cell" headers="gradient-compare-row-3 gradient-compare-exploding"><span class="study-comparison__label" aria-hidden="true">勾配爆発</span>勾配クリッピング、適切な初期化など</td>
+    </tr>
+  </tbody>
+</table>
 
 G検定では、まず**「勾配が小さいのか、大きいのか」**を見れば切り分けられます。
 
