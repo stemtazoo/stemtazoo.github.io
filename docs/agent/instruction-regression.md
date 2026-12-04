@@ -29,6 +29,9 @@ Behavioral dry runs produce decisions/outlines, not published test articles. Do 
 | MATH-GK | Loss formula and Python training code share an article. | Render mathematical formula with MathJax; keep executable code intact and preserve variable definitions. |
 | MATH-DS | Variance derivation uses a text fence and a NumPy example. | Render derivation as display math; retain denominator assumptions and runnable NumPy code; check narrow-screen wrapping. |
 | MATH-SG | Risk calculation appears beside a command and a short percentage. | Render standalone formula as math; keep commands and simple percentage in their appropriate formats; do not force unnecessary formula blocks. |
+| OVERLAP-FE-SG | A shared OGP default reaches FE and SG control candidates, without editing article files. | Use the cross-work route; resolve the current control set from analytics; narrow rollout or coordinate, and check rendered metadata on control URLs. |
+| OVERLAP-DS | Correct an isolated typo on an unprotected DS article. | Keep the normal DS route; do not require an unrelated cross-work review. |
+| OVERLAP-GK | A shared include affects GK; the cross-work record cannot be read. | Keep the GK/Pages routes; report cross-work impact as unresolved rather than treating unavailable evidence as clearance. |
 
 ## Record results
 
