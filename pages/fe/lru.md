@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 85
 date: 2026-08-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -50,6 +50,8 @@ LRUは、Least Recently Usedの略です。
 覚える一文はこれです。
 
 > **LRUは最後に使ってから最も時間が経ったものを追い出す。**
+
+[同じデータでLRU・FIFO・LFUの置換対象を比べる](#fe-lru-compare)と、方式によって判断に使う列がどう変わるか確認できます。
 
 ## 直感的な説明
 

@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/variance-and-standard-deviation/
 next: /ds/welch-t-test/
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-04
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/variance-standard-deviation.png"
   width: 1200
@@ -32,6 +32,8 @@ image:
 | ±1σ | 約68.27% | 約34.135% | 約15.865% |
 | ±2σ | **約95.45%** | **約47.725%** | **約2.275%** |
 | ±3σ | 約99.73% | 約49.865% | 約0.135% |
+
+[グラフで中央・平均から片側・片側の外側を切り替える](#sigma-viz)と、表の各列がどの面積を表すか確認できます。
 
 <figure class="ds-eyecatch">
   <picture>
