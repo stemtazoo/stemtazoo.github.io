@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 基本情報技術者試験の合格率・受験者数の推移
-description: IPAの基本情報技術者試験統計をグラフで確認。年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別・勤務先別・業務別・在学中の学校別・最終学歴別・従業員数別・都道府県ごとの勤務先別の傾向を比較できます。
+description: IPAの基本情報技術者試験統計をグラフで確認。最新月の評価点分布、年度別合格率、月別の応募者数・受験者数・合格者数、年齢別・経験年数別・都道府県別・勤務先別・業務別・在学中の学校別・最終学歴別・従業員数別・都道府県ごとの勤務先別の傾向を比較できます。
 permalink: /fe/statistics/
 tags: [fe-statistics]
 article_toc: true
 date: 2026-12-03
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-04
 ---
 
 基本情報技術者試験（FE）の合格率はどのくらい？ 年度や月、年齢、経験年数、都道府県、勤務先、業務によってどのような違いがあるのでしょうか。このページでは、IPAが公表する2023年度以降の統計を独自に集計・グラフ化しています。
@@ -19,6 +19,18 @@ last_modified_at: 2026-12-03
     <p id="fs-latest-period">対象期間は読み込み後に表示します。</p>
     <dl class="fs-kpis" id="fs-kpis"></dl>
     <p id="fs-latest-comparison"></p>
+    <div id="fs-score-distribution" data-source="{{ '/data/ipa-score-distribution/fe/latest.json' | relative_url }}">
+      <h3>最新月の評価点分布（科目A・科目B）</h3>
+      <p class="fs-note">評価点帯ごとの人数を比較します。0〜299点と900〜1,000点は他の区分と幅が異なります。棒の長さは人数を表します。</p>
+      <p id="fs-score-period" role="status">評価点分布を読み込んでいます。</p>
+      <div class="fs-controls">
+        <label>表示する科目 <select id="fs-score-subject" disabled><option value="both">科目A・科目B</option><option value="a">科目Aのみ</option><option value="b">科目Bのみ</option></select></label>
+      </div>
+      <p class="fs-note">表示科目を切り替えても、棒の長さの基準は変わりません。</p>
+      <div id="fs-score-chart"></div>
+      <p class="fs-note">科目ごとに評価点のある人数が異なります。欠席や退室により評価点がない人は含みません。科目別の分布から試験全体の合格率は求められません。</p>
+      <p><a id="fs-score-source" href="https://www.ipa.go.jp/shiken/reports/toukei_fe.html">IPA公式の評価点分布資料</a></p>
+    </div>
   </section>
   <section aria-labelledby="fs-annual-title">
     <h2 id="fs-annual-title">年度別の合格率比較</h2>

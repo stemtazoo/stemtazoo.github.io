@@ -30,6 +30,44 @@ const server = http.createServer((req,res)=>{
       await page.goto(origin+"/fe/statistics/");
       await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false && document.querySelector("#fs-student-school")?.disabled===false && document.querySelector("#fs-education-school")?.disabled===false && document.querySelector("#fs-company-year")?.disabled===false);
       await page.locator("#fs-annual svg").waitFor();
+      const score=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-score-distribution/fe/latest.json"),"utf8"));
+      if(score.as_of===data.as_of){
+        await page.locator("#fs-score-chart .fs-score-bin").first().waitFor();
+        assert.equal(await page.locator("#fs-score-chart .fs-score-bin").count(),14);
+        for(const [i,b] of score.bins.entries()){
+          const rows=page.locator("#fs-score-chart .fs-score-bin").nth(i).locator(".fs-bar-number");
+          assert.equal(await rows.nth(0).innerText(),b.a.toLocaleString("ja-JP")+"人");
+          assert.equal(await rows.nth(1).innerText(),b.b.toLocaleString("ja-JP")+"人");
+        }
+        await page.locator("#fs-score-chart summary").click();
+        assert.equal(await page.locator("#fs-score-chart tbody tr").count(),15);
+        const scoreChart=page.locator("#fs-score-chart");
+        const originalWidths=await scoreChart.locator(".fs-bar-fill").evaluateAll(ns=>ns.map(n=>n.style.width));
+        for(const [idx,key] of ["a","b"].entries()){
+          await page.selectOption("#fs-score-subject",key);
+          assert.equal(await scoreChart.locator(".fs-score-pair").count(),14);
+          assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),true);
+          assert.equal(await scoreChart.locator("thead th").count(),2);
+          assert.match(await scoreChart.locator("thead").innerText(),new RegExp("科目"+key.toUpperCase()+"試験"));
+          assert.match(await page.locator("#fs-score-period").innerText(),new RegExp(score.totals[key].toLocaleString("ja-JP")));
+          assert.deepEqual(await scoreChart.locator(".fs-bar-number").allTextContents(),score.bins.map(b=>b[key].toLocaleString("ja-JP")+"人"));
+          assert.deepEqual(await scoreChart.locator(".fs-bar-fill").evaluateAll(ns=>ns.map(n=>n.style.width)),originalWidths.filter((_,i)=>i%2===idx));
+          assert.equal(await scoreChart.locator("tbody tr").count(),15);
+        }
+        await page.selectOption("#fs-score-subject","both");
+        assert.equal(await scoreChart.locator(".fs-score-pair").count(),28);
+        assert.equal(await scoreChart.locator("thead th").count(),3);
+        assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),true);
+        await scoreChart.locator("summary").click();
+        await page.selectOption("#fs-score-subject","a");
+        assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),false);
+        await page.selectOption("#fs-score-subject","both");
+        assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),false);
+      }else{
+        await page.waitForFunction(()=>document.querySelector("#fs-score-period").textContent.includes("未取得"));
+        assert.equal(await page.locator("#fs-score-chart .fs-score-bin").count(),0);
+        assert.equal(await page.locator("#fs-score-subject").isDisabled(),true);
+      }
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
       assert.equal(await page.locator("#fs-age .fs-bar-row").count(),7);
