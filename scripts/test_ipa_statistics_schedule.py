@@ -1,6 +1,10 @@
 import unittest
 from datetime import date
-from ipa_statistics_schedule import plan, due, official_date
+from ipa_statistics_schedule import plan, due, official_date, run
+from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
 
 def observations(n, days=(20,)):
     rows=[]
@@ -37,6 +41,25 @@ class ScheduleTests(unittest.TestCase):
         self.assertIsNone(official_date("2026年11月20日","2026-10",today))
         self.assertIsNone(official_date("最終更新日：2026年11月20日","2026-09",today))
         self.assertIsNone(official_date("最終更新日：2026年12月20日","2026-11",today))
+
+    def test_score_integration(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for exam in ("fe", "sg"):
+                path = root / "data/ipa-statistics" / exam / "monthly.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps({"as_of": "2026-10"}))
+            score = root / "latest.json"
+            score.write_text(json.dumps({"as_of": "2026-10"}))
+            with patch("ipa_statistics_schedule.ROOT", root), patch("ipa_statistics_schedule.SCORE_OUTPUT", score), patch("ipa_statistics_schedule.read_page", return_value=("2026-11", {}, "official HTML")), patch("ipa_statistics_schedule.update_score", return_value={"as_of": "2026-11"}) as pdf, patch("ipa_statistics_schedule.update") as excel:
+                run(root / "history.json", force=True, apply=True)
+                pdf.assert_called_once_with(html="official HTML", expected_period="2026-11", apply=True)
+                self.assertEqual(excel.call_count, 2)
+                excel.reset_mock()
+                pdf.side_effect = ValueError("PDF month mismatch")
+                with self.assertRaises(ValueError):
+                    run(root / "history2.json", force=True, apply=True)
+                excel.assert_not_called()
 
 if __name__=="__main__":
     unittest.main()
