@@ -3,12 +3,17 @@ layout: page
 title: IPアドレスとMACアドレスの違いとは？ルータ経由の宛先を切り分ける【基本情報技術者試験】
 description: IPアドレスを最終目的地、MACアドレスを同一LAN内の次の渡し先として整理し、ルータ経由でどの宛先が変わるか、ARPやデフォルトゲートウェイとの関係をFE試験向けに解説します。
 permalink: /fe/ip-mac-address-routing/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ip-mac-address-routing.png
+  width: 1200
+  height: 630
+  alt: "NATを行わないルータ経由の通信では、宛先IPはホストBのまま、宛先MACはLAN1ではルータ、LAN2ではホストBになることを示す図。"
 tags: [fe, fe-technology, network, routing, arp]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 90
 date: 2026-07-28
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -28,6 +33,14 @@ MACアドレス
 異なるLANにある端末へ送る場合、宛先IPアドレスは最終端末のままですが、宛先MACアドレスはまずルータになります。
 
 このページは、**IPとMACを通信経路の中でどう使い分けるかを比較する記事**です。MACアドレスのOUIやビット構成など単体の基本は、[MACアドレスとは？](/fe/mac-address/) を参照してください。 ルータ・ブリッジ・スイッチングハブなど機器側から整理したい場合は、[ネットワーク機器の違い](/fe/network-devices-router-repeater-bridge-switch/) を参照してください。ARP・DNS・NATの変換関係は、[ARP・RARP・DNS・NATの違い](/fe/arp-rarp-dns-nat/) で整理しています。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ip-mac-address-routing.png"
+       width="1200" height="630"
+       alt="NATを行わないルータ経由の通信では、宛先IPはホストBのまま、宛先MACはLAN1ではルータ、LAN2ではホストBになることを示す図。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
