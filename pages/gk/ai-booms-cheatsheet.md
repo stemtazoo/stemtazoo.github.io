@@ -6,7 +6,7 @@ permalink: /gk/ai-booms-cheatsheet/
 tags: [gk, cheatsheet]
 gk_section: チートシート（試験直前）
 gk_order: 4
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -60,6 +60,12 @@ AI三大ブームは、**主役＋限界・背景**をセットで覚えます�
 - 2010年代の深層学習の躍進
 - 大量データ・計算資源
 
+### IBMのワトソンは何をした？
+
+**ワトソン（Watson）**は、IBMが開発した質問応答システムです。2011年に米国のクイズ番組「Jeopardy!」で人間の有力選手に勝ちました。ワトソンの仕組みである**DeepQA**は、自然言語の出題文を分析して答えの候補を作り、さまざまな手掛かりを評価して候補の確信度を求めます。たとえば地名を問う出題では、候補が地名であるか、出題文の条件と資料の記述が合うかを評価します。
+
+G検定では、**クイズの質問に対して、候補と根拠を評価して答えを選ぶ**のがワトソンです。「DeepQA」という名前が出たら、質問応答の仕組みを指していると判断します。
+
 ## いつ使う？（得意・不得意）
 
 歴史問題では、年代だけ暗記するより、
@@ -87,5 +93,10 @@ AI三大ブームは、**主役＋限界・背景**をセットで覚えます�
 - 第二次の壁＝知識獲得・保守
 - 第三次の背景＝データ＋計算資源＋アルゴリズム
 - **年代より「主役と限界」で切る**
+
+## 参考資料
+
+- [Building Watson: An Overview of the DeepQA Project｜IBM Research](https://research.ibm.com/publications/building-watson-an-overview-of-the-deepqa-project)
+- [Watson, Jeopardy! Champion｜IBM](https://www.ibm.com/history/watson-jeopardy)
 
 {% include gk_article_footer.html %}
