@@ -6,7 +6,7 @@ permalink: /gk/rnn-encoder-decoder/
 tags: [gk, rnn, nlp]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 7
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -31,6 +31,20 @@ Encoder-Decoderは、入力を表現へ変換する側と、その表現から�
 イメージです。
 
 入力と出力の長さが同じである必要はありません。
+
+### 機械翻訳の3方式は何を使う？
+
+「駅まで歩きます」を英語に訳す場面で、訳を決める手掛かりを比べます。
+
+| 方式 | この文を訳すときに使う手掛かり |
+| --- | --- |
+| ルールベース機械翻訳 | 辞書で「駅」「歩く」などの訳語を引き、日本語から英語へ語順を組み替える規則を適用する |
+| 統計的機械翻訳 | 対訳コーパスから「駅まで」に対応する表現などの確率を推定し、典型的な方式では訳文の自然さも使って候補を採点する |
+| ニューラル機械翻訳 | 代表的な教師あり方式では対訳文でニューラルネットワークを学習し、入力文の表現と生成済みの語を使って、次の語を予測する |
+
+たとえば日本語で省略された主語を英訳で補うとき、ルールベース方式ではそれを扱う規則、統計的方式では対訳や英語の文から推定した候補のスコアが手掛かりになります。ニューラル方式のRNN Encoder-Decoderでは、入力文をEncoderが表現にし、その表現を条件にDecoderが文を生成します。
+
+**辞書と規則、対訳から推定した翻訳スコア、ニューラルネットワークによる系列生成**のどれが訳を決める中心かを見ると区別できます。
 
 ## 定義・仕組み
 
@@ -94,10 +108,13 @@ Attention付きEncoder-Decoderでは、Decoderが出力の各時刻で**Encoder�
 - 初期型は固定長ベクトル
 - Attentionで入力各位置を参照可能
 - TransformerはRNNなしの別構造
+- 機械翻訳の方式は、**訳語と語順を決める仕組み**で区別する
 - Teacher Forcingは学習時の工夫
 
 ## 参考資料
 
+- [The Mathematics of Statistical Machine Translation: Parameter Estimation｜ACL Anthology](https://aclanthology.org/J93-2003/)
+  - 対訳から翻訳の確率モデルを推定する統計的機械翻訳の代表的な論文です。
 - [Learning Phrase Representations using RNN Encoder-Decoder｜arXiv](https://arxiv.org/abs/1406.1078)
 - [Sequence to Sequence Learning with Neural Networks｜arXiv](https://arxiv.org/abs/1409.3215)
 
