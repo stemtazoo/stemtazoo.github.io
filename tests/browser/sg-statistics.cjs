@@ -29,7 +29,7 @@ const server = http.createServer((req,res)=>{
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       await page.goto(origin+"/sg/statistics/");
-      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false);
+      await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false && document.querySelector("#fs-student-school")?.disabled===false && document.querySelector("#fs-education-school")?.disabled===false && document.querySelector("#fs-company-year")?.disabled===false);
       await page.locator("#fs-annual svg").waitFor();
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
@@ -63,6 +63,211 @@ const server = http.createServer((req,res)=>{
       await page.locator("#fs-monthly details summary").click();
       assert.equal(await page.locator("#fs-monthly table tbody tr").count(),12);
       if(latestMonths<12)assert.equal(await page.locator("#fs-monthly table tbody tr").last().locator("td").last().innerText(),"—");
+      const pref=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/sg/prefecture.json"),"utf8"));
+      const currentPref=pref.years.at(-1);
+      const category=currentPref.sheets[0].groups.filter(g=>g.role==="category");
+      assert.equal(await page.locator("#fs-pref-region option").count(),47);
+      assert.equal(await page.locator("#fs-pref-region").inputValue(),"東京都");
+      const local=category.find(g=>g.label==="東京都");
+      const national=currentPref.sheets[0].groups.find(g=>g.role==="total");
+      const displayRate=v=>v[1]?(100*v[2]/v[1]).toFixed(1)+"%":"—";
+      assert.deepEqual(await page.locator("#fs-pref .fs-bar-number").allTextContents(),[displayRate(national.total),displayRate(local.total)]);
+      await page.selectOption("#fs-pref-metric","examinees");
+      assert.deepEqual(await page.locator("#fs-pref .fs-bar-number").allTextContents(),[national.total[1],local.total[1]].map(v=>v.toLocaleString("ja-JP")+"人"));
+      await page.selectOption("#fs-pref-region","愛媛県");
+      const ehime=category.find(g=>g.label==="愛媛県");
+      assert.equal(await page.locator("#fs-pref .fs-bar-label").last().innerText(),"愛媛県");
+      assert.equal(await page.locator("#fs-pref .fs-bar-number").last().innerText(),ehime.total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-pref-all > summary").click();
+      assert.equal(await page.locator("#fs-pref-list .fs-bar-row").count(),47);
+      await page.selectOption("#fs-pref-sort","desc");
+      const expected=[...category].sort((a,b)=>b.total[1]-a.total[1]).map(g=>g.label);
+      assert.deepEqual(await page.locator("#fs-pref-list .fs-bar-label").allTextContents(),expected);
+      await page.selectOption("#fs-pref-sort","asc");
+      const ascending=[...category].sort((a,b)=>a.total[1]-b.total[1]).map(g=>g.label);
+      assert.deepEqual(await page.locator("#fs-pref-list .fs-bar-label").allTextContents(),ascending);
+      const past=pref.years.at(-2);
+      await page.selectOption("#fs-pref-year",String(past.fiscal_year));
+      assert.equal(await page.locator("#fs-pref-region").inputValue(),"愛媛県");
+      assert.match(await page.locator("#fs-pref-period").innerText(),new RegExp(past.fiscal_year+"年度"));
+      assert.deepEqual(await page.locator("#fs-pref .fs-bar-number").allTextContents(),["total","category"].map((role,i)=>past.sheets[0].groups.find(g=>g.role===role&&(!i||g.label==="愛媛県")).total[1].toLocaleString("ja-JP")+"人"));
+      const industry=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/sg/industry.json"),"utf8"));
+      const industryLatest=industry.years.at(-1);
+      const industryGroups=industryLatest.sheets[0].groups;
+      const industryTotals=[industryGroups.find(g=>g.role==="total"),...["社会人","学生"].map(p=>industryGroups.find(g=>g.role==="subtotal"&&g.parent===p))];
+      assert.deepEqual(await page.locator("#fs-industry .fs-bar-label").allTextContents(),["全国","社会人","学生"]);
+      assert.deepEqual(await page.locator("#fs-industry .fs-bar-number").allTextContents(),industryTotals.map(g=>displayRate(g.total)));
+      const adults=industryGroups.filter(g=>g.role==="category"&&g.parent==="社会人");
+      assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-label").allTextContents(),adults.map(g=>g.label));
+      assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-number").allTextContents(),adults.map(g=>displayRate(g.total)));
+      await page.selectOption("#fs-industry-metric","examinees");
+      await page.selectOption("#fs-industry-group","学生");
+      const students=industryGroups.filter(g=>g.role==="category"&&g.parent==="学生");
+      assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-label").allTextContents(),students.map(g=>g.label));
+      assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-number").allTextContents(),students.map(g=>g.total[1].toLocaleString("ja-JP")+"人"));
+      await page.selectOption("#fs-industry-sort","desc");
+      assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-label").allTextContents(),[...students].sort((a,b)=>b.total[1]-a.total[1]).map(g=>g.label));
+      await page.selectOption("#fs-industry-sort","asc");
+      assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-label").allTextContents(),[...students].sort((a,b)=>a.total[1]-b.total[1]).map(g=>g.label));
+      const industryPast=industry.years.at(-2);
+      await page.selectOption("#fs-industry-year",String(industryPast.fiscal_year));
+      assert.equal(await page.locator("#fs-industry-group").inputValue(),"学生");
+      assert.match(await page.locator("#fs-industry-period").innerText(),new RegExp(industryPast.fiscal_year+"年度"));
+      const pastStudents=industryPast.sheets[0].groups.filter(g=>g.role==="category"&&g.parent==="学生").sort((a,b)=>a.total[1]-b.total[1]);
+      assert.deepEqual(await page.locator("#fs-industry-breakdown .fs-bar-number").allTextContents(),pastStudents.map(g=>g.total[1].toLocaleString("ja-JP")+"人"));
+      await page.locator("#fs-industry-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-industry-breakdown table tbody tr").count(),pastStudents.length);
+      const occupation=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/sg/occupation.json"),"utf8"));
+      const occLatest=occupation.years.at(-1), occGroups=occLatest.sheets[0].groups;
+      const occTotal=occGroups.find(g=>g.role==="total");
+      const occSub=[34,61].map(row=>occGroups.find(g=>g.role==="subtotal"&&g.source_row===row));
+      assert.deepEqual(await page.locator("#fs-occ .fs-bar-number").allTextContents(),[occTotal,...occSub].map(g=>displayRate(g.total)));
+      const occCategories=occGroups.filter(g=>g.role==="category");
+      assert.equal(occCategories.length,18);
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),occCategories.map(g=>g.label));
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-number").allTextContents(),occCategories.map(g=>displayRate(g.total)));
+      await page.selectOption("#fs-occ-metric","examinees");
+      for(const row of [34,61]){
+        await page.selectOption("#fs-occ-group",String(row));
+        const subset=occCategories.filter(g=>g.parent==="小計（行"+row+"）");
+        assert.equal(subset.length,row===34?10:8);
+        assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),subset.map(g=>g.label));
+        assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-number").allTextContents(),subset.map(g=>g.total[1].toLocaleString("ja-JP")+"人"));
+      }
+      await page.selectOption("#fs-occ-group","all");
+      await page.selectOption("#fs-occ-sort","desc");
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),[...occCategories].sort((a,b)=>b.total[1]-a.total[1]).map(g=>g.label));
+      await page.selectOption("#fs-occ-sort","asc");
+      assert.deepEqual(await page.locator("#fs-occ-breakdown .fs-bar-label").allTextContents(),[...occCategories].sort((a,b)=>a.total[1]-b.total[1]).map(g=>g.label));
+      const occPast=occupation.years.at(-2);
+      await page.selectOption("#fs-occ-year",String(occPast.fiscal_year));
+      assert.match(await page.locator("#fs-occ-period").innerText(),new RegExp(occPast.fiscal_year+"年度"));
+      assert.equal(await page.locator("#fs-occ .fs-bar-number").first().innerText(),occPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-occ-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-occ-breakdown table tbody tr").count(),18);
+      const student=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/sg/student.json"),"utf8"));
+      const studentLatest=student.years.at(-1), studentGroups=studentLatest.sheets[0].groups;
+      const studentTotal=studentGroups.find(g=>g.role==="total");
+      const studentCategories=studentGroups.filter(g=>g.role==="category");
+      assert.equal(studentCategories.length,18);
+      assert.equal(await page.locator("#fs-student-school").inputValue(),"大学");
+      const university=studentCategories.filter(g=>g.label.split("(")[0]==="大学");
+      const sumStudent=gs=>gs.reduce((a,g)=>a.map((v,i)=>v+g.total[i]),[0,0,0]);
+      assert.equal(university.length,4);
+      assert.deepEqual(await page.locator("#fs-student .fs-bar-number").allTextContents(),[studentTotal.total,sumStudent(university)].map(displayRate));
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),university.map(g=>g.label));
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-number").allTextContents(),university.map(g=>displayRate(g.total)));
+      assert.deepEqual(studentTotal.total,industryTotals[2].total);
+      for(const school of ["大学院","短大","高専","専門学校","高校","小・中学校","その他無記入"]){
+        await page.selectOption("#fs-student-school",school);
+        const subset=studentCategories.filter(g=>g.label.split("(")[0]===school);
+        assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),subset.map(g=>g.label));
+        assert.deepEqual(sumStudent(subset),students.find(g=>g.label===school).total);
+      }
+      await page.selectOption("#fs-student-school","all");
+      assert.equal(await page.locator("#fs-student .fs-bar-row").count(),1);
+      assert.equal(await page.locator("#fs-student-breakdown .fs-bar-row").count(),18);
+      await page.selectOption("#fs-student-metric","examinees");
+      await page.selectOption("#fs-student-sort","desc");
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),[...studentCategories].sort((a,b)=>b.total[1]-a.total[1]).map(g=>g.label));
+      await page.selectOption("#fs-student-sort","asc");
+      assert.deepEqual(await page.locator("#fs-student-breakdown .fs-bar-label").allTextContents(),[...studentCategories].sort((a,b)=>a.total[1]-b.total[1]).map(g=>g.label));
+      const studentPast=student.years.at(-2);
+      await page.selectOption("#fs-student-year",String(studentPast.fiscal_year));
+      assert.match(await page.locator("#fs-student-period").innerText(),new RegExp(studentPast.fiscal_year+"年度"));
+      assert.equal(await page.locator("#fs-student .fs-bar-number").first().innerText(),studentPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-student-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-student-breakdown table tbody tr").count(),18);
+      const education=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/sg/education.json"),"utf8"));
+      const educationLatest=education.years.at(-1), eduGroups=educationLatest.sheets[0].groups;
+      const eduTotal=eduGroups.find(g=>g.role==="total"), eduCategories=eduGroups.filter(g=>g.role==="category");
+      assert.equal(eduCategories.length,18);
+      assert.deepEqual(eduTotal.total,industryTotals[1].total);
+      assert.equal(await page.locator("#fs-education-school").inputValue(),"大学");
+      const eduUniversity=eduCategories.filter(g=>g.label.split("(")[0]==="大学");
+      assert.equal(eduUniversity.length,4);
+      assert.deepEqual(await page.locator("#fs-education .fs-bar-number").allTextContents(),[eduTotal.total,sumStudent(eduUniversity)].map(displayRate));
+      assert.deepEqual(await page.locator("#fs-education-breakdown .fs-bar-number").allTextContents(),eduUniversity.map(g=>displayRate(g.total)));
+      for(const school of ["大学院","短大","高専","専門学校","高校","小・中学校","その他"]){
+        await page.selectOption("#fs-education-school",school);
+        const subset=eduCategories.filter(g=>g.label.split("(")[0]===school);
+        assert.deepEqual(await page.locator("#fs-education-breakdown .fs-bar-label").allTextContents(),subset.map(g=>g.label));
+        assert.deepEqual(await page.locator("#fs-education .fs-bar-number").allTextContents(),[eduTotal.total,sumStudent(subset)].map(displayRate));
+      }
+      await page.selectOption("#fs-education-school","all");
+      assert.equal(await page.locator("#fs-education .fs-bar-row").count(),1);
+      assert.equal(await page.locator("#fs-education-breakdown .fs-bar-row").count(),18);
+      await page.selectOption("#fs-education-metric","examinees");
+      for(const order of ["desc","asc"]){
+        await page.selectOption("#fs-education-sort",order);
+        assert.deepEqual(await page.locator("#fs-education-breakdown .fs-bar-label").allTextContents(),[...eduCategories].sort((a,b)=>order==="desc"?b.total[1]-a.total[1]:a.total[1]-b.total[1]).map(g=>g.label));
+      }
+      const eduPast=education.years.at(-2);
+      await page.selectOption("#fs-education-year",String(eduPast.fiscal_year));
+      assert.match(await page.locator("#fs-education-period").innerText(),new RegExp(eduPast.fiscal_year+"年度"));
+      assert.equal(await page.locator("#fs-education .fs-bar-number").first().innerText(),eduPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-education-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-education-breakdown table tbody tr").count(),18);
+      const company=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/sg/company-size.json"),"utf8"));
+      const coLatest=company.years.at(-1), coGroups=coLatest.sheets[0].groups;
+      const coTotal=coGroups.find(g=>g.role==="total"), coCats=coGroups.filter(g=>g.role==="category");
+      assert.equal(coCats.length,9);
+      assert.deepEqual(coTotal.total,industryTotals[1].total);
+      const answered=sumStudent(coCats.filter(g=>g.label!=="無記入"));
+      assert.deepEqual(await page.locator("#fs-company .fs-bar-number").allTextContents(),[coTotal.total,answered].map(displayRate));
+      assert.deepEqual(await page.locator("#fs-company-breakdown .fs-bar-number").allTextContents(),coCats.map(g=>displayRate(g.total)));
+      await page.selectOption("#fs-company-metric","examinees");
+      for(const order of ["desc","asc"]){
+        await page.selectOption("#fs-company-sort",order);
+        assert.deepEqual(await page.locator("#fs-company-breakdown .fs-bar-label").allTextContents(),[...coCats].sort((a,b)=>order==="desc"?b.total[1]-a.total[1]:a.total[1]-b.total[1]).map(g=>g.label));
+      }
+      const coPast=company.years.at(-2);
+      await page.selectOption("#fs-company-year",String(coPast.fiscal_year));
+      assert.equal(await page.locator("#fs-company .fs-bar-number").first().innerText(),coPast.sheets[0].groups.find(g=>g.role==="total").total[1].toLocaleString("ja-JP")+"人");
+      await page.locator("#fs-company-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-company-breakdown table tbody tr").count(),9);
+      const regional=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-statistics/sg/industry-prefecture.json"),"utf8"));
+      const regionalLatest=regional.years.at(-1);
+      assert.equal(await page.locator("#fs-regional-region").isDisabled(),true);
+      assert.equal(await page.evaluate(()=>performance.getEntriesByType("resource").some(r=>new URL(r.name).pathname.endsWith("/industry-prefecture.json"))),false);
+      await page.locator("#fs-regional-load > summary").click();
+      await page.waitForFunction(()=>document.querySelector("#fs-regional-region")?.disabled===false);
+      assert.equal(await page.locator("#fs-regional-region option").count(),47);
+      assert.equal(await page.locator("#fs-regional-region").inputValue(),"東京都");
+      assert.equal(await page.locator("#fs-regional-category").inputValue(),"ソフトウェア業");
+      assert.equal(await page.locator("#fs-regional-category option").count(),16);
+      const regionalRows=(entry,parent,label)=>entry.sheets.map(s=>({label:s.name,total:s.groups.find(g=>g.role==="category"&&g.parent===parent&&g.label===label).total}));
+      const software=regionalRows(regionalLatest,"社会人","ソフトウェア業");
+      const tokyoSoftware=software.find(g=>g.label==="東京都");
+      assert.deepEqual(sumStudent(software),industryGroups.find(g=>g.label==="ソフトウェア業"&&g.role==="category").total);
+      assert.deepEqual(await page.locator("#fs-regional .fs-bar-number").allTextContents(),[sumStudent(software),tokyoSoftware.total].map(displayRate));
+      assert.equal(await page.locator("#fs-regional-breakdown .fs-bar-row").count(),47);
+      await page.selectOption("#fs-regional-group","学生");
+      assert.equal(await page.locator("#fs-regional-category option").count(),8);
+      assert.equal(await page.locator("#fs-regional-category").inputValue(),"大学");
+      await page.selectOption("#fs-regional-region","愛媛県");
+      await page.selectOption("#fs-regional-metric","examinees");
+      const universities=regionalRows(regionalLatest,"学生","大学");
+      assert.deepEqual(await page.locator("#fs-regional .fs-bar-number").allTextContents(),[sumStudent(universities),universities.find(g=>g.label==="愛媛県").total].map(v=>v[1].toLocaleString("ja-JP")+"人"));
+      for(const order of ["desc","asc"]){
+        await page.selectOption("#fs-regional-sort",order);
+        assert.deepEqual(await page.locator("#fs-regional-breakdown .fs-bar-label").allTextContents(),[...universities].sort((a,b)=>order==="desc"?b.total[1]-a.total[1]:a.total[1]-b.total[1]).map(g=>g.label));
+      }
+      await page.selectOption("#fs-regional-category","短大");
+      await page.selectOption("#fs-regional-metric","rate");
+      const colleges=regionalRows(regionalLatest,"学生","短大");
+      const zero=colleges.find(g=>g.total[1]===0);
+      if(zero){
+        await page.selectOption("#fs-regional-region",zero.label);
+        assert.equal(await page.locator("#fs-regional .fs-bar-number").last().innerText(),"—");
+      }
+      const regPast=regional.years.at(-2);
+      await page.selectOption("#fs-regional-year",String(regPast.fiscal_year));
+      assert.match(await page.locator("#fs-regional-period").innerText(),new RegExp(regPast.fiscal_year+"年度"));
+      assert.equal(await page.locator("#fs-regional-category").inputValue(),"短大");
+      assert.equal(await page.locator("#fs-regional .fs-bar-number").first().innerText(),displayRate(sumStudent(regionalRows(regPast,"学生","短大"))));
+      await page.locator("#fs-regional-breakdown details summary").click();
+      assert.equal(await page.locator("#fs-regional-breakdown table tbody tr").count(),47);
       const revision=await page.locator("#fe-statistics").getAttribute("data-revision");
       for(const selector of ['script[src*="/assets/js/fe-statistics.js"]','link[href*="/assets/css/fe-statistics.css"]']){
         const asset=page.locator(selector);
@@ -71,7 +276,7 @@ const server = http.createServer((req,res)=>{
       }
       if(revision){
         const requests=await page.evaluate(()=>performance.getEntriesByType("resource").map(r=>r.name));
-        for(const name of ["monthly","age","experience"]){
+        for(const name of ["monthly","age","experience","prefecture","industry","occupation","student","education","company-size","industry-prefecture"]){
           assert.ok(requests.some(url=>new URL(url).pathname.endsWith("/"+name+".json")&&new URL(url).searchParams.get("v")===revision),"Missing versioned JSON: "+name);
         }
       }
