@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: sql
 prev: /ds/sql-count-distinct/
 next: /ds/sql-distinct/
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-04
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/sql-ddl-dml.png
   width: 1734
@@ -38,6 +38,8 @@ DDLとDMLの違いは、**操作する対象**で判断します。
     </tr>
   </tbody>
 </table>
+
+[DELETEとDROPを同じ表で試す](#ds-ddl-dml-demo)と、行を消す場合とテーブル自体を消す場合の違いを確認できます。
 
 DS検定では、次のように切り分けると判断しやすいです。
 

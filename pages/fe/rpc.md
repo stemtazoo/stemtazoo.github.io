@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 60
 date: 2026-06-26
-last_modified_at: 2026-11-21
+last_modified_at: 2026-12-04
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/rpc.png"
   width: 1200
@@ -19,6 +19,8 @@ image:
 ## まず結論
 
 RPC（Remote Procedure Call）は、**ネットワーク越しに、別のコンピュータ上の処理や手続きを呼び出す仕組み**です。
+
+たとえば、売り場の端末が商品番号を指定して在庫数を問い合わせると、別のコンピュータにある在庫管理プログラムが検索し、「在庫は12個」という結果を端末へ返します。
 
 FE科目Aでは、次の一言を判断基準にすると切り分けやすくなります。
 

@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 状態遷移図とは？状態・イベント・遷移の見分け方【基本情報技術者試験】
+title: 状態遷移図の読み方｜矢印を4ステップで追う【基本情報技術者試験】
 description: 状態遷移図を「状態が、イベントをきっかけに別の状態へ変わる図」として整理し、適するシステムの見分け方、数値を表す状態の読み方、シーケンス図・タイミング図・フローチャートとの違いをFE科目A向けに解説します。
 permalink: /fe/state-transition-diagram/
 tags: [fe, fe-technology, system-development]
@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: システム開発技術
 fe_order: 100
 date: 2026-07-07
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-04
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/state-transition-diagram.png"
   width: 1200
