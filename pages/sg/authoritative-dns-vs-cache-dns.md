@@ -3,15 +3,28 @@ layout: page
 title: 権威DNSサーバとキャッシュDNSサーバの違い【SG試験】
 description: "権威DNSサーバとキャッシュDNSサーバは、DNSの名前解決で役割が異なるサーバです。正式なDNS情報を管理するサーバと、利用者の問い合わせを代理して結果を一時保存するサーバの違いを、SG試験・情報セキュリティマネジメント試験で問われる判断ポイントとして整理します。"
 permalink: /sg/authoritative-dns-vs-cache-dns/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/authoritative-dns-vs-cache-dns.png
+  width: 1200
+  height: 630
+  alt: "権威DNSサーバは正式なDNS情報を管理する公式の住所台帳、キャッシュDNSサーバは利用者の代わりに問い合わせて結果を一時保存する案内係。"
 tags: [sg, sg-security-measures, network_security, dns]
 prev: /sg/dns-cache-poisoning/
 next: /sg/open-resolver/
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
 
 権威DNSサーバとキャッシュDNSサーバの違いは、**正式なDNS情報を持っているサーバか、利用者の問い合わせを代理して調べるサーバか**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/authoritative-dns-vs-cache-dns.png"
+       width="1200" height="630"
+       alt="権威DNSサーバは正式なDNS情報を管理する公式の住所台帳、キャッシュDNSサーバは利用者の代わりに問い合わせて結果を一時保存する案内係。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 SG試験では、次のように整理すると判断しやすくなります。
 
