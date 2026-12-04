@@ -6,7 +6,12 @@ permalink: /gk/batch-gradient-descent/
 tags: [gk, neural_network, optimization]
 gk_section: ディープラーニングの概要/最適化手法
 gk_order: 2
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-04
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/batch-gradient-descent.png"
+  width: 1200
+  height: 630
+  alt: "1回の更新に使うデータ量を比較し、バッチ勾配降下法は全データ、古典的SGDは1サンプル、ミニバッチ法は一部のデータを選ぶことを示す図"
 ---
 
 ## まず結論
@@ -18,6 +23,10 @@ G検定では、1回の更新に使うデータ量で切り分けます。
 - 全データ → バッチ勾配降下法
 - 1サンプル → 古典的なSGD
 - 一部のまとまり → ミニバッチ法
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/batch-gradient-descent.png" width="1200" height="630" alt="1回の更新に使うデータ量を比較し、バッチ勾配降下法は全データ、古典的SGDは1サンプル、ミニバッチ法は一部のデータを選ぶことを示す図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
