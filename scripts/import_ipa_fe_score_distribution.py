@@ -130,24 +130,63 @@ def extract(raw):
         return result.stdout.decode("utf-8")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="Write validated candidate locally")
-    parser.add_argument("--verify-current", action="store_true", help="Require exact match with committed JSON")
-    args = parser.parse_args()
-    if args.apply and args.verify_current:
-        parser.error("Choose apply or verify-current")
-    source = discover(download(PAGE, 2_000_000).decode("utf-8"))
+def validate_json(data, expected_period=None):
+    """Validate a candidate independently of the downloaded PDF."""
+    if data["schema_version"] != 1 or data["exam"] != "FE":
+        raise ValueError("Invalid score schema")
+    period = data["as_of"]
+    if not re.fullmatch(r"20\d{2}-(?:0[1-9]|1[0-2])", period):
+        raise ValueError("Invalid score period")
+    if expected_period is not None and period != expected_period:
+        raise ValueError("Score PDF and Excel month differ")
+    source = data["source"]
+    if not official_url(source) or not source.endswith("/" + period.replace("-", "") + "_fe_hyoukaten_bunpu.pdf"):
+        raise ValueError("Invalid score provenance")
+    published = date.fromisoformat(data["published_at"])
+    if published.strftime("%Y-%m") <= period:
+        raise ValueError("Invalid publication date")
+    rows = data["bins"]
+    if [(r["min"], r["max"]) for r in rows] != EXPECTED:
+        raise ValueError("Invalid score intervals")
+    for r in rows:
+        if any(type(r[k]) is not int or r[k] < 0 for k in ("a", "b")):
+            raise ValueError("Invalid score count")
+    for k in ("a", "b"):
+        if type(data["totals"][k]) is not int or data["totals"][k] != sum(r[k] for r in rows):
+            raise ValueError("Invalid score totals")
+
+
+def update(html=None, expected_period=None, apply=False, verify_current=False, output=None):
+    """Use already retrieved FE HTML when called by adaptive scheduling."""
+    output = OUTPUT if output is None else output
+    source = discover(download(PAGE, 2_000_000).decode("utf-8") if html is None else html)
     data = parse(extract(download(source, 2_000_000)), source)
-    old = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    validate_json(data, expected_period)
+    old = json.loads(output.read_text(encoding="utf-8"))
     if data["as_of"] < old["as_of"]:
         raise ValueError("PDF month regressed")
     print("PDF period:", data["as_of"], "totals:", data["totals"], "bins:", len(data["bins"]))
     print("Committed JSON matches:", data == old)
-    if args.verify_current and data != old:
+    if verify_current and data != old:
         raise ValueError("PDF differs from committed JSON")
-    if args.apply and data != old:
-        OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if apply and data != old:
+        output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return data
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true", help="Write validated candidate locally")
+    mode.add_argument("--verify-current", action="store_true", help="Require exact match with committed JSON")
+    mode.add_argument("--validate-json", action="store_true", help="Validate local candidate against FE monthly period without network")
+    args = parser.parse_args()
+    if args.validate_json:
+        monthly = json.loads((ROOT / "data/ipa-statistics/fe/monthly.json").read_text(encoding="utf-8"))
+        validate_json(json.loads(OUTPUT.read_text(encoding="utf-8")), monthly["as_of"])
+        print("Validated FE score JSON for", monthly["as_of"])
+    else:
+        update(apply=args.apply, verify_current=args.verify_current)
 
 
 if __name__ == "__main__":
