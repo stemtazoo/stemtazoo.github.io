@@ -488,7 +488,74 @@
       status.textContent="評価点分布を表示できません。公式資料をご確認ください。";
     }
   }
-  get("monthly").then(d=>{latest(d);trends(d);if($("score-distribution"))scoreDistribution(d);}).catch(e=>failure($("status"),e));
+  async function scoreHistory(monthly) {
+    const block=$("score-history"),status=$("score-history-status"),controls=$("score-history-controls"),target=$("score-history-chart");
+    try {
+      const revision=root.dataset.revision;
+      const res=await fetch(block.dataset.source+(revision?"?v="+encodeURIComponent(revision):""));
+      if(!res.ok)throw new Error("Missing score history");
+      const h=await res.json(), expected=[[0,299],...Array.from({length:12},(_,i)=>[300+i*50,349+i*50]),[900,1000]];
+      const known=new Set(monthly.records.map(r=>r.month));
+      if(h.schema_version!==1||h.exam!=="FE"||!Array.isArray(h.months)||!h.months.length||
+        !h.months.every((d,i)=>d.schema_version===1&&d.exam==="FE"&&known.has(d.as_of)&&
+          (!i||h.months[i-1].as_of<d.as_of)&&Array.isArray(d.bins)&&d.bins.length===expected.length&&
+          d.bins.every((r,j)=>r.min===expected[j][0]&&r.max===expected[j][1]&&[r.a,r.b].every(n=>Number.isSafeInteger(n)&&n>=0))&&
+          ["a","b"].every(k=>Number.isSafeInteger(d.totals[k])&&d.bins.reduce((n,r)=>n+r[k],0)===d.totals[k])&&
+          new URL(d.source).origin==="https://www.ipa.go.jp"&&new URL(d.source).pathname.startsWith("/shiken/reports/")&&
+          new URL(d.source).pathname.endsWith("/"+d.as_of.replace("-","")+"_fe_hyoukaten_bunpu.pdf"))||
+        h.months.at(-1).as_of!==monthly.as_of)throw new Error("Invalid score history");
+      status.textContent="保存済み："+h.months.length+"か月（"+dateLabel(h.months[0].as_of)+"〜"+dateLabel(h.months.at(-1).as_of)+"）。";
+      if(h.months.length<2){
+        status.textContent+=" 2か月以上のデータがそろうと比較できます。";
+        return;
+      }
+      const first=$("score-history-first"),second=$("score-history-second"),subject=$("score-history-subject"),metric=$("score-history-metric");
+      const byMonth=new Map(h.months.map(d=>[d.as_of,d]));
+      for(const select of [first,second]){
+        select.replaceChildren(...h.months.map(d=>{const o=el("option",dateLabel(d.as_of));o.value=d.as_of;return o;}));
+      }
+      first.value=h.months.at(-2).as_of;second.value=h.months.at(-1).as_of;
+      const render=changed=>{
+        if(first.value===second.value){
+          const other=h.months.find(d=>d.as_of!==first.value).as_of;
+          (changed===first?second:first).value=other;
+        }
+        for(const o of first.options)o.disabled=o.value===second.value;
+        for(const o of second.options)o.disabled=o.value===first.value;
+        const ds=[byMonth.get(first.value),byMonth.get(second.value)],k=subject.value,share=metric.value==="share";
+        const val=(d,r)=>share?(d.totals[k]?100*r[k]/d.totals[k]:null):r[k];
+        const label=v=>v===null?"—":share?v.toFixed(1)+"%":fmt(v)+"人";
+        const max=share?Math.max(1,...ds.flatMap(d=>d.bins.map(r=>val(d,r)??0))):Math.max(1,...ds.flatMap(d=>d.bins.map(r=>r[k])));
+        const legend=el("div",null,"fs-legend");
+        ds.forEach((d,i)=>{
+          const item=el("span",null,"fs-legend-item"),swatch=el("span",null,"fs-year-swatch");
+          swatch.style.color=i?"#087b73":"#245e99";swatch.setAttribute("aria-hidden","true");
+          const a=el("a",dateLabel(d.as_of)+"（"+fmt(d.totals[k])+"人）");a.href=d.source;
+          item.append(swatch,a);legend.append(item);
+        });
+        const chart=el("div",null,"fs-score-bars");
+        chart.setAttribute("role","list");chart.setAttribute("aria-label","科目"+k.toUpperCase()+"の月別評価点分布");
+        expected.forEach(([lo,hi],i)=>{
+          const item=el("div",null,"fs-score-bin");item.setAttribute("role","listitem");
+          item.append(el("div",fmt(lo)+"〜"+fmt(hi)+"点","fs-bar-label"));
+          ds.forEach((d,j)=>{
+            const row=el("div",null,"fs-score-history-pair"),track=el("div",null,"fs-bar-track"),fill=el("span",null,"fs-bar-fill"+(j?" fs-current":""));
+            track.setAttribute("aria-hidden","true");fill.style.width=100*(val(d,d.bins[i])??0)/max+"%";track.append(fill);
+            row.append(el("span",dateLabel(d.as_of)),track,el("span",label(val(d,d.bins[i])),"fs-bar-number"));item.append(row);
+          });chart.append(item);
+        });
+        const threshold=el("p",ds.map(d=>dateLabel(d.as_of)+"：600点以上 "+(d.totals[k]?(100*d.bins.filter(r=>r.min>=600).reduce((n,r)=>n+r[k],0)/d.totals[k]).toFixed(1)+"%":"—")).join(" ／ "),"fs-note");
+        const detail=table(["評価点",...ds.map(d=>dateLabel(d.as_of))],expected.map(([lo,hi],i)=>[fmt(lo)+"〜"+fmt(hi),...ds.map(d=>label(val(d,d.bins[i])))]),"科目"+k.toUpperCase()+"の月別比較（"+(share?"構成比":"人数")+"）");
+        detail.open=target.querySelector("details")?.open===true;
+        target.replaceChildren(legend,threshold,chart,detail);
+      };
+      [first,second,subject,metric].forEach(s=>s.addEventListener("change",()=>render(s)));
+      render();controls.hidden=false;
+    }catch(e){
+      controls.hidden=true;status.textContent="過去月の評価点分布を表示できません。";console.error(e);
+    }
+  }
+  get("monthly").then(d=>{latest(d);trends(d);if($("score-distribution"))scoreDistribution(d);if($("score-history"))scoreHistory(d);}).catch(e=>failure($("status"),e));
   get("age").then(d=>attributes(d,"age",true)).catch(e=>failure($("age"),e));
   get("experience").then(d=>attributes(d,"exp",false)).catch(e=>failure($("exp"),e));
   if ($("pref")) get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));

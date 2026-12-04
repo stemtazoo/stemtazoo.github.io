@@ -26,3 +26,20 @@ class SelectionTests(unittest.TestCase):
 
     def test_documentation_alone_does_not_build_site(self):
         self.assertEqual(selection.select(['docs/agent/interactive-learning-rules.md'], REGISTRY)['pages'], [])
+
+    def test_dashboard_only_changes_do_not_select_pilots(self):
+        paths = ['assets/css/fe-statistics.css', 'assets/js/fe-statistics.js',
+                 'tests/browser/fe-statistics.cjs', 'tests/browser/sg-statistics.cjs',
+                 'pages/fe/statistics.md']
+        self.assertEqual(selection.select(paths, REGISTRY)['pages'], [])
+
+    def test_dashboard_changes_do_not_mask_shared_or_registered_changes(self):
+        paths = ['assets/js/fe-statistics.js', '_layouts/page.html']
+        self.assertEqual(selection.select(paths, REGISTRY)['pages'], list(REGISTRY))
+        paths = ['tests/browser/fe-statistics.cjs', 'pages/fe/shared-exclusive-lock.md']
+        self.assertEqual(selection.select(paths, REGISTRY)['pages'], ['lock'])
+
+    def test_workflow_or_selector_changes_still_select_all(self):
+        for path in ['.github/workflows/interactive-demo-test.yml',
+                     'scripts/select_interactive_checks.py', 'tests/browser/requirements.txt']:
+            self.assertEqual(selection.select([path], REGISTRY)['pages'], list(REGISTRY))

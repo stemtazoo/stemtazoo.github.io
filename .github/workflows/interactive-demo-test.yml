@@ -37,8 +37,8 @@ concurrency:
 
 jobs:
   browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,11 +74,37 @@ jobs:
         with:
           source: ./
           destination: ./_site
-      - name: Install Chromium test dependencies
+      - name: Install Python browser test requirements
         if: steps.select.outputs.run_browser == 'true'
+        timeout-minutes: 3
+        run: python -m pip install -r tests/browser/requirements.txt
+      - name: Download Chromium
+        if: steps.select.outputs.run_browser == 'true'
+        timeout-minutes: 5
+        run: python -m playwright install chromium
+      - name: Verify Chromium runtime and install OS dependencies only if needed
+        if: steps.select.outputs.run_browser == 'true'
+        timeout-minutes: 8
         run: |
-          python -m pip install -r tests/browser/requirements.txt
-          python -m playwright install --with-deps chromium
+          smoke() {
+            python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch(timeout=30000)
+              page = browser.new_page()
+              page.set_content('<p>ready</p>')
+              assert page.locator('p').inner_text() == 'ready'
+              print('Chromium runtime verified:', browser.version)
+              browser.close()
+          PY
+          }
+          if smoke; then
+            echo "Chromium runs with existing OS dependencies."
+          else
+            echo "Chromium smoke test failed; installing OS dependencies."
+            timeout 300s env DEBIAN_FRONTEND=noninteractive python -m playwright install-deps chromium
+            smoke
+          fi
       - name: Check pilot lessons at mobile and desktop widths
         if: steps.select.outputs.run_browser == 'true'
         run: python scripts/check_interactive_demos.py --selection artifacts/interactive-demo/selection.json
