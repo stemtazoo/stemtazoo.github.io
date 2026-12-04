@@ -107,5 +107,64 @@ class TestImport(unittest.TestCase):
             self.assertFalse(path.with_name("history.json").exists())
 
 
+SG_DATA = json.loads("{\"schema_version\":1,\"exam\":\"SG\",\"as_of\":\"2026-10\",\"published_at\":\"2026-11-20\",\"source\":\"https://www.ipa.go.jp/shiken/reports/ps6vr7000001lzik-att/202610_sg_hyoukaten_bunpu.pdf\",\"totals\":{\"ab\":3909},\"bins\":[{\"min\":0,\"max\":299,\"ab\":50},{\"min\":300,\"max\":349,\"ab\":25},{\"min\":350,\"max\":399,\"ab\":66},{\"min\":400,\"max\":449,\"ab\":118},{\"min\":450,\"max\":499,\"ab\":174},{\"min\":500,\"max\":549,\"ab\":311},{\"min\":550,\"max\":599,\"ab\":438},{\"min\":600,\"max\":649,\"ab\":904},{\"min\":650,\"max\":699,\"ab\":964},{\"min\":700,\"max\":749,\"ab\":550},{\"min\":750,\"max\":799,\"ab\":235},{\"min\":800,\"max\":849,\"ab\":64},{\"min\":850,\"max\":899,\"ab\":9},{\"min\":900,\"max\":1000,\"ab\":1}]}")
+SG_SOURCE = SG_DATA["source"]
+SG_TEXT = "\n".join([
+    "（令和 8年11月20日）",
+    "情報セキュリティマネジメント試験  評価点分布",
+    "令和 8年10月分",
+    "評価点   科目Ａ・Ｂ試験",
+    *[f"{r['min']:,}点～{r['max']:,}点  {r['ab']:,} 名" for r in reversed(SG_DATA["bins"])],
+    "合計  3,909 名",
+    "【注意事項】",
+])
+
+
+class TestSGImport(unittest.TestCase):
+    def test_official_fixture(self):
+        self.assertEqual(parse(SG_TEXT, SG_SOURCE, "SG"), SG_DATA)
+        validate_json(SG_DATA, "2026-10", "SG")
+
+    def test_discovery_is_exam_specific(self):
+        html = f'<a href="{SG_SOURCE}">SG</a><a href="{SOURCE}">FE</a>'
+        self.assertEqual(discover(html, "SG"), SG_SOURCE)
+        self.assertEqual(discover(html), SOURCE)
+        with self.assertRaises(ValueError):
+            discover(f'<a href="{SOURCE}">FE</a>', "SG")
+
+    def test_invalid_pdf(self):
+        for content, source in [
+            (SG_TEXT.replace("3,909", "3,908"), SG_SOURCE),
+            (SG_TEXT.replace("8年10月分", "8年9月分"), SG_SOURCE),
+            (SG_TEXT.replace("科目Ａ・Ｂ試験", "科目Ａ試験"), SG_SOURCE),
+            (SG_TEXT.replace("情報セキュリティマネジメント試験", "基本情報技術者試験"), SG_SOURCE),
+            (SG_TEXT.replace("900点～1,000点", "901点～1,000点"), SG_SOURCE),
+            (SG_TEXT, SOURCE),
+        ]:
+            with self.subTest(content=content[:100], source=source), self.assertRaises(ValueError):
+                parse(content, source, "SG")
+
+    def test_wrong_schema(self):
+        with self.assertRaises(ValueError):
+            validate_json(DATA, exam="SG")
+        bad = json.loads(json.dumps(SG_DATA))
+        bad["bins"][0]["a"] = 1
+        with self.assertRaises(ValueError):
+            validate_json(bad, exam="SG")
+
+    def test_new_month_preserves_history(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "latest.json"
+            path.write_text(json.dumps(SG_DATA), encoding="utf-8")
+            history_path = path.with_name("history.json")
+            history_path.write_text(json.dumps({"schema_version": 1, "exam": "SG", "months": [SG_DATA]}), encoding="utf-8")
+            new_source = SG_SOURCE.replace("202610", "202611")
+            new_text = SG_TEXT.replace("8年10月分", "8年11月分").replace("8年11月20日", "8年12月20日")
+            with patch("import_ipa_fe_score_distribution.download", return_value=b"pdf"), patch("import_ipa_fe_score_distribution.extract", return_value=new_text):
+                result = update(html=f'<a href="{new_source}">PDF</a>', expected_period="2026-11", apply=True, output=path, exam="SG")
+            self.assertEqual(json.loads(history_path.read_text())["months"], [SG_DATA, result])
+            validate_history(json.loads(history_path.read_text()), result, "SG")
+
+
 if __name__ == "__main__":
     unittest.main()

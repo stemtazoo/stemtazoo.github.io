@@ -1,9 +1,9 @@
-name: FE score PDF import checks
+name: FE and SG score PDF import checks
 on:
   pull_request:
     paths:
       - 'scripts/*ipa_fe_score_distribution.py'
-      - 'data/ipa-score-distribution/fe/**'
+      - 'data/ipa-score-distribution/**'
       - '.github/workflows/fe-score-pdf-check.yml'
   workflow_dispatch:
 permissions:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,9 +19,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: python scripts/test_import_ipa_fe_score_distribution.py
       - run: python scripts/import_ipa_fe_score_distribution.py --validate-json
+      - run: python scripts/import_ipa_fe_score_distribution.py --exam SG --validate-json
+      - name: Verify current SG official PDF during rollout
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python scripts/import_ipa_fe_score_distribution.py --exam SG --verify-current
       - if: github.event_name == 'workflow_dispatch'
         run: python scripts/import_ipa_fe_score_distribution.py --verify-current
       - run: git diff --exit-code
