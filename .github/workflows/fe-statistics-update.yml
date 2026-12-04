@@ -66,7 +66,7 @@ jobs:
       - name: Detect candidate changes
         id: diff
         run: |
-          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -85,7 +85,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           git rev-parse HEAD > /tmp/ipa-base-sha
-          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
       - uses: actions/upload-artifact@v4
         if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
@@ -168,7 +168,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          git add data/ipa-statistics/fe data/ipa-statistics/sg data/ipa-score-distribution/fe/latest.json data/ipa-score-distribution/fe/history.json docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
           if git diff --cached --quiet; then exit 0; fi
           existing=$(gh pr list --state open --base main --limit 100 --json number,headRefName --jq '.[] | select(.headRefName | startswith("automation/ipa-statistics-") or startswith("automation/fe-statistics-")) | .number')
           if [ -n "$existing" ]; then
