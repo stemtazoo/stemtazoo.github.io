@@ -18,9 +18,12 @@ concurrency:
   group: ipa-statistics-update
   cancel-in-progress: false
 jobs:
-  verify:
+  check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
     steps:
@@ -33,14 +36,21 @@ jobs:
       - run: |
           python scripts/test_update_ipa_fe_statistics.py
           python scripts/test_ipa_statistics_schedule.py
-      - name: Restore observation history
+      - name: Restore latest scheduled observation history
         if: github.ref == 'refs/heads/main' && github.event_name == 'schedule'
-        uses: actions/cache/restore@v4
-        with:
-          path: .ipa-statistics-history.json
-          key: ipa-statistics-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            ipa-statistics-history-v1-
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api --paginate '/repos/${{ github.repository }}/actions/artifacts?name=ipa-statistics-history-v1&per_page=100' --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main") | .id' | sort -nr | head -n 1)
+          if [ -n "$id" ]; then
+            gh api "/repos/${{ github.repository }}/actions/artifacts/$id/zip" > /tmp/ipa-history.zip
+            python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('/tmp/ipa-history.zip') as z:
+              Path('.ipa-statistics-history.json').write_bytes(z.read('.ipa-statistics-history.json'))
+          PY
+          fi
       - name: Check due dates and generate candidate
         run: |
           if [ "${{ github.event_name }}" = schedule ]; then
@@ -58,53 +68,73 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
           git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
-      - name: Validate both exams
+      - name: Save observation history
+        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && hashFiles('.ipa-statistics-history.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipa-statistics-history-v1
+          path: .ipa-statistics-history.json
+          include-hidden-files: true
+          retention-days: 90
+      - name: Package candidate for verification
         if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
+          git rev-parse HEAD > /tmp/ipa-base-sha
+          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+      - uses: actions/upload-artifact@v4
+        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          name: ipa-candidate
+          path: |
+            /tmp/ipa-base-sha
+            /tmp/ipa-candidate.tar.gz
+          retention-days: 3
+  verify:
+    needs: check
+    if: needs.check.outputs.changed == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ipa-candidate
+          path: /tmp/ipa-candidate
+      - name: Restore candidate and validate both exams
+        run: |
+          test "$(git rev-parse HEAD)" = "$(cat /tmp/ipa-candidate/ipa-base-sha)"
+          tar -xzf /tmp/ipa-candidate/ipa-candidate.tar.gz
           python scripts/validate_ipa_fe_statistics.py
           python scripts/validate_ipa_fe_statistics.py --exam SG
       - uses: actions/jekyll-build-pages@v1
-        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           source: ./
           destination: ./_site
       - uses: actions/setup-node@v4
-        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           node-version: '24'
       - name: Test both dashboards
-        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
           node tests/browser/fe-statistics.cjs
           node tests/browser/sg-statistics.cjs
-      - name: Check history state
-        id: history
-        run: |
-          if [ -f .ipa-statistics-history.json ]; then echo 'exists=true' >> "$GITHUB_OUTPUT"; fi
-      - name: Save observation history
-        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && steps.history.outputs.exists == 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .ipa-statistics-history.json
-          key: ipa-statistics-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Package verified candidate
-        if: steps.diff.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
-        run: |
-          git rev-parse HEAD > /tmp/ipa-base-sha
-          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
       - uses: actions/upload-artifact@v4
-        if: steps.diff.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+        if: needs.check.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
         with:
           name: verified-ipa-candidate
           path: |
-            /tmp/ipa-base-sha
-            /tmp/ipa-candidate.tar.gz
+            /tmp/ipa-candidate/ipa-base-sha
+            /tmp/ipa-candidate/ipa-candidate.tar.gz
           retention-days: 3
   update:
-    if: needs.verify.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
-    needs: verify
+    if: needs.check.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+    needs: [check, verify]
     permissions:
       contents: write
       pull-requests: write
