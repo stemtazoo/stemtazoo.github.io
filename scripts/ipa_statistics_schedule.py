@@ -14,6 +14,7 @@ from urllib.request import urlopen
 
 import check_ipa_fe_statistics as checks
 from update_ipa_fe_statistics import ROOT, select, update
+from import_ipa_fe_score_distribution import OUTPUT as SCORE_OUTPUT, update as update_score
 
 JST = timezone(timedelta(hours=9))
 EXAMS = ("FE", "SG")
@@ -112,11 +113,12 @@ def run(state_path, force=False, apply=False):
     state = load_state(state_path)
     history = state["checks"]
     committed = {exam: json.loads((ROOT/"data/ipa-statistics"/exam.lower()/"monthly.json").read_text(encoding="utf-8"))["as_of"] for exam in EXAMS}
+    score_period = json.loads(SCORE_OUTPUT.read_text(encoding="utf-8"))["as_of"]
     planned = plan(today, history)
     print("JST date:", today, "planned days:", planned)
     # Use the union of both exams' due conditions; skip network entirely
     # when neither is due. A full audit on day 5 catches same-period fixes.
-    if not any(due(today, history, p, force) for p in committed.values()):
+    if not any(due(today, history, p, force) for p in (*committed.values(), score_period)):
         print("Not due; no network requests")
         return
     for exam in EXAMS:
@@ -132,6 +134,10 @@ def run(state_path, force=False, apply=False):
         # Only full audits, manual runs, and newer periods download Excel.
         full = force or today.day == 5 or period > committed[exam]
         row["full_audit"] = full
+        if exam == "FE" and (full or score_period < period):
+            # A missing/mismatched PDF stops the candidate before Excel is written.
+            score = update_score(html=html, expected_period=period, apply=apply)
+            row["score_period"] = score["as_of"]
         if full:
             update(exam, apply=apply, links=links)
         row["weekday"] = today.weekday()
