@@ -1,0 +1,25 @@
+name: FE score PDF import checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/*ipa_fe_score_distribution.py'
+      - 'data/ipa-score-distribution/fe/**'
+      - '.github/workflows/fe-score-pdf-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python scripts/test_import_ipa_fe_score_distribution.py
+      - run: python scripts/import_ipa_fe_score_distribution.py --verify-current
+      - run: git diff --exit-code
