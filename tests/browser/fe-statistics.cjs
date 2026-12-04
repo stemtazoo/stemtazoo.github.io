@@ -63,10 +63,27 @@ const server = http.createServer((req,res)=>{
         assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),false);
         await page.selectOption("#fs-score-subject","both");
         assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),false);
+        await page.selectOption("#fs-score-metric","share");
+        const percent=(b,k)=>score.totals[k]>0?(100*b[k]/score.totals[k]).toFixed(1)+"%":"—";
+        assert.deepEqual(await scoreChart.locator(".fs-bar-number").allTextContents(),score.bins.flatMap(b=>["a","b"].map(k=>percent(b,k))));
+        const ratioWidths=await scoreChart.locator(".fs-bar-fill").evaluateAll(ns=>ns.map(n=>n.style.width));
+        await scoreChart.locator("summary").click();
+        for(const [idx,key] of ["a","b"].entries()){
+          await page.selectOption("#fs-score-subject",key);
+          assert.deepEqual(await scoreChart.locator(".fs-bar-number").allTextContents(),score.bins.map(b=>percent(b,key)));
+          assert.deepEqual(await scoreChart.locator(".fs-bar-fill").evaluateAll(ns=>ns.map(n=>n.style.width)),ratioWidths.filter((_,i)=>i%2===idx));
+          assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),true);
+          assert.equal(await scoreChart.locator("tbody tr").last().locator("td").innerText(),score.totals[key]>0?"100.0%":"—");
+        }
+        await page.selectOption("#fs-score-subject","both");
+        await page.selectOption("#fs-score-metric","count");
+        assert.deepEqual(await scoreChart.locator(".fs-bar-fill").evaluateAll(ns=>ns.map(n=>n.style.width)),originalWidths);
+        assert.equal(await scoreChart.locator("details").evaluate(e=>e.open),true);
       }else{
         await page.waitForFunction(()=>document.querySelector("#fs-score-period").textContent.includes("未取得"));
         assert.equal(await page.locator("#fs-score-chart .fs-score-bin").count(),0);
         assert.equal(await page.locator("#fs-score-subject").isDisabled(),true);
+        assert.equal(await page.locator("#fs-score-metric").isDisabled(),true);
       }
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
