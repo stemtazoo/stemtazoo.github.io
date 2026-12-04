@@ -31,6 +31,21 @@ last_modified_at: 2026-12-04
       <div id="fs-score-chart"></div>
       <p class="fs-note">科目ごとに評価点のある人数が異なります。欠席や退室により評価点がない人は含みません。科目別の分布から試験全体の合格率は求められません。</p>
       <p><a id="fs-score-source" href="https://www.ipa.go.jp/shiken/reports/toukei_fe.html">IPA公式の評価点分布資料</a></p>
+      <div id="fs-score-history" data-source="{{ '/data/ipa-score-distribution/fe/history.json' | relative_url }}">
+        <h3>評価点分布の月別比較</h3>
+        <p id="fs-score-history-status" role="status">保存済みの評価点分布を読み込んでいます。</p>
+        <div id="fs-score-history-controls" hidden>
+          <p class="fs-note">取得済みの2か月を比較します。構成比は各月・各科目の評価点がある人数を分母とします。未取得月は補完しません。</p>
+          <div class="fs-controls">
+            <label>比較元 <select id="fs-score-history-first"></select></label>
+            <label>比較先 <select id="fs-score-history-second"></select></label>
+            <label>科目 <select id="fs-score-history-subject"><option value="a">科目A</option><option value="b">科目B</option></select></label>
+            <label>表示項目 <select id="fs-score-history-metric"><option value="share">構成比（%）</option><option value="count">人数</option></select></label>
+          </div>
+          <div id="fs-score-history-chart"></div>
+          <p class="fs-note">600点以上の割合は科目別の集計であり、試験全体の合格率ではありません。得点帯の幅は一部異なります。</p>
+        </div>
+      </div>
     </div>
   </section>
   <section aria-labelledby="fs-annual-title">
