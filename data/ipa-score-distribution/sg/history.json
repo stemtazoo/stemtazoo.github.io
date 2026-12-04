@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "exam": "SG",
+  "months": [
+    {
+      "schema_version": 1,
+      "exam": "SG",
+      "as_of": "2026-10",
+      "published_at": "2026-11-20",
+      "source": "https://www.ipa.go.jp/shiken/reports/ps6vr7000001lzik-att/202610_sg_hyoukaten_bunpu.pdf",
+      "totals": {
+        "ab": 3909
+      },
+      "bins": [
+        {
+          "min": 0,
+          "max": 299,
+          "ab": 50
+        },
+        {
+          "min": 300,
+          "max": 349,
+          "ab": 25
+        },
+        {
+          "min": 350,
+          "max": 399,
+          "ab": 66
+        },
+        {
+          "min": 400,
+          "max": 449,
+          "ab": 118
+        },
+        {
+          "min": 450,
+          "max": 499,
+          "ab": 174
+        },
+        {
+          "min": 500,
+          "max": 549,
+          "ab": 311
+        },
+        {
+          "min": 550,
+          "max": 599,
+          "ab": 438
+        },
+        {
+          "min": 600,
+          "max": 649,
+          "ab": 904
+        },
+        {
+          "min": 650,
+          "max": 699,
+          "ab": 964
+        },
+        {
+          "min": 700,
+          "max": 749,
+          "ab": 550
+        },
+        {
+          "min": 750,
+          "max": 799,
+          "ab": 235
+        },
+        {
+          "min": 800,
+          "max": 849,
+          "ab": 64
+        },
+        {
+          "min": 850,
+          "max": 899,
+          "ab": 9
+        },
+        {
+          "min": 900,
+          "max": 1000,
+          "ab": 1
+        }
+      ]
+    }
+  ]
+}
