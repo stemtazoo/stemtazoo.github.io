@@ -6,7 +6,12 @@ permalink: /gk/gradient-boosting/
 tags: [gk, ensemble]
 gk_section: 機械学習の概要/代表的な手法/教師あり学習/アンサンブル学習
 gk_order: 5
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-04
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-boosting.png"
+  width: 1200
+  height: 630
+  alt: "初期予測に、損失の負の勾配を近似する弱学習器を順番に加え、予測を補正する勾配ブースティングの仕組み。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、
 - Bagging → 主に独立・並列
 
 で切り分けます。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-boosting.png" width="1200" height="630" alt="初期予測に、損失の負の勾配を近似する弱学習器を順番に加え、予測を補正する勾配ブースティングの仕組み。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
