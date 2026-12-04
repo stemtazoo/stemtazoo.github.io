@@ -4,11 +4,14 @@ from import_ipa_fe_statistics import KINDS
 
 BASE = "https://www.ipa.go.jp/shiken/reports/example-att/"
 
-def links(period, archives):
-    return [BASE + period + "_fe_" + k + ".xlsx" for k in KINDS] + [
-        BASE + p + "_fe_toukei.zip" for p in archives]
+def links(period, archives, exam="fe"):
+    return [BASE + period + "_"+exam+"_" + k + ".xlsx" for k in KINDS] + [
+        BASE + p + "_"+exam+"_toukei.zip" for p in archives]
 
 class UpdateTests(unittest.TestCase):
+    def test_sg(self):
+        self.assertEqual(len(select(links("202610", ["202403","202503","202603"], "sg"), "SG")), 13)
+
     def test_current(self):
         self.assertEqual(len(select(links("202610", ["202403", "202503", "202603"]))), 13)
 
@@ -26,7 +29,7 @@ class UpdateTests(unittest.TestCase):
     def test_static(self):
         d = {"as_of":"2026-04","records":[{"month":"2026-04","fiscal_year":2026}],
              "source_totals":[{"fiscal_year":2026,"examinees":200,"passed":81}]}
-        self.assertIn("| 2026年度 | 4〜4月 | 200 | 81 | 40.5% |", static_table(d))
+        self.assertIn("| 2026年度 | 4月 | 200 | 81 | 40.5% |", static_table(d))
 
 if __name__ == "__main__":
     unittest.main()
