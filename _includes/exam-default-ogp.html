@@ -1,0 +1,16 @@
+{% comment %}Keep the SEO plugin output authoritative for individual images. The exact summary-card markup is from jekyll-seo-tag 2.8.0; rendered regression tests guard this contract.{% endcomment %}
+{% assign exam_slug = page.url | split: "/" | slice: 1 | first %}
+{% assign default_ogp = site.data.exam_default_ogp[exam_slug] %}
+{% if default_ogp and seo_markup contains 'property="og:image"' %}
+  {{ seo_markup }}
+{% elsif default_ogp %}
+  {{ seo_markup | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' }}
+  <meta property="og:image" content="{{ default_ogp.url | escape }}" />
+  <meta property="og:image:width" content="{{ default_ogp.width }}" />
+  <meta property="og:image:height" content="{{ default_ogp.height }}" />
+  <meta property="og:image:alt" content="{{ default_ogp.alt | escape }}" />
+  <meta property="twitter:image" content="{{ default_ogp.url | escape }}" />
+  <meta name="twitter:image:alt" content="{{ default_ogp.alt | escape }}" />
+{% else %}
+  {{ seo_markup }}
+{% endif %}
