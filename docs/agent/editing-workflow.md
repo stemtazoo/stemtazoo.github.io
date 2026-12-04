@@ -6,6 +6,15 @@ Read for site troubleshooting, content-architecture changes, metadata repairs, o
 
 For owner/agent development, screenshot and repeated interaction checks, prefer a local or isolated preview build without AdSense. For production URL checks use a dedicated browser profile with ad network blocking enabled before navigation. Automated browser contexts must block ad requests before the first navigation (including service-worker bypass where supported); verify network evidence rather than just absence of visible ads. If blocking cannot be verified, use source/static HTML checks or an ad-free local build and mark live browser checks pending. Never click live ads, deliberately reload to generate impressions, or hide loaded ad units with CSS. Do not modify production AdSense code, canonical URLs, or crawler behavior merely to enable test mode. Ordinary reader traffic is unchanged. Record environment, blocking method, actual checks and limitations; an ad-free check is not proof of live ad layout. See [Google invalid traffic FAQ](https://support.google.com/adsense/answer/1348754?hl=ja) and [ad code policy](https://support.google.com/adsense/answer/1354736?hl=ja).
 
+## Pre-publication privacy and secrets check
+
+Before pushing new or updated articles or their assets to this public repository, or uploading associated files to public hosting, check the changed material for unintended disclosure. A public branch or externally hosted source file can expose content even before merge or deployment.
+
+- Review body text, code, logs, links, front matter, images/OGP and attachments as applicable. Prefer fictional examples over real personal, customer or internal data. Preserve necessary, legitimate public attribution. Never include live credentials, restricted sharing links, or non-public personal or internal data merely to illustrate a topic.
+- Check the actual shared image or document, not just its rendered crop. For screenshots, check account and browser chrome and notifications; for PDFs, datasets and rendered HTML, check relevant hidden or embedded data. If an applicable source cannot be inspected, do not mark this check cleared.
+- Use the [audit procedure and changed-article scanner](https://github.com/stemtazoo/study-site-audit/blob/main/docs/workflow/article-publication-privacy.md) where accessible. Candidate detection supplements manual review and does not cover every file type. If the private audit repo is unavailable, check the changed material manually and note that the scanner was not run.
+- Document only scope, outcome, and unresolved items. Do not copy private values, restricted URLs or original screenshots into a PR or logs. Keep unresolved sensitive changes out of the public branch; if disclosure already happened, notify the owner without reproducing the sensitive material.
+
 ## Editing Strategy
 
 When fixing site issues:
