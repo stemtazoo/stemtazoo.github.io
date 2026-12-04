@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 第一次AIブームとは？探索・推論とトイ・プロブレム【G検定対策】
-description: "第一次AIブームを、1950〜1960年代を中心に探索・推論や記号処理が注目された時期として整理します。1956年ダートマス会議、限定された問題での成功、現実問題での組合せ爆発や期待とのギャップを押さえ、第二次AIブームとの違いを確認します。"
+description: "第一次AIブームを、1950〜1960年代を中心に探索・推論や記号処理が注目された時期として整理します。1956年ダートマス会議、SHRDLUとELIZAを例に、当時の言語処理の仕組みと、限定された問題から現実の課題に広げる難しさを確認します。"
 permalink: /gk/first-ai-boom/
 tags: [gk]
 gk_section: 人工知能をめぐる動向/AIブーム
 gk_order: 1
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -61,6 +61,14 @@ G検定では、
 
 一方、現実問題では状態数・候補数が急増し、**組合せ爆発**が問題になります。
 
+### 初期の言語処理：SHRDLUとELIZA
+
+**SHRDLU（シュルードルー）**は、コンピュータ内の積み木の世界を対象に、英語の指示に従って物を動かし、その配置についての質問にも答えたシステムです。たとえば「赤い積み木を青い積み木の上へ」と頼むと、積み木の現在位置や持ち上げられるかを確かめて操作します。対象を積み木の世界に絞ることで、言葉を具体的な物や行動につなげられました。
+
+**イライザ（ELIZA）**は、入力文のキーワードや文型を手掛かりに、応答規則で会話を続けるプログラムです。たとえば「今日は疲れた」に対して理由を尋ねると、対話らしく見えます。ここで返答を作るのは、入力のパターンと、それに対応する書き換えの規則です。
+
+選択肢では、**積み木の配置を調べ、指示に従って操作する**ならSHRDLU、**入力のパターンから会話の返答を作る**ならELIZAと判断できます。
+
 ## いつ使う？（得意・不得意）
 
 第一次AIブームの問題では、技術名より、
@@ -104,5 +112,8 @@ G検定では、
 
 - [AI at Dartmouth｜Dartmouth](https://ai.dartmouth.edu/our-story)
 - [A Short History of AI｜Stanford AI100](https://ai100.stanford.edu/2016-report/appendix-i-short-history-ai)
+
+- [Understanding Natural Language｜Winograd](https://www.sciencedirect.com/science/article/pii/0010028572900023)
+- [ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine｜Weizenbaum](https://dl.acm.org/doi/10.1145/365153.365168)
 
 {% include gk_article_footer.html %}
