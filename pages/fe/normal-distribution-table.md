@@ -8,12 +8,21 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 65
 date: 2026-09-02
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-04
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/normal-distribution-table.png"
+  width: 1200
+  height: 630
+  alt: "平均70、標準偏差5の正規分布で測定値60を標準化するとz=-2となり、標準正規分布の左右の端（z=-2以下とz=+2以上）の確率はともに約2.28%となる図。"
 ---
 
 ## まず結論
 
 正規分布表を使う問題では、**値そのものではなく「平均から標準偏差何個分だけ離れているか」へ変換してから表を読む**のが基本です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/normal-distribution-table.png" width="1200" height="630" alt="平均70、標準偏差5の正規分布で測定値60を標準化するとz=-2となり、標準正規分布の左右の端（z=-2以下とz=+2以上）の確率はともに約2.28%となる図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 試験では、次の5ステップで処理すると迷いにくくなります。
 
