@@ -71,3 +71,5 @@
 .fe-stats .fs-score-history-pair { display:grid; grid-template-columns: 5.8rem minmax(0,1fr) 4.8rem; align-items:center; gap:.35rem; font-size:.85rem; }
 .fe-stats .fs-score-history-pair .fs-bar-track { margin:0; }
 .fe-stats .fs-score-history-pair .fs-bar-number { text-align:right; }
+
+.fe-stats[data-exam="SG"] .fs-score-pair { grid-template-columns: 2.5rem minmax(0,1fr) 5.5rem; }

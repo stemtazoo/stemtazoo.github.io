@@ -5,6 +5,7 @@ on:
       - 'pages/fe/statistics.md'
       - 'pages/sg/statistics.md'
       - 'data/ipa-statistics/sg/**'
+      - 'data/ipa-score-distribution/**'
       - 'tests/browser/sg-statistics.cjs'
       - 'pages/fe/index.md'
       - 'assets/css/fe-statistics.css'
