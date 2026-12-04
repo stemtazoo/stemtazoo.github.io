@@ -1,12 +1,12 @@
 ---
 layout: page
 title: MLOpsとは？DevOps・CRISP-ML(Q)との違い【G検定対策】
-description: "MLOpsを、機械学習システムを継続的・再現可能に開発・デプロイ・監視・改善するための実践として整理します。DevOpsやCRISP-ML(Q)との違い、CI/CD・継続学習・モデル監視をG検定向けに確認します。"
+description: "MLOpsを、機械学習システムを継続的・再現可能に開発・デプロイ・監視・改善するための実践として整理します。DevOpsやCRISP-ML(Q)との違いと、Python・Jupyter Notebook・Docker・Web APIが支える工程を確認します。"
 permalink: /gk/mlops/
 tags: [gk, mlops, devops]
 gk_section: AIの社会実装に向けて/開発・運用（MLOps）
 gk_order: 2
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -49,6 +49,19 @@ MLOpsでは、たとえば次のような要素を扱います。
 重要なのは、MLOpsが**固定された1つの工程表ではない**ことです。
 
 機械学習のライフサイクルを安定して回すために、プロセス・自動化・管理・監視などを組み合わせます。
+
+### 実験・配備・利用を支える道具
+
+外観検査モデルを試作して、検査システムから呼び出せるようにする例です。
+
+| 道具 | この例での役割 |
+| --- | --- |
+| Python | 画像の前処理やモデルの学習・評価を書くプログラミング言語 |
+| [Jupyter Notebook](/ds/jupyter-r-usage/) | 実験コードを少しずつ実行し、精度やグラフ、実験メモを同じ文書にまとめる |
+| [Docker](/ds/docker/) | 推論コードと依存ライブラリなどをイメージにまとめ、テストと本番で同じ実行環境を使いやすくする |
+| [Web API](/ds/web-api/) | 検査システムが画像を送信し、推論結果を受け取るための窓口 |
+
+同じ学習を再現するときは、環境に加えて学習データとコードの版、設定、評価結果も記録します。これらを一緒に管理し、検証した版を配備できるようにするのがMLOpsの役割です。
 
 ### CRISP-ML(Q)との違い
 
@@ -113,5 +126,8 @@ MLOpsはモデル精度を直接上げるアルゴリズムではありません
 
 - Google Cloud, [Practitioners Guide to Machine Learning Operations (MLOps)](https://cloud.google.com/resources/mlops-whitepaper)
 - Google Cloud, [MLOps: Continuous delivery and automation pipelines in machine learning](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning)
+
+- Project Jupyter, [What is the Jupyter Notebook?](https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/What%20is%20the%20Jupyter%20Notebook.html)
+- Docker, [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
 
 {% include gk_article_footer.html %}
