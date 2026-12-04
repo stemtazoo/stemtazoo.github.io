@@ -33,7 +33,34 @@ class ExamOgpTests(unittest.TestCase):
     def test_exam_landing_pages(self):
         for exam in ("gk", "ds", "sg", "fe"):
             with self.subTest(exam=exam):
-                self.check_image(exam, self.base + exam + "/default-ogp.png", True)
+                self.check_no_fallback(exam)
+
+    def check_no_fallback(self, path):
+        meta = Metadata(Path("_site") / path / "index.html").meta
+        for key in ("og:image", "twitter:image"):
+            self.assertFalse(any("/default-ogp.png" in x for x in meta.get(key, [])), path)
+
+    def test_protected_controls(self):
+        for path in ("fe/tamper-resistance", "fe/initial-running-cost",
+                     "fe/common-frame", "sg/open-resolver",
+                     "sg/interlock-gate", "fe/module-cohesion"):
+            with self.subTest(path=path):
+                meta = Metadata(Path("_site") / path / "index.html").meta
+                self.assertFalse(meta.get("og:image"), path)
+                self.assertFalse(meta.get("twitter:image"), path)
+                self.assertEqual(meta.get("twitter:card"), ["summary"])
+
+    def test_only_statistics_has_fallback(self):
+        expected = Path("_site/fe/statistics/index.html")
+        found = set()
+        for path in Path("_site").rglob("*.html"):
+            if "/default-ogp.png" not in path.read_text(encoding="utf-8"):
+                continue
+            meta = Metadata(path).meta
+            for key in ("og:image", "twitter:image"):
+                if any("/default-ogp.png" in x for x in meta.get(key, [])):
+                    found.add(path)
+        self.assertEqual(found, {expected})
 
     def test_statistics(self):
         self.check_image("fe/statistics", self.base + "fe/default-ogp.png", True)
