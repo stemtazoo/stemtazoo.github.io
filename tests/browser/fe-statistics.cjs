@@ -85,6 +85,10 @@ const server = http.createServer((req,res)=>{
         assert.equal(await page.locator("#fs-score-subject").isDisabled(),true);
         assert.equal(await page.locator("#fs-score-metric").isDisabled(),true);
       }
+      const history=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-score-distribution/fe/history.json"),"utf8"));
+      await page.waitForFunction(()=>document.querySelector("#fs-score-history-status").textContent.includes("保存済み"));
+      assert.equal(await page.locator("#fs-score-history-controls").isVisible(),history.months.length>=2);
+      if(history.months.length===1)assert.match(await page.locator("#fs-score-history-status").innerText(),/2か月以上/);
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
       assert.equal(await page.locator("#fs-age .fs-bar-row").count(),7);
@@ -339,6 +343,41 @@ const server = http.createServer((req,res)=>{
       assert.deepEqual(errors,[]);
       await context.close();
       console.log("Dashboard passed at "+width+"px");
+    }
+    // Synthetic past month exists only inside this isolated browser test.
+    const score=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-score-distribution/fe/latest.json"),"utf8"));
+    const previous=structuredClone(score);
+    previous.as_of=data.records.at(-2).month;
+    previous.source=score.source.replace(score.as_of.replace("-",""),previous.as_of.replace("-",""));
+    previous.bins=previous.bins.map((b,i)=>({...b,a:i===0?b.a+100:b.a,b:i===13?b.b+50:b.b}));
+    previous.totals={a:score.totals.a+100,b:score.totals.b+50};
+    for(const width of [320,1280]){
+      const comparison=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+      await comparison.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
+      await comparison.route("**/data/ipa-score-distribution/fe/history.json*",route=>route.fulfill({json:{schema_version:1,exam:"FE",months:[previous,score]}}));
+      const p=await comparison.newPage();
+      await p.goto(origin+"/fe/statistics/");
+      const chart=p.locator("#fs-score-history-chart");
+      await chart.locator(".fs-score-history-pair").first().waitFor();
+      assert.equal(await chart.locator(".fs-score-history-pair").count(),28);
+      assert.equal(await p.locator("#fs-score-history-first").inputValue(),previous.as_of);
+      assert.equal(await p.locator("#fs-score-history-second").inputValue(),score.as_of);
+      assert.equal(await p.locator("#fs-score-history-metric").inputValue(),"share");
+      const ratio=(d,i,k)=>d.totals[k]?(100*d.bins[i][k]/d.totals[k]).toFixed(1)+"%":"—";
+      assert.deepEqual(await chart.locator(".fs-bar-number").allTextContents(),score.bins.flatMap((_,i)=>[previous,score].map(d=>ratio(d,i,"a"))));
+      await chart.locator("summary").click();
+      await p.selectOption("#fs-score-history-subject","b");
+      assert.deepEqual(await chart.locator(".fs-bar-number").allTextContents(),score.bins.flatMap((_,i)=>[previous,score].map(d=>ratio(d,i,"b"))));
+      await p.selectOption("#fs-score-history-metric","count");
+      assert.deepEqual(await chart.locator(".fs-bar-number").allTextContents(),score.bins.flatMap((_,i)=>[previous,score].map(d=>d.bins[i].b.toLocaleString("ja-JP")+"人")));
+      const max=Math.max(1,...[previous,score].flatMap(d=>d.bins.map(b=>b.b)));
+      const widths=await chart.locator(".fs-bar-fill").evaluateAll(ns=>ns.map(n=>parseFloat(n.style.width)));
+      widths.forEach((v,i)=>assert.ok(Math.abs(v-100*[previous,score][i%2].bins[Math.floor(i/2)].b/max)<0.001));
+      assert.equal(await chart.locator("details").evaluate(e=>e.open),true);
+      assert.equal(await chart.locator("tbody tr").count(),14);
+      assert.equal(await p.locator("#fs-score-history").evaluate(e=>e.scrollWidth>e.clientWidth+2),false);
+      await comparison.close();
+      console.log("Score history comparison passed at "+width+"px");
     }
     const context=await browser.newContext({javaScriptEnabled:false,serviceWorkers:"block"});
     await context.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
