@@ -66,3 +66,8 @@
 .fe-stats .fs-score-pair .fs-bar-track { margin: 0; }
 .fe-stats .fs-score-pair .fs-bar-number { text-align: right; }
 .fe-stats .fs-score-letter { font-weight: 700; }
+
+.fe-stats #fs-score-history { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--fs-line); }
+.fe-stats .fs-score-history-pair { display:grid; grid-template-columns: 5.8rem minmax(0,1fr) 4.8rem; align-items:center; gap:.35rem; font-size:.85rem; }
+.fe-stats .fs-score-history-pair .fs-bar-track { margin:0; }
+.fe-stats .fs-score-history-pair .fs-bar-number { text-align:right; }
