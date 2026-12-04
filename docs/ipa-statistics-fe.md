@@ -11,7 +11,7 @@ python scripts/import_ipa_fe_statistics.py /path/to/ipa-input data/ipa-statistic
 python scripts/check_ipa_fe_statistics.py
 ```
 
-Python標準ライブラリのみ。公開前の検証は元資料との照合を含むため、全入力が揃わない場合は変換を中止する。ネットワーク上の取得先の検出は `python scripts/check_ipa_fe_statistics.py --discover` で確認できるが、自動ダウンロード・月次更新は未実装。
+Python標準ライブラリのみ。公開前の検証は元資料との照合を含むため、全入力が揃わない場合は変換を中止する。ネットワーク上の取得先の検出は `python scripts/check_ipa_fe_statistics.py --discover` で確認できるが、自動ダウンロード・月次更新については末尾の運用ガイドを参照。
 
 ## JSONデータ仕様（schema_version: 1）
 
@@ -55,15 +55,9 @@ python scripts/validate_ipa_fe_statistics.py
 
 旧ハッシュ一覧は履歴として残す。ハッシュ一覧は独立して検証済みの生成物から作り、アップロード後に不一致が出ても安易に再生成しない。PRには入力資料・変更差分・検証結果を記録する。
 
-GitHub Actions の FE statistics validation は関連ファイルの変更時に上記検証とJekyllプレビュービルドを実行し、公開予定JSONが元のファイルとバイト単位で一致するかも確認する。デプロイは行わない。公式資料の定期取得は別工程。
+GitHub Actions の FE statistics validation は関連ファイルの変更時に上記検証とJekyllプレビュービルドを実行し、公開予定JSONが元のファイルとバイト単位で一致するかも確認する。デプロイは行わない。公式資料の定期取得は下記の運用ガイドを参照。
 
 
-## Phase 4: 公式資料の自動取得
+## 自動更新（Phase 4 / 5-4）
 
-毎朝8:15 JST（23:15 UTC）に FE statistics update を実行する設定。公式ページに掲載されたファイル名から最新10種類と過去年度ZIPを選択し、既存のインポーターで検証・変換する。古い対象年月への巻き戻し、欠落、書式不整合はエラーとする。過去推移表と最新推移表の不一致も従来どおり停止する。過去の月別数値変更はログに表示し、属性や出典の変更もJSON差分で確認する。
-
-手動実行は create_pr=false が既定で、mainの作業コピーに候補を生成して検証するだけでpushしない。ローカルでは python scripts/update_ipa_fe_statistics.py で取得・比較のみ、--apply で候補を書き込む。更新時は静的年度表とSHA-256一覧も同期する。元Excelは一時ディレクトリに保存し、リポジトリには追加しない。
-
-定期実行または create_pr=true では対象年月ごとのブランチでmain向けPRを作る。既存PRや同名ブランチを上書きしない。再訂正がある場合は既存ブランチを確認して手動対応する。GitHubの設定でActionsによるPR作成が許可されている必要がある。GITHUB_TOKENで作成したPRは通常のpull_request CIを自動起動しないため、レビュー担当者が FE statistics validation と FE statistics dashboard checks を対象ブランチで手動実行し、成功を確認する。自動マージはしない。初回の実ネットワーク取得・同一データの再現性・権限・CIの確認が必要。
-
-自動更新ワークフローは読み取り専用の verify ジョブで単体テスト、公式資料取得、JSON検証、Jekyllビルド、ブラウザテストを実施する。公開候補作成時のみ検証済みファイルとベースコミットを短期保存のArtifactとして引き渡し、書き込み権限のある update ジョブで同じmainコミットとSHA-256を再確認する。途中でmainが変化した場合は停止する。PR上では検証のみ行い、更新PRを作成しない。
+FE・SG共通の[自動更新運用ガイド](ipa-statistics-update.md)を参照。旧毎日実行は廃止し、適応型確認に置き換える。
