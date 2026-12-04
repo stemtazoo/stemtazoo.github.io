@@ -1,4 +1,4 @@
-"""Read the current IPA FE score PDF; validate before optionally writing JSON."""
+"""Read the current IPA FE or SG score PDF; validate before optionally writing JSON."""
 import argparse
 import json
 import re
@@ -15,7 +15,25 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = "https://www.ipa.go.jp/shiken/reports/toukei_fe.html"
 OUTPUT = ROOT / "data/ipa-score-distribution/fe/latest.json"
 EXPECTED = [(0, 299)] + [(n, n + 49) for n in range(300, 900, 50)] + [(900, 1000)]
-NAME = re.compile(r"(20\d{2})(0[1-9]|1[0-2])_fe_hyoukaten_bunpu\.pdf")
+EXAMS = {
+    "FE": ("基本情報技術者試験評価点分布", "評価点科目A試験科目B試験", ("a", "b")),
+    "SG": ("情報セキュリティマネジメント試験評価点分布", "評価点科目A・B試験", ("ab",)),
+}
+
+
+def name_pattern(exam):
+    if exam not in EXAMS:
+        raise ValueError("Unsupported exam")
+    return re.compile(r"(20\d{2})(0[1-9]|1[0-2])_" + exam.lower() + r"_hyoukaten_bunpu\.pdf")
+
+
+def page_url(exam):
+    return f"https://www.ipa.go.jp/shiken/reports/toukei_{exam.lower()}.html"
+
+
+def output_path(exam):
+    return ROOT / "data/ipa-score-distribution" / exam.lower() / "latest.json"
+
 
 
 def official_url(url):
@@ -42,8 +60,10 @@ def download(url, limit):
 
 
 class Links(HTMLParser):
-    def __init__(self):
+    def __init__(self, exam="FE"):
         super().__init__()
+        self.exam = exam
+        self.pattern = name_pattern(exam)
         self.urls = set()
 
     def handle_starttag(self, tag, attrs):
@@ -51,30 +71,31 @@ class Links(HTMLParser):
             return
         href = dict(attrs).get("href")
         if href:
-            url = urljoin(PAGE, href)
-            if official_url(url) and NAME.fullmatch(urlsplit(url).path.rsplit("/", 1)[-1]):
+            url = urljoin(page_url(self.exam), href)
+            if official_url(url) and self.pattern.fullmatch(urlsplit(url).path.rsplit("/", 1)[-1]):
                 self.urls.add(url)
 
 
-def discover(html):
-    parser = Links()
+def discover(html, exam="FE"):
+    parser = Links(exam)
     parser.feed(html)
     if len(parser.urls) != 1:
-        raise ValueError("Expected exactly one FE score PDF link")
+        raise ValueError(f"Expected exactly one {exam} score PDF link")
     return parser.urls.pop()
 
 
-def parse(text, source):
+def parse(text, source, exam="FE"):
+    title, header, keys = EXAMS[exam]
     if not official_url(source):
         raise ValueError("Invalid PDF source")
-    match = NAME.fullmatch(urlsplit(source).path.rsplit("/", 1)[-1])
+    match = name_pattern(exam).fullmatch(urlsplit(source).path.rsplit("/", 1)[-1])
     if not match:
         raise ValueError("Unexpected PDF name")
     period = "-".join(match.groups())
     # Normalize full-width characters and intra-row whitespace. Keep rows separate.
     lines = [re.sub(r"\s+", "", unicodedata.normalize("NFKC", line))
              for line in text.splitlines()]
-    if lines.count("基本情報技術者試験評価点分布") != 1:
+    if lines.count(title) != 1:
         raise ValueError("Unexpected exam title")
     months = [re.fullmatch(r"令和(\d+)年(\d+)月分", line) for line in lines]
     months = [m for m in months if m]
@@ -91,12 +112,12 @@ def parse(text, source):
     published = date(2018 + y, m, d)
     if published.strftime("%Y-%m") <= period:
         raise ValueError("Publication date precedes end of report month")
-    header = "評価点科目A試験科目B試験"
     if lines.count(header) != 1:
         raise ValueError("Unexpected subject order")
     num = r"(?:0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)"
-    row = re.compile(rf"({num})点[~〜～]({num})点({num})名({num})名")
-    total = re.compile(rf"合計({num})名({num})名")
+    counts = rf"({num})名" * len(keys)
+    row = re.compile(rf"({num})点[~〜～]({num})点" + counts)
+    total = re.compile(r"合計" + counts)
     records = []
     totals = None
     for line in lines[lines.index(header) + 1:]:
@@ -109,14 +130,14 @@ def parse(text, source):
         if not match:
             raise ValueError("Unexpected table row: " + line)
         records.append(tuple(int(s.replace(",", "")) for s in match.groups()))
-    if [(lo, hi) for lo, hi, _, _ in records] != EXPECTED[::-1]:
+    if [r[:2] for r in records] != EXPECTED[::-1]:
         raise ValueError("Unexpected score intervals or order")
-    if totals != [sum(r[i] for r in records) for i in (2, 3)]:
+    if totals != [sum(r[i] for r in records) for i in range(2, 2 + len(keys))]:
         raise ValueError("PDF totals do not match extracted rows")
-    return {"schema_version": 1, "exam": "FE", "as_of": period,
+    return {"schema_version": 1, "exam": exam, "as_of": period,
             "published_at": published.isoformat(), "source": source,
-            "totals": dict(zip(("a", "b"), totals)),
-            "bins": [dict(zip(("min", "max", "a", "b"), r)) for r in reversed(records)]}
+            "totals": dict(zip(keys, totals)),
+            "bins": [dict(zip(("min", "max") + keys, r)) for r in reversed(records)]}
 
 
 def extract(raw):
@@ -130,9 +151,10 @@ def extract(raw):
         return result.stdout.decode("utf-8")
 
 
-def validate_json(data, expected_period=None):
+def validate_json(data, expected_period=None, exam="FE"):
     """Validate a candidate independently of the downloaded PDF."""
-    if data["schema_version"] != 1 or data["exam"] != "FE":
+    keys = EXAMS[exam][2]
+    if data["schema_version"] != 1 or data["exam"] != exam:
         raise ValueError("Invalid score schema")
     period = data["as_of"]
     if not re.fullmatch(r"20\d{2}-(?:0[1-9]|1[0-2])", period):
@@ -140,7 +162,7 @@ def validate_json(data, expected_period=None):
     if expected_period is not None and period != expected_period:
         raise ValueError("Score PDF and Excel month differ")
     source = data["source"]
-    if not official_url(source) or not source.endswith("/" + period.replace("-", "") + "_fe_hyoukaten_bunpu.pdf"):
+    if not official_url(source) or not source.endswith("/" + period.replace("-", "") + "_" + exam.lower() + "_hyoukaten_bunpu.pdf"):
         raise ValueError("Invalid score provenance")
     published = date.fromisoformat(data["published_at"])
     if published.strftime("%Y-%m") <= period:
@@ -148,22 +170,27 @@ def validate_json(data, expected_period=None):
     rows = data["bins"]
     if [(r["min"], r["max"]) for r in rows] != EXPECTED:
         raise ValueError("Invalid score intervals")
+    if set(data["totals"]) != set(keys):
+        raise ValueError("Invalid score total keys")
     for r in rows:
-        if any(type(r[k]) is not int or r[k] < 0 for k in ("a", "b")):
+        if set(r) != {"min", "max", *keys}:
+            raise ValueError("Invalid score row keys")
+        if any(type(r[k]) is not int or not 0 <= r[k] <= 2**53 - 1 for k in keys):
             raise ValueError("Invalid score count")
-    for k in ("a", "b"):
-        if type(data["totals"][k]) is not int or data["totals"][k] != sum(r[k] for r in rows):
+    for k in keys:
+        if (type(data["totals"][k]) is not int or not 0 <= data["totals"][k] <= 2**53 - 1
+                or data["totals"][k] != sum(r[k] for r in rows)):
             raise ValueError("Invalid score totals")
 
 
-def validate_history(history, latest):
-    if history["schema_version"] != 1 or history["exam"] != "FE":
+def validate_history(history, latest, exam="FE"):
+    if history["schema_version"] != 1 or history["exam"] != exam:
         raise ValueError("Invalid history schema")
     months = history["months"]
     if not isinstance(months, list) or not months:
         raise ValueError("Empty score history")
     for entry in months:
-        validate_json(entry)
+        validate_json(entry, exam=exam)
     periods = [entry["as_of"] for entry in months]
     if periods != sorted(set(periods)):
         raise ValueError("Unsorted or duplicate score months")
@@ -171,25 +198,25 @@ def validate_history(history, latest):
         raise ValueError("Score history latest does not match latest JSON")
 
 
-def archive_candidate(output, old, data):
+def archive_candidate(output, old, data, exam="FE"):
     path = output.with_name("history.json")
     history = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
-        "schema_version": 1, "exam": "FE", "months": [old]}
-    validate_history(history, old)
+        "schema_version": 1, "exam": exam, "months": [old]}
+    validate_history(history, old, exam)
     entries = {entry["as_of"]: entry for entry in history["months"]}
     entries[data["as_of"]] = data
-    candidate = {"schema_version": 1, "exam": "FE",
+    candidate = {"schema_version": 1, "exam": exam,
                  "months": [entries[k] for k in sorted(entries)]}
-    validate_history(candidate, data)
+    validate_history(candidate, data, exam)
     return path, candidate
 
 
-def update(html=None, expected_period=None, apply=False, verify_current=False, output=None):
-    """Use already retrieved FE HTML when called by adaptive scheduling."""
-    output = OUTPUT if output is None else output
-    source = discover(download(PAGE, 2_000_000).decode("utf-8") if html is None else html)
-    data = parse(extract(download(source, 2_000_000)), source)
-    validate_json(data, expected_period)
+def update(html=None, expected_period=None, apply=False, verify_current=False, output=None, exam="FE"):
+    """Use already retrieved exam HTML when called by adaptive scheduling."""
+    output = output_path(exam) if output is None else output
+    source = discover(download(page_url(exam), 2_000_000).decode("utf-8") if html is None else html, exam)
+    data = parse(extract(download(source, 2_000_000)), source, exam)
+    validate_json(data, expected_period, exam)
     old = json.loads(output.read_text(encoding="utf-8"))
     if data["as_of"] < old["as_of"]:
         raise ValueError("PDF month regressed")
@@ -197,7 +224,7 @@ def update(html=None, expected_period=None, apply=False, verify_current=False, o
     print("Committed JSON matches:", data == old)
     if verify_current and data != old:
         raise ValueError("PDF differs from committed JSON")
-    path, history = archive_candidate(output, old, data)
+    path, history = archive_candidate(output, old, data, exam)
     if apply:
         if not path.exists() or json.loads(path.read_text(encoding="utf-8")) != history:
             path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -208,24 +235,26 @@ def update(html=None, expected_period=None, apply=False, verify_current=False, o
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--exam", choices=tuple(EXAMS), default="FE")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="Write validated candidate locally")
     mode.add_argument("--verify-current", action="store_true", help="Require exact match with committed JSON")
-    mode.add_argument("--validate-json", action="store_true", help="Validate local candidate against FE monthly period without network")
+    mode.add_argument("--validate-json", action="store_true", help="Validate local candidate against exam monthly period without network")
     args = parser.parse_args()
     if args.validate_json:
-        monthly = json.loads((ROOT / "data/ipa-statistics/fe/monthly.json").read_text(encoding="utf-8"))
-        latest = json.loads(OUTPUT.read_text(encoding="utf-8"))
-        validate_json(latest, monthly["as_of"])
-        history = json.loads(OUTPUT.with_name("history.json").read_text(encoding="utf-8"))
-        validate_history(history, latest)
+        output = output_path(args.exam)
+        monthly = json.loads((ROOT / "data/ipa-statistics" / args.exam.lower() / "monthly.json").read_text(encoding="utf-8"))
+        latest = json.loads(output.read_text(encoding="utf-8"))
+        validate_json(latest, monthly["as_of"], args.exam)
+        history = json.loads(output.with_name("history.json").read_text(encoding="utf-8"))
+        validate_history(history, latest, args.exam)
         known = {row["month"] for row in monthly["records"]}
         if any(entry["as_of"] not in known for entry in history["months"]):
-            raise ValueError("Score history month missing from FE monthly records")
+            raise ValueError("Score history month missing from monthly records")
         print("Validated score history:", len(history["months"]), "months")
-        print("Validated FE score JSON for", monthly["as_of"])
+        print("Validated", args.exam, "score JSON for", monthly["as_of"])
     else:
-        update(apply=args.apply, verify_current=args.verify_current)
+        update(apply=args.apply, verify_current=args.verify_current, exam=args.exam)
 
 
 if __name__ == "__main__":
