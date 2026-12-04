@@ -31,6 +31,35 @@ const server = http.createServer((req,res)=>{
       await page.goto(origin+"/sg/statistics/");
       await page.waitForFunction(()=>document.querySelector("#fs-age-year")?.disabled===false && document.querySelector("#fs-exp-year")?.disabled===false && document.querySelector("#fs-years")?.disabled===false && document.querySelector("#fs-pref-region")?.disabled===false && document.querySelector("#fs-industry-group")?.disabled===false && document.querySelector("#fs-occ-group")?.disabled===false && document.querySelector("#fs-student-school")?.disabled===false && document.querySelector("#fs-education-school")?.disabled===false && document.querySelector("#fs-company-year")?.disabled===false);
       await page.locator("#fs-annual svg").waitFor();
+      const score=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-score-distribution/sg/latest.json"),"utf8"));
+      const history=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-score-distribution/sg/history.json"),"utf8"));
+      assert.equal(score.exam,"SG");
+      assert.deepEqual(history.months.at(-1),score);
+      assert.equal(score.bins.reduce((n,b)=>n+b.ab,0),score.totals.ab);
+      assert.equal(await page.locator("#fs-score-subject").count(),0);
+      if(score.as_of===data.as_of){
+        const chart=page.locator("#fs-score-chart");
+        await chart.locator(".fs-score-bin").first().waitFor();
+        assert.equal(await chart.locator(".fs-score-pair").count(),14);
+        assert.deepEqual(await chart.locator(".fs-bar-number").allTextContents(),score.bins.map(b=>b.ab.toLocaleString("ja-JP")+"人"));
+        assert.match(await page.locator("#fs-score-period").innerText(),new RegExp(score.totals.ab.toLocaleString("ja-JP")));
+        assert.equal(await page.locator("#fs-score-source").getAttribute("href"),score.source);
+        await chart.locator("summary").click();
+        await page.selectOption("#fs-score-metric","share");
+        const ratio=b=>score.totals.ab?(100*b.ab/score.totals.ab).toFixed(1)+"%":"—";
+        assert.deepEqual(await chart.locator(".fs-bar-number").allTextContents(),score.bins.map(ratio));
+        assert.equal(await chart.locator("tbody tr").last().locator("td").innerText(),score.totals.ab?"100.0%":"—");
+        assert.equal(await chart.locator("details").evaluate(e=>e.open),true);
+        await page.selectOption("#fs-score-metric","count");
+        assert.equal(await chart.locator("tbody tr").count(),15);
+        await page.waitForFunction(()=>document.querySelector("#fs-score-history-status").textContent.includes("保存済み"));
+        assert.equal(await page.locator("#fs-score-history-controls").isVisible(),history.months.length>=2);
+        if(history.months.length===1)assert.match(await page.locator("#fs-score-history-status").innerText(),/2か月以上/);
+      }else{
+        await page.waitForFunction(()=>document.querySelector("#fs-score-period").textContent.includes("未取得"));
+        assert.equal(await page.locator("#fs-score-metric").isDisabled(),true);
+        assert.equal(await page.locator("#fs-score-chart .fs-score-bin").count(),0);
+      }
       assert.match(await page.locator("#fs-kpis").innerText(),new RegExp(last.examinees.toLocaleString("ja-JP")));
       assert.equal(await page.locator("#fs-annual svg rect").count(),data.source_totals.length);
       assert.equal(await page.locator("#fs-age .fs-bar-row").count(),7);
@@ -285,6 +314,34 @@ const server = http.createServer((req,res)=>{
       assert.deepEqual(errors,[]);
       await context.close();
       console.log("Dashboard passed at "+width+"px");
+    }
+    const score=JSON.parse(fs.readFileSync(path.join(root,"data/ipa-score-distribution/sg/latest.json"),"utf8"));
+    if(score.as_of===data.as_of){
+      const previous=structuredClone(score);
+      previous.as_of=data.records.at(-2).month;
+      previous.source=score.source.replace(score.as_of.replace("-",""),previous.as_of.replace("-",""));
+      previous.bins[0].ab+=100;previous.totals.ab+=100;
+      for(const width of [320,1280]){
+        const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+        await context.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
+        await context.route("**/data/ipa-score-distribution/sg/history.json*",route=>route.fulfill({json:{schema_version:1,exam:"SG",months:[previous,score]}}));
+        const page=await context.newPage();
+        await page.goto(origin+"/sg/statistics/");
+        const chart=page.locator("#fs-score-history-chart");
+        await chart.locator(".fs-score-history-pair").first().waitFor();
+        assert.equal(await chart.locator(".fs-score-history-pair").count(),28);
+        assert.equal(await page.locator("#fs-score-history-subject").count(),0);
+        assert.equal(await page.locator("#fs-score-history-first").inputValue(),previous.as_of);
+        assert.equal(await page.locator("#fs-score-history-second").inputValue(),score.as_of);
+        assert.deepEqual(await chart.locator(".fs-bar-number").allTextContents(),score.bins.flatMap((_,i)=>[previous,score].map(d=>d.totals.ab?(100*d.bins[i].ab/d.totals.ab).toFixed(1)+"%":"—")));
+        await chart.locator("summary").click();
+        await page.selectOption("#fs-score-history-metric","count");
+        assert.deepEqual(await chart.locator(".fs-bar-number").allTextContents(),score.bins.flatMap((_,i)=>[previous,score].map(d=>d.bins[i].ab.toLocaleString("ja-JP")+"人")));
+        assert.equal(await chart.locator("details").evaluate(e=>e.open),true);
+        assert.equal(await page.locator("#fs-score-history").evaluate(e=>e.scrollWidth>e.clientWidth+2),false);
+        await context.close();
+        console.log("SG score history comparison passed at "+width+"px");
+      }
     }
     const context=await browser.newContext({javaScriptEnabled:false,serviceWorkers:"block"});
     await context.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
