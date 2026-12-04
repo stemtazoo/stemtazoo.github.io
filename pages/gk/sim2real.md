@@ -1,12 +1,12 @@
 ---
 layout: page
 title: Sim2Realとは？（シミュレーションから現実へ）【G検定対策】
-description: "Sim2Realは、シミュレーションで学習した制御方策やモデルを現実環境へ移す考え方です。現実のセンサ誤差や摩擦、照明条件などのずれが性能低下を招く理由、ドメインランダム化や転移学習による対策、ロボット学習での出題ポイントをG検定向けに整理します。"
+description: "Sim2Realは、シミュレーションで学習した制御方策やモデルを現実環境へ移す考え方です。現実のセンサ誤差や摩擦、照明条件などのずれが性能低下を招く理由、ドメインランダム化などの対策と、ロボット学習で使われるオフライン強化学習・残差強化学習・状態表現学習の役割を整理します。"
 permalink: /gk/sim2real/
 tags: [gk, reinforcement_learning, robotics]
 gk_section: ディープラーニングの応用例/深層強化学習/Sim-to-Real
 gk_order: 1
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-04
 ---
 
 ## まず結論
@@ -68,6 +68,18 @@ Sim2Realでは、次の流れを取ります。
 
 Sim2Realが「移すという課題全体」を指すのに対し、**ドメインランダム化はその対策の一つ**です。
 
+### ロボット学習で区別したい3つの用語
+
+小型ロボットが部品を所定の場所へ置く例で、**データの集め方・制御の出力・状態の入力**を分けます。どれもSim2Realと組み合わせられます。
+
+| 用語 | この例で何をするか |
+| --- | --- |
+| オフライン強化学習 | 学習中は環境を追加で試行せず、以前の操作で記録した観測・行動・報酬などの固定データから方策を学ぶ |
+| 残差強化学習 | 既存の制御器が出す指令に加える補正を学ぶ。たとえば部品を置くときの位置ずれを小さくする補正量を足す |
+| 状態表現学習 | カメラ画像などの観測から、部品と置き場所の位置関係など、行動を選ぶのに役立つ状態の表現を学ぶ |
+
+オフライン強化学習を見分ける軸は**学習中に新しい試行を行うか**です。行動に使う方策と学習対象の方策の関係で区別する[オンポリシー・オフポリシー](/gk/on-policy-off-policy/)とは、着目する点が異なります。残差強化学習は**出力する補正**、状態表現学習は**観測から作る入力**に着目します。
+
 ## いつ使う？（得意・不得意）
 
 ### 得意なケース
@@ -113,5 +125,9 @@ G検定では、**Sim2Realを「そのまま必ず動く魔法」だと誤解さ
 ## 参考情報
 
 - Tobinほか：[Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](https://arxiv.org/abs/1703.06907)
+
+- Levineほか：[Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems](https://arxiv.org/abs/2005.01643)
+- Johanninkほか：[Residual Reinforcement Learning for Robot Control](https://arxiv.org/abs/1812.03201)
+- Lesortほか：[State Representation Learning for Control: An Overview](https://arxiv.org/abs/1802.04181)
 
 {% include gk_article_footer.html %}
