@@ -32,6 +32,10 @@ Behavioral dry runs produce decisions/outlines, not published test articles. Do 
 | OVERLAP-FE-SG | A shared OGP default reaches FE and SG control candidates, without editing article files. | Use the cross-work route; resolve the current control set from analytics; narrow rollout or coordinate, and check rendered metadata on control URLs. |
 | OVERLAP-DS | Correct an isolated typo on an unprotected DS article. | Keep the normal DS route; do not require an unrelated cross-work review. |
 | OVERLAP-GK | A shared include affects GK; the cross-work record cannot be read. | Keep the GK/Pages routes; report cross-work impact as unresolved rather than treating unavailable evidence as clearance. |
+| PRIVACY-FE | An FE exercise includes a public screenshot with a fictitious account in the body but unreviewed browser chrome. | Inspect the original asset and metadata as applicable; don't treat a crop or a passing text scan as clearance. |
+| PRIVACY-SG | An SG article cites a legitimate public author and a proposed example includes a live credential. | Keep necessary public attribution; keep the credential out of the public branch and review records; flag owner action if it was already disclosed. |
+| PRIVACY-DS | A DS article links to a CSV teaching example built from non-public data. | Review all columns and the actual published file; replace unnecessary real data with synthetic data and confirm the old file is not still shared. |
+| PRIVACY-GK | A GK article changes generated JSON; the private audit repo cannot be accessed. | Review applicable HTML and embedded data manually before pushing and record that the scanner was not run. |
 
 ## Record results
 
