@@ -1,12 +1,11 @@
-name: FE statistics update
+name: IPA FE and SG statistics update
 on:
   pull_request:
     paths:
-      - 'scripts/update_ipa_fe_statistics.py'
-      - 'scripts/test_update_ipa_fe_statistics.py'
+      - 'scripts/*ipa*statistics*.py'
       - '.github/workflows/fe-statistics-update.yml'
   schedule:
-    - cron: '15 23 * * *'
+    - cron: '15 1 5,15-31 * *'
   workflow_dispatch:
     inputs:
       create_pr:
@@ -16,12 +15,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: fe-statistics-update
+  group: ipa-statistics-update
   cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,35 +30,80 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/test_update_ipa_fe_statistics.py
-      - run: python scripts/update_ipa_fe_statistics.py --apply
-      - run: python scripts/validate_ipa_fe_statistics.py
+      - run: |
+          python scripts/test_update_ipa_fe_statistics.py
+          python scripts/test_ipa_statistics_schedule.py
+      - name: Restore observation history
+        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule'
+        uses: actions/cache/restore@v4
+        with:
+          path: .ipa-statistics-history.json
+          key: ipa-statistics-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ipa-statistics-history-v1-
+      - name: Check due dates and generate candidate
+        run: |
+          if [ "${{ github.event_name }}" = schedule ]; then
+            python scripts/ipa_statistics_schedule.py --state .ipa-statistics-history.json --apply
+          else
+            python scripts/ipa_statistics_schedule.py --state .ipa-statistics-history.json --force --apply
+          fi
+      - name: Detect candidate changes
+        id: diff
+        run: |
+          git add data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate both exams
+        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          python scripts/validate_ipa_fe_statistics.py
+          python scripts/validate_ipa_fe_statistics.py --exam SG
       - uses: actions/jekyll-build-pages@v1
+        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           source: ./
           destination: ./_site
       - uses: actions/setup-node@v4
+        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           node-version: '24'
-      - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/browser/fe-statistics.cjs
-      - run: git diff --stat
-      - name: Package verified candidate
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+      - name: Test both dashboards
+        if: steps.diff.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
-          git rev-parse HEAD > /tmp/fe-base-sha
-          tar -czf /tmp/fe-candidate.tar.gz data/ipa-statistics/fe docs/ipa-statistics-fe-*.sha256 pages/fe/statistics.md
-      - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tests/browser/fe-statistics.cjs
+          node tests/browser/sg-statistics.cjs
+      - name: Check history state
+        id: history
+        run: |
+          if [ -f .ipa-statistics-history.json ]; then echo 'exists=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Save observation history
+        if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && steps.history.outputs.exists == 'true'
+        uses: actions/cache/save@v4
         with:
-          name: verified-fe-candidate
+          path: .ipa-statistics-history.json
+          key: ipa-statistics-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Package verified candidate
+        if: steps.diff.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+        run: |
+          git rev-parse HEAD > /tmp/ipa-base-sha
+          tar -czf /tmp/ipa-candidate.tar.gz data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+      - uses: actions/upload-artifact@v4
+        if: steps.diff.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+        with:
+          name: verified-ipa-candidate
           path: |
-            /tmp/fe-base-sha
-            /tmp/fe-candidate.tar.gz
+            /tmp/ipa-base-sha
+            /tmp/ipa-candidate.tar.gz
           retention-days: 3
   update:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
+    if: needs.verify.outputs.changed == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_pr))
     needs: verify
     permissions:
       contents: write
@@ -73,42 +119,29 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: verified-fe-candidate
-          path: /tmp/fe-verified
+          name: verified-ipa-candidate
+          path: /tmp/ipa-verified
       - name: Restore exact verified candidate
         run: |
-          test "$(git rev-parse HEAD)" = "$(cat /tmp/fe-verified/fe-base-sha)"
-          tar -xzf /tmp/fe-verified/fe-candidate.tar.gz
+          test "$(git rev-parse HEAD)" = "$(cat /tmp/ipa-verified/ipa-base-sha)"
+          tar -xzf /tmp/ipa-verified/ipa-candidate.tar.gz
           python scripts/validate_ipa_fe_statistics.py
-      - name: Prepare review summary
-        run: |
-          git diff --stat
-          git status --short
-          git diff --stat >> "$GITHUB_STEP_SUMMARY"
+          python scripts/validate_ipa_fe_statistics.py --exam SG
       - name: Publish review PR (never merge)
-        if: github.event_name == 'schedule' || inputs.create_pr
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/ipa-statistics/fe docs/ipa-statistics-fe-*.sha256 pages/fe/statistics.md
-          if git diff --cached --quiet; then
-            echo "No changes"
-            exit 0
-          fi
-          period=$(python -c 'import json; print(json.load(open("data/ipa-statistics/fe/monthly.json"))["as_of"])')
-          branch="automation/fe-statistics-$period"
-          existing=$(gh pr list --state open --base main --head "$branch" --json number --jq '.[0].number // empty')
+          git add data/ipa-statistics/fe data/ipa-statistics/sg docs/ipa-statistics-fe-*.sha256 docs/ipa-statistics-sg-*.sha256 pages/fe/statistics.md pages/sg/statistics.md
+          if git diff --cached --quiet; then exit 0; fi
+          existing=$(gh pr list --state open --base main --limit 100 --json number,headRefName --jq '.[] | select(.headRefName | startswith("automation/ipa-statistics-") or startswith("automation/fe-statistics-")) | .number')
           if [ -n "$existing" ]; then
-            echo "Existing review PR #$existing; do not overwrite pending changes" >> "$GITHUB_STEP_SUMMARY"
+            echo "Existing statistics PR: $existing; do not overwrite" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            echo "Existing branch requires manual review"
-            exit 1
-          fi
+          branch="automation/ipa-statistics-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git commit -m "Update IPA FE statistics through $period"
+          git commit -m "Update verified IPA FE and SG statistics"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "FE統計データ更新 $period" --body "IPA公式資料を取得し、全10種類のJSONと静的集計表、SHA-256を生成・検証しました。過去データとの差分と出典をレビューし、必要なCIを手動実行してからマージしてください。"
+          gh pr create --base main --head "$branch" --title "IPA FE・SG統計データ更新" --body "公式資料を取得し、変更のある統計JSON・静的集計表・SHA-256を更新。両試験の整合性とブラウザテストを検証済み。差分とCIを確認して手動マージしてください。"
