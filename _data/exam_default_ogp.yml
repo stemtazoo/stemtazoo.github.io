@@ -1,0 +1,20 @@
+gk:
+  url: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/default-ogp.png"
+  alt: "G検定 — 見て、触って、理解する"
+  width: 1200
+  height: 630
+ds:
+  url: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/default-ogp.png"
+  alt: "DS検定 — 見て、触って、理解する"
+  width: 1200
+  height: 630
+sg:
+  url: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/default-ogp.png"
+  alt: "情報セキュリティマネジメント試験 — 見て、触って、理解する"
+  width: 1200
+  height: 630
+fe:
+  url: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/default-ogp.png"
+  alt: "基本情報技術者試験 — 見て、触って、理解する"
+  width: 1200
+  height: 630

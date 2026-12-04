@@ -5,6 +5,7 @@
 
 {% comment %}Keep Cayman v0.2.0 markup; only customize document <title> for selected pages.{% endcomment %}
 {% assign search_title_override = site.data.seo_title_overrides[page.url] %}
+{% capture seo_markup %}
 {% if search_title_override %}
     <title>{{ search_title_override | escape }}</title>
     <meta name="stemtazoo-seo-title-override" content="true">
@@ -12,6 +13,8 @@
 {% else %}
 {% seo %}
 {% endif %}
+{% endcapture %}
+{% include exam-default-ogp.html %}
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">

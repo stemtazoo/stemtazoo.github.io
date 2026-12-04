@@ -6,6 +6,11 @@ on:
       - 'scripts/audit_rendered_content.py'
       - 'tests/test_rendered_content.py'
       - 'tests/test_article_rendering.py'
+      - 'tests/test_exam_default_ogp.py'
+      - '_layouts/default.html'
+      - '_includes/exam-default-ogp.html'
+      - '_data/exam_default_ogp.yml'
+      - '_data/exam_ogp_allowlist.yml'
       - '.github/workflows/pages.yml'
       - '.github/workflows/rendered-content-test.yml'
   push:
@@ -13,6 +18,11 @@ on:
       - 'scripts/audit_rendered_content.py'
       - 'tests/test_rendered_content.py'
       - 'tests/test_article_rendering.py'
+      - 'tests/test_exam_default_ogp.py'
+      - '_layouts/default.html'
+      - '_includes/exam-default-ogp.html'
+      - '_data/exam_default_ogp.yml'
+      - '_data/exam_ogp_allowlist.yml'
       - '.github/workflows/pages.yml'
       - '.github/workflows/rendered-content-test.yml'
   workflow_dispatch:
@@ -38,6 +48,8 @@ jobs:
         run: python scripts/audit_rendered_content.py
       - name: Verify repaired article rendering
         run: python -m unittest discover -s tests -p 'test_article_rendering.py' -v
+      - name: Verify exam OGP metadata
+        run: python -m unittest discover -s tests -p 'test_exam_default_ogp.py' -v
       - name: Upload preview audit
         uses: actions/upload-artifact@v4
         with:
