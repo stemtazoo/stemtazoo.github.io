@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 音声認識まとめ｜CTC・Encoder-Decoder・Transformer【G検定】
-description: "音声認識を、音声から文字へ変換するASR、フレーム単位の正解位置を不要にするCTC、系列変換を行うEncoder-Decoder、RNN・Transformerなどのモデル構造、音声生成を行うWaveNetに分けて整理します。音声処理の用語を役割から切るG検定向けまとめです。"
+description: "音声認識を、音声から文字へ変換するASR、フレーム単位の正解位置を不要にするCTC、系列変換を行うEncoder-Decoder、RNN・Transformerなどのモデル構造、音声生成を行うWaveNetに分けて整理します。話者識別・話者照合と文字起こしの違いも、入力と出力から確認できます。"
 permalink: /gk/speech-recognition-cheatsheet/
 tags: [gk, speech, cheatsheet]
 gk_section: ディープラーニングの応用例/音声処理/音声認識・系列モデル
 gk_order: 3
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-04
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/speech-recognition-cheatsheet.png"
   width: 1200
@@ -55,6 +55,16 @@ G検定では、**音声に使われる技術だからといって、すべて�
 ### 音声認識（ASR）
 
 Automatic Speech Recognition は、**音声を文字列へ変換するタスク**です。
+
+### 話者識別・話者照合・文字起こしの違い
+
+同じ「会議を始めます」という録音から何を知りたいかで、使う技術が変わります。
+
+- **話者識別（Speaker Identification）**は「登録された候補のうち誰の声か」を調べます。録音を複数人の登録情報と比べ、「話者B」のように候補を出します。
+- **話者照合（Speaker Verification）**は「申し出た本人の声か」を調べます。B本人と確認したい場合は、録音をBの登録情報と比べ、一致するかを判定します。[声紋による本人認証](/sg/biometric-authentication/)はこの用途の例です。
+- **文字起こし（ASR）**は「何を話したか」を調べ、録音から「会議を始めます」という文字列を出します。
+
+試験では、**候補から誰かを選ぶか、指定された1人と照合するか、発話内容を文字にするか**を見ます。
 
 ### RNN / LSTM / GRU
 
@@ -109,10 +119,16 @@ CNNもスペクトログラムなどの音声表現へ使われることがあ�
 ## まとめ（試験直前用）
 
 - ASR → **音声から文字**
+- 話者識別 → **誰の声か**、話者照合 → **指定された本人の声か**
 - CTC → **フレーム単位の正解位置を不要にして系列対応を扱う**
 - RNN / Transformer等 → **モデル構造**
 - Encoder-Decoder → **系列変換の構造**
 - WaveNet → **音声生成**
 - **用途名ではなく、何を担当する技術かで切る**
+
+## 参考資料
+
+- [ANSI/NIST-ITL 1-2025（6.11 Voice Data Record）｜NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.500-290e4.pdf#page=265)
+  - 発話内容を解釈する音声認識と、誰が話しているかを調べる話者認識の違いを確認できます。
 
 {% include gk_article_footer.html %}
