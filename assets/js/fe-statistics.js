@@ -432,7 +432,48 @@
     target.replaceChildren(el("p","統計データの読み込みに失敗しました。公式資料をご確認ください。","fs-note"));
     console.error(error);
   };
-  get("monthly").then(d=>{latest(d);trends(d);}).catch(e=>failure($("status"),e));
+  async function scoreDistribution(monthly) {
+    const block=$("score-distribution"), status=$("score-period"), target=$("score-chart");
+    try {
+      const revision=root.dataset.revision;
+      const res=await fetch(block.dataset.source+(revision?"?v="+encodeURIComponent(revision):""));
+      if(!res.ok)throw new Error("Missing score distribution");
+      const d=await res.json();
+      const expected=[[0,299],...Array.from({length:12},(_,i)=>[300+i*50,349+i*50]),[900,1000]];
+      if(d.schema_version!==1||d.exam!=="FE"||!Array.isArray(d.bins)||d.bins.length!==expected.length||
+        !d.bins.every((r,i)=>r.min===expected[i][0]&&r.max===expected[i][1]&&[r.a,r.b].every(n=>Number.isSafeInteger(n)&&n>=0))||
+        !["a","b"].every(k=>d.bins.reduce((n,r)=>n+r[k],0)===d.totals[k]))
+        throw new Error("Invalid score distribution");
+      if(d.as_of!==monthly.as_of){
+        status.textContent="最新月の評価点分布は未取得です。公式資料をご確認ください。";
+        return;
+      }
+      const source=new URL(d.source);
+      if(source.origin!=="https://www.ipa.go.jp"||!source.pathname.startsWith("/shiken/reports/")||!source.pathname.endsWith(".pdf"))throw new Error("Invalid source");
+      $("score-source").href=source.href;
+      status.textContent=dateLabel(d.as_of)+"分 ／ 科目A "+fmt(d.totals.a)+"人・科目B "+fmt(d.totals.b)+"人";
+      const chart=el("div",null,"fs-score-bars"), max=Math.max(1,...d.bins.flatMap(r=>[r.a,r.b]));
+      chart.setAttribute("role","list");chart.setAttribute("aria-label","評価点帯別の人数");
+      d.bins.forEach(r=>{
+        const item=el("div",null,"fs-score-bin");
+        item.setAttribute("role","listitem");
+        item.append(el("div",fmt(r.min)+"〜"+fmt(r.max)+"点","fs-bar-label"));
+        for(const k of ["a","b"]){
+          const row=el("div",null,"fs-score-pair");
+          row.append(el("span",k.toUpperCase(),"fs-score-letter"));
+          const track=el("div",null,"fs-bar-track"),fill=el("span",null,"fs-bar-fill"+(k==="b"?" fs-current":""));
+          track.setAttribute("aria-hidden","true");fill.style.width=(100*r[k]/max)+"%";
+          track.append(fill);row.append(track,el("span",fmt(r[k])+"人","fs-bar-number"));
+          item.append(row);
+        }
+        chart.append(item);
+      });
+      target.replaceChildren(chart,table(["評価点","科目A試験","科目B試験"],[...d.bins.map(r=>[fmt(r.min)+"〜"+fmt(r.max),fmt(r.a),fmt(r.b)]),["合計",fmt(d.totals.a),fmt(d.totals.b)]],"科目別評価点分布"));
+    }catch(e){
+      status.textContent="評価点分布を表示できません。公式資料をご確認ください。";
+    }
+  }
+  get("monthly").then(d=>{latest(d);trends(d);if($("score-distribution"))scoreDistribution(d);}).catch(e=>failure($("status"),e));
   get("age").then(d=>attributes(d,"age",true)).catch(e=>failure($("age"),e));
   get("experience").then(d=>attributes(d,"exp",false)).catch(e=>failure($("exp"),e));
   if ($("pref")) get("prefecture").then(prefectures).catch(e=>failure($("pref"),e));
