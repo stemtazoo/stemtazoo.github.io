@@ -29,6 +29,7 @@ The front-matter guides refer to [shared metadata writing](metadata-rules.md). S
 | GK portal, hierarchy, classification visibility, or index includes | [GK index](gk-index-rules.md); its actual source is `pages/gk/Index.md` |
 | GK Instagram carousel | [carousel rules](gk-carousel-rules.md) plus GK content; use the linked generation repository only for execution details |
 | Laws, standards, RFCs, current software behavior, original papers, or source audits | [primary-source audit](primary-source-audit-rules.md); retain theme writing requirements |
+| Shared layouts/includes, CSS/JS, fallback OGP/metadata, URL/navigation or bulk changes, or known protected pages | Before the PR, check the [active cross-work constraints](https://github.com/stemtazoo/study-site-audit/blob/main/projects/stemtazoo/active-change-guards.md) and record impact, mitigation, or unresolved coordination using the [audit handoff procedure](https://github.com/stemtazoo/study-site-audit/blob/main/docs/workflow/audit-roles.md#別作業への影響を確認する). Keep all applicable site guides below. |
 | Layouts/includes/indexes/shared navigation/CSS | [Pages compatibility](github-pages-compat.md), [theme consistency](theme-consistency.md), [editing/verification](editing-workflow.md), and affected theme route |
 | Responsive article comparison tables | [Theme consistency](theme-consistency.md#responsive-article-comparison-tables), [editing workflow](editing-workflow.md) |
 | Homepage update list | [homepage updates](home-updates-rules.md) |
