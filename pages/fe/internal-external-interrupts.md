@@ -3,6 +3,11 @@ layout: page
 title: 内部割込みと外部割込みとは？発生原因の見分け方【基本情報技術者試験】
 description: 内部割込みと外部割込みの違いを、0除算・未定義命令・不正メモリアクセス・タイマー・入出力・ウォッチドッグタイマーの例から整理し、FE試験で選択肢を切る判断基準を解説します。
 permalink: /fe/internal-external-interrupts/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/internal-external-interrupts.png
+  width: 1200
+  height: 630
+  alt: "0除算は命令実行が原因の内部割込み、タイマー満了は命令とは独立して発生する外部割込みであることを比較した図。"
 redirect_from:
   - /fe/internal-external-interrupt/
 tags: [fe, fe-technology, computer-architecture]
@@ -10,12 +15,20 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 180
 date: 2026-08-04
-last_modified_at: 2026-10-24
+last_modified_at: 2026-12-05
 ---
 
 ## まず結論
 
 割込み（Interrupt）は、実行中の処理を一時中断して、必要な処理へ制御を移す仕組みです。内部割込みと外部割込みは、**何がきっかけで発生したか**で見分けます。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/internal-external-interrupts.png"
+       width="1200" height="630"
+       alt="0除算は命令実行が原因の内部割込み、タイマー満了は命令とは独立して発生する外部割込みであることを比較した図。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ```text
 実行中の命令やプログラムが原因
