@@ -6,7 +6,12 @@ permalink: /gk/quantization/
 tags: [gk, neural_network, model_compression]
 gk_section: ディープラーニングの応用例/モデルの軽量化/モデル圧縮の基本・手法
 gk_order: 3
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-05
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/quantization.png"
+  width: 1200
+  height: 630
+  alt: "量子化ではパラメータ数を維持したまま、1個あたりの数値表現をFP32（32bit）からINT8（8bit）へ変換して軽量化する。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、
 - PTQ / QAT
 
 を押さえます。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/quantization.png" width="1200" height="630" alt="量子化ではパラメータ数を維持したまま、1個あたりの数値表現をFP32（32bit）からINT8（8bit）へ変換して軽量化する。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
