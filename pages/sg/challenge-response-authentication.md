@@ -5,14 +5,27 @@ description: "チャレンジレスポンス認証を、サーバが毎回異な
 permalink: /sg/challenge-response-authentication/
 prev: /sg/risk-based-authentication/
 next: /sg/challenge-response-why-not-used/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/challenge-response-authentication.png
+  width: 1200
+  height: 630
+  alt: "サーバが利用者に毎回異なる乱数を送り、利用者が秘密情報と乱数から応答値を計算して返し、サーバが検証する。秘密情報そのものは送らない。"
 tags: [sg, sg-security-measures, access_control, crypto_auth]
-last_modified_at: 2026-10-21
+last_modified_at: 2026-12-05
 ---
 
 ## まず結論
 
 チャレンジレスポンス認証は、サーバからの問い（チャレンジ）に対して、秘密情報を使った応答（レスポンス）を返し、検証する仕組みです。パスワード型の例では、パスワード自体を送らずに認証します。
 SG試験では「パスワードを直接送るかどうか」を見極める問題で問われます。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/challenge-response-authentication.png"
+       width="1200" height="630"
+       alt="サーバが利用者に毎回異なる乱数を送り、利用者が秘密情報と乱数から応答値を計算して返し、サーバが検証する。秘密情報そのものは送らない。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ---
 
