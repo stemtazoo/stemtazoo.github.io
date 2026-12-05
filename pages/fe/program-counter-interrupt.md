@@ -3,17 +3,30 @@ layout: page
 title: プログラムカウンタとは？割込み時に保存する理由とレジスタの違い【基本情報技術者試験】
 description: プログラムカウンタを「次に実行する命令のアドレスを保持するレジスタ」として整理し、割込み時に保存・復元する理由、命令レジスタ・データレジスタ・インデックスレジスタとの違いをFE科目A向けに解説します。
 permalink: /fe/program-counter-interrupt/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/program-counter-interrupt.png
+  width: 1731
+  height: 909
+  alt: "割込み発生時に次の命令アドレスを保持するプログラムカウンタ（PC）を退避し、割込み処理の終了後に復元して元の処理を再開する流れ。"
 tags: [fe, fe-technology, computer-architecture, cpu, register]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 43
 date: 2026-10-06
-last_modified_at: 2026-10-06
+last_modified_at: 2026-12-05
 ---
 
 ## まず結論
 
 **プログラムカウンタ（PC：Program Counter）**は、**次に実行する命令のアドレスを保持するレジスタ**です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/program-counter-interrupt.png"
+       width="1731" height="909"
+       alt="割込み発生時に次の命令アドレスを保持するプログラムカウンタ（PC）を退避し、割込み処理の終了後に復元して元の処理を再開する流れ。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 基本情報技術者試験では、次の流れで判断します。
 
