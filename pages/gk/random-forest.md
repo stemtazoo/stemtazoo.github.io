@@ -6,7 +6,12 @@ permalink: /gk/random-forest/
 tags: [gk, machine_learning, ensemble]
 gk_section: 機械学習の概要/代表的な手法/教師あり学習/アンサンブル学習
 gk_order: 3
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-05
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/random-forest.png"
+  width: 1200
+  height: 630
+  alt: "データと特徴量をランダム化して学習した3本の決定木がA、B、Aと予測し、多数決でAを選ぶランダムフォレストの分類例。"
 ---
 
 ## まず結論
@@ -19,6 +24,10 @@ G検定では、次の2つをセットで押さえます。
 
 - **データをランダム化** → ブートストラップ標本
 - **特徴量もランダム化** → 木同士を似すぎないようにする
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/random-forest.png" width="1200" height="630" alt="データと特徴量をランダム化して学習した3本の決定木がA、B、Aと予測し、多数決でAを選ぶランダムフォレストの分類例。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
