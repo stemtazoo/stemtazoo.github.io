@@ -3,12 +3,17 @@ layout: page
 title: オーバーレイ・ページング・スワッピングの違いとは？主記憶管理の切り分け【基本情報技術者試験】
 description: オーバーレイ、ページング、スワッピングを、何を単位に主記憶と補助記憶の間で扱うかという視点で整理します。オーバーレイ構造では、同じ主記憶領域を共有するモジュール同士は同時に存在できないという参照判断も解説します。
 permalink: /fe/overlay-paging-swapping/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/overlay-paging-swapping.png
+  width: 1200
+  height: 630
+  alt: "オーバーレイはプログラムの必要な部分、ページングは固定長のページ、スワッピングはプロセス全体を扱うことを比較した図。"
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 280
 date: 2026-08-05
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-05
 related_articles:
   - /fe/memory-management-methods/
   - /fe/virtual-memory/
@@ -24,6 +29,14 @@ related_articles:
 | オーバーレイ | プログラムを分割した部分 | 必要な部分だけ読み込む |
 | ページング | 固定長のページ | 仮想記憶、ページ単位 |
 | スワッピング | プロセス全体 | 一時停止、退避、再開 |
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/overlay-paging-swapping.png"
+       width="1200" height="630"
+       alt="オーバーレイはプログラムの必要な部分、ページングは固定長のページ、スワッピングはプロセス全体を扱うことを比較した図。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 試験では、次のように切り分けます。
 
