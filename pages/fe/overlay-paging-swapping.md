@@ -24,11 +24,28 @@ related_articles:
 
 オーバーレイ、ページング、スワッピングは、どれも主記憶を有効に使うための仕組みですが、**何を単位に扱うか**が違います。
 
-| 用語 | 主に扱う単位 | 判断の合図 |
-|---|---|---|
-| オーバーレイ | プログラムを分割した部分 | 必要な部分だけ読み込む |
-| ページング | 固定長のページ | 仮想記憶、ページ単位 |
-| スワッピング | プロセス全体 | 一時停止、退避、再開 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="主記憶管理の3方式の比較" style="margin-bottom:16px;">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader">用語</th><th scope="col" role="columnheader" id="memory-method-compare-unit">主に扱う単位</th><th scope="col" role="columnheader" id="memory-method-compare-cue">判断の合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="memory-method-compare-1">オーバーレイ</th>
+      <td role="cell" headers="memory-method-compare-1 memory-method-compare-unit"><span class="study-comparison__label" aria-hidden="true">主に扱う単位</span>プログラムを分割した部分</td>
+      <td role="cell" headers="memory-method-compare-1 memory-method-compare-cue"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>必要な部分だけ読み込む</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="memory-method-compare-2">ページング</th>
+      <td role="cell" headers="memory-method-compare-2 memory-method-compare-unit"><span class="study-comparison__label" aria-hidden="true">主に扱う単位</span>固定長のページ</td>
+      <td role="cell" headers="memory-method-compare-2 memory-method-compare-cue"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>仮想記憶、ページ単位</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="memory-method-compare-3">スワッピング</th>
+      <td role="cell" headers="memory-method-compare-3 memory-method-compare-unit"><span class="study-comparison__label" aria-hidden="true">主に扱う単位</span>プロセス全体</td>
+      <td role="cell" headers="memory-method-compare-3 memory-method-compare-cue"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>一時停止、退避、再開</td>
+    </tr>
+  </tbody>
+</table>
 
 <picture>
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/overlay-paging-swapping.png"
