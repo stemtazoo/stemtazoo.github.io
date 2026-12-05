@@ -6,7 +6,12 @@ permalink: /gk/bagging/
 tags: [gk, machine_learning, ensemble]
 gk_section: 機械学習の概要/代表的な手法/教師あり学習/アンサンブル学習
 gk_order: 2
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-05
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/bagging.png"
+  width: 1200
+  height: 630
+  alt: "元データから重複を許して3つの標本を抽出し、各モデルを独立して学習させ、多数決または平均で予測を統合するバギングの仕組み。"
 ---
 
 ## まず結論
@@ -19,6 +24,10 @@ G検定では、
 > **前の結果を受けて逐次学習 → ブースティング**
 
 で切り分けます。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/bagging.png" width="1200" height="630" alt="元データから重複を許して3つの標本を抽出し、各モデルを独立して学習させ、多数決または平均で予測を統合するバギングの仕組み。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
