@@ -4,7 +4,12 @@ title: DMARCとは？なりすましメール対策をSPF・DKIMと整理【SG�
 description: "DMARCをSPF・DKIMの認証結果を使ってなりすましメールの扱いを送信側ドメインが示す仕組みとして整理し、3方式の役割分担を見分けます。送信元IPの確認、電子署名による確認、失敗時ポリシーの指定を分けて選択肢を切ります。"
 permalink: /sg/dmarc/
 tags: [sg, sg-security-measures, data_leakage, crypto_auth, network]
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-06
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dmarc.png
+  width: 1200
+  height: 630
+  alt: "SPFの送信元サーバ確認とDKIMの電子署名確認をもとに、DMARCがFromドメインとの整合性と認証失敗時の方針（監視・報告、隔離、拒否）を示す図"
 ---
 
 ## まず結論
@@ -14,6 +19,11 @@ DMARCとは、**SPFやDKIMの認証結果をもとに、なりすましメール
 SG試験では、DMARCを単独の暗号技術として覚えるよりも、**SPF・DKIMの結果を使って、メールを受け取るか、隔離するか、拒否するかを判断する仕組み**として理解することが大切です。
 
 選択肢では、SPF、DKIM、DMARCの役割を入れ替えてくることが多いです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dmarc.png" width="1200" height="630" alt="SPFの送信元サーバ確認とDKIMの電子署名確認をもとに、DMARCがFromドメインとの整合性と認証失敗時の方針（監視・報告、隔離、拒否）を示す図" style="display:block;width:100%;max-width:100%;height:auto;">
+  <figcaption style="font-size:0.88em;line-height:1.5;color:#526174;">下段は認証失敗時に指定できる3つの方針で、拒否だけが選択されるわけではありません。</figcaption>
+</figure>
 
 ## 直感的な説明
 
