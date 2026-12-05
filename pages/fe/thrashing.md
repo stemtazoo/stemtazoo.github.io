@@ -3,12 +3,17 @@ layout: page
 title: スラッシングとは？ページ交換で処理性能が低下する仕組み【基本情報技術者試験】
 description: スラッシングを、仮想記憶でページイン・ページアウトが頻発し、CPUが本来の処理に使える時間が減って性能が急低下する現象として整理します。局所参照性、ワーキングセット、ページング・フラグメンテーション・ボトルネックとの違いも科目Aの判断軸で解説します。
 permalink: /fe/thrashing/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/thrashing.png
+  width: 1200
+  height: 630
+  alt: "主記憶の容量不足により補助記憶とのページイン・ページアウトが頻発し、ページフォールトが多発して処理性能が低下する仕組み。"
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 310
 date: 2026-07-17
-last_modified_at: 2026-11-14
+last_modified_at: 2026-12-05
 related_articles:
   - /fe/virtual-memory/
   - /fe/paging/
@@ -19,6 +24,14 @@ related_articles:
 ## まず結論
 
 **スラッシングとは、仮想記憶でページ交換が頻発し、本来の処理よりもページイン・ページアウトに時間を使ってしまうため、性能が大きく低下する現象です。**
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/thrashing.png"
+       width="1200" height="630"
+       alt="主記憶の容量不足により補助記憶とのページイン・ページアウトが頻発し、ページフォールトが多発して処理性能が低下する仕組み。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 基本情報技術者試験では、次の組合せで判断します。
 
