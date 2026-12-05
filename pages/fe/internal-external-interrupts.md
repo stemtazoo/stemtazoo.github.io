@@ -30,27 +30,54 @@ last_modified_at: 2026-12-05
        style="display:block;width:100%;max-width:100%;height:auto;">
 </picture>
 
-```text
-実行中の命令やプログラムが原因
-→ 内部割込み
-
-タイマーや入出力装置など、命令とは独立した原因
-→ 外部割込み
-```
+- **内部割込み**：実行中の命令やプログラムが原因で発生する。
+- **外部割込み**：タイマーや入出力装置など、命令とは独立した原因で発生する。
 
 基本情報技術者試験では、次の対応を押さえると判断しやすいです。
 
-| 発生原因 | 分類 |
-|---|---|
-| 0除算 | 内部割込み |
-| 未定義命令 | 内部割込み |
-| 不正なメモリアクセス | 内部割込み |
-| ページフォールト | 内部割込み |
-| システムコール | 内部割込み |
-| タイマー満了 | 外部割込み |
-| 入出力装置の処理完了 | 外部割込み |
-| ウォッチドッグタイマーのタイムアウト | 外部割込み |
-| 電源異常・ハードウェア異常 | 外部割込み |
+<table class="study-comparison study-comparison--stack" id="interrupt-cause-classification" role="table" aria-label="割込みの発生原因と分類">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="interrupt-cause-classification-col-1">発生原因</th><th scope="col" role="columnheader" id="interrupt-cause-classification-col-2">分類</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-1">0除算</th>
+      <td role="cell" headers="interrupt-cause-classification-row-1 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>内部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-2">未定義命令</th>
+      <td role="cell" headers="interrupt-cause-classification-row-2 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>内部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-3">不正なメモリアクセス</th>
+      <td role="cell" headers="interrupt-cause-classification-row-3 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>内部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-4">ページフォールト</th>
+      <td role="cell" headers="interrupt-cause-classification-row-4 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>内部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-5">システムコール</th>
+      <td role="cell" headers="interrupt-cause-classification-row-5 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>内部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-6">タイマー満了</th>
+      <td role="cell" headers="interrupt-cause-classification-row-6 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>外部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-7">入出力装置の処理完了</th>
+      <td role="cell" headers="interrupt-cause-classification-row-7 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>外部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-8">ウォッチドッグタイマーのタイムアウト</th>
+      <td role="cell" headers="interrupt-cause-classification-row-8 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>外部割込み</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="interrupt-cause-classification-row-9">電源異常・ハードウェア異常</th>
+      <td role="cell" headers="interrupt-cause-classification-row-9 interrupt-cause-classification-col-2"><span class="study-comparison__label" aria-hidden="true">分類</span>外部割込み</td>
+    </tr>
+  </tbody>
+</table>
 
 特に、**ウォッチドッグタイマーは外部割込み**として判断します。
 
