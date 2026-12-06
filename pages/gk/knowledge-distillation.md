@@ -6,7 +6,12 @@ permalink: /gk/knowledge-distillation/
 tags: [gk, neural_network, model_compression]
 gk_section: ディープラーニングの応用例/モデルの軽量化/モデル圧縮の基本・手法
 gk_order: 4
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-06
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/knowledge-distillation.png"
+  width: 1200
+  height: 630
+  alt: "大きな教師モデル（Teacher）の予測確率（猫80%、トラ15%、犬5%）をSoft Targetsとして小さな生徒モデル（Student）の学習に利用する知識蒸留の図。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、
 - Temperature
 
 を押さえます。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/knowledge-distillation.png" width="1200" height="630" alt="大きな教師モデル（Teacher）の予測確率（猫80%、トラ15%、犬5%）をSoft Targetsとして小さな生徒モデル（Student）の学習に利用する知識蒸留の図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
