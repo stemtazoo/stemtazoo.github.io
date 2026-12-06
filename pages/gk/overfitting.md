@@ -6,7 +6,12 @@ permalink: /gk/overfitting/
 tags: [gk, machine_learning, overfitting, regularization]
 gk_section: 機械学習の概要/よくあるつまずき（過学習など）/過学習・未学習・汎化
 gk_order: 2
-last_modified_at: 2026-08-27
+last_modified_at: 2026-12-06
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/overfitting.png"
+  width: 1200
+  height: 630
+  alt: "学習が進むと訓練誤差は下がり続ける一方、検証誤差は途中から上昇する過学習の典型的な学習曲線。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ last_modified_at: 2026-08-27
 G検定では、次の組合せが重要です。
 
 > **訓練性能は高いのに、検証・テスト性能が悪い → 過学習**
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/overfitting.png" width="1200" height="630" alt="学習が進むと訓練誤差は下がり続ける一方、検証誤差は途中から上昇する過学習の典型的な学習曲線。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
