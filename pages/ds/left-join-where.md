@@ -27,10 +27,21 @@ LEFT JOINのあとに**右テーブルの条件をWHEREへ書くと、NULL行が
 
 DS検定では、次の切り分けが重要です。
 
-| 条件を書く場所 | 役割 |
-|---|---|
-| `ON` | どの行を結合するか決める |
-| `WHERE` | 結合後の結果を絞り込む |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="ONとWHEREの役割の比較">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader">条件の位置</th><th scope="col" role="columnheader" id="join-clause-role">役割</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="join-clause-on"><code>ON</code></th>
+      <td role="cell" headers="join-clause-on join-clause-role"><span class="study-comparison__label" aria-hidden="true">役割</span>どの行を結合するか決める</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="join-clause-where"><code>WHERE</code></th>
+      <td role="cell" headers="join-clause-where join-clause-role"><span class="study-comparison__label" aria-hidden="true">役割</span>結合後の結果を絞り込む</td>
+    </tr>
+  </tbody>
+</table>
 
 > LEFT JOINなのに左側の全行が残らない → **WHEREの右テーブル条件を確認する**
 
