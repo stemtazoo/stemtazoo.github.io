@@ -3,13 +3,18 @@ layout: page
 title: 箱ひげ図とは？四分位数と外れ値の読み取り方【DS検定】
 description: "箱ひげ図は、四分位数と外れ値の読み取り方を理解するための基本テーマです。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。初学者が迷いやすい判断ポイントも確認します。"
 permalink: /ds/boxplot/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/boxplot.png
+  width: 1200
+  height: 630
+  alt: "箱ひげ図のQ1からQ3までの箱が中央50％、箱内の線が中央値、ひげの外側の点が外れ値を示す図"
 categories: [data-science]
 tags: [ds, visualization]
 ds_area: datascience
 ds_section: visualization
 prev: /ds/web-crawling-scraping/
 next: /ds/chart-types/
-last_modified_at: 2026-06-21
+last_modified_at: 2026-12-06
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,10 @@ last_modified_at: 2026-06-21
 - 箱ひげ図とは、データの「ばらつき」と「外れ値」を四分位数で表現する可視化手法です。
 - DS検定では「平均ではなく分布の形を読む力」が問われます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/boxplot.png" width="1200" height="630" alt="箱ひげ図のQ1からQ3までの箱が中央50％、箱内の線が中央値、ひげの外側の点が外れ値を示す図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
