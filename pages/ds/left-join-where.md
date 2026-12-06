@@ -3,13 +3,18 @@ layout: page
 title: LEFT JOINとWHEREの関係とは？（SQLのひっかけ問題）【DS検定】
 description: "LEFT JOINのあとに右テーブルの条件をWHEREへ書くと、NULL行が除外され、結果としてINNER JOINに近い結果になることがあります。ONとWHEREの役割、NULLの扱い、DS検定での判断ポイントを整理します。"
 permalink: /ds/left-join-where/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/left-join-where.png
+  width: 1200
+  height: 630
+  alt: "status = 'active' をONに置くと佐藤・鈴木・田中の3人が残り、WHEREに置くと佐藤だけが残る比較図"
 categories: [data-engineering]
 tags: [ds, data-processing, sql]
 ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/sql-where/
 next: /ds/self-join/
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-06
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -28,6 +33,10 @@ DS検定では、次の切り分けが重要です。
 | `WHERE` | 結合後の結果を絞り込む |
 
 > LEFT JOINなのに左側の全行が残らない → **WHEREの右テーブル条件を確認する**
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/left-join-where.png" width="1200" height="630" alt="status = 'active' をONに置くと佐藤・鈴木・田中の3人が残り、WHEREに置くと佐藤だけが残る比較図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
