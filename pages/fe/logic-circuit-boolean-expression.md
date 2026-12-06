@@ -8,10 +8,19 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 40
 date: 2026-07-22
-last_modified_at: 2026-11-03
+last_modified_at: 2026-12-06
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/logic-circuit-boolean-expression.png
+  width: 1200
+  height: 630
+  alt: "論理式 X・Y・Z＋¬X・Y・Z の共通部分 Y・Z を強調し、Y・Z に簡単化できることを示す図"
 ---
 
 ## まず結論
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/logic-circuit-boolean-expression.png" width="1200" height="630" alt="論理式 X・Y・Z＋¬X・Y・Z の共通部分 Y・Z を強調し、Y・Z に簡単化できることを示す図" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 論理式は、最初から難しい数式として考えなくても大丈夫です。
 
