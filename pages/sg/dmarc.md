@@ -7,8 +7,8 @@ tags: [sg, sg-security-measures, data_leakage, crypto_auth, network]
 last_modified_at: 2026-12-06
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dmarc.png
-  width: 1200
-  height: 630
+  width: 1731
+  height: 909
   alt: "SPFの送信元サーバ確認とDKIMの電子署名確認をもとに、DMARCがFromドメインとの整合性と認証失敗時の方針（監視・報告、隔離、拒否）を示す図"
 ---
 
@@ -21,8 +21,7 @@ SG試験では、DMARCを単独の暗号技術として覚えるよりも、**SP
 選択肢では、SPF、DKIM、DMARCの役割を入れ替えてくることが多いです。
 
 <figure style="margin:16px 0 20px;">
-  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dmarc.png" width="1200" height="630" alt="SPFの送信元サーバ確認とDKIMの電子署名確認をもとに、DMARCがFromドメインとの整合性と認証失敗時の方針（監視・報告、隔離、拒否）を示す図" style="display:block;width:100%;max-width:100%;height:auto;">
-  <figcaption style="font-size:0.88em;line-height:1.5;color:#526174;">下段は認証失敗時に指定できる3つの方針で、拒否だけが選択されるわけではありません。</figcaption>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dmarc.png" width="1731" height="909" alt="SPFの送信元サーバ確認とDKIMの電子署名確認をもとに、DMARCがFromドメインとの整合性と認証失敗時の方針（監視・報告、隔離、拒否）を示す図" style="display:block;width:100%;max-width:100%;height:auto;">
 </figure>
 
 ## 直感的な説明
