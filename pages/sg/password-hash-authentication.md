@@ -5,8 +5,13 @@ description: "パスワードのハッシュ保存を、社内Webサービスの
 permalink: /sg/password-hash-authentication/
 prev: /sg/password-management/
 next: /sg/multi-factor-authentication/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/password-hash-authentication.png
+  width: 1200
+  height: 630
+  alt: "入力パスワードを保存時と同じソルト・方式・計算負荷でハッシュ化し、保存済みハッシュ値と照合して、一致すれば認証に成功する仕組み。"
 tags: [sg, sg-security-measures, access_control, crypto_auth, it_security_operations]
-last_modified_at: 2026-10-23
+last_modified_at: 2026-12-06
 ---
 
 ## まず結論
@@ -23,6 +28,14 @@ last_modified_at: 2026-10-23
 - 認証時に変換するもの → 入力されたパスワード
 - 比較するもの → 保存済みハッシュ値と、入力パスワードから作ったハッシュ値
 - 比較してはいけないもの → 利用者IDのハッシュ値とパスワードのハッシュ値
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/password-hash-authentication.png"
+       width="1200" height="630"
+       alt="入力パスワードを保存時と同じソルト・方式・計算負荷でハッシュ化し、保存済みハッシュ値と照合して、一致すれば認証に成功する仕組み。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ## 直感的な説明
 
