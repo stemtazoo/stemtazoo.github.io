@@ -3,13 +3,18 @@ layout: page
 title: JOINとは？テーブル結合の基本を理解する【DS検定】
 description: "JOINを、複数テーブルを結合条件に基づいて組み合わせるSQL操作として整理します。内部結合・外部結合、ON条件、NULLの扱い、DS検定での見分け方を確認できます。"
 permalink: /ds/sql-join/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/sql-join.png
+  width: 1200
+  height: 630
+  alt: "顧客テーブルと注文テーブルを顧客IDで結合し、顧客名と購入商品を対応づける図"
 categories: [data-engineering]
 tags: [ds, data-processing, sql]
 ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/sql-in-exists/
 next: /ds/sql-union/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-06
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -26,6 +31,10 @@ DS検定では、
 - `WHERE` → 行を条件で絞る
 
 と切り分けることが重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/sql-join.png" width="1200" height="630" alt="顧客テーブルと注文テーブルを顧客IDで結合し、顧客名と購入商品を対応づける図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
