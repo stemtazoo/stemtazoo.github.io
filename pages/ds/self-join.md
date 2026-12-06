@@ -3,13 +3,18 @@ layout: page
 title: 自己結合とは？同じテーブルを結合する理由を理解する【DS検定】
 description: "自己結合（Self Join）とは、同じテーブルを2回使って結合するSQL処理です。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。初学者が迷いやすい判断ポイントも確認します。"
 permalink: /ds/self-join/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/self-join.png
+  width: 1731
+  height: 909
+  alt: "同じ社員テーブルを社員e1と上司e2として参照し、田中の上司IDと山本の社員IDが3で一致する例"
 categories: [data-engineering]
 tags: [ds, data-processing, sql]
 ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/left-join-where/
 next: /ds/batch-vs-stream/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-06
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,10 @@ last_modified_at: 2026-09-26
 **自己結合（Self Join）とは、同じテーブルに別名を付けて、そのテーブル同士をJOINする方法**です。
 
 DS検定では、**同じテーブル内の別の行を対応づけたいときに使う**と理解できれば十分です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/self-join.png" width="1731" height="909" alt="同じ社員テーブルを社員e1と上司e2として参照し、田中の上司IDと山本の社員IDが3で一致する例" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
