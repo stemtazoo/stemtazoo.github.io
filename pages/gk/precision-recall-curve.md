@@ -6,7 +6,12 @@ permalink: /gk/precision-recall-curve/
 tags: [gk, 機械学習, 評価指標, 頻出]
 gk_section: 機械学習の概要/モデルの選択・評価/分類の評価指標
 gk_order: 7
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-06
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/precision-recall-curve.png"
+  width: 1200
+  height: 630
+  alt: "横軸を再現率、縦軸を適合率とし、厳しい判定と緩い判定の検出性能の違いを示すPR曲線の模式図。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ Precision–Recall（PR）曲線は、**しきい値を変化させたときのP
 G検定では、まず次で切ります。
 
 > **陽性が少ない不均衡データで、陽性クラスの性能を重視 → PR曲線**
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/precision-recall-curve.png" width="1200" height="630" alt="横軸を再現率、縦軸を適合率とし、厳しい判定と緩い判定の検出性能の違いを示すPR曲線の模式図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
