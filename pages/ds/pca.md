@@ -3,13 +3,18 @@ layout: page
 title: 主成分分析（PCA）とは？寄与率・得点・負荷量の読み方【DS検定】
 description: "主成分分析（PCA）の結果を、寄与率・累積寄与率・主成分得点・負荷量から読み取ります。設備データの説明用表で残す軸数を選び、各設備の値と元の特徴量との関係を区別。標準化が必要になる理由や、寄与率を予測の正解率と混同しない判断をDS検定向けに確認します。"
 permalink: /ds/pca/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/pca.png
+  width: 1200
+  height: 630
+  alt: "2次元の散布図の点を分散が大きい第1主成分の軸へ射影し、1次元の主成分得点として表す図"
 categories: [data-science]
 tags: [ds, linear-algebra, math]
 ds_area: datascience
 ds_section: linear-algebra
 prev: /ds/matrix-multiplication/
 next: /ds/vector-dot-product/
-last_modified_at: 2026-10-22
+last_modified_at: 2026-12-06
 ---
 
 ## まず結論
@@ -23,6 +28,10 @@ DS検定では、次の3点を押さえます。
 - 第1主成分は分散が最大、第2主成分以降は前の主成分と直交する
 
 このページでは、**寄与率の表から残す軸数を選び、主成分得点と負荷量が何を表すかを読み分ける**ところまで確認します。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/pca.png" width="1200" height="630" alt="2次元の散布図の点を分散が大きい第1主成分の軸へ射影し、1次元の主成分得点として表す図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
