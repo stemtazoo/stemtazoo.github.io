@@ -7,6 +7,11 @@ tags: [gk, cnn, image_recognition]
 gk_section: ディープラーニングの要素技術/ネットワークの構成要素
 gk_order: 5
 last_modified_at: 2026-12-07
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/atrous-convolution.png"
+  width: 1200
+  height: 630
+  alt: "通常畳み込みでは隣り合う9点を参照し、受容野は3×3。拡張畳み込みでは1マスおきに9点を参照し、受容野は5×5。"
 ---
 
 ## まず結論
@@ -24,6 +29,10 @@ Dilated Convolutionとは、**畳み込みカーネルの要素間にすき間�
 | 代表モデル・構造 | DeepLab、ASPP |
 
 G検定では、**「解像度を下げずに受容野を広げる」**という説明を手がかりにします。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/atrous-convolution.png" width="1200" height="630" alt="通常畳み込みでは隣り合う9点を参照し、受容野は3×3。拡張畳み込みでは1マスおきに9点を参照し、受容野は5×5。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
