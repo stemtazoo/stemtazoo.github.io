@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/correlation-vs-causation/
 next: /ds/covariance-correlation/
-last_modified_at: 2026-08-13
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/covariance-and-correlation.png"
+  width: 1200
+  height: 630
+  alt: "売上の単位を円から万円に変えると共分散は20000から2に変わるが、相関係数は1のままであることを示す図"
+last_modified_at: 2026-12-06
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -25,6 +30,10 @@ last_modified_at: 2026-08-13
 
 DS検定では、共分散の値が単位に左右されることと、相関係数が単位の影響を外して比較しやすくすることを切り分けます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/covariance-and-correlation.png" width="1200" height="630" alt="売上の単位を円から万円に変えると共分散は20000から2に変わるが、相関係数は1のままであることを示す図" style="display:block;width:100%;max-width:100%;height:auto;" decoding="async">
+</figure>
 
 ## 直感的な説明
 
