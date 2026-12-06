@@ -5,13 +5,26 @@ description: "電子署名を送信者確認と改ざん検知の仕組みとし
 permalink: /sg/digital-signature/
 prev: /sg/mac-message-authentication-code/
 next: /sg/xml-signature/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/digital-signature.png
+  width: 1200
+  height: 630
+  alt: "送信者が秘密鍵で署名し、文書と署名を送信し、受信者が送信者の公開鍵で署名を検証する流れ。"
 tags: [sg, sg-security-overview, crypto_auth, it_security_operations]
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-06
 ---
 
 ## まず結論
 電子署名は、**送信者が本人であることの証明（認証）と、データの改ざん検知を同時に行う仕組み**です。  
 SG試験では「なりすまし防止と改ざん検知の両方」を判断させる問題で問われます。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/digital-signature.png"
+       width="1200" height="630"
+       alt="送信者が秘密鍵で署名し、文書と署名を送信し、受信者が送信者の公開鍵で署名を検証する流れ。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ---
 
