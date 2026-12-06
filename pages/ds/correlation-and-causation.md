@@ -3,13 +3,18 @@ layout: page
 title: 相関があっても因果とは限らない理由を例で理解する【DS検定】
 description: "アイスの売上と気温、広告費と売上の具体例から、相関があっても一方が他方の原因とは限らない理由を初学者向けに復習します。第三の要因である交絡、逆の因果、偶然の一致を疑う手順と、観察データ・ランダム化比較・分析条件から主張できる範囲を判断するポイントを確認し、身近な数値の誤読を防いで因果推論の基礎も学べます。"
 permalink: /ds/correlation-and-causation/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/correlation-and-causation.png
+  width: 1200
+  height: 630
+  alt: "広告費と売上が一緒に増える相関と、原因が結果を生む因果を比較し、相関だけでは原因を特定できないことを示す図"
 categories: [data-science]
 tags: [ds, statistics]
 ds_area: datascience
 ds_section: statistics
 prev: /ds/chi-square-distribution/
 next: /ds/correlation-coefficient-determination/
-last_modified_at: 2026-11-01
+last_modified_at: 2026-12-06
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -23,6 +28,10 @@ last_modified_at: 2026-11-01
 このページでは、相関と因果の網羅的な整理ではなく、アイス売上や広告費のような具体例から「相関があっても因果とは限らない」理由を理解します。
 
 DS検定では、「相関がある＝原因である」と早合点していないかを問われることが多いです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/correlation-and-causation.png" width="1200" height="630" alt="広告費と売上が一緒に増える相関と、原因が結果を生む因果を比較し、相関だけでは原因を特定できないことを示す図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
