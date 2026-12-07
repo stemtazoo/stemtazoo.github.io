@@ -16,6 +16,8 @@ related_articles:
   - /fe/usb-hub/
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/fe-usb-transfer-quiz.css' | relative_url }}">
+
 ## まず結論
 
 USBの転送モード（転送タイプ）は、**通信の目的や時間的な制約に応じてデータを運ぶ4種類の方式**です。
@@ -86,8 +88,8 @@ USBで連続した音声を取り込む。誤りがあったデータの再送�
 - ウ：アイソクロナス転送
 - エ：インタラプト転送
 
-<details markdown="1">
-<summary>正解と解説を見る（タップして開く）</summary>
+<details class="usb-answer" markdown="1">
+<summary>▶ 正解と解説を見る（タップして開く）</summary>
 
 **正解：ウ**
 
@@ -102,35 +104,74 @@ USBで連続した音声を取り込む。誤りがあったデータの再送�
 
 ### 触って覚える：用途から転送モードを判断する
 
-見るポイント：用途ごとに、何を優先するかを予想してから開いてください。
+各事例を読み、4種類の転送モードから1つ選びましょう。回答すると正誤と理由が表示されます。最後に5問中の正解数を確認できます。
 
-<details markdown="1">
-<summary>USB機器の接続直後に機器情報を取得する</summary>
+<script defer src="{{ '/assets/js/fe-usb-transfer-quiz.js' | relative_url }}"></script>
 
-**コントロール転送**。通信相手の情報取得や設定が目的です。
+<div class="fe-learning-demo usb-quiz" data-usb-quiz hidden>
+  <p data-usb-progress>第1問 / 5問</p>
+  <p class="usb-quiz__question" data-usb-question tabindex="-1"></p>
+  <div class="usb-quiz__choices" role="group" aria-label="転送モードの選択">
+    <button type="button" class="usb-quiz__button" data-usb-choice="control">コントロール転送</button>
+    <button type="button" class="usb-quiz__button" data-usb-choice="bulk">バルク転送</button>
+    <button type="button" class="usb-quiz__button" data-usb-choice="interrupt">インタラプト転送</button>
+    <button type="button" class="usb-quiz__button" data-usb-choice="isochronous">アイソクロナス転送</button>
+  </div>
+  <p class="usb-quiz__feedback" data-usb-feedback role="status" aria-atomic="true"></p>
+  <div class="usb-quiz__actions">
+    <button type="button" class="usb-quiz__button usb-quiz__next" data-usb-next disabled>次の問題</button>
+    <button type="button" class="usb-quiz__button" data-usb-reset>最初から</button>
+  </div>
+</div>
+
+<div data-usb-fallback markdown="1">
+
+**事例1：** USB機器を接続した直後に、機器情報を取得する。
+
+<details markdown="1" data-usb-case="control">
+<summary>▶ 転送モードと理由を確認する（タップして開く）</summary>
+
+コントロール転送。機器情報の取得や設定が目的です。
 
 </details>
 
-<details markdown="1">
-<summary>外付け記憶装置へ大きなファイルをコピーする</summary>
+**事例2：** 外付け記憶装置へ大きなファイルをコピーする。
 
-**バルク転送**。転送時刻よりデータの正確性を重視します。
+<details markdown="1" data-usb-case="bulk">
+<summary>▶ 転送モードと理由を確認する（タップして開く）</summary>
 
-</details>
-
-<details markdown="1">
-<summary>ゲームコントローラーのボタン操作を伝える</summary>
-
-**インタラプト転送**。少量の操作情報を周期的な通信機会で扱います。
+バルク転送。完了時刻よりデータの正確性を重視します。
 
 </details>
 
-<details markdown="1">
-<summary>USBオーディオ機器へ音声を連続して送る</summary>
+**事例3：** ゲームコントローラーのボタン操作を素早く伝える。
 
-**アイソクロナス転送**。時間的な連続性を重視します。
+<details markdown="1" data-usb-case="interrupt">
+<summary>▶ 転送モードと理由を確認する（タップして開く）</summary>
+
+インタラプト転送。少量の操作情報を周期的な通信機会で扱います。
 
 </details>
+
+**事例4：** USBオーディオ機器へ音声を連続して送り、再送より時間的な連続性を優先する。
+
+<details markdown="1" data-usb-case="isochronous">
+<summary>▶ 転送モードと理由を確認する（タップして開く）</summary>
+
+アイソクロナス転送。時間に依存するデータを扱い、エラー時に再送しません。
+
+</details>
+
+**事例5：** マウスに操作情報があるか、ホストが周期的に確認する。
+
+<details markdown="1" data-usb-case="interrupt">
+<summary>▶ 転送モードと理由を確認する（タップして開く）</summary>
+
+インタラプト転送。毎回データが発生するとは限らず、周期的な通信機会を設けます。
+
+</details>
+
+</div>
 
 一つのUSB機器が複数の転送タイプを利用することもあります。機器名だけでなく、実際に何を転送するかを考えましょう。
 
