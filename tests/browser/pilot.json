@@ -354,5 +354,14 @@
       "selector": "#sigma-viz-value",
       "text": "約95.45%"
     }
+  },
+  "atrous-convolution": {
+    "source": "pages/gk/atrous-convolution.md",
+    "root": "[data-gk-atrous-demo]",
+    "url": "/gk/atrous-convolution/",
+    "static": {
+      "selector": "[data-gk-atrous-demo] noscript p",
+      "text": "参照範囲は5×5"
+    }
   }
 }
