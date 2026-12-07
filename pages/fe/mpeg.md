@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: マルチメディア
 fe_order: 150
 date: 2026-08-14
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-07
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/mpeg.png"
   alt: "JPEGは静止画像、MPEG-1はCD-ROMやVideo CD、MPEG-2はDVDやデジタル放送、MPEG-4は携帯端末や低ビットレート通信に対応する用途の違い。"
@@ -16,7 +16,7 @@ image:
 
 ## まず結論
 
-MPEGとは、**動画や音声などのマルチメディアデータを圧縮するための規格群**です。
+MPEGとは、**動画や音声などの符号化を中心とするマルチメディアの規格群**です。MPEG-7のように、内容の記述・検索を目的とする規格もあります。
 
 基本情報技術者試験では、JPEG・MPEG-1・MPEG-2・MPEG-4を次のように切り分けると判断しやすくなります。
 
@@ -70,6 +70,31 @@ MPEGで圧縮
 ```
 
 という仕組みです。
+
+### 動画のデータ量を減らす仕組み
+
+例えば、固定カメラでボールが移動する様子を撮影すると、背景はほとんど変わりません。動画圧縮では、前後のフレームから画像を予測し、予測との差や動きの情報などを符号化することで、データ量を減らせます。
+
+<figure style="margin:16px 0 20px;">
+<svg viewBox="0 0 320 176" role="img" aria-labelledby="mpeg-frames-title mpeg-frames-desc" style="display:block;width:100%;max-width:560px;height:auto;margin:auto;">
+<title id="mpeg-frames-title">フレーム間予測のイメージ</title>
+<desc id="mpeg-frames-desc">同じ背景の中でボールが移動する3枚の画像。背景の共通性と動きの情報を利用して符号化する。</desc>
+<g fill="#e0f2fe" stroke="#64748b">
+<rect x="8" y="24" width="94" height="58" rx="5"/>
+<rect x="113" y="24" width="94" height="58" rx="5"/>
+<rect x="218" y="24" width="94" height="58" rx="5"/>
+</g>
+<g fill="#166534"><path d="M9 71H101V81H9Z"/><path d="M114 71H206V81H114Z"/><path d="M219 71H311V81H219Z"/></g>
+<g fill="#c2410c"><circle cx="30" cy="56" r="9"/><circle cx="160" cy="56" r="9"/><circle cx="290" cy="56" r="9"/></g>
+<g fill="currentColor" font-size="12" text-anchor="middle"><text x="55" y="17">フレーム1</text><text x="160" y="17">フレーム2</text><text x="265" y="17">フレーム3</text></g>
+<g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M55 86V99H265V86M160 86V113M155 108L160 114L165 108"/></g>
+<rect x="29" y="116" width="262" height="51" rx="6" fill="#dbeafe" stroke="#64748b"/>
+<g fill="#1e3a5f" text-anchor="middle" font-size="12"><text x="160" y="135">背景の共通性と動きを利用</text><text x="160" y="153">予測との差などを効率よく符号化</text></g>
+</svg>
+<figcaption>フレーム間予測の概念図。すべてのフレームを差分だけで保存するわけではありません。</figcaption>
+</figure>
+
+ビットレートとは、1秒当たりのデータ量です。必要なビットレートを抑えられれば、限られた通信速度でも動画を送りやすくなります。この仕組みはMPEG-4だけのものではなく、MPEG-1やMPEG-2などにも用いられます。
 
 ただし、MPEGには複数の規格があり、想定している用途が異なります。
 
@@ -174,6 +199,12 @@ MPEG-3は、高品質なテレビ放送を想定した規格として検討さ�
 
 そのため、FE試験では主要な利用規格として覚える必要性は低めです。
 
+### MPEG-7
+
+MPEG-7（ISO/IEC 15938）は、映像や音声の特徴を記述し、内容の検索などに利用する規格です。例えば、映像の色や音声の特徴を手掛かりにコンテンツを探す用途があります。
+
+MPEG-4のような動画の圧縮符号化とは、主な役割が異なります。
+
 ## 科目Aでどう出る？
 
 科目Aでは、用途から正しい画像・動画圧縮方式を選ぶ問題として出ます。
@@ -192,12 +223,19 @@ MPEG-3は、高品質なテレビ放送を想定した規格として検討さ�
 
 ### 次に用途を見る
 
-| 問題文のキーワード | 判断 |
-|---|---|
-| 写真・静止画像 | JPEG |
-| CD-ROM・Video CD | MPEG-1 |
-| DVD・デジタル放送 | MPEG-2 |
-| 携帯端末・低速回線・低ビットレート | MPEG-4 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="画像・動画関連規格の比較">
+<thead role="rowgroup"><tr role="row"><th id="mpeg-standard" scope="col" role="columnheader">規格</th><th id="mpeg-purpose" scope="col" role="columnheader">主な用途・特徴</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="mpeg-row-0" scope="row" role="rowheader" headers="mpeg-standard">JPEG</th><td role="cell" headers="mpeg-row-0 mpeg-purpose"><span class="study-comparison__label" aria-hidden="true">主な用途・特徴</span>写真・静止画像</td></tr>
+<tr role="row"><th id="mpeg-row-1" scope="row" role="rowheader" headers="mpeg-standard">MPEG-1</th><td role="cell" headers="mpeg-row-1 mpeg-purpose"><span class="study-comparison__label" aria-hidden="true">主な用途・特徴</span>CD-ROM・Video CD</td></tr>
+<tr role="row"><th id="mpeg-row-2" scope="row" role="rowheader" headers="mpeg-standard">MPEG-2</th><td role="cell" headers="mpeg-row-2 mpeg-purpose"><span class="study-comparison__label" aria-hidden="true">主な用途・特徴</span>DVD・デジタル放送</td></tr>
+<tr role="row"><th id="mpeg-row-3" scope="row" role="rowheader" headers="mpeg-standard">MPEG-3</th><td role="cell" headers="mpeg-row-3 mpeg-purpose"><span class="study-comparison__label" aria-hidden="true">主な用途・特徴</span>独立規格としては成立せず、MPEG-2に統合</td></tr>
+<tr role="row"><th id="mpeg-row-4" scope="row" role="rowheader" headers="mpeg-standard">MPEG-4</th><td role="cell" headers="mpeg-row-4 mpeg-purpose"><span class="study-comparison__label" aria-hidden="true">主な用途・特徴</span>携帯端末・低速回線・低ビットレート</td></tr>
+<tr role="row"><th id="mpeg-row-5" scope="row" role="rowheader" headers="mpeg-standard">MPEG-7</th><td role="cell" headers="mpeg-row-5 mpeg-purpose"><span class="study-comparison__label" aria-hidden="true">主な用途・特徴</span>映像・音声の内容記述・検索</td></tr>
+</tbody>
+</table>
+
+これらは試験でよく使われる代表的な用途であり、現在の利用範囲を限定するものではありません。
 
 ### H.264と通信・番組関連用語を切り分ける
 
@@ -326,7 +364,7 @@ MPEG-3はMPEG-2へ統合されています。
 
 ### 数字が大きいほど新しくて高性能だから選べばよい？
 
-数字だけで判断するのは危険です。
+数字だけで判断するのは危険です。例えばMPEG-7は、MPEG-4より高画質な動画圧縮方式という意味ではなく、内容記述・検索を目的としています。
 
 FEでは、
 
@@ -361,6 +399,8 @@ MPEG-4は、低ビットレートを含む幅広い環境で動画や音声を�
 
 ## 一次情報で確認する
 
+MPEGの公式規格一覧では、[MPEG-4](https://www.mpeg.org/standards/MPEG-4/) はマルチメディアの符号化など、[MPEG-7](https://www.mpeg.org/standards/MPEG-7/) は映像・音声などの内容記述・検索を扱うことが確認できます。
+
 ITU-Tの現行 **Recommendation H.264（06/2026）** は「Advanced video coding for generic audiovisual services」として公開されています。
 
 ITU-Tは、H.264と **ISO/IEC 14496-10** を対応する国際標準として示しており、テレビ会議、デジタル記録媒体、テレビ放送、インターネットストリーミング、通信などを用途として挙げています。
@@ -378,10 +418,11 @@ FE対策では規格の細部を覚えるより、
 ## まとめ（試験直前用）
 
 - JPEGは静止画像
-- MPEGは動画・音声の圧縮規格群
+- MPEGは動画・音声の符号化を中心とする規格群
 - MPEG-1はCD-ROM・Video CD
 - MPEG-2はDVD・デジタル放送
 - MPEG-4は低ビットレート・携帯端末・通信
+- MPEG-7は内容記述・検索
 - **H.264 / MPEG-4 AVCは動画の圧縮符号化規格**
 - H.264とRTSP・SIPは、動画圧縮と通信制御という役割が異なる
 - **「低速回線＋動画」ならMPEG-4**
