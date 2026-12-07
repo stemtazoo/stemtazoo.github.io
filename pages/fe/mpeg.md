@@ -241,26 +241,15 @@ MPEG-4のような動画の圧縮符号化とは、主な役割が異なりま�
 
 H.264の問題では、動画に関係する別の技術が選択肢に並ぶことがあります。
 
-| 用語 | 役割 | 判断キーワード |
-|---|---|---|
-| **H.264 / MPEG-4 AVC** | 動画の圧縮符号化 | 動画を小さく符号化 |
-| RTSP | ストリーミングの制御 | 配信を制御 |
-| SIP | 通信セッションの確立・変更・終了 | セッションを制御 |
-| EPG | 電子番組表 | 番組情報 |
-
-```text
-映像を「圧縮する」
-→ H.264 / MPEG-4 AVC
-
-ストリーミングを「制御する」
-→ RTSP
-
-通話などの「セッションを制御する」
-→ SIP
-
-番組の「情報を表す」
-→ EPG
-```
+<table class="study-comparison study-comparison--stack" role="table" aria-label="H.264と通信・番組関連用語の比較">
+<thead role="rowgroup"><tr role="row"><th id="avc-term" scope="col" role="columnheader">用語</th><th id="avc-role" scope="col" role="columnheader">役割</th><th id="avc-key" scope="col" role="columnheader">判断キーワード</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="avc-row-0" scope="row" role="rowheader" headers="avc-term">H.264 / MPEG-4 AVC</th><td role="cell" headers="avc-row-0 avc-role"><span class="study-comparison__label" aria-hidden="true">役割</span>動画の圧縮符号化</td><td role="cell" headers="avc-row-0 avc-key"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>映像を圧縮する</td></tr>
+<tr role="row"><th id="avc-row-1" scope="row" role="rowheader" headers="avc-term">RTSP</th><td role="cell" headers="avc-row-1 avc-role"><span class="study-comparison__label" aria-hidden="true">役割</span>ストリーミングの制御</td><td role="cell" headers="avc-row-1 avc-key"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>配信を制御する</td></tr>
+<tr role="row"><th id="avc-row-2" scope="row" role="rowheader" headers="avc-term">SIP</th><td role="cell" headers="avc-row-2 avc-role"><span class="study-comparison__label" aria-hidden="true">役割</span>通信セッションの確立・変更・終了</td><td role="cell" headers="avc-row-2 avc-key"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>通話などのセッションを制御する</td></tr>
+<tr role="row"><th id="avc-row-3" scope="row" role="rowheader" headers="avc-term">EPG</th><td role="cell" headers="avc-row-3 avc-role"><span class="study-comparison__label" aria-hidden="true">役割</span>電子番組表</td><td role="cell" headers="avc-row-3 avc-key"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>番組情報を表す</td></tr>
+</tbody>
+</table>
 
 「どれも動画に関係しそう」で選ぶのではなく、**圧縮・配信制御・セッション制御・番組情報のどの役割か**を見ると切り分けやすくなります。
 
@@ -276,21 +265,17 @@ H.264の問題では、動画に関係する別の技術が選択肢に並ぶこ
 
 ## どんな場面で使う？
 
-### JPEG
+身近な利用場面を思い浮かべると、規格の役割を区別しやすくなります。
 
-写真やWeb画像など、静止画像の保存や配信に使われます。
+- **JPEG**：スマートフォンで撮影した写真をJPEG形式で保存し、メールなどで送る。
+- **MPEG-1**：Video CDに収録された映像を再生する。
+- **MPEG-2**：DVD-Videoに収録された映画を鑑賞する。
+- **MPEG-4 AVC（H.264）**：スマートフォンで見る配信動画の映像を効率よく圧縮する。
+- **MPEG-7**：多数の映像から、色や音声などの特徴を手掛かりに目的のコンテンツを探すための内容記述に利用する。
 
-### MPEG-1
+例えば、動画配信サービスでは、映像を圧縮する処理と、目的の映像を探すための情報を記述する処理は別の役割です。MPEG-4 AVCとMPEG-7を区別するときも、この違いに注目します。
 
-CD-ROMやVideo CDのような、比較的低いビットレートの動画に使われます。
-
-### MPEG-2
-
-DVDやデジタル放送など、比較的高画質な動画用途に使われます。
-
-### MPEG-4
-
-携帯端末、インターネット配信、低ビットレート環境など、幅広い用途に使われます。
+これらは代表例です。同じ利用場面でも別の規格が使われることがあります。
 
 FEでは、細かな符号化アルゴリズムよりも、**用途との対応関係**を押さえる方が重要です。
 
