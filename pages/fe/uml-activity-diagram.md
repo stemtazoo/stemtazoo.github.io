@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 70
 date: 2026-10-05
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 ---
 
 <style>
@@ -138,6 +138,7 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 - 制御フロー
 - 判断・分岐
 - 合流
+- フォーク・ジョイン
 - 終了
 
 などがあります。
@@ -159,6 +160,70 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 ~~~
 
 のように、処理の順序と条件による進み方を表せます。
+
+### 条件分岐と並行処理の違い
+
+条件分岐では、条件に応じて一つの経路を選びます。一方、並行処理では複数の経路を進めることができます。
+
+例えば、注文受付後に在庫確認と決済確認を並行して行い、両方の確認が終わってから出荷可否を判定する業務を考えます。
+
+<figure style="margin:1rem 0;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 285" width="300" height="285" role="img" aria-labelledby="activity-parallel-title activity-parallel-desc" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;background:#fff;border:1px solid #d8dee4;border-radius:10px;">
+    <title id="activity-parallel-title">フォークとジョインによる並行処理</title>
+    <desc id="activity-parallel-desc">注文受付後、フォークで在庫確認と決済確認に分かれる。ジョインで両方の完了を待ってから出荷可否を判定し終了する。</desc>
+    <defs>
+      <marker id="activity-parallel-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6">
+        <path d="M0 0 L6 3 L0 6" fill="none" stroke="#24292f" stroke-width="1.2"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="#24292f" stroke-width="1.5" marker-end="url(#activity-parallel-arrow)">
+      <path d="M150 24 V35"/>
+      <path d="M150 67 V88"/>
+      <path d="M75 94 V123"/>
+      <path d="M225 94 V123"/>
+      <path d="M75 159 V190"/>
+      <path d="M225 159 V190"/>
+      <path d="M150 196 V218"/>
+      <path d="M150 250 V263"/>
+    </g>
+    <circle cx="150" cy="16" r="8" fill="#24292f"/>
+    <g fill="#f6f8fa" stroke="#8c959f">
+      <rect x="80" y="35" width="140" height="32" rx="9"/>
+      <rect x="8" y="123" width="134" height="36" rx="9"/>
+      <rect x="158" y="123" width="134" height="36" rx="9"/>
+      <rect x="80" y="218" width="140" height="32" rx="9"/>
+    </g>
+    <g fill="#24292f">
+      <rect x="50" y="88" width="200" height="6"/>
+      <rect x="50" y="190" width="200" height="6"/>
+    </g>
+    <circle cx="150" cy="274" r="9" fill="#fff" stroke="#24292f" stroke-width="1.5"/>
+    <circle cx="150" cy="274" r="5" fill="#24292f"/>
+    <g fill="#24292f" font-size="14" text-anchor="middle">
+      <text x="150" y="56">注文受付</text>
+      <text x="150" y="83" font-size="12">フォーク</text>
+      <text x="75" y="145">在庫確認</text>
+      <text x="225" y="145">決済確認</text>
+      <text x="150" y="185" font-size="12">ジョイン</text>
+      <text x="150" y="239">出荷可否を判定</text>
+    </g>
+  </svg>
+  <figcaption>並行する二つの確認処理を、ジョインで同期する例</figcaption>
+</figure>
+
+- **フォーク（fork）**：一つの流れを複数の並行する流れに分ける。
+- **ジョイン（join）**：通常はすべての入力経路の完了を待って、次の処理に進む。
+
+在庫確認が先に終わっても、決済確認が終わるまでは出荷可否の判定に進みません。並行処理は、必ずしも物理的に同時に実行されるという意味ではありません。
+
+| 記号・要素 | 役割 |
+|---|---|
+| ひし形（デシジョン） | 条件で経路を選ぶ |
+| ひし形（マージ） | 選択された経路を合流させる |
+| 太い棒（フォーク） | 並行する経路に分ける |
+| 太い棒（ジョイン） | 並行する経路を同期する |
+
+**マージは選択された経路を合流させるだけで、ジョインのようにすべての経路の完了を待つわけではありません。**
 
 ### ビジネスでもプログラムでも使える
 
@@ -290,8 +355,8 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 ## まとめ（試験直前用）
 
 - アクティビティ図は、**処理・業務の流れを表すUML図**
-- **実行順序・条件分岐・ワークフロー**が重要なキーワード
-- オブジェクト図は具体的なインスタンス、クラス図はクラス構造、コンポーネント図は部品と依存関係
+- **実行順序・条件分岐・並行処理・ワークフロー**が重要なキーワード。マージは選択経路の合流、ジョインは並行経路の同期
+- 振る舞い図は、処理の流れ（アクティビティ図）、メッセージの時系列（シーケンス図）、利用者と機能（ユースケース図）、状態の変化（状態遷移図）で区別する
 - 試験では図の名前より、**「何を表したい？」で選ぶ**
 - ビジネスプロセスにもプログラムの処理にも利用できる
 
