@@ -6,7 +6,12 @@ permalink: /gk/pca-vs-svd/
 tags: [gk, unsupervised_learning, dimensionality_reduction]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/次元削減
 gk_order: 3
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-07
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/pca-vs-svd.png"
+  width: 1200
+  height: 630
+  alt: "PCAは分散が最大となる主成分方向を求め、SVDは行列を分解する。中心化したデータのSVDからPCAを求められることを示す概念図。"
 ---
 
 ## まず結論
@@ -15,6 +20,10 @@ last_modified_at: 2026-08-26
 - **SVD**：行列を `U・Σ・Vᵀ` に分解する**一般的な行列分解**
 
 PCAの計算にSVDを使えますが、**PCA＝目的、SVD＝単なる裏方**とだけ覚えるのも不十分です。SVD自体も、打切りSVDとして低ランク近似や次元削減に利用されます。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/pca-vs-svd.png" width="1200" height="630" alt="PCAは分散が最大となる主成分方向を求め、SVDは行列を分解する。中心化したデータのSVDからPCAを求められることを示す概念図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
