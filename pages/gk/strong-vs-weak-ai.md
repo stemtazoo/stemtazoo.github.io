@@ -6,7 +6,7 @@ permalink: /gk/strong-vs-weak-ai/
 tags: [gk]
 gk_section: 人工知能（AI）とは/AIの分類・捉え方
 gk_order: 1
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -39,6 +39,10 @@ Strong AIは、
 
 ## 定義・仕組み
 
+### 人工知能（AI）とは何か
+
+人工知能（AI）は、入力をもとに分類・予測・生成・判断などを行う技術やシステムを指します。例えば迷惑メールの判定では、メールの本文などを入力し、学習した語の出現傾向から迷惑メールかどうかを推定します。囲碁AIでは、盤面とルールをもとに先の展開を評価して、次の一手を選びます。人が行う認識や判断の一部を、こうした仕組みで実現できます。
+
 ### Weak / Narrow AI
 
 限定された目的・タスクのために設計されたAIです。
@@ -59,6 +63,13 @@ Strong AIは、
 ## いつ使う？（得意・不得意）
 
 この区分は、モデルアーキテクチャの分類ではなく、**AIの能力や理解をどう捉えるか**という議論で使われます。
+
+### どこまでできれば汎用的と言える？
+
+- **AlphaGo**は囲碁という一つの分野で高い能力を示しました。囲碁の成績から予測できるのは主に囲碁の能力です。
+- **Gato**の研究では、一つのモデルがゲーム操作、画像の説明、ロボットアームによる積み木などを扱いました。異なる種類の課題を一つのモデルで扱える可能性を示す例です。
+
+汎用的な人工知能の実現可能性を考えるときは、扱える課題の数に加え、**学習時に経験していない課題や環境にも知識を活用し、安定して対処できるか**を見ます。複数の能力を一つのモデルに持たせられることと、未知の課題へ幅広く対応できることは、別の評価が必要です。
 
 ## G検定ひっかけポイント
 
@@ -83,5 +94,11 @@ Strong AIは、
 - AGI＝幅広い課題への汎用能力を指す文脈が多い
 - Strong AIとAGIを完全同義にしない
 - 精度の高低を表す用語ではない
+
+## 参考資料
+
+- [AIシステムの定義に関する解説｜OECD](https://www.oecd.org/en/publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_623da898-en.html)
+- [AlphaGo｜Google DeepMind](https://deepmind.google/research/alphago/)
+- [A Generalist Agent｜Reedほか](https://arxiv.org/abs/2205.06175)
 
 {% include gk_article_footer.html %}
