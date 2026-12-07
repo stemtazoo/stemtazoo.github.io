@@ -6,7 +6,7 @@ permalink: /gk/autoencoder-cheatsheet/
 tags: [gk, neural_network, cheatsheet]
 gk_section: ディープラーニングの要素技術/オートエンコーダ/基本・派生モデル
 gk_order: 1
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -45,6 +45,18 @@ last_modified_at: 2026-09-26
 
   * 潜在変数を確率分布として扱う
   * データ生成が可能
+
+### 積層オートエンコーダ
+
+**積層オートエンコーダ（Stacked Autoencoder）**は、エンコーダの出力を次のエンコーダの入力にして、段階的に特徴を作る深いオートエンコーダです。再構成するときは、対応するデコーダを逆順につなぎます。
+
+例えば、入力画像から輪郭などの特徴を取り出し、その特徴からさらに要約した表現を作る構成です。
+
+> 入力画像 → エンコーダ1 → 特徴1 → エンコーダ2 → 特徴2 → デコーダ2 → デコーダ1 → 再構成画像
+
+層ごとに事前学習する場合は、まず入力画像を復元するように1段目を学習します。次に、1段目が出した**特徴1を復元する**ように2段目を学習します。その後、全体をつないで元の画像を復元するように調整できます。
+
+G検定では、**前段の特徴を次段へ渡して積み重ねる**なら積層、**潜在表現を確率分布として扱う**ならVAE、というように、何が説明されているかに注目します。
 
 ## いつ使う？（得意・不得意）
 
@@ -90,6 +102,8 @@ last_modified_at: 2026-09-26
   - Vincentら（ICML 2008）。入力を意図的に破損させ、元の入力を復元するDenoising Autoencoderを提案しています。
 - [Stacked Convolutional Auto-Encoders for Hierarchical Feature Extraction｜Springer](https://link.springer.com/chapter/10.1007/978-3-642-21735-7_7)
   - Masciら（2011）。畳み込みを用いるConvolutional Autoencoderを扱った代表的な一次資料です。
+- [Greedy Layer-Wise Training of Deep Networks｜NeurIPS](https://proceedings.neurips.cc/paper/2006/hash/5da713a690c067105aeb2fae32403405-Abstract.html)
+  - Bengioら（2006）。オートエンコーダを使い、各段の表現を次の段へ渡して事前学習する方式を扱っています。
 - [Auto-Encoding Variational Bayes｜arXiv](https://arxiv.org/abs/1312.6114)
   - Kingma・WellingによるVAEの原論文です。確率的潜在変数と再パラメータ化を使う点が通常のAEとの重要な違いです。
 
