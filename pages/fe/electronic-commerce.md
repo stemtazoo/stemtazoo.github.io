@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ECとは？BtoB・BtoC・CtoCの違いと見分け方【基本情報技術者試験】
-description: ECのBtoB・BtoC・CtoCを売り手と買い手の分類として整理し、eマーケットプレイスとバーチャルモールの関係、O2O・SCM・EDIとの違いをFE科目A向けに具体例で解説します。
+description: ECのBtoB・BtoC・CtoCは取引主体、逆オークションは価格決定方式、バーチャルモールは取引の場に着目する用語です。通常のオークションと逆オークションで条件を提示する側と競争する側の違いを整理し、eマーケットプレイス・O2O・SCM・EDIとの区別もFE科目A向けに解説します。
 permalink: /fe/electronic-commerce/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略・業務システム
 fe_order: 51
 date: 2026-07-27
-last_modified_at: 2026-11-13
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -33,6 +33,8 @@ EC（Electronic Commerce：電子商取引）とは、**インターネットな
 | CtoC | 消費者と消費者 | フリマアプリ、ネットオークション |
 
 単にITを利用するだけではなく、**商取引そのものを電子的に行っているか**を見るのがポイントです。
+
+ECの関連用語は、**誰が取引するか・どう価格を決めるか・どこで取引するか**を分けて判断します。買い手が購入条件を提示し、売り手が価格などを競う方式は逆オークションです。
 
 ## 直感的な説明
 
@@ -113,6 +115,59 @@ CtoCでは取引相手を直接よく知らない場合があるため、代金�
 [エスクローサービスとは？第三者が代金を預かる決済の仕組み]({{ '/fe/escrow-service/' | relative_url }})
 
 
+### オークションと逆オークション
+
+一般的な競り上げ式オークションでは、売り手が商品を出品し、買い手が購入価格を競います。**逆オークション（リバースオークション、reverse auction）**では、買い手が購入したい商品・数量・納期などの条件を提示し、売り手が供給価格などを競います。
+
+例えば、同じ条件の品物について3人が価格を提示する場合を考えます。
+
+<figure style="max-width:420px;margin:1em auto;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" role="img" aria-labelledby="ec-auction-title ec-auction-desc" style="width:100%;height:auto;display:block;">
+<title id="ec-auction-title">通常のオークションと逆オークション</title>
+<desc id="ec-auction-desc">通常は売り手が出品し買い手が競い、最高値が有利。逆方式では買い手が条件を提示し売り手が競い、最低値が有利。価格のみで選ぶ場合の例。</desc>
+<defs><marker id="ec-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/></marker></defs>
+<g font-size="13" text-anchor="middle" fill="#1e293b">
+<rect x="2" y="2" width="316" height="157" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="160" y="21" font-weight="bold">通常のオークション（競り上げ）</text>
+<rect x="101" y="31" width="118" height="35" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+<text x="160" y="53">売り手：出品</text>
+<g stroke="#64748b" fill="none" marker-end="url(#ec-arrow)"><path d="M52 97 L120 68"/><path d="M160 97 V68"/><path d="M268 97 L200 68"/></g>
+<rect x="8" y="99" width="88" height="38" rx="5" fill="#ccfbf1" stroke="#0f766e"/><rect x="116" y="99" width="88" height="38" rx="5" fill="#ccfbf1" stroke="#0f766e"/><rect x="224" y="99" width="88" height="38" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+<text x="52" y="114">買い手A</text><text x="52" y="129">8,000円</text><text x="160" y="114">買い手B</text><text x="160" y="129">9,000円</text><text x="268" y="114">買い手C</text><text x="268" y="129">10,000円</text>
+<text x="160" y="151" font-weight="bold">最高値：Cが有利</text>
+<rect x="2" y="171" width="316" height="157" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="160" y="190" font-weight="bold">逆オークション</text>
+<rect x="81" y="200" width="158" height="35" rx="5" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="160" y="222">買い手：購入条件提示</text>
+<g stroke="#64748b" fill="none" marker-end="url(#ec-arrow)"><path d="M52 266 L120 237"/><path d="M160 266 V237"/><path d="M268 266 L200 237"/></g>
+<rect x="8" y="268" width="88" height="38" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><rect x="116" y="268" width="88" height="38" rx="5" fill="#dbeafe" stroke="#2563eb"/><rect x="224" y="268" width="88" height="38" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+<text x="52" y="283">売り手A</text><text x="52" y="298">8,000円</text><text x="160" y="283">売り手B</text><text x="160" y="298">9,000円</text><text x="268" y="283">売り手C</text><text x="268" y="298">10,000円</text>
+<text x="160" y="320" font-weight="bold">最低値：Aが有利</text>
+</g></svg>
+<figcaption>矢印は価格の提示方向。価格のみで比較する場合の例です。</figcaption>
+</figure>
+
+実際の逆オークションでは、品質や納期などの条件も満たす必要があり、最低価格だけで必ず契約が成立するわけではありません。
+
+### 触って覚える：価格決定方式の違い
+
+同じ提示価格でも、方式を切り替えると有利な参加者はどう変わるでしょうか。価格だけで選ぶモデルです。
+
+<div data-ec-auction-demo hidden style="max-width:420px;margin:1em auto;padding:1em;border:1px solid #94a3b8;border-radius:8px;">
+<label for="ec-auction-mode">取引方式</label>
+<select id="ec-auction-mode" style="display:block;width:100%;min-height:44px;">
+<option value="normal">通常のオークション</option>
+<option value="reverse">逆オークション</option>
+</select>
+<p data-ec-condition>売り手が商品を出品します。</p>
+<div style="margin:0.8em 0;"><label for="ec-auction-A"><span data-ec-role>買い手</span>A：<output for="ec-auction-A" data-ec-value>8,000円</output></label><input id="ec-auction-A" type="range" min="5000" max="15000" step="500" value="8000" style="display:block;width:100%;min-height:44px;box-sizing:border-box;"></div>
+<div style="margin:0.8em 0;"><label for="ec-auction-B"><span data-ec-role>買い手</span>B：<output for="ec-auction-B" data-ec-value>9,000円</output></label><input id="ec-auction-B" type="range" min="5000" max="15000" step="500" value="9000" style="display:block;width:100%;min-height:44px;box-sizing:border-box;"></div>
+<div style="margin:0.8em 0;"><label for="ec-auction-C"><span data-ec-role>買い手</span>C：<output for="ec-auction-C" data-ec-value>10,000円</output></label><input id="ec-auction-C" type="range" min="5000" max="15000" step="500" value="10000" style="display:block;width:100%;min-height:44px;box-sizing:border-box;"></div>
+<p data-ec-result role="status" aria-live="polite" style="font-weight:bold;overflow-wrap:anywhere;"></p>
+<button type="button" data-ec-reset style="min-height:44px;">初期状態に戻す</button>
+</div>
+<script src="{{ '/assets/js/fe-ec-auction-visualizer.js' | relative_url }}" defer></script>
+
 ### eマーケットプレイスとバーチャルモールの関係
 
 **eマーケットプレイス（electronic marketplace）は、インターネット上で複数の売り手と買い手が出会い、商品・サービスなどを取引するための電子的な市場**です。
@@ -172,9 +227,18 @@ ECでは「**誰から誰へ**」で取引の種類を判断します。
 
 科目Aでは、仕組みが支援する対象を見分けます。
 
+| 判断軸 | 着目する用語 |
+|---|---|
+| 誰と誰が取引するか | BtoB・BtoC・CtoC・GtoCなど |
+| どう価格を決めるか | オークション・逆オークション |
+| どこで取引するか | eマーケットプレイス・バーチャルモール |
+
+例えば、製造会社が部品の購入条件を提示し、複数の部品メーカーが価格を競う場合、取引主体はBtoB、価格決定方式は逆オークションです。両者は排他的な分類ではありません。
+
 | 問題文の中心 | 選ぶ用語 |
 |---|---|
 | 電子的ネットワーク上で商取引そのものを行う | EC |
+| 買い手が購入条件を提示し、売り手が価格などを競う | 逆オークション |
 | 多数の売り手と買い手がインターネット上の市場で取引する | eマーケットプレイス |
 | Webの施策から実店舗への来店・購買を促す | O2O |
 | 調達・製造・在庫・物流などを一連の流れで最適化する | SCM |
@@ -321,6 +385,10 @@ EDIは、BtoBのECを支える手段として使われることがあります�
 
 違います。もともと企業間の電子取引を説明する場面でよく使われますが、BtoCやCtoCを含む仕組みにも広がっています。**取引の場の形態と売り手・買い手の分類を分けて考えます。**
 
+### 逆オークションは必ず消費者向け？
+
+違います。逆オークションは取引主体ではなく、買い手が条件を示して売り手が競う価格決定方式です。企業間の調達（BtoB）にも使えます。
+
 ### Web-EDIはBtoCのサービス？
 
 基本的には違います。
@@ -366,6 +434,7 @@ EC
 - ECは、**電子的なネットワークを利用した商取引**
 - BtoBは企業間、BtoCは企業と消費者、CtoCは消費者間
 - BtoB・BtoC・CtoCは、まず **「誰から誰への取引か」** で判断する
+- **逆オークションは買い手が条件を提示し、売り手が競う方式**。価格だけで比べるなら安値が有利
 - **eマーケットプレイスはネット上の取引市場**。BtoBなどの取引主体の分類とは別
 - **O2Oはネットから実店舗へ誘導、SCMは供給全体の最適化、EDIは企業間のデータ交換**
 - バーチャルモールは、企業が一般消費者に販売する **BtoCの代表例**
@@ -395,6 +464,27 @@ EC
 - **エ：誤り。** EDIは注文などのデータを企業間で電子的に交換する仕組みです。
 
 **判断のコツ：** 取引する市場か、店舗への誘導か、供給の最適化か、データ交換かを区別します。
+
+</details>
+
+### 確認問題：取引主体と価格決定方式
+
+ある製造会社が工具100本の仕様と希望納期を公開し、複数の工具メーカーが見積価格を提示して競争する。この価格決定方式を表す用語として、最も適切なものはどれか。
+
+- ア：BtoB
+- イ：通常の競り上げ式オークション
+- ウ：バーチャルモール
+- エ：逆オークション
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：エ**
+
+- **ア：誤り。** 取引主体の分類としてはBtoBですが、価格決定方式を表す用語ではありません。
+- **イ：誤り。** 通常の競り上げ式では、売り手が出品し、買い手が価格を競います。
+- **ウ：誤り。** バーチャルモールは複数の電子店舗が集まった取引の場です。
+- **エ：正しい。** 買い手が購入条件を提示し、売り手が競争する方式です。
 
 </details>
 
