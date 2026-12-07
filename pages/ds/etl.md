@@ -3,13 +3,18 @@ layout: page
 title: ETLとは？（データ統合の基本プロセス）【DS検定リテラシー】
 description: "ETLは、データをExtract（抽出）→Transform（変換）→Load（格納）の順で処理するデータ統合プロセスです。DWHへ格納する前に整形する点、ELTやデータレイクとの違い、DS検定での判断基準を整理します。"
 permalink: /ds/etl/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/etl.png
+  width: 1200
+  height: 630
+  alt: "ETLの抽出・変換・格納の順序と、整形済みデータをDWHへ格納する流れを示す図"
 categories: [data-engineering]
 tags: [ds, data-collection, data-processing]
 ds_area: dataengineering
 ds_section: data-collection
 prev: /ds/batch-vs-stream/
 next: /ds/hadoop/
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-07
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,10 @@ last_modified_at: 2026-08-16
 **ETL = Extract（抽出）→ Transform（変換）→ Load（格納）** です。
 
 DS検定では、**「変換してからDWHなどへ格納する」**という順番を押さえるのがポイントです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/etl.png" width="1200" height="630" alt="ETLの抽出・変換・格納の順序と、整形済みデータをDWHへ格納する流れを示す図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
