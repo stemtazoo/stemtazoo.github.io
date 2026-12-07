@@ -8,7 +8,7 @@ fe_section: 情報セキュリティ
 fe_subsection: セキュリティ管理
 fe_order: 20
 date: 2026-08-14
-last_modified_at: 2026-08-14
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -105,6 +105,43 @@ Planでは、現状やリスクを把握し、これから何をするか決め�
 
 リスクアセスメントは危険度を「評価」しますが、目的は**これから必要な対策を決めること**なので、Planに分類します。
 
+
+#### ISMSの確立手順：Planの中で何を先に行う？
+
+ISMSを確立するときは、リスクを把握してから必要な管理策を選び、その結果を適用宣言書（SoA：Statement of Applicability）にまとめます。
+
+<div style="max-width:34rem;margin:1rem auto;text-align:center;line-height:1.6">
+  <div style="border:2px solid #648c96;border-radius:12px;padding:.8rem;background:#f1f7f8;color:#223b41">
+    <strong>Plan（計画）の流れ</strong>
+    <div style="border:1px solid #b4c6c9;border-radius:8px;background:white;padding:.6rem;margin-top:.6rem">適用範囲・方針を決める</div>
+    <div aria-hidden="true">↓</div>
+    <div style="border:1px solid #b4c6c9;border-radius:8px;background:white;padding:.6rem">リスクアセスメント<br>特定・分析・評価</div>
+    <div aria-hidden="true">↓</div>
+    <div style="border:1px solid #b4c6c9;border-radius:8px;background:white;padding:.6rem">リスク対応を決め、必要な管理策を選ぶ</div>
+    <div aria-hidden="true">↓</div>
+    <div style="border:1px solid #b4c6c9;border-radius:8px;background:white;padding:.6rem">適用宣言書を作成する</div>
+  </div>
+  <div aria-hidden="true">↓</div>
+  <div style="border:1px solid #648c96;border-radius:8px;padding:.6rem">Do：計画した対策の実施・運用</div>
+</div>
+
+適用宣言書には、必要な管理策、採用理由、実施状況、附属書Aの管理策を除外する場合の理由などを整理します。管理策の抜け漏れがないか附属書Aと比較することも重要です。
+
+例えば、架空の会社で機密ファイルの漏えいを防ぐ場合を考えます。
+
+1. **リスクの分析・評価**：権限のない人がファイルを閲覧できる可能性と影響を調べ、対応の必要性を判断する。
+2. **管理策の選択**：アクセス権の制限など、リスクを低減するための対策を選ぶ。
+3. **適用宣言書の作成**：アクセス制限を採用する理由と実施状況を記録する。
+
+この図は試験対策用に簡略化したものです。実務ではリスク対応計画の作成や残留リスクの受容、承認、見直しも行います。
+
+旧規格 JIS Q 27001:2006 を前提とする過去問では、管理目的及び管理策の選択という表現が使われます。現行の JIS Q 27001:2023 と2025年の追補では、リスク対応に必要な管理策を特定する考え方を押さえましょう。PDCAへの対応付けは学習用の整理であり、現行規格がこの図の順番を一律に要求するという意味ではありません。
+
+公式情報：[ISMS-AC：ISMS適合性評価制度の概要](https://isms.jp/isms/about.html)、[JIPDEC：ISMSユーザーズガイド](https://www.jipdec.or.jp/library/smpo_doc.html)。
+
+リスクの特定・分析・評価の違いは、[リスクアセスメントとは？](/fe/risk-assessment-process/)で確認できます。適用宣言書の内容を詳しく学ぶ場合は、[SG：適用宣言書とは？](/sg/statement-of-applicability/)も参考になります。
+
+
 ### Do
 
 Doでは、Planで決めた内容を実行します。
@@ -178,6 +215,79 @@ Actでは、Checkで見つかった問題を是正し、仕組みを改善しま
 となります。
 
 つまり、同じ「評価」でも、**何を評価しているか**を確認します。
+
+
+### 触って覚える：ISMSの確立手順
+
+最初に行う作業から順に選び、3つそろったら「判定する」を押してください。
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-three-tier-processing-order.css' | relative_url }}">
+<div class="fe-order-demo" id="fe-isms-sequence" hidden>
+  <div class="fe-order-demo__choices">
+    <button type="button" data-step="2" aria-pressed="false">適用宣言書を作成する</button>
+    <button type="button" data-step="1" aria-pressed="false">必要な管理策を選ぶ</button>
+    <button type="button" data-step="0" aria-pressed="false">リスクを分析・評価する</button>
+  </div>
+  <strong>選んだ順序</strong>
+  <ol class="fe-order-demo__sequence"></ol>
+  <div class="fe-order-demo__controls">
+    <button type="button" data-check>判定する</button>
+    <button type="button" data-undo>一つ戻す</button>
+    <button type="button" data-reset>リセット</button>
+  </div>
+  <p class="fe-order-demo__status" role="status" aria-live="polite"></p>
+</div>
+<noscript>リスクの分析・評価 → 管理策の選択 → 適用宣言書の作成、の順です。</noscript>
+<script>
+(function () {
+  var root = document.getElementById('fe-isms-sequence');
+  if (!root) return;
+  var buttons = Array.from(root.querySelectorAll('[data-step]'));
+  var sequence = root.querySelector('ol');
+  var status = root.querySelector('[role="status"]');
+  var check = root.querySelector('[data-check]');
+  var undo = root.querySelector('[data-undo]');
+  var reset = root.querySelector('[data-reset]');
+  var picked = [];
+  function render() {
+    buttons.forEach(function (button) {
+      var used = picked.indexOf(button) !== -1;
+      button.disabled = used;
+      button.setAttribute('aria-pressed', String(used));
+    });
+    sequence.textContent = '';
+    picked.forEach(function (button) {
+      var item = document.createElement('li');
+      item.textContent = button.textContent;
+      sequence.appendChild(item);
+    });
+    check.disabled = picked.length !== 3;
+    undo.disabled = reset.disabled = picked.length === 0;
+    status.dataset.result = '';
+    status.textContent = picked.length === 3 ? '判定するを押して確認しましょう。' : picked.length + ' / 3 件選択中。次の作業を選んでください。';
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (picked.indexOf(button) !== -1 || picked.length === 3) return;
+      picked.push(button);
+      render();
+      var next = buttons.find(function (b) { return !b.disabled; });
+      (next || check).focus();
+    });
+  });
+  check.addEventListener('click', function () {
+    if (picked.length !== 3) return;
+    var correct = picked.every(function (b, i) { return Number(b.dataset.step) === i; });
+    status.dataset.result = correct ? 'ok' : 'retry';
+    status.textContent = correct ? '正解です。危険を評価してから対策を選び、その根拠を文書にまとめます。' : '順序を見直しましょう。対策を選ぶにはリスクの評価が必要で、適用宣言書には選んだ管理策を記載します。';
+  });
+  undo.addEventListener('click', function () { if (picked.length) { var last = picked.pop(); render(); last.focus(); } });
+  reset.addEventListener('click', function () { picked = []; render(); buttons[0].focus(); });
+  render();
+  root.hidden = false;
+})();
+</script>
+
 
 ### 試験中の判断順
 
@@ -316,6 +426,7 @@ ISMSのPDCAにおいて、Planに該当する活動として最も適切なも�
 - Check：監視、点検、レビュー、実施結果の評価
 - Act：是正、見直し、改善
 - **リスクアセスメントは「評価」でもPlan**
+- **ISMS確立時は、リスク評価 → 管理策の選択 → 適用宣言書の作成**
 - **改善策の実施は「実施」でもAct**
 - 単語だけでなく、「実施前・実施中・実施後・改善」のどこかで判断する
 
