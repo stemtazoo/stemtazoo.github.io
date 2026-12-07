@@ -201,10 +201,10 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
     <circle cx="150" cy="274" r="5" fill="#24292f"/>
     <g fill="#24292f" font-size="14" text-anchor="middle">
       <text x="150" y="56">注文受付</text>
-      <text x="150" y="83" font-size="12">フォーク</text>
+      <text x="160" y="83" font-size="12" text-anchor="start">フォーク</text>
       <text x="75" y="145">在庫確認</text>
       <text x="225" y="145">決済確認</text>
-      <text x="150" y="185" font-size="12">ジョイン</text>
+      <text x="160" y="185" font-size="12" text-anchor="start">ジョイン</text>
       <text x="150" y="239">出荷可否を判定</text>
     </g>
   </svg>
@@ -216,12 +216,29 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 
 在庫確認が先に終わっても、決済確認が終わるまでは出荷可否の判定に進みません。並行処理は、必ずしも物理的に同時に実行されるという意味ではありません。
 
-| 記号・要素 | 役割 |
-|---|---|
-| ひし形（デシジョン） | 条件で経路を選ぶ |
-| ひし形（マージ） | 選択された経路を合流させる |
-| 太い棒（フォーク） | 並行する経路に分ける |
-| 太い棒（ジョイン） | 並行する経路を同期する |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="activity-symbol-c0" scope="col" role="columnheader">記号・要素</th><th id="activity-symbol-c1" scope="col" role="columnheader">役割</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="activity-symbol-r0" headers="activity-symbol-c0" scope="row" role="rowheader">ひし形（デシジョン）</th>
+      <td headers="activity-symbol-r0 activity-symbol-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">役割</span>条件で経路を選ぶ</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-symbol-r1" headers="activity-symbol-c0" scope="row" role="rowheader">ひし形（マージ）</th>
+      <td headers="activity-symbol-r1 activity-symbol-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">役割</span>選択された経路を合流させる</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-symbol-r2" headers="activity-symbol-c0" scope="row" role="rowheader">太い棒（フォーク）</th>
+      <td headers="activity-symbol-r2 activity-symbol-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">役割</span>並行する経路に分ける</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-symbol-r3" headers="activity-symbol-c0" scope="row" role="rowheader">太い棒（ジョイン）</th>
+      <td headers="activity-symbol-r3 activity-symbol-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">役割</span>並行する経路を同期する</td>
+    </tr>
+  </tbody>
+</table>
 
 **マージは選択された経路を合流させるだけで、ジョインのようにすべての経路の完了を待つわけではありません。**
 
@@ -248,18 +265,11 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 まず、図の見た目より**何を表すか**を読み取ります。
 
 <div class="uml-judge">
-  <div class="uml-card"><strong>処理・業務の流れ</strong><br>→ アクティビティ図</div>
-  <div class="uml-card"><strong>ある時点の具体的なオブジェクト</strong><br>→ オブジェクト図</div>
+  <div class="uml-card"><strong>処理・業務の流れ</strong><br>実行順序・条件分岐・ワークフロー<br>→ アクティビティ図</div>
+  <div class="uml-card"><strong>ある時点の具体的なオブジェクト</strong><br>インスタンス間の関係<br>→ オブジェクト図</div>
   <div class="uml-card"><strong>クラス・属性・クラス間の関係</strong><br>→ クラス図</div>
   <div class="uml-card"><strong>ソフトウェア部品・依存関係</strong><br>→ コンポーネント図</div>
 </div>
-
-| 問題文で注目する表現 | 選ぶ図 |
-|---|---|
-| 実行順序、条件分岐、ワークフロー | **アクティビティ図** |
-| 特定時点のインスタンス間の関係 | オブジェクト図 |
-| クラス、属性、クラス間の関係 | クラス図 |
-| コンポーネント、部品、依存関係 | コンポーネント図 |
 
 試験中は、
 
@@ -271,12 +281,33 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 
 同じログイン処理でも、何を知りたいかによって使う図が変わります。
 
-| 図 | 注目するもの | 判断の言葉 |
-|---|---|---|
-| **アクティビティ図** | 入力→認証→画面表示などの処理の流れ | 制御フロー・作業順序・分岐 |
-| シーケンス図 | 利用者・画面・認証サーバ間のメッセージ | オブジェクト間・時系列 |
-| ユースケース図 | 利用者がログイン機能を使う関係 | アクタ・機能 |
-| 状態遷移図 | 未ログイン→ログイン中などの状態変化 | 状態・イベント |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="activity-behavior-c0" scope="col" role="columnheader">図</th><th id="activity-behavior-c1" scope="col" role="columnheader">注目するもの</th><th id="activity-behavior-c2" scope="col" role="columnheader">判断の言葉</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="activity-behavior-r0" headers="activity-behavior-c0" scope="row" role="rowheader">アクティビティ図</th>
+      <td headers="activity-behavior-r0 activity-behavior-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">注目するもの</span>入力→認証→画面表示などの処理の流れ</td>
+      <td headers="activity-behavior-r0 activity-behavior-c2" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の言葉</span>制御フロー・作業順序・分岐</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-behavior-r1" headers="activity-behavior-c0" scope="row" role="rowheader">シーケンス図</th>
+      <td headers="activity-behavior-r1 activity-behavior-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">注目するもの</span>利用者・画面・認証サーバ間のメッセージ</td>
+      <td headers="activity-behavior-r1 activity-behavior-c2" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の言葉</span>オブジェクト間・時系列</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-behavior-r2" headers="activity-behavior-c0" scope="row" role="rowheader">ユースケース図</th>
+      <td headers="activity-behavior-r2 activity-behavior-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">注目するもの</span>利用者がログイン機能を使う関係</td>
+      <td headers="activity-behavior-r2 activity-behavior-c2" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の言葉</span>アクタ・機能</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-behavior-r3" headers="activity-behavior-c0" scope="row" role="rowheader">状態遷移図</th>
+      <td headers="activity-behavior-r3 activity-behavior-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">注目するもの</span>未ログイン→ログイン中などの状態変化</td>
+      <td headers="activity-behavior-r3 activity-behavior-c2" role="cell"><span class="study-comparison__label" aria-hidden="true">判断の言葉</span>状態・イベント</td>
+    </tr>
+  </tbody>
+</table>
 
 特に混同しやすいのはアクティビティ図と状態遷移図です。どちらも矢印でつながりますが、**処理から処理へ進む**のか、**状態から状態へ変わる**のかを見ます。
 
@@ -356,9 +387,34 @@ FEの科目Aでは、問題文に次のような表現があれば有力候補�
 
 - アクティビティ図は、**処理・業務の流れを表すUML図**
 - **実行順序・条件分岐・並行処理・ワークフロー**が重要なキーワード。マージは選択経路の合流、ジョインは並行経路の同期
-- 振る舞い図は、処理の流れ（アクティビティ図）、メッセージの時系列（シーケンス図）、利用者と機能（ユースケース図）、状態の変化（状態遷移図）で区別する
 - 試験では図の名前より、**「何を表したい？」で選ぶ**
 - ビジネスプロセスにもプログラムの処理にも利用できる
+
+振る舞い図は「何を表すか」で区別します。
+
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="activity-review-c0" scope="col" role="columnheader">図</th><th id="activity-review-c1" scope="col" role="columnheader">判断基準</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="activity-review-r0" headers="activity-review-c0" scope="row" role="rowheader">アクティビティ図</th>
+      <td headers="activity-review-r0 activity-review-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">判断基準</span>処理の流れ</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-review-r1" headers="activity-review-c0" scope="row" role="rowheader">シーケンス図</th>
+      <td headers="activity-review-r1 activity-review-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">判断基準</span>相互作用の時系列</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-review-r2" headers="activity-review-c0" scope="row" role="rowheader">ユースケース図</th>
+      <td headers="activity-review-r2 activity-review-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">判断基準</span>利用者と機能</td>
+    </tr>
+    <tr role="row">
+      <th id="activity-review-r3" headers="activity-review-c0" scope="row" role="rowheader">状態遷移図</th>
+      <td headers="activity-review-r3 activity-review-c1" role="cell"><span class="study-comparison__label" aria-hidden="true">判断基準</span>状態の変化</td>
+    </tr>
+  </tbody>
+</table>
 
 公式の出題範囲やシラバスは、[IPA：基本情報技術者試験](https://www.ipa.go.jp/shiken/kubun/fe.html) から確認できます。
 
