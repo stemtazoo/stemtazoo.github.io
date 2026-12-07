@@ -13,7 +13,7 @@ image:
   height: 907
   alt: "文字コードの見分け方。ASCIIは英数字・記号、Shift_JISは日本語、EUCはUNIX系、Unicodeは世界中の文字を扱うための規格。"
 date: 2026-08-24
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -85,7 +85,7 @@ ASCII
 
 Shift_JISは、日本語を扱うために広く使われてきた文字コードです。
 
-ASCII系の1バイト文字と、日本語の2バイト文字を組み合わせて扱えるのが特徴です。
+ASCII系の1バイト文字や半角カタカナと、漢字・ひらがななどの2バイト文字を組み合わせて扱えるのが特徴です。
 
 ```text
 英数字
@@ -163,6 +163,50 @@ UTF-8 / UTF-16
 
 一次情報：[Unicode Consortium「UTF-8, UTF-16, UTF-32 & BOM FAQ」](https://www.unicode.org/faq/utf_bom.html)（UCS-2とUTF-16の違いを説明）、[Unicode用語集](https://www.unicode.org/glossary/)（UCS-2・UTF-16の定義）。
 
+### 同じ文字でもバイト列が違う
+
+文字に割り当てられた番号と、保存するときのバイト列は区別しましょう。例えば「あ」のUnicode符号位置は U+3042 ですが、UTF-8で保存すると E3 81 82 になります。
+
+次の表は、各方式で保存したときのバイト列を16進数で示しています。16進数2桁が1バイト（8ビット）です。ASCII自体は7ビットの規格ですが、ここでは1バイトに格納した場合を示します。
+
+<div style="overflow-x:auto;max-width:100%;" tabindex="0" role="region" aria-label="文字コードのバイト列比較" markdown="1">
+
+| 文字 | ASCII | Shift_JIS | EUC-JP | UTF-8 |
+|---|---|---|---|---|
+| A | 41 | 41 | 41 | 41 |
+| あ | 非対応 | 82 A0 | A4 A2 | E3 81 82 |
+| 漢 | 非対応 | 8A BF | B4 C1 | E6 BC A2 |
+| 😀 | 非対応 | 非対応 | 非対応 | F0 9F 98 80 |
+
+</div>
+
+※標準的な各符号化方式での例です。UnicodeそのものとUTF-8を混同しないようにしましょう。
+
+### 触って覚える：文字コードごとのバイト列
+
+「A」から「あ」に変えると、どの方式で表現できなくなるでしょうか。文字を選び、バイト列とバイト数を比べてみましょう。
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-visualizer.css' | relative_url }}?v=20261207-encoding">
+<div class="fe-learning-demo" data-fe-encoding-demo hidden>
+  <label for="fe-encoding-char"><strong>比較する文字</strong></label>
+  <select id="fe-encoding-char" style="display:block;width:100%;max-width:18rem;min-height:44px;font:inherit;color:inherit;background:transparent;margin:.5rem 0 1rem;">
+    <option value="A">A（英字）</option>
+    <option value="あ">あ（ひらがな）</option>
+    <option value="漢">漢（漢字）</option>
+    <option value="😀">😀（絵文字）</option>
+  </select>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <p>Unicode符号位置：<strong data-fe-encoding-point>U+0041</strong></p>
+    <div data-fe-encoding-rows></div>
+    <p data-fe-encoding-note>英字Aは4方式で同じバイト列になります。</p>
+  </div>
+</div>
+<script src="{{ '/assets/js/fe-character-encoding.js' | relative_url }}?v=20261207" defer></script>
+
+同じ「あ」でも、Shift_JISとEUC-JPでは2バイトの値が異なり、UTF-8では3バイトになります。受信側が別の方式として解釈すると、文字化けや復号エラーが起こることがあります。
+
+バイト列を2進数と16進数で読み取る練習には、[文字コード表の読み方](/fe/character-code-table/)が役立ちます。
+
 ## 科目Aでどう出る？
 
 科目Aでは、各文字コードの特徴を入れ替えた選択肢がよく出ます。
@@ -203,7 +247,7 @@ ASCII系と日本語を混在
 → Shift_JIS
 ```
 
-と絞ると判断しやすくなります。
+と絞ると判断しやすくなります。ただし、日本語と英数字を混在できる方式はShift_JISだけではありません。UNIX系という由来や世界共通の文字体系という目的も合わせて判断しましょう。
 
 ## どんな場面で使う？
 
