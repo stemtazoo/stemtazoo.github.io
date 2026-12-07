@@ -96,7 +96,7 @@ paddingが0なら、一辺7マスの入力上で幅5マスのカーネルを置�
 
 ### 触って覚える：拡張率と出力サイズ
 
-まず「パディング」を2から0に変えて、参照範囲と重みの数は同じでも、出力サイズが変わることを確認しましょう。次に拡張率やストライドを変えて比べてみます。
+まず「パディング」を2から0に変えて、参照範囲と重みの数は同じでも、出力サイズが変わることを確認しましょう。次に「次の位置」を押して、入力側の参照範囲がストライドの分だけ移動することを確認しましょう。拡張率は参照点同士の間隔、ストライドはカーネル全体の移動間隔です。設定を変えると左上の出力位置に戻ります。
 
 <link rel="stylesheet" href="{{ '/assets/css/gk-interactive-pilot.css' | relative_url }}">
 <div class="gk-pilot" data-gk-atrous-demo>
@@ -108,13 +108,15 @@ paddingが0なら、一辺7マスの入力上で幅5マスのカーネルを置�
   </div>
   <p class="gk-pilot-output" data-atrous-result aria-live="polite">参照範囲 5×5 ／ 出力 7×7 ／ 重み9個</p>
   <div class="gk-atrous-panels">
-    <figure><figcaption>入力と左上の参照範囲</figcaption><svg data-atrous-input viewBox="0 0 240 240" role="img" aria-label="入力と参照範囲"></svg><p>破線：参照範囲、緑：入力の参照点、橙：参照するゼロ、灰色の0：パディング</p></figure>
-    <figure><figcaption>出力位置</figcaption><svg data-atrous-output viewBox="0 0 240 240" role="img" aria-label="出力位置"></svg><p>緑：左図に対応する左上の出力点。値ではなく位置を示します。</p></figure>
+    <figure><figcaption>入力と選択中の参照範囲</figcaption><svg data-atrous-input viewBox="0 0 240 240" role="img" aria-label="入力と参照範囲"></svg><p>破線：参照範囲、緑：入力の参照点、橙：参照するゼロ、灰色の0：パディング</p></figure>
+    <figure><figcaption>出力位置</figcaption><svg data-atrous-output viewBox="0 0 240 240" role="img" aria-label="出力位置"></svg><p>マスをクリック・タップすると参照範囲が移動します。緑の枠が選択中の出力点です。値ではなく位置を示します。</p></figure>
   </div>
+  <div class="gk-atrous-position" aria-live="polite"><strong>出力位置：<span data-atrous-position>1 / 49（1行目・1列目）</span></strong><p data-atrous-offset>左上の位置から右へ0マス、下へ0マス（ストライド 1）</p></div>
+  <div class="gk-atrous-actions"><button type="button" data-atrous-prev disabled>← 前の位置</button><button type="button" data-atrous-next disabled>次の位置 →</button></div>
   <p data-atrous-calc>出力の一辺：(11 − 5) ÷ 1 ＋ 1 = 7</p>
-  <p data-atrous-note>左上の出力1点は入力4点とゼロ補完5点を参照します。入力と出力のサイズは同じです。</p>
+  <p data-atrous-note>選択した出力1点は入力4点とゼロ補完5点を参照します。入力と出力のサイズは同じです。</p>
   <button type="button" data-atrous-reset disabled>最初の設定に戻す</button>
-  <noscript><p>JavaScriptが無効です。拡張率2、ストライド1では、パディング0で出力3×3、パディング2で7×7になります。参照範囲は5×5、重みは9個のままです。</p></noscript>
+  <noscript><p>JavaScriptが無効です。拡張率2、ストライド1では、パディング0で出力3×3、パディング2で7×7になります。参照範囲は5×5、重みは9個のままです。出力位置が横に1マス進むと、入力側の参照範囲はストライドの分だけ右へ移動します。</p></noscript>
 </div>
 <style>
 [data-gk-atrous-demo] {min-width:0;overflow-wrap:anywhere}
@@ -127,6 +129,13 @@ paddingが0なら、一辺7マスの入力上で幅5マスのカーネルを置�
 [data-gk-atrous-demo] figcaption {font-weight:700;margin-bottom:.3rem}
 [data-gk-atrous-demo] svg {display:block;width:100%;height:auto;max-width:260px;margin:auto;background:#fff}
 [data-gk-atrous-demo] figure p {font-size:.9em;margin:.4rem 0 0}
+[data-gk-atrous-demo] [data-position]{cursor:pointer}
+[data-gk-atrous-demo] .gk-atrous-position{padding:.6rem;border:1px solid #b9cbd0;border-radius:6px;margin:.6rem 0}
+[data-gk-atrous-demo] .gk-atrous-position p{margin:.25rem 0 0}
+[data-gk-atrous-demo] .gk-atrous-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0}
+[data-gk-atrous-demo] [data-atrous-next]:not(:disabled){background:#315f68;color:#fff}
+[data-gk-atrous-demo] button:disabled{opacity:.5;cursor:default}
+@media(max-width:360px){[data-gk-atrous-demo] .gk-atrous-actions{grid-template-columns:1fr}}
 @media(max-width:640px){[data-gk-atrous-demo] .gk-atrous-panels{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script defer src="{{ '/assets/js/gk-atrous-demo.js' | relative_url }}"></script>
