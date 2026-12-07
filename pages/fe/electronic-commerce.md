@@ -26,11 +26,28 @@ EC（Electronic Commerce：電子商取引）とは、**インターネットな
 
 代表的な取引形態は、次の3つです。
 
-| 分類 | 取引する当事者 | 代表例 |
-|---|---|---|
-| BtoB | 企業と企業 | 部品の電子発注、Web-EDI |
-| BtoC | 企業と消費者 | ネットショップ、バーチャルモール |
-| CtoC | 消費者と消費者 | フリマアプリ、ネットオークション |
+<table id="ec-table-1" class="study-comparison study-comparison--stack" role="table" aria-label="分類・取引する当事者・代表例">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-1-col-0">分類</th><th scope="col" role="columnheader" id="ec-table-1-col-1">取引する当事者</th><th scope="col" role="columnheader" id="ec-table-1-col-2">代表例</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-1-row-0" headers="ec-table-1-col-0">BtoB</th>
+      <td role="cell" headers="ec-table-1-row-0 ec-table-1-col-1"><span class="study-comparison__label" aria-hidden="true">取引する当事者</span>企業と企業</td>
+      <td role="cell" headers="ec-table-1-row-0 ec-table-1-col-2"><span class="study-comparison__label" aria-hidden="true">代表例</span>部品の電子発注、Web-EDI</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-1-row-1" headers="ec-table-1-col-0">BtoC</th>
+      <td role="cell" headers="ec-table-1-row-1 ec-table-1-col-1"><span class="study-comparison__label" aria-hidden="true">取引する当事者</span>企業と消費者</td>
+      <td role="cell" headers="ec-table-1-row-1 ec-table-1-col-2"><span class="study-comparison__label" aria-hidden="true">代表例</span>ネットショップ、バーチャルモール</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-1-row-2" headers="ec-table-1-col-0">CtoC</th>
+      <td role="cell" headers="ec-table-1-row-2 ec-table-1-col-1"><span class="study-comparison__label" aria-hidden="true">取引する当事者</span>消費者と消費者</td>
+      <td role="cell" headers="ec-table-1-row-2 ec-table-1-col-2"><span class="study-comparison__label" aria-hidden="true">代表例</span>フリマアプリ、ネットオークション</td>
+    </tr>
+  </tbody>
+</table>
 
 単にITを利用するだけではなく、**商取引そのものを電子的に行っているか**を見るのがポイントです。
 
@@ -42,11 +59,9 @@ ECは、店舗や紙の注文書だけに頼らず、ネットワーク上で売
 
 例えば、次のような取引がECに当たります。
 
-```text
-企業がWebサイトで商品を販売する
-企業同士がネットワーク経由で部品を発注する
-個人同士がフリマアプリで商品を売買する
-```
+- 企業がWebサイトで商品を販売する
+- 企業同士がネットワーク経由で部品を発注する
+- 個人同士がフリマアプリで商品を売買する
 
 一方、会社のWebサイトで商品情報を閲覧しただけでは、必ずしもECとはいえません。
 
@@ -197,11 +212,28 @@ CtoCでは取引相手を直接よく知らない場合があるため、代金�
 
 **バーチャルモール（ECモール）**は、複数の電子店舗が集まったオンライン上の商業施設をイメージすると分かりやすい用語です。eマーケットプレイスと重なる仕組みですが、FEでは次の点を区別します。
 
-| 観点 | eマーケットプレイス | バーチャルモール |
-|---|---|---|
-| 着目点 | 多くの売り手・買い手が取引する**市場** | 複数のオンライン店舗が集まる**商業施設** |
-| 取引形態の例 | BtoB・BtoC・CtoCなど | 消費者向けBtoCの例が多い |
-| 具体例 | 部品の企業間取引市場 | 複数の小売店が出店するECモール |
+<table id="ec-table-2" class="study-comparison study-comparison--pair" role="table" aria-label="観点・eマーケットプレイス・バーチャルモール">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-2-col-0">観点</th><th scope="col" role="columnheader" id="ec-table-2-col-1">eマーケットプレイス</th><th scope="col" role="columnheader" id="ec-table-2-col-2">バーチャルモール</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-2-row-0" headers="ec-table-2-col-0">着目点</th>
+      <td role="cell" headers="ec-table-2-row-0 ec-table-2-col-1"><span class="study-comparison__label" aria-hidden="true">eマーケットプレイス</span>多くの売り手・買い手が取引する<strong>市場</strong></td>
+      <td role="cell" headers="ec-table-2-row-0 ec-table-2-col-2"><span class="study-comparison__label" aria-hidden="true">バーチャルモール</span>複数のオンライン店舗が集まる<strong>商業施設</strong></td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-2-row-1" headers="ec-table-2-col-0">取引形態の例</th>
+      <td role="cell" headers="ec-table-2-row-1 ec-table-2-col-1"><span class="study-comparison__label" aria-hidden="true">eマーケットプレイス</span>BtoB・BtoC・CtoCなど</td>
+      <td role="cell" headers="ec-table-2-row-1 ec-table-2-col-2"><span class="study-comparison__label" aria-hidden="true">バーチャルモール</span>消費者向けBtoCの例が多い</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-2-row-2" headers="ec-table-2-col-0">具体例</th>
+      <td role="cell" headers="ec-table-2-row-2 ec-table-2-col-1"><span class="study-comparison__label" aria-hidden="true">eマーケットプレイス</span>部品の企業間取引市場</td>
+      <td role="cell" headers="ec-table-2-row-2 ec-table-2-col-2"><span class="study-comparison__label" aria-hidden="true">バーチャルモール</span>複数の小売店が出店するECモール</td>
+    </tr>
+  </tbody>
+</table>
 
 ここで重要なのは、**BtoB・BtoC・CtoCは「誰と誰が取引するか」の分類で、eマーケットプレイスは「どのような場所・仕組みで取引するか」の説明**だということです。eマーケットプレイス＝必ずBtoB、と決め付けないようにしましょう。
 
@@ -211,22 +243,57 @@ CtoCでは取引相手を直接よく知らない場合があるため、代金�
 
 ECでは「**誰から誰へ**」で取引の種類を判断します。
 
-| 分類 | 取引主体 | 例 |
-|---|---|---|
-| GtoC | 行政機関から個人 | 行政による個人向けサービス提供 |
-| GtoB | 行政機関から企業 | 行政による企業向けオンライン手続 |
-| CtoG | 個人から行政機関 | 個人による電子申請 |
-| BtoG | 企業から行政機関 | 企業による電子入札への参加 |
+<table id="ec-table-3" class="study-comparison study-comparison--stack" role="table" aria-label="分類・取引主体・例">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-3-col-0">分類</th><th scope="col" role="columnheader" id="ec-table-3-col-1">取引主体</th><th scope="col" role="columnheader" id="ec-table-3-col-2">例</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-3-row-0" headers="ec-table-3-col-0">GtoC</th>
+      <td role="cell" headers="ec-table-3-row-0 ec-table-3-col-1"><span class="study-comparison__label" aria-hidden="true">取引主体</span>行政機関から個人</td>
+      <td role="cell" headers="ec-table-3-row-0 ec-table-3-col-2"><span class="study-comparison__label" aria-hidden="true">例</span>行政による個人向けサービス提供</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-3-row-1" headers="ec-table-3-col-0">GtoB</th>
+      <td role="cell" headers="ec-table-3-row-1 ec-table-3-col-1"><span class="study-comparison__label" aria-hidden="true">取引主体</span>行政機関から企業</td>
+      <td role="cell" headers="ec-table-3-row-1 ec-table-3-col-2"><span class="study-comparison__label" aria-hidden="true">例</span>行政による企業向けオンライン手続</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-3-row-2" headers="ec-table-3-col-0">CtoG</th>
+      <td role="cell" headers="ec-table-3-row-2 ec-table-3-col-1"><span class="study-comparison__label" aria-hidden="true">取引主体</span>個人から行政機関</td>
+      <td role="cell" headers="ec-table-3-row-2 ec-table-3-col-2"><span class="study-comparison__label" aria-hidden="true">例</span>個人による電子申請</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-3-row-3" headers="ec-table-3-col-0">BtoG</th>
+      <td role="cell" headers="ec-table-3-row-3 ec-table-3-col-1"><span class="study-comparison__label" aria-hidden="true">取引主体</span>企業から行政機関</td>
+      <td role="cell" headers="ec-table-3-row-3 ec-table-3-col-2"><span class="study-comparison__label" aria-hidden="true">例</span>企業による電子入札への参加</td>
+    </tr>
+  </tbody>
+</table>
 
 行政との電子的な手続は広い意味で電子政府・電子行政に関わりますが、**すべてが商取引（EC）に当たるわけではありません**。GtoCなどは取引・サービス提供の関係者を区別する分類として覚えます。行政サービスは[電子行政サービスの記事](/fe/e-government-digital-services/)で確認してください。
 
 ### オムニチャネル・ショールーミング・ロングテール
 
-| 用語 | 見分けるポイント |
-|---|---|
-| オムニチャネル | 実店舗・ECサイト・アプリなど複数の販売接点を連携し、一貫した購買体験を提供 |
-| ショールーミング | 実店舗で商品を確認し、オンラインなど別の販路で購入する行動 |
-| ロングテール | 個々の売上は小さい商品でも、多数の品目を合計すると一定の売上を生み得るという考え方 |
+<table id="ec-table-4" class="study-comparison study-comparison--stack" role="table" aria-label="用語・見分けるポイント">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-4-col-0">用語</th><th scope="col" role="columnheader" id="ec-table-4-col-1">見分けるポイント</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-4-row-0" headers="ec-table-4-col-0">オムニチャネル</th>
+      <td role="cell" headers="ec-table-4-row-0 ec-table-4-col-1"><span class="study-comparison__label" aria-hidden="true">見分けるポイント</span>実店舗・ECサイト・アプリなど複数の販売接点を連携し、一貫した購買体験を提供</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-4-row-1" headers="ec-table-4-col-0">ショールーミング</th>
+      <td role="cell" headers="ec-table-4-row-1 ec-table-4-col-1"><span class="study-comparison__label" aria-hidden="true">見分けるポイント</span>実店舗で商品を確認し、オンラインなど別の販路で購入する行動</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-4-row-2" headers="ec-table-4-col-0">ロングテール</th>
+      <td role="cell" headers="ec-table-4-row-2 ec-table-4-col-1"><span class="study-comparison__label" aria-hidden="true">見分けるポイント</span>個々の売上は小さい商品でも、多数の品目を合計すると一定の売上を生み得るという考え方</td>
+    </tr>
+  </tbody>
+</table>
 
 **オムニチャネルは事業者側の販売接点の連携、ショールーミングは消費者側の購買行動**です。同じ意味ではありません。
 
@@ -238,24 +305,67 @@ ECでは「**誰から誰へ**」で取引の種類を判断します。
 
 科目Aでは、仕組みが支援する対象を見分けます。
 
-| 判断軸 | 着目する用語 |
-|---|---|
-| 誰と誰が取引するか | BtoB・BtoC・CtoC・GtoCなど |
-| どう価格を決めるか | オークション・逆オークション |
-| どこで取引するか | eマーケットプレイス・バーチャルモール |
+<table id="ec-table-5" class="study-comparison study-comparison--stack" role="table" aria-label="判断軸・着目する用語">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-5-col-0">判断軸</th><th scope="col" role="columnheader" id="ec-table-5-col-1">着目する用語</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-5-row-0" headers="ec-table-5-col-0">誰と誰が取引するか</th>
+      <td role="cell" headers="ec-table-5-row-0 ec-table-5-col-1"><span class="study-comparison__label" aria-hidden="true">着目する用語</span>BtoB・BtoC・CtoC・GtoCなど</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-5-row-1" headers="ec-table-5-col-0">どう価格を決めるか</th>
+      <td role="cell" headers="ec-table-5-row-1 ec-table-5-col-1"><span class="study-comparison__label" aria-hidden="true">着目する用語</span>オークション・逆オークション</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-5-row-2" headers="ec-table-5-col-0">どこで取引するか</th>
+      <td role="cell" headers="ec-table-5-row-2 ec-table-5-col-1"><span class="study-comparison__label" aria-hidden="true">着目する用語</span>eマーケットプレイス・バーチャルモール</td>
+    </tr>
+  </tbody>
+</table>
 
 例えば、製造会社が部品の購入条件を提示し、複数の部品メーカーが価格を競う場合、取引主体はBtoB、価格決定方式は逆オークションです。両者は排他的な分類ではありません。
 
-| 問題文の中心 | 選ぶ用語 |
-|---|---|
-| 電子的ネットワーク上で商取引そのものを行う | EC |
-| 買い手が購入条件を提示し、売り手が価格などを競う | 逆オークション |
-| 多数の売り手と買い手がインターネット上の市場で取引する | eマーケットプレイス |
-| Webの施策から実店舗への来店・購買を促す | O2O |
-| 調達・製造・在庫・物流などを一連の流れで最適化する | SCM |
-| 企業間で注文書・請求書などの取引データを交換する | EDI |
-| 営業担当者の活動を支援する | SFA |
-| 人・物・金などの経営資源を全社で統合する | ERP |
+<table id="ec-table-6" class="study-comparison study-comparison--stack" role="table" aria-label="問題文の中心・選ぶ用語">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-6-col-0">問題文の中心</th><th scope="col" role="columnheader" id="ec-table-6-col-1">選ぶ用語</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-0" headers="ec-table-6-col-0">電子的ネットワーク上で商取引そのものを行う</th>
+      <td role="cell" headers="ec-table-6-row-0 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>EC</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-1" headers="ec-table-6-col-0">買い手が購入条件を提示し、売り手が価格などを競う</th>
+      <td role="cell" headers="ec-table-6-row-1 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>逆オークション</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-2" headers="ec-table-6-col-0">多数の売り手と買い手がインターネット上の市場で取引する</th>
+      <td role="cell" headers="ec-table-6-row-2 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>eマーケットプレイス</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-3" headers="ec-table-6-col-0">Webの施策から実店舗への来店・購買を促す</th>
+      <td role="cell" headers="ec-table-6-row-3 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>O2O</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-4" headers="ec-table-6-col-0">調達・製造・在庫・物流などを一連の流れで最適化する</th>
+      <td role="cell" headers="ec-table-6-row-4 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>SCM</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-5" headers="ec-table-6-col-0">企業間で注文書・請求書などの取引データを交換する</th>
+      <td role="cell" headers="ec-table-6-row-5 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>EDI</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-6" headers="ec-table-6-col-0">営業担当者の活動を支援する</th>
+      <td role="cell" headers="ec-table-6-row-6 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>SFA</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-6-row-7" headers="ec-table-6-col-0">人・物・金などの経営資源を全社で統合する</th>
+      <td role="cell" headers="ec-table-6-row-7 ec-table-6-col-1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ERP</td>
+    </tr>
+  </tbody>
+</table>
 
 単に業務でネットワークを使うだけではECとは限りません。商品やサービスの売買という**商取引そのもの**が行われているかを確認します。
 
@@ -263,12 +373,33 @@ ECでは「**誰から誰へ**」で取引の種類を判断します。
 
 同じ「電子的な取引・ビジネス」の周辺用語でも、着目する対象が違います。
 
-| 用語 | 主な目的 | 判断の合図 |
-|---|---|---|
-| **eマーケットプレイス** | 売り手と買い手が取引する場を提供 | 多数の売り手・買い手、インターネット上の市場 |
-| O2O（Online to Offline） | オンラインから実店舗への来店・購買につなぐ | ネットのクーポン、店舗への誘導 |
-| SCM（Supply Chain Management） | 調達から生産・在庫・物流までの全体最適 | 原材料・生産・在庫・物流の連携 |
-| EDI（Electronic Data Interchange） | 企業間の取引データを電子的に交換 | 受発注・請求データ、標準化した形式 |
+<table id="ec-table-7" class="study-comparison study-comparison--stack" role="table" aria-label="用語・主な目的・判断の合図">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-7-col-0">用語</th><th scope="col" role="columnheader" id="ec-table-7-col-1">主な目的</th><th scope="col" role="columnheader" id="ec-table-7-col-2">判断の合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-7-row-0" headers="ec-table-7-col-0"><strong>eマーケットプレイス</strong></th>
+      <td role="cell" headers="ec-table-7-row-0 ec-table-7-col-1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>売り手と買い手が取引する場を提供</td>
+      <td role="cell" headers="ec-table-7-row-0 ec-table-7-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>多数の売り手・買い手、インターネット上の市場</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-7-row-1" headers="ec-table-7-col-0">O2O（Online to Offline）</th>
+      <td role="cell" headers="ec-table-7-row-1 ec-table-7-col-1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>オンラインから実店舗への来店・購買につなぐ</td>
+      <td role="cell" headers="ec-table-7-row-1 ec-table-7-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>ネットのクーポン、店舗への誘導</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-7-row-2" headers="ec-table-7-col-0">SCM（Supply Chain Management）</th>
+      <td role="cell" headers="ec-table-7-row-2 ec-table-7-col-1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>調達から生産・在庫・物流までの全体最適</td>
+      <td role="cell" headers="ec-table-7-row-2 ec-table-7-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>原材料・生産・在庫・物流の連携</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-7-row-3" headers="ec-table-7-col-0">EDI（Electronic Data Interchange）</th>
+      <td role="cell" headers="ec-table-7-row-3 ec-table-7-col-1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>企業間の取引データを電子的に交換</td>
+      <td role="cell" headers="ec-table-7-row-3 ec-table-7-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>受発注・請求データ、標準化した形式</td>
+    </tr>
+  </tbody>
+</table>
 
 例えば、**インターネット上に市場を開いて複数企業が部品を売買**するならeマーケットプレイス、**Web広告から店舗へ誘導**するならO2Oです。取引に関わる原材料調達から配送までを最適化するのはSCM、注文データを企業間で決められた形式で交換するのはEDIです。
 
@@ -305,12 +436,29 @@ BtoC
 
 ECの問題では、BtoCとは直接関係しない用語が選択肢に混ざることがあります。
 
-| 用語 | 見るポイント |
-|---|---|
-| バーチャルモール | 複数の電子店舗が集まるECサイト |
-| Web-EDI | Web技術を使った企業間のデータ交換 |
-| バーチャルカンパニー | ネットワークを活用して企業などが連携する形態 |
-| CALS | 製品・技術情報などを電子化して共有・活用する考え方 |
+<table id="ec-table-8" class="study-comparison study-comparison--stack" role="table" aria-label="用語・見るポイント">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-8-col-0">用語</th><th scope="col" role="columnheader" id="ec-table-8-col-1">見るポイント</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-8-row-0" headers="ec-table-8-col-0">バーチャルモール</th>
+      <td role="cell" headers="ec-table-8-row-0 ec-table-8-col-1"><span class="study-comparison__label" aria-hidden="true">見るポイント</span>複数の電子店舗が集まるECサイト</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-8-row-1" headers="ec-table-8-col-0">Web-EDI</th>
+      <td role="cell" headers="ec-table-8-row-1 ec-table-8-col-1"><span class="study-comparison__label" aria-hidden="true">見るポイント</span>Web技術を使った企業間のデータ交換</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-8-row-2" headers="ec-table-8-col-0">バーチャルカンパニー</th>
+      <td role="cell" headers="ec-table-8-row-2 ec-table-8-col-1"><span class="study-comparison__label" aria-hidden="true">見るポイント</span>ネットワークを活用して企業などが連携する形態</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-8-row-3" headers="ec-table-8-col-0">CALS</th>
+      <td role="cell" headers="ec-table-8-row-3 ec-table-8-col-1"><span class="study-comparison__label" aria-hidden="true">見るポイント</span>製品・技術情報などを電子化して共有・活用する考え方</td>
+    </tr>
+  </tbody>
+</table>
 
 試験では、
 
@@ -346,23 +494,43 @@ ECは、商品やサービスの販売、発注、契約、決済などをネッ
 
 基本情報技術者試験では、ECそのものの定義だけでなく、似た用語との切り分けも問われます。
 
-| 用語 | 何をするものか | 判断の合図 |
-|---|---|---|
-| EC | 電子的な商取引 | ネットワーク、商品取引、サービス取引 |
-| SFA | 営業活動を支援 | 商談、営業効率、営業支援 |
-| ERP | 経営資源を統合管理 | 人・物・金・情報、全社、一元管理 |
-| リテールサポート | 小売店の経営を支援 | 売場づくり、販売支援、店舗支援 |
-| EDI | 企業間で取引データを交換 | 注文書、請求書、データ交換 |
+<table id="ec-table-9" class="study-comparison study-comparison--stack" role="table" aria-label="用語・何をするものか・判断の合図">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ec-table-9-col-0">用語</th><th scope="col" role="columnheader" id="ec-table-9-col-1">何をするものか</th><th scope="col" role="columnheader" id="ec-table-9-col-2">判断の合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-9-row-0" headers="ec-table-9-col-0">EC</th>
+      <td role="cell" headers="ec-table-9-row-0 ec-table-9-col-1"><span class="study-comparison__label" aria-hidden="true">何をするものか</span>電子的な商取引</td>
+      <td role="cell" headers="ec-table-9-row-0 ec-table-9-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>ネットワーク、商品取引、サービス取引</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-9-row-1" headers="ec-table-9-col-0">SFA</th>
+      <td role="cell" headers="ec-table-9-row-1 ec-table-9-col-1"><span class="study-comparison__label" aria-hidden="true">何をするものか</span>営業活動を支援</td>
+      <td role="cell" headers="ec-table-9-row-1 ec-table-9-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>商談、営業効率、営業支援</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-9-row-2" headers="ec-table-9-col-0">ERP</th>
+      <td role="cell" headers="ec-table-9-row-2 ec-table-9-col-1"><span class="study-comparison__label" aria-hidden="true">何をするものか</span>経営資源を統合管理</td>
+      <td role="cell" headers="ec-table-9-row-2 ec-table-9-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>人・物・金・情報、全社、一元管理</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-9-row-3" headers="ec-table-9-col-0">リテールサポート</th>
+      <td role="cell" headers="ec-table-9-row-3 ec-table-9-col-1"><span class="study-comparison__label" aria-hidden="true">何をするものか</span>小売店の経営を支援</td>
+      <td role="cell" headers="ec-table-9-row-3 ec-table-9-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>売場づくり、販売支援、店舗支援</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ec-table-9-row-4" headers="ec-table-9-col-0">EDI</th>
+      <td role="cell" headers="ec-table-9-row-4 ec-table-9-col-1"><span class="study-comparison__label" aria-hidden="true">何をするものか</span>企業間で取引データを交換</td>
+      <td role="cell" headers="ec-table-9-row-4 ec-table-9-col-2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>注文書、請求書、データ交換</td>
+    </tr>
+  </tbody>
+</table>
 
 特に、ECとEDIは混同しやすい用語です。
 
-```text
-EC
-→ 電子的に商取引を行う広い概念
-
-EDI
-→ 企業間で注文書や請求書などのデータを交換する仕組み
-```
+- **EC**：電子的に商取引を行う広い概念
+- **EDI**：企業間で注文書や請求書などのデータを交換する仕組み
 
 EDIは、BtoBのECを支える手段として使われることがあります。
 
