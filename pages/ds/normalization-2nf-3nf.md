@@ -3,13 +3,18 @@ layout: page
 title: 第2正規化と第3正規化の違いを整理（候補キーから考える）【DS検定】
 description: "第2正規化は複合候補キーの一部だけに依存する非キー属性を分離し、第3正規化は候補キーから非キー属性への推移的関数従属を分離します。学生・科目表の例を使い、部分関数従属と推移的関数従属を見分ける順序をDS検定向けに整理します。"
 permalink: /ds/normalization-2nf-3nf/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/normalization-2nf-3nf.png
+  width: 1200
+  height: 630
+  alt: "複合候補キーの学生IDと科目IDのうち学生IDだけで学生名が決まる部分関数従属と、学生IDから学部IDを経て学部名が決まる推移的関数従属の比較"
 categories: [data-engineering]
 tags: [ds, data-structure, database]
 ds_area: dataengineering
 ds_section: data-structure
 prev: /ds/foreign-key/
 next: /ds/nosql-datastore/
-last_modified_at: 2026-06-28
+last_modified_at: 2026-12-07
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,9 @@ last_modified_at: 2026-06-28
 第2正規化は「候補キーの一部にだけ依存する非キー属性がないか」を確認するもの、第3正規化は「候補キーから非キー属性への推移的な依存がないか」を確認するものです。
 DS検定では「どの依存関係がどの正規形違反か」を判断できるかが問われます。
 
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/normalization-2nf-3nf.png" width="1200" height="630" alt="複合候補キーの学生IDと科目IDのうち学生IDだけで学生名が決まる部分関数従属と、学生IDから学部IDを経て学部名が決まる推移的関数従属の比較" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
