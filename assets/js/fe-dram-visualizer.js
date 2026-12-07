@@ -7,6 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function render(message) {
       get("charge").textContent = String(charge);
+      get("power").textContent = powered ? "電源：ON" : "電源：OFF";
+      get("plates").setAttribute("fill", lost ? "#b45309" : "#0f766e");
+      demo.querySelectorAll("[data-dram-pair]").forEach(pair => {
+        pair.style.visibility = Number(pair.dataset.dramPair) < charge / 20 ? "visible" : "hidden";
+      });
       get("bar").style.width = charge + "%";
       get("bar").style.backgroundColor = lost ? "#b45309" : "#0f766e";
       get("bit").textContent = !powered ? "電源OFF：保持不可" :

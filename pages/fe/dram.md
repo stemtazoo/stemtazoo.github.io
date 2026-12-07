@@ -55,29 +55,32 @@ DRAMは、Dynamic Random Access Memoryの略です。
 一般的なDRAMのメモリセル（1ビットの記憶単位）は、1個のトランジスタと1個のコンデンサから構成されます。1T1C構造と呼ばれます。
 
 <div style="max-width:420px;margin:1rem auto;">
-<svg viewBox="0 0 320 225" role="img" aria-label="DRAMのメモリセル。ビット線からトランジスタを経由してコンデンサに接続し、ワード線でトランジスタを制御する。" style="width:100%;height:auto;">
-  <rect x="4" y="4" width="312" height="217" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
-  <g fill="#1e293b" font-size="13">
-    <text x="15" y="24">ビット線</text>
-    <text x="112" y="24">ワード線</text>
-    <text x="80" y="78">トランジスタ</text>
-    <text x="194" y="105">コンデンサ</text>
-    <text x="194" y="123">電荷を保持</text>
-    <text x="80" y="153">読み書きの制御</text>
-    <text x="194" y="204">基準電位</text>
+<svg viewBox="0 0 320 280" role="img" aria-label="DRAMの1T1C構造の簡略図。ビット線とコンデンサの間にスイッチがあり、ワード線で制御する。" style="width:100%;height:auto;">
+  <rect x="4" y="4" width="312" height="272" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <g fill="#1e293b" font-size="13" text-anchor="middle">
+    <text x="44" y="28">ビット線</text>
+    <text x="143" y="28">ワード線</text>
+    <text x="115" y="139" font-weight="bold">トランジスタ</text>
+    <text x="115" y="157">読み書きの制御</text>
+    <text x="251" y="166" font-weight="bold">コンデンサ</text>
+    <text x="251" y="184">電荷を保持</text>
+    <text x="190" y="254">基準電位</text>
   </g>
-  <g fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round">
-    <path d="M42 34 V197 M42 105 H128 M154 105 H180 V146"/>
-    <path d="M128 105 H154" stroke-width="3"/>
-    <path d="M128 94 H154 M141 94 V34"/>
-    <path d="M166 146 H194 M166 157 H194 M180 157 V184 H218 V190"/>
+  <g fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 41 V232 M44 100 H111 M167 100 H190 V173"/>
+    <path d="M111 100 H124 M154 100 H167 M124 100 L151 88"/>
+    <circle cx="124" cy="100" r="3" fill="#f8fafc"/>
+    <circle cx="154" cy="100" r="3" fill="#f8fafc"/>
+    <path d="M143 41 V78" stroke-dasharray="4 4"/>
+    <path d="M143 78 L139 72 M143 78 L147 72"/>
+    <path d="M176 173 H204 M176 185 H204" stroke="#0f766e" stroke-width="3"/>
+    <path d="M190 185 V232 M178 232 H202"/>
   </g>
-  <circle cx="42" cy="105" r="4" fill="#334155"/>
-  <rect x="164" y="140" width="32" height="23" rx="4" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="44" cy="100" r="4" fill="#334155"/>
 </svg>
 </div>
 
-ビット線はデータを読み書きするための信号線、ワード線は対象のメモリセルを選択する信号線です。図は接続関係を示す簡略図です。
+ビット線はデータを読み書きするための信号線、ワード線は対象のメモリセルを選択する信号線です。図ではトランジスタをスイッチとして簡略化し、ワード線による制御を破線で示しています。実際のMOSトランジスタの回路記号とは異なります。
 
 - **コンデンサ**：電荷を蓄えて情報を保持する。
 - **トランジスタ**：スイッチとしてコンデンサへの読み書きを制御する。
@@ -101,6 +104,18 @@ FE試験では、1ビットの情報をコンデンサの電荷の有無で表�
 「時間を進める」を押して、1を記憶したコンデンサの電荷が減る様子を確認しましょう。電荷量は初期値を100とした教材用の相対値です。
 
 <div data-dram-demo style="max-width:480px;margin:1rem auto;padding:1rem;border:1px solid #94a3b8;border-radius:10px;">
+  <p><strong data-dram-power>電源：ON</strong></p>
+  <svg viewBox="0 0 260 112" role="img" aria-label="コンデンサの電荷量の模式図" style="width:100%;max-width:280px;height:auto;display:block;margin:0 auto 12px;">
+    <rect x="12" y="8" width="236" height="96" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <g stroke="#334155" stroke-width="3" fill="none"><path d="M130 14 V35 M45 35 H215 M45 77 H215 M130 77 V98"/></g>
+    <g data-dram-plates fill="#0f766e" font-size="17" text-anchor="middle">
+      <g data-dram-pair="0"><text x="70" y="51">+</text><text x="70" y="72">−</text></g>
+      <g data-dram-pair="1"><text x="100" y="51">+</text><text x="100" y="72">−</text></g>
+      <g data-dram-pair="2"><text x="130" y="51">+</text><text x="130" y="72">−</text></g>
+      <g data-dram-pair="3"><text x="160" y="51">+</text><text x="160" y="72">−</text></g>
+      <g data-dram-pair="4"><text x="190" y="51">+</text><text x="190" y="72">−</text></g>
+    </g>
+  </svg>
   <p><strong>コンデンサの電荷量：</strong><span data-dram-charge>100</span> / 100</p>
   <div role="img" aria-label="電荷量のイメージ" style="position:relative;height:35px;border:2px solid #64748b;border-radius:5px;overflow:hidden;">
     <div data-dram-bar style="height:100%;width:100%;background:#0f766e;"></div>
@@ -111,9 +126,9 @@ FE試験では、1ビットの情報をコンデンサの電荷の有無で表�
   <div data-dram-controls hidden style="margin:0.75rem 0;">
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <button type="button" data-dram-step style="min-height:44px;padding:8px 12px;background:#0f766e;color:white;border:1px solid #0f766e;border-radius:5px;">時間を進める</button>
-      <button type="button" data-dram-refresh style="min-height:44px;padding:8px 12px;">リフレッシュ</button>
-      <button type="button" data-dram-off style="min-height:44px;padding:8px 12px;">電源OFF</button>
-      <button type="button" data-dram-reset style="min-height:44px;padding:8px 12px;">電源ON・1を書込む</button>
+      <button type="button" data-dram-refresh style="min-height:44px;padding:8px 12px;border:1px solid #94a3b8;border-radius:5px;">リフレッシュ</button>
+      <button type="button" data-dram-off style="min-height:44px;padding:8px 12px;border:1px solid #94a3b8;border-radius:5px;">電源OFF</button>
+      <button type="button" data-dram-reset style="min-height:44px;padding:8px 12px;border:1px solid #94a3b8;border-radius:5px;">電源ON・1を書込む</button>
     </div>
   </div>
   <p data-dram-status role="status" aria-live="polite">1を書き込んだ直後です。</p>
@@ -127,14 +142,17 @@ FE試験では、1ビットの情報をコンデンサの電荷の有無で表�
 
 DRAMのメモリセルは比較的単純なので、同じ面積に多くのビットを集積しやすく、ビット単価を安くできます。そのため、大容量が必要な主記憶に広く使われています。
 
-| 特徴 | DRAM |
-|---|---|
-| 揮発性 | あり。電源を切ると内容が消える |
-| リフレッシュ | 必要 |
-| 集積度 | 高くしやすい |
-| ビット単価 | 安い |
-| 速度 | SRAMより遅い |
-| 主な用途 | 主記憶 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="DRAMの特徴">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="dram-table-1-c0">特徴</th><th scope="col" role="columnheader" id="dram-table-1-c1">DRAM</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-1-r0">揮発性</th><td role="cell" headers="dram-table-1-r0 dram-table-1-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>あり。電源を切ると内容が消える</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-1-r1">リフレッシュ</th><td role="cell" headers="dram-table-1-r1 dram-table-1-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>必要</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-1-r2">集積度</th><td role="cell" headers="dram-table-1-r2 dram-table-1-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>高くしやすい</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-1-r3">ビット単価</th><td role="cell" headers="dram-table-1-r3 dram-table-1-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>安い</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-1-r4">速度</th><td role="cell" headers="dram-table-1-r4 dram-table-1-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>SRAMより遅い</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-1-r5">主な用途</th><td role="cell" headers="dram-table-1-r5 dram-table-1-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>主記憶</td></tr>
+  </tbody>
+</table>
 
 このテーマは、基本情報技術者試験の「コンピュータシステム」や「メモリ」と関係する内容です。公式の出題範囲やシラバスは、[IPA：基本情報技術者試験](https://www.ipa.go.jp/shiken/kubun/fe.html) から確認できます。
 
@@ -142,17 +160,20 @@ DRAMのメモリセルは比較的単純なので、同じ面積に多くのビ�
 
 科目Aでは、メモリの特徴を示す記述から、DRAM・SRAM・フラッシュメモリなどを選ぶ問題が出ます。
 
-| 問題文の表現 | 選びたい用語 |
-|---|---|
-| コンデンサの電荷で1ビットを保持 | DRAM |
-| フリップフロップ回路で情報を保持 | SRAM |
-| リフレッシュが必要 | DRAM |
-| 高集積化しやすく、ビット単価が安い | DRAM |
-| 主記憶として使われる | DRAM |
-| 高速で、リフレッシュ不要 | SRAM |
-| キャッシュメモリに使われる | SRAM |
-| 電源を切っても内容が残る | ROM・フラッシュメモリなど |
-| ブロック単位で消去・書換えする | フラッシュメモリ |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="科目Aの判断基準">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="dram-table-2-c0">問題文の表現</th><th scope="col" role="columnheader" id="dram-table-2-c1">選びたい用語</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r0">コンデンサの電荷で1ビットを保持</th><td role="cell" headers="dram-table-2-r0 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>DRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r1">フリップフロップ回路で情報を保持</th><td role="cell" headers="dram-table-2-r1 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>SRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r2">リフレッシュが必要</th><td role="cell" headers="dram-table-2-r2 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>DRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r3">高集積化しやすく、ビット単価が安い</th><td role="cell" headers="dram-table-2-r3 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>DRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r4">主記憶として使われる</th><td role="cell" headers="dram-table-2-r4 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>DRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r5">高速で、リフレッシュ不要</th><td role="cell" headers="dram-table-2-r5 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>SRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r6">キャッシュメモリに使われる</th><td role="cell" headers="dram-table-2-r6 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>SRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r7">電源を切っても内容が残る</th><td role="cell" headers="dram-table-2-r7 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>ROM・フラッシュメモリなど</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-2-r8">ブロック単位で消去・書換えする</th><td role="cell" headers="dram-table-2-r8 dram-table-2-c1"><span class="study-comparison__label" aria-hidden="true">選びたい用語</span>フラッシュメモリ</td></tr>
+  </tbody>
+</table>
 
 判断するときは、次の順番で見ると整理しやすいです。
 
@@ -211,27 +232,33 @@ CPUが読み書きする
 
 ## よくある誤解・混同
 
-| 混同 | 正しい切り分け |
-|---|---|
-| DRAMは電源を切っても内容を保持する | DRAMは揮発性なので、電源を切ると内容が消える |
-| トランジスタが電荷を保持する | DRAMではコンデンサが記憶を担い、トランジスタは読み書きを制御する |
-| DRAMはリフレッシュ不要 | リフレッシュが必要なのがDRAM |
-| DRAMはキャッシュメモリに使われる | キャッシュメモリには高速なSRAMが代表的 |
-| SRAMは不揮発性である | SRAMもDRAMも基本的に揮発性 |
-| 高速ならDRAM | 高速なのはSRAM。DRAMは高集積・安価が強み |
-| ブロック単位で消去するのがDRAM | ブロック単位で消去するのはフラッシュメモリ |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="よくある誤解">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="dram-table-3-c0">混同</th><th scope="col" role="columnheader" id="dram-table-3-c1">正しい切り分け</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-3-r0">DRAMは電源を切っても内容を保持する</th><td role="cell" headers="dram-table-3-r0 dram-table-3-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>DRAMは揮発性なので、電源を切ると内容が消える</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-3-r1">トランジスタが電荷を保持する</th><td role="cell" headers="dram-table-3-r1 dram-table-3-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>DRAMではコンデンサが記憶を担い、トランジスタは読み書きを制御する</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-3-r2">DRAMはリフレッシュ不要</th><td role="cell" headers="dram-table-3-r2 dram-table-3-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>リフレッシュが必要なのがDRAM</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-3-r3">DRAMはキャッシュメモリに使われる</th><td role="cell" headers="dram-table-3-r3 dram-table-3-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>キャッシュメモリには高速なSRAMが代表的</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-3-r4">SRAMは不揮発性である</th><td role="cell" headers="dram-table-3-r4 dram-table-3-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>SRAMもDRAMも基本的に揮発性</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-3-r5">高速ならDRAM</th><td role="cell" headers="dram-table-3-r5 dram-table-3-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>高速なのはSRAM。DRAMは高集積・安価が強み</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-3-r6">ブロック単位で消去するのがDRAM</th><td role="cell" headers="dram-table-3-r6 dram-table-3-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>ブロック単位で消去するのはフラッシュメモリ</td></tr>
+  </tbody>
+</table>
 
 DRAMとSRAMは、どちらも電源を切ると内容が消える点に注意してください。
 
 違いは、リフレッシュの有無、速度、集積度、価格、用途です。
 
-| 比較項目 | DRAM | SRAM |
-|---|---|---|
-| リフレッシュ | 必要 | 不要 |
-| 速度 | 遅い | 速い |
-| 集積度 | 高くしやすい | 低くなりやすい |
-| ビット単価 | 安い | 高い |
-| 主な用途 | 主記憶 | キャッシュメモリ |
+<table class="study-comparison study-comparison--pair" role="table" aria-label="DRAMとSRAMの比較">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="dram-table-4-c0">比較項目</th><th scope="col" role="columnheader" id="dram-table-4-c1">DRAM</th><th scope="col" role="columnheader" id="dram-table-4-c2">SRAM</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-4-r0">リフレッシュ</th><td role="cell" headers="dram-table-4-r0 dram-table-4-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>必要</td><td role="cell" headers="dram-table-4-r0 dram-table-4-c2"><span class="study-comparison__label" aria-hidden="true">SRAM</span>不要</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-4-r1">速度</th><td role="cell" headers="dram-table-4-r1 dram-table-4-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>遅い</td><td role="cell" headers="dram-table-4-r1 dram-table-4-c2"><span class="study-comparison__label" aria-hidden="true">SRAM</span>速い</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-4-r2">集積度</th><td role="cell" headers="dram-table-4-r2 dram-table-4-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>高くしやすい</td><td role="cell" headers="dram-table-4-r2 dram-table-4-c2"><span class="study-comparison__label" aria-hidden="true">SRAM</span>低くなりやすい</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-4-r3">ビット単価</th><td role="cell" headers="dram-table-4-r3 dram-table-4-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>安い</td><td role="cell" headers="dram-table-4-r3 dram-table-4-c2"><span class="study-comparison__label" aria-hidden="true">SRAM</span>高い</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="dram-table-4-r4">主な用途</th><td role="cell" headers="dram-table-4-r4 dram-table-4-c1"><span class="study-comparison__label" aria-hidden="true">DRAM</span>主記憶</td><td role="cell" headers="dram-table-4-r4 dram-table-4-c2"><span class="study-comparison__label" aria-hidden="true">SRAM</span>キャッシュメモリ</td></tr>
+  </tbody>
+</table>
 
 補足：抵抗値の変化を情報の保持に利用するメモリはReRAM（抵抗変化メモリ）です。一般的なDRAMのコンデンサによる記憶とは異なります。
 
