@@ -20,13 +20,18 @@ Dilated Convolutionとは、**畳み込みカーネルの要素間にすき間�
 
 **Atrous Convolution、拡張畳み込み、空洞畳み込み**も、基本的には同じ手法を指します。
 
-| 観点 | 判断ポイント |
-|---|---|
-| 何を変える？ | カーネル要素を配置する間隔 |
-| 何が広がる？ | 受容野 |
-| 何を保ちやすい？ | 特徴マップの空間解像度 |
-| 代表的な用途 | セマンティックセグメンテーション |
-| 代表モデル・構造 | DeepLab、ASPP |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="拡張畳み込みの判断ポイント">
+  <thead role="rowgroup">
+    <tr role="row"><th id="atrous-summary-aspect" scope="col" role="columnheader">観点</th><th id="atrous-summary-point" scope="col" role="columnheader">判断ポイント</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="atrous-summary-row-1" scope="row" role="rowheader" headers="atrous-summary-aspect">何を変える？</th><td role="cell" headers="atrous-summary-row-1 atrous-summary-point"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>カーネル要素を配置する間隔</td></tr>
+    <tr role="row"><th id="atrous-summary-row-2" scope="row" role="rowheader" headers="atrous-summary-aspect">何が広がる？</th><td role="cell" headers="atrous-summary-row-2 atrous-summary-point"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>受容野</td></tr>
+    <tr role="row"><th id="atrous-summary-row-3" scope="row" role="rowheader" headers="atrous-summary-aspect">何を保ちやすい？</th><td role="cell" headers="atrous-summary-row-3 atrous-summary-point"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>特徴マップの空間解像度</td></tr>
+    <tr role="row"><th id="atrous-summary-row-4" scope="row" role="rowheader" headers="atrous-summary-aspect">代表的な用途</th><td role="cell" headers="atrous-summary-row-4 atrous-summary-point"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>セマンティックセグメンテーション</td></tr>
+    <tr role="row"><th id="atrous-summary-row-5" scope="row" role="rowheader" headers="atrous-summary-aspect">代表モデル・構造</th><td role="cell" headers="atrous-summary-row-5 atrous-summary-point"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>DeepLab、ASPP</td></tr>
+  </tbody>
+</table>
 
 G検定では、**「解像度を下げずに受容野を広げる」**という説明を手がかりにします。
 
