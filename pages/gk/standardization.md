@@ -6,7 +6,12 @@ permalink: /gk/standardization/
 tags: [gk, machine_learning, preprocessing]
 gk_section: 機械学習の概要/特徴量・前処理/スケーリング・変換
 gk_order: 2
-last_modified_at: 2026-08-27
+last_modified_at: 2026-12-07
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/standardization.png"
+  width: 1200
+  height: 630
+  alt: "標準化前は平均と分散が異なる特徴量を、標準化後は平均0・分散1にそろえる概念図。"
 ---
 
 ## まず結論
@@ -21,6 +26,10 @@ G検定では、
 - **過学習を抑える** → [正則化](/gk/regularization/)
 
 と切り分けます。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/standardization.png" width="1200" height="630" alt="標準化前は平均と分散が異なる特徴量を、標準化後は平均0・分散1にそろえる概念図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
