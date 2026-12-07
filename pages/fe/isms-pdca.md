@@ -83,12 +83,33 @@ PDCAは、仕事を継続的に改善するときの流れです。
 
 PDCAは、次の4段階を繰り返して、業務や管理の仕組みを継続的に改善する考え方です。
 
-| 段階 | 意味 | ISMSでの例 |
-|---|---|---|
-| Plan | 計画 | リスクアセスメント、方針や対策の計画 |
-| Do | 実行 | セキュリティ対策の実施、運用 |
-| Check | 点検・評価 | 実施状況の監視、レビュー |
-| Act | 改善 | 是正、見直し、改善 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="isms-pdca-def-stage">段階</th><th role="columnheader" scope="col" id="isms-pdca-def-meaning">意味</th><th role="columnheader" scope="col" id="isms-pdca-def-example">ISMSでの例</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="isms-pdca-def-plan" headers="isms-pdca-def-stage">Plan</th>
+      <td role="cell" headers="isms-pdca-def-plan isms-pdca-def-meaning"><span class="study-comparison__label" aria-hidden="true">意味</span>計画</td>
+      <td role="cell" headers="isms-pdca-def-plan isms-pdca-def-example"><span class="study-comparison__label" aria-hidden="true">ISMSでの例</span>リスクアセスメント、方針や対策の計画</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="isms-pdca-def-do" headers="isms-pdca-def-stage">Do</th>
+      <td role="cell" headers="isms-pdca-def-do isms-pdca-def-meaning"><span class="study-comparison__label" aria-hidden="true">意味</span>実行</td>
+      <td role="cell" headers="isms-pdca-def-do isms-pdca-def-example"><span class="study-comparison__label" aria-hidden="true">ISMSでの例</span>セキュリティ対策の実施、運用</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="isms-pdca-def-check" headers="isms-pdca-def-stage">Check</th>
+      <td role="cell" headers="isms-pdca-def-check isms-pdca-def-meaning"><span class="study-comparison__label" aria-hidden="true">意味</span>点検・評価</td>
+      <td role="cell" headers="isms-pdca-def-check isms-pdca-def-example"><span class="study-comparison__label" aria-hidden="true">ISMSでの例</span>実施状況の監視、レビュー</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="isms-pdca-def-act" headers="isms-pdca-def-stage">Act</th>
+      <td role="cell" headers="isms-pdca-def-act isms-pdca-def-meaning"><span class="study-comparison__label" aria-hidden="true">意味</span>改善</td>
+      <td role="cell" headers="isms-pdca-def-act isms-pdca-def-example"><span class="study-comparison__label" aria-hidden="true">ISMSでの例</span>是正、見直し、改善</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Plan
 
