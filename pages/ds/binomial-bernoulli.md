@@ -3,13 +3,18 @@ layout: page
 title: 二項分布とは？ベルヌーイ試行をn回繰り返す成功回数の確率【DS検定】
 description: "二項分布は、成功確率が一定で互いに独立なベルヌーイ試行をn回行ったとき、成功回数Xが従う離散確率分布です。「n回中x回成功」という問題文から、組合せnCxと成功・失敗の確率を掛ける式を選ぶ手順を示します。1回だけのベルヌーイ試行、まれな事象を近似するポアソン分布との違いも判断し、計算問題に備えます。"
 permalink: /ds/binomial-bernoulli/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/binomial-bernoulli.png
+  width: 1717
+  height: 916
+  alt: "ベルヌーイ試行の表・裏の2択と、独立な10回の試行で表が3回出る確率を考える二項分布の関係を示す図"
 categories: [data-science]
 tags: [ds, statistics]
 ds_area: datascience
 ds_section: statistics
 prev: /ds/bernoulli-binomial/
 next: /ds/chi-square-distribution/
-last_modified_at: 2026-08-13
+last_modified_at: 2026-12-07
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -25,6 +30,10 @@ last_modified_at: 2026-08-13
 
 DS検定では、👉「n回中x回成功」という形が出たら二項分布、と判断できるかが問われます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/binomial-bernoulli.png" width="1717" height="916" alt="ベルヌーイ試行の表・裏の2択と、独立な10回の試行で表が3回出る確率を考える二項分布の関係を示す図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 コイン投げで考えるとわかりやすいです。
