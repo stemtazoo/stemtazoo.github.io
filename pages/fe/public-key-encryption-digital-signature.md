@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 70
 date: 2026-07-30
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-07
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/public-key-encryption-digital-signature.png
+  width: 1200
+  height: 630
+  alt: 暗号化は受信者の公開鍵で暗号化し秘密鍵で復号、デジタル署名は送信者の秘密鍵で署名し公開鍵で検証する比較図
 ---
 
 ## まず結論
@@ -33,6 +38,10 @@ last_modified_at: 2026-09-20
 > **秘密にするなら受信者の鍵、本人確認なら送信者の鍵。**
 
 このページは、**公開鍵暗号による暗号化とデジタル署名を試験で見分けるための比較記事**です。公開鍵暗号方式そのものの仕組みを詳しく確認したい場合は、[公開鍵暗号方式とは？](/fe/public-key-cryptography/) を参照してください。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/public-key-encryption-digital-signature.png" width="1200" height="630" alt="暗号化は受信者の公開鍵で暗号化し秘密鍵で復号、デジタル署名は送信者の秘密鍵で署名し公開鍵で検証する比較図" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
