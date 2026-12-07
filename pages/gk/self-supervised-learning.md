@@ -6,7 +6,7 @@ permalink: /gk/self-supervised-learning/
 tags: [gk, neural_network]
 gk_section: ディープラーニングの応用例/転移学習・ファインチューニング/事前学習・少数例学習
 gk_order: 1
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -44,6 +44,18 @@ G検定では、
 > 自己教師ありは教師ありでも教師なしでもない
 
 と絶対的に分類するより、**人手ラベルを使わず学習信号を自動構成する**ことを本質として覚えます。
+
+### 半教師あり学習との違い
+
+**半教師あり学習**は、ラベル付きとラベルなしの両方のデータを使い、分類などの目的のタスクを学ぶ方法です。同じ外観検査の画像でも、学習の手掛かりが変わります。
+
+| 学び方 | 外観検査の画像で使う手掛かり |
+| --- | --- |
+| 教師あり学習 | 良品・不良品のラベルが付いた画像を使って分類を学ぶ |
+| 半教師あり学習 | ラベル付き画像に加え、ラベルなし画像も使って同じ分類を学ぶ |
+| 自己教師あり学習 | 画像の一部を隠し、隠す前の画像を復元するなど、画像自身から学習の手掛かりを作る |
+
+半教師あり学習の一例は**擬似ラベル**です。最初にラベル付き画像で分類器を学習し、ラベルなし画像に対する確信度の高い予測を仮のラベルとして使います。誤った予測も含まれ得るため、結果は正しいラベルが付いた別の評価用データで確かめます。ラベルを作る工程は[アノテーション（DS検定）](/ds/annotation/)で確認できます。
 
 ## いつ使う？（得意・不得意）
 
@@ -86,5 +98,11 @@ G検定では、
 - 表現学習・事前学習で重要
 - Fine-tuningは必須ではない
 - **「ラベルを誰が作る？」で切る**
+
+## 参考資料
+
+- [Semi-Supervised Learning｜MIT Press](https://mitpress.mit.edu/9780262514125/semi-supervised-learning/)
+- [FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence｜Google Research](https://research.google/pubs/fixmatch-simplifying-semi-supervised-learning-with-consistency-and-confidence/)
+  - 未ラベル画像への予測から擬似ラベルを作る半教師あり学習の一例です。
 
 {% include gk_article_footer.html %}

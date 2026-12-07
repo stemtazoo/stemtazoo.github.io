@@ -6,7 +6,7 @@ permalink: /gk/safety-robustness/
 tags: [gk, ethics, safety]
 gk_section: AIの法律と倫理/AI倫理・ガバナンス/安全性・ロバスト性
 gk_order: 1
-last_modified_at: 2026-08-27
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -42,6 +42,15 @@ AIの利用によって人や社会、財産へ重大な危害が生じないよ
 
 また、ロバスト性にも「どの変化に対して強いか」という範囲があります。あるノイズに強いことから、すべての攻撃や環境変化に強いとはいえません。
 
+### セキュリティ・バイ・デザイン
+
+**セキュリティ・バイ・デザイン**は、守る対象や権限を設計段階で決め、開発から運用まで対策が機能するように組み込む考え方です。例えば外観検査AIなら、検査員は推論結果を参照でき、モデルを更新できるのは承認された担当者に限るよう、初期設定から権限を分けます。
+
+- **データの準備・学習**では、学習データの出所と版を記録し、更新できる担当者を限定します。
+- **配備・運用**では、承認済みのモデルだけを配備し、変更履歴を残します。異常時に停止・復旧できるよう、担当と手順も事前に決めます。
+
+学習データの完全性と、配備するモデルの完全性は、それぞれ確認が必要です。**設計時から権限・確認・復旧を組み込む**ことが試験での判断軸です。[セキュリティ・バイ・デザイン（FE）](/fe/security-by-design/)では、一般的なシステム設計の例も確認できます。
+
 ## いつ使う？（得意・不得意）
 
 特に重要になるのは、失敗時の影響が大きい場面です。
@@ -72,5 +81,8 @@ AIの利用によって人や社会、財産へ重大な危害が生じないよ
 
 - [AI事業者ガイドライン（第1.2版）｜総務省・経済産業省](https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html)
 - [AI Risk Management Framework｜NIST](https://www.nist.gov/itl/ai-risk-management-framework)
+
+- [Secure by Demand Guide｜CISA（PDF）](https://www.cisa.gov/sites/default/files/2024-08/SecureByDemandGuide_080624_508c.pdf)
+  - 製品の開発初期からセキュリティを重視する考え方を確認できます。
 
 {% include gk_article_footer.html %}

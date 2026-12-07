@@ -6,7 +6,7 @@ permalink: /gk/ai-important-values/
 tags: [gk, ethics, governance]
 gk_section: AIの法律と倫理/AI倫理・ガバナンス/その他の重要な価値
 gk_order: 1
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -48,6 +48,14 @@ AIが、
 UNESCOのAI倫理勧告では、**人権と人間の尊厳**が中心的な価値として位置付けられています。
 
 AIは人を単なるデータや評価対象として扱うのではなく、基本的人権や尊厳を尊重して利用する必要があります。
+
+### 死者への敬意：故人の声や姿をAIで再現するとき
+
+**死者への敬意**は、故人をAIで再現するときに、本人の生前の意思や尊厳、遺族など関係者への影響を考える倫理上の論点です。
+
+たとえば架空の追悼展示で、故人の音声をもとに、本人が話したことのない案内文を読み上げさせる案が出たとします。公開前に、生前の意思を確認できるか、遺族や視聴者が安心して選択できるか、**AIで生成した表現だと分かる表示**があるかを検討します。本人の意思が分からなければ、生成音声の利用を見送り、確認済みの記録だけを使う選択もあります。
+
+個人情報保護法上は、故人の記録に生存する遺族を識別できる情報も含まれていれば、その遺族の個人情報に該当し得ます。試験では、**本人の意思・尊厳への配慮**と、**生存する人の個人情報の取扱い**の両方を確認します。
 
 ### 人間の自律性
 
@@ -125,5 +133,9 @@ AI倫理では、**1つの価値だけで判断せず、複数の価値を組み
 - [Recommendation on the Ethics of Artificial Intelligence｜UNESCO](https://www.unesco.org/ethics-ai/en/recommendation)
 - [AI Principles｜OECD](https://oecd.ai/en/ai-principles)
 - [人間中心のAI社会原則｜内閣府](https://www8.cao.go.jp/cstp/ai/ningen/ningen.html)
+
+- [Griefbots, Deadbots, Postmortem Avatars｜Philosophy & Technology](https://doi.org/10.1007/s13347-024-00744-w)
+  - 故人を再現するサービスで、本人と利用者の意思、透明性などを検討した研究です。
+- [死者の情報と個人情報保護法｜個人情報保護委員会](https://www.ppc.go.jp/all_faq_index/faq1-q1-21/)
 
 {% include gk_article_footer.html %}
