@@ -128,14 +128,40 @@ FEでは、CNNやTransformerなどの詳細構造まで深く追うより、ま�
 
 最初に、次の判断軸を使います。
 
-| キーワード | 判断する用語・技術 |
-|---|---|
-| 多層ニューラルネットワーク | ディープラーニング |
-| 大量画像から特徴を学習して識別 | ディープラーニング |
-| 大量データから規則・傾向を発見 | データマイニング |
-| 専門家の知識をルール化して推論 | エキスパートシステム |
-| センサ値を検知して決められた処理を実行 | センサ制御 |
-| 通信回線でソフトウェアを更新 | 通信・OTA更新 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="キーワードと判断する用語・技術">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="fe-dl-judgment-keyword" scope="col" role="columnheader">キーワード</th>
+      <th id="fe-dl-judgment-technology" scope="col" role="columnheader">判断する用語・技術</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="fe-dl-judgment-r1" scope="row" role="rowheader" headers="fe-dl-judgment-keyword">多層ニューラルネットワーク</th>
+      <td role="cell" headers="fe-dl-judgment-r1 fe-dl-judgment-technology"><span class="study-comparison__label" aria-hidden="true">判断する用語・技術</span>ディープラーニング</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dl-judgment-r2" scope="row" role="rowheader" headers="fe-dl-judgment-keyword">大量画像から特徴を学習して識別</th>
+      <td role="cell" headers="fe-dl-judgment-r2 fe-dl-judgment-technology"><span class="study-comparison__label" aria-hidden="true">判断する用語・技術</span>ディープラーニング</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dl-judgment-r3" scope="row" role="rowheader" headers="fe-dl-judgment-keyword">大量データから規則・傾向を発見</th>
+      <td role="cell" headers="fe-dl-judgment-r3 fe-dl-judgment-technology"><span class="study-comparison__label" aria-hidden="true">判断する用語・技術</span>データマイニング</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dl-judgment-r4" scope="row" role="rowheader" headers="fe-dl-judgment-keyword">専門家の知識をルール化して推論</th>
+      <td role="cell" headers="fe-dl-judgment-r4 fe-dl-judgment-technology"><span class="study-comparison__label" aria-hidden="true">判断する用語・技術</span>エキスパートシステム</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dl-judgment-r5" scope="row" role="rowheader" headers="fe-dl-judgment-keyword">センサ値を検知して決められた処理を実行</th>
+      <td role="cell" headers="fe-dl-judgment-r5 fe-dl-judgment-technology"><span class="study-comparison__label" aria-hidden="true">判断する用語・技術</span>センサ制御</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dl-judgment-r6" scope="row" role="rowheader" headers="fe-dl-judgment-keyword">通信回線でソフトウェアを更新</th>
+      <td role="cell" headers="fe-dl-judgment-r6 fe-dl-judgment-technology"><span class="study-comparison__label" aria-hidden="true">判断する用語・技術</span>通信・OTA更新</td>
+    </tr>
+  </tbody>
+</table>
 
 ### ディープラーニング
 
