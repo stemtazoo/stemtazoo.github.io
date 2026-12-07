@@ -6,7 +6,7 @@ permalink: /gk/metrics-summary/
 tags: [gk, 機械学習, 評価指標, まとめ, 頻出]
 gk_section: 機械学習の概要/モデルの選択・評価/分類の評価指標
 gk_order: 0
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -63,6 +63,17 @@ Accuracy・Precision・Recall・F1など、多くの分類指標はこの4要素
 
 「不均衡データなら必ずF1・PR」と機械的に決めるのではなく、**何を評価したいか**を見るのが大切です。
 
+### モデルとしきい値を一緒に選ぶ　製品の外観検査
+
+不良品を画像から検出し、判定結果を20 ms以内に返せるモデルを選ぶとします。見逃しを抑えるため、**不良品のRecallを95%以上**にします。検証用データで各モデルのしきい値を調整したあと、別の製造ロットの画像と実機相当の装置で比較します。
+
+| モデル | Recall | 良品を不良とした数 | 実機相当での判定時間 |
+|---|---:|---:|---:|
+| A | 98% | 40件 | 12 ms |
+| B | 97% | 25件 | 35 ms |
+
+同じテスト画像で測ったとすると、モデルBは良品の誤検知が少なく、モデルAはRecallと判定時間の両方の条件を満たします。この設備ではモデルAが候補です。判定時間の制約が緩く、手作業の再検査を減らしたい工程では、モデルBも選べます。
+
 ## G検定ひっかけポイント
 
 - ❌ **すべての評価指標は単一の混同行列から計算できる** → 誤り
@@ -85,5 +96,10 @@ Accuracy・Precision・Recall・F1など、多くの分類指標はこの4要素
 - ROC / PR＝しきい値全体を見る
 
 関連： [混同行列](/gk/confusion-matrix/) / [ROC-AUC](/gk/roc-auc/) / [Precision-Recall曲線](/gk/precision-recall-curve/)
+
+## 参考資料
+
+- [Tuning the decision threshold for class prediction｜scikit-learn](https://scikit-learn.org/stable/modules/classification_threshold.html)
+  - 業務上の目的に合わせて、分類ラベルを出すためのしきい値を調整する考え方を確認できます。
 
 {% include gk_article_footer.html %}
