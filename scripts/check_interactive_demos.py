@@ -1762,7 +1762,63 @@ def sigma_probability_regions(page, expect):
     contained(page, '#sigma-viz')
 
 
-CHECKS = {'variance-standard-deviation': sigma_probability_regions,
+
+def atrous_position(page, expect):
+    root = page.locator('[data-gk-atrous-demo]')
+    def field(name):
+        return root.locator('[data-atrous-' + name + ']')
+    def check(size, pos, row, col, x, y, real, step):
+        expect(field('position')).to_have_text(f'{pos+1} / {size*size}（{row+1}行目・{col+1}列目）')
+        expect(field('offset')).to_contain_text(f'右へ{x}マス、下へ{y}マス')
+        expect(field('output').locator('[data-position]')).to_have_count(size*size)
+        expect(field('output').locator('[data-selected]')).to_have_attribute('data-position', str(pos))
+        expect(field('input').locator('[data-reference]')).to_have_count(9)
+        expect(field('input').locator('[data-reference="input"]')).to_have_count(real)
+        expect(field('input').locator('[data-reference="padding"]')).to_have_count(9-real)
+        window = field('input').locator('[data-atrous-window]')
+        padded = 7 + 2*int(field('p').input_value())
+        assert abs(float(window.get_attribute('x')) - x*240/padded) < 1e-6
+        assert abs(float(window.get_attribute('y')) - y*240/padded) < 1e-6
+        expect(field('offset')).to_contain_text(f'ストライド {step}')
+    check(7, 0, 0, 0, 0, 0, 4, 1)
+    expect(field('prev')).to_be_disabled()
+    field('p').select_option('0')
+    check(3, 0, 0, 0, 0, 0, 9, 1)
+    field('next').press('Enter')
+    check(3, 1, 0, 1, 1, 0, 9, 1)
+    field('output').locator('[data-position="8"]').click()
+    check(3, 8, 2, 2, 2, 2, 9, 1)
+    expect(field('next')).to_be_disabled()
+    field('prev').click()
+    check(3, 7, 2, 1, 1, 2, 9, 1)
+    field('s').select_option('2')
+    check(2, 0, 0, 0, 0, 0, 9, 2)
+    field('next').click()
+    check(2, 1, 0, 1, 2, 0, 9, 2)
+    field('next').click()
+    check(2, 2, 1, 0, 0, 2, 9, 2)
+    field('d').select_option('3')
+    check(1, 0, 0, 0, 0, 0, 9, 2)
+    expect(field('next')).to_be_disabled()
+    expect(field('prev')).to_be_disabled()
+    field('d').select_option('1')
+    field('p').select_option('3')
+    field('s').select_option('1')
+    check(11, 0, 0, 0, 0, 0, 0, 1)
+    field('output').locator('[data-position="120"]').click()
+    check(11, 120, 10, 10, 10, 10, 0, 1)
+    expect(field('next')).to_be_disabled()
+    field('reset').click()
+    check(7, 0, 0, 0, 0, 0, 4, 1)
+    expect(field('d')).to_have_value('2')
+    expect(field('p')).to_have_value('2')
+    expect(field('s')).to_have_value('1')
+    assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    contained(page, '[data-gk-atrous-demo]')
+
+
+CHECKS = {'atrous-convolution': atrous_position,
+          'variance-standard-deviation': sigma_probability_regions,
           'pooling': pooling_comparison,
           'roc-auc': roc_auc_threshold,
           'lru': lru_criteria,
