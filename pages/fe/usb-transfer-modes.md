@@ -22,12 +22,15 @@ related_articles:
 
 USBの転送モード（転送タイプ）は、**通信の目的や時間的な制約に応じてデータを運ぶ4種類の方式**です。
 
-| 転送モード | 判断の目印 | 代表例 |
-|---|---|---|
-| コントロール | 設定・制御 | 機器情報の取得 |
-| バルク | 大量・正確 | USBメモリ |
-| インタラプト | 少量・応答性 | マウス、キーボード |
-| アイソクロナス | 時間的な連続性 | USBマイク |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="usb-transfer-mode">転送モード</th><th role="columnheader" scope="col" id="usb-transfer-criterion">判断の目印</th><th role="columnheader" scope="col" id="usb-transfer-example">代表例</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="usb-transfer-row-0" headers="usb-transfer-mode">コントロール</th><td role="cell" headers="usb-transfer-row-0 usb-transfer-criterion"><span class="study-comparison__label" aria-hidden="true">判断の目印</span>設定・制御</td><td role="cell" headers="usb-transfer-row-0 usb-transfer-example"><span class="study-comparison__label" aria-hidden="true">代表例</span>機器情報の取得</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="usb-transfer-row-1" headers="usb-transfer-mode">バルク</th><td role="cell" headers="usb-transfer-row-1 usb-transfer-criterion"><span class="study-comparison__label" aria-hidden="true">判断の目印</span>大量・正確</td><td role="cell" headers="usb-transfer-row-1 usb-transfer-example"><span class="study-comparison__label" aria-hidden="true">代表例</span>USBメモリ</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="usb-transfer-row-2" headers="usb-transfer-mode">インタラプト</th><td role="cell" headers="usb-transfer-row-2 usb-transfer-criterion"><span class="study-comparison__label" aria-hidden="true">判断の目印</span>少量・応答性</td><td role="cell" headers="usb-transfer-row-2 usb-transfer-example"><span class="study-comparison__label" aria-hidden="true">代表例</span>マウス、キーボード</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="usb-transfer-row-3" headers="usb-transfer-mode">アイソクロナス</th><td role="cell" headers="usb-transfer-row-3 usb-transfer-criterion"><span class="study-comparison__label" aria-hidden="true">判断の目印</span>時間的な連続性</td><td role="cell" headers="usb-transfer-row-3 usb-transfer-example"><span class="study-comparison__label" aria-hidden="true">代表例</span>USBマイク</td></tr>
+  </tbody>
+</table>
 
 科目Aでは、単に転送速度の大小ではなく、**何を優先してデータを運ぶか**で判断します。
 
