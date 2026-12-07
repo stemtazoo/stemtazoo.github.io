@@ -5,13 +5,26 @@ description: "多要素認証と多段階認証の違いを得点化するため
 permalink: /sg/mfa-vs-step-auth/
 prev: /sg/multi-factor-authentication/
 next: /sg/risk-based-authentication/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/mfa-vs-step-auth.png
+  width: 1200
+  height: 630
+  alt: "多要素認証はパスワード（知識）とスマホ（所持）のように異なる種類を組み合わせる。多段階認証はパスワードから秘密の質問へ進むように、同じ知識要素でも複数回の認証に分けられる。"
 tags: [sg, sg-security-measures, access_control, it_security_operations]
-last_modified_at: 2026-06-11
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
 多要素認証は「異なる種類の要素を使う認証」、多段階認証は「複数回に分けて認証する方式」です。  
 SG試験では「要素の種類」か「認証の回数」かを見極めることが重要です。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/mfa-vs-step-auth.png"
+       width="1200" height="630"
+       alt="多要素認証はパスワード（知識）とスマホ（所持）のように異なる種類を組み合わせる。多段階認証はパスワードから秘密の質問へ進むように、同じ知識要素でも複数回の認証に分けられる。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ---
 
