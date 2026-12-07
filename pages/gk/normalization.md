@@ -6,7 +6,12 @@ permalink: /gk/normalization/
 tags: [gk, machine_learning, preprocessing]
 gk_section: 機械学習の概要/特徴量・前処理/スケーリング・変換
 gk_order: 1
-last_modified_at: 2026-08-27
+last_modified_at: 2026-12-07
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/normalization.png"
+  width: 1200
+  height: 630
+  alt: "Min-Max正規化の例として、画素値の範囲0〜255を0〜1へ変換する図。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定の前処理文脈では、正規化（Normalization）は、**特徴量�
 - **過学習を抑える** → [正則化](/gk/regularization/)
 
 Normalization と Regularization は名前が似ていますが、目的は別です。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/normalization.png" width="1200" height="630" alt="Min-Max正規化の例として、画素値の範囲0〜255を0〜1へ変換する図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
