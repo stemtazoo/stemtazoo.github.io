@@ -6,7 +6,7 @@ permalink: /gk/gradient-descent/
 tags: [gk, neural_network, optimization]
 gk_section: ディープラーニングの概要/最適化手法
 gk_order: 1
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-descent.png"
   width: 1672
@@ -107,6 +107,17 @@ Backprop → 勾配を計算
 
 パラメータを勾配だけで更新する場合、勾配がちょうど0なら更新量も0になります。**止まった点が最小かどうかは、近くで損失が下がる方向があるか、別の場所にもっと低い点があるか**で切り分けます。
 
+### 勾配降下法の問題と対策の対応
+
+| 起きていること | 対策の例 | どう効くか |
+| --- | --- | --- |
+| 学習率が大きすぎて、谷を飛び越えて振動する | 学習率を下げる。必要に応じて学習率スケジュールを使う | 更新の歩幅を小さくする。スケジュールでは学習の進み具合に応じて歩幅を変える |
+| 細長い谷で左右に振れ、谷に沿う進み方が遅い | [Momentum](/gk/momentum/)で過去の更新方向を利用する | 逆向きが交互に現れる方向では更新が打ち消されやすく、同じ向きが続く方向へ進みやすい |
+| 開始位置によって浅い谷に落ち着く | 初期値を変えて複数回学習し、得られた損失を比べる | 別の谷を探索できる場合がある |
+| 鞍点付近で勾配が小さく、更新が停滞する | [確率的勾配降下法](/gk/sgd/)などの確率的な更新を使う | サンプルによる勾配のばらつきが、停滞した領域から離れるきっかけになることがある |
+
+初期値を変えたり確率的に更新したりしても、どの試行でも大域最適解が得られるとは限りません。問題文ではまず、**歩幅・更新方向・初期値・停留点のどれが問題か**を判断します。他の更新方法は[最適化手法まとめ](/gk/optimization-cheatsheet/)で確認できます。
+
 ### データをどれだけ使って勾配を求めるか
 
 - 全データ → バッチ勾配降下法
@@ -156,5 +167,8 @@ Backprop → 勾配を計算
 
 - [Deep Learning, Chapter 4: Numerical Computation｜Goodfellow・Bengio・Courville](https://www.deeplearningbook.org/contents/numerical.html)
   - 勾配に基づく最適化と、局所・大域の最小点や鞍点の違いを確認できます。
+
+- [Deep Learning, Chapter 8: Optimization for Training Deep Models](https://www.deeplearningbook.org/contents/optimization.html)
+  - 勾配法の学習率、Momentum、鞍点などの問題を整理しています。
 
 {% include gk_article_footer.html %}
