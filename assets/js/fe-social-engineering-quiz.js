@@ -7,7 +7,7 @@
     const questions = Array.from(fallback.querySelectorAll("details[data-se-case]")).map(detail => {
       const p = detail.previousElementSibling;
       const summary = detail.querySelector("summary");
-      const question = p && p.tagName === "P" ? p.textContent.replace(/^事例\\d+：\\s*/, "").trim() : "";
+      const question = p && p.tagName === "P" ? p.textContent.replace(/^事例\d+：\s*/, "").trim() : "";
       const reason = Array.from(detail.childNodes).filter(node => node !== summary).map(node => node.textContent).join("").trim();
       return { question, reason, answer: detail.dataset.seCase };
     });
