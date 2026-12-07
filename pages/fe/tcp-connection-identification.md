@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 230
 date: 2026-08-12
-last_modified_at: 2026-10-03
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -64,6 +64,74 @@ IPアドレス
 宛先IPアドレスと宛先ポート番号は同じでも、送信元ポート番号が異なるため、別々のTCPコネクションとして区別できます。
 
 つまり、宛先だけを見るのではなく、**送信元と宛先の両方を見る**ことがポイントです。
+
+### 触って覚える：4タプルで通信を区別する
+
+基準の通信Aと、比較する通信Bを見比べます。まず「送信元TCPポート番号」を50002に変えてみましょう。
+
+見るポイント：宛先が同じでも、4つの情報のどれかが異なれば別のTCPコネクションとして区別できます。
+
+<div id="fe-tcp-tuple-demo" class="tcp-demo">
+  <p>各項目の選択欄が通信Bの値です。</p>
+  <label class="tcp-demo-row"><span>送信元IPアドレス</span><span>基準：192.168.1.10</span><select data-tcp-field="0" disabled><option value="192.168.1.10">192.168.1.10</option><option value="192.168.1.20">192.168.1.20</option></select><span data-tcp-match>一致</span></label>
+  <label class="tcp-demo-row"><span>送信元TCPポート番号</span><span>基準：50001</span><select data-tcp-field="1" disabled><option value="50001">50001</option><option value="50002">50002</option></select><span data-tcp-match>一致</span></label>
+  <label class="tcp-demo-row"><span>宛先IPアドレス</span><span>基準：203.0.113.10</span><select data-tcp-field="2" disabled><option value="203.0.113.10">203.0.113.10</option><option value="203.0.113.20">203.0.113.20</option></select><span data-tcp-match>一致</span></label>
+  <label class="tcp-demo-row"><span>宛先TCPポート番号</span><span>基準：443</span><select data-tcp-field="3" disabled><option value="443">443</option><option value="80">80</option></select><span data-tcp-match>一致</span></label>
+  <p role="status" data-tcp-result>4項目が一致：同じTCPコネクションの識別情報です。</p>
+  <button type="button" data-tcp-reset disabled>リセット</button>
+  <noscript><p>操作にはJavaScriptが必要です。送信元ポートだけを50002に変えた通信は、基準とは別の接続として区別できます。</p></noscript>
+</div>
+
+<style>
+.tcp-demo{border:1px solid #94a3b8;border-radius:8px;padding:1rem;margin:1rem 0 1.5rem}
+.tcp-demo .tcp-demo-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.35rem .65rem;align-items:center;padding:.65rem 0;border-bottom:1px solid #94a3b8}
+.tcp-demo .tcp-demo-row>span:first-child{grid-column:1/-1;font-weight:600}
+.tcp-demo select{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;color:inherit;background:transparent;border:1px solid #94a3b8;border-radius:4px}
+.tcp-demo option{color:#111;background:#fff}
+.tcp-demo [data-tcp-match]{grid-column:1/-1;font-size:.9em}
+.tcp-demo [data-tcp-changed="true"]{font-weight:700;text-decoration:underline}
+.tcp-demo [data-tcp-result]{margin:1rem 0;font-weight:700}
+.tcp-demo button{min-height:44px;padding:.4rem 1rem;font:inherit;cursor:pointer}
+.tcp-demo :focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(min-width:700px){.tcp-demo .tcp-demo-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto}.tcp-demo .tcp-demo-row>span:first-child,.tcp-demo [data-tcp-match]{grid-column:auto}}
+</style>
+
+<script>
+(function () {
+  "use strict";
+  const root = document.getElementById("fe-tcp-tuple-demo");
+  if (!root) return;
+  const fields = Array.from(root.querySelectorAll("[data-tcp-field]"));
+  const result = root.querySelector("[data-tcp-result]");
+  const reset = root.querySelector("[data-tcp-reset]");
+  function render() {
+    const changed = [];
+    fields.forEach(function (field) {
+      const different = field.value !== field.options[0].value;
+      const row = field.closest("label");
+      const marker = row.querySelector("[data-tcp-match]");
+      marker.textContent = different ? "不一致" : "一致";
+      marker.setAttribute("data-tcp-changed", String(different));
+      if (different) changed.push(row.firstElementChild.textContent);
+    });
+    result.textContent = changed.length
+      ? "別のTCPコネクションとして区別できます。異なる項目：" + changed.join("・")
+      : "4項目が一致：同じTCPコネクションの識別情報です。";
+  }
+  fields.forEach(function (field) {
+    field.disabled = false;
+    field.addEventListener("change", render);
+  });
+  reset.disabled = false;
+  reset.addEventListener("click", function () {
+    fields.forEach(function (field) { field.selectedIndex = 0; });
+    render();
+  });
+  render();
+})();
+</script>
+
+この教材は、同時に存在するTCP接続を同じ観測点・同じ方向で比較する例です。実際の往復通信では、返信時に送信元と宛先の組が入れ替わりますが、同じ接続です。接続終了後に同じ4タプルが再利用される場合もあります。
 
 ## 定義・仕組み
 
@@ -126,7 +194,9 @@ PC
 Webサーバ
 ```
 
-一方、TCPコネクションを識別する4つの情報は、TCP/IP通信の端点を表します。
+一方、TCPコネクションを識別する4つの情報は、TCP/IP通信の端点を表します。NATなどによるアドレスやポート番号の変換がない通常のルータ転送では、これらの値は変わりません。
+
+経路上でIPアドレスとMACアドレスがどう変わるかは、[IPアドレスとMACアドレスの違い](/fe/ip-mac-address-routing/)で詳しく確認できます。
 
 したがって、**MACアドレスはTCPコネクションを識別する情報には含めません**。
 
