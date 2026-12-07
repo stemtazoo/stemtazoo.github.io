@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 170
 date: 2026-07-02
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -113,6 +113,8 @@ last_modified_at: 2026-09-20
 | 開始直前の状態に戻す | ロールバック |
 | 更新前情報を使う | ロールバック |
 
+OLTP（オンラインのトランザクション処理）中の異常終了でも、未コミットの更新を取り消す場合はロールバックです。
+
 一方で、次の表現ならロールフォワードを疑います。
 
 | 問題文の表現 | 判断 |
@@ -129,6 +131,97 @@ last_modified_at: 2026-09-20
 ↓
 ロールバックで復元
 ```
+
+### 触って覚える：更新前ログと更新後ログ
+
+在庫を100個から80個に変更する例で、障害の種類によって使うログがどう変わるか確かめましょう。
+
+| 場面 | 復旧の方向 | 使用する情報 |
+|---|---|---|
+| 出庫処理が未コミットのまま異常終了 | 80 → 100 | 更新前ログ |
+| 出庫をコミットした後に媒体障害が発生 | 100 → 80 | 更新後ログ（リストア後） |
+
+<div id="fe-recovery-log-demo" style="border:1px solid #888;border-radius:8px;padding:1rem">
+  <fieldset style="min-width:0;border:0;padding:0;margin:0">
+    <legend>障害の種類を選ぶ</legend>
+    <label style="display:block"><input type="radio" name="fe-recovery-log-mode" value="undo" checked disabled> 未コミットの処理が異常終了</label>
+    <label style="display:block"><input type="radio" name="fe-recovery-log-mode" value="redo" disabled> コミット後の媒体障害（リストア済み）</label>
+  </fieldset>
+  <p>ログ：更新前 100個 ／ 更新後 80個</p>
+  <p>現在の在庫：<strong data-stock>80個</strong></p>
+  <p data-context>未コミットの更新が残っています。</p>
+  <p>どちらのログを使うと正しい状態に戻るでしょうか？</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+    <button type="button" data-action="before" style="min-height:44px" disabled>更新前ログを適用</button>
+    <button type="button" data-action="after" style="min-height:44px" disabled>更新後ログを適用</button>
+    <button type="button" data-action="reset" style="min-height:44px" disabled>リセット</button>
+  </div>
+  <p role="status" aria-live="polite" data-feedback>ログを選んで結果を確認しましょう。</p>
+  <noscript>操作にはJavaScriptが必要です。直前の比較表で復旧結果を確認できます。</noscript>
+</div>
+<script>
+(function () {
+  const root = document.getElementById('fe-recovery-log-demo');
+  if (!root) return;
+  const stock = root.querySelector('[data-stock]');
+  const context = root.querySelector('[data-context]');
+  const feedback = root.querySelector('[data-feedback]');
+  const buttons = Array.from(root.querySelectorAll('button'));
+  const modes = Array.from(root.querySelectorAll('input'));
+  let done = false;
+  function mode() { return modes.find(function (r) { return r.checked; }).value; }
+  function reset() {
+    done = false;
+    const undo = mode() === 'undo';
+    stock.textContent = undo ? '80個' : '100個';
+    context.textContent = undo ? '未コミットの更新が残っています。' : 'コミット済みの出庫があり、バックアップをリストアした直後です。';
+    feedback.textContent = 'ログを選んで結果を確認しましょう。';
+    buttons.forEach(function (b) { b.disabled = false; });
+  }
+  modes.forEach(function (r) { r.disabled = false; r.addEventListener('change', reset); });
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      const action = b.dataset.action;
+      if (action === 'reset') { reset(); return; }
+      if (done) return;
+      const undo = mode() === 'undo';
+      if ((undo && action !== 'before') || (!undo && action !== 'after')) {
+        feedback.textContent = undo ? '更新後の値では未コミットの変更を取り消せません。もう一方のログを選びましょう。' : '更新前の値では確定済みの出庫を再現できません。もう一方のログを選びましょう。';
+        return;
+      }
+      stock.textContent = undo ? '100個' : '80個';
+      context.textContent = '復旧完了';
+      feedback.textContent = undo ? 'ロールバック：更新前の100個に戻しました。' : 'ロールフォワード：更新後の80個を再反映しました。';
+      done = true;
+      buttons.forEach(function (item) { item.disabled = item.dataset.action !== 'reset'; });
+    });
+  });
+  reset();
+}());
+</script>
+
+この教材は一つのトランザクションを対象とした簡略モデルです。バックアップと必要なログが利用できることを前提とし、実際のDBMSの復旧アルゴリズムや複数トランザクションの処理順序は扱いません。
+
+### 確認問題
+
+商品在庫が50個の時点でバックアップを取得した。その後、10個の出庫をコミットし、さらに5個の出庫処理中に媒体障害が発生した。必要なログは保存されている。復旧後の正しい在庫と処理の組合せはどれか。
+
+- ア：50個。バックアップのリストアだけで終了する。
+- イ：40個。リストア後、コミット済みの出庫を更新後ログで再反映する。
+- ウ：35個。未コミットの出庫も含めて再反映する。
+- エ：50個。コミット済みの出庫も更新前ログで取り消す。
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：イ**
+
+- ア：バックアップ後の確定済み更新が失われるため誤り。
+- イ：50個から確定済みの10個の出庫を反映するので40個となる。
+- ウ：未コミットの5個の出庫を有効にするため誤り。
+- エ：確定済みの出庫を取り消すため誤り。
+
+</details>
 
 ## どんな場面で使う？
 
@@ -192,6 +285,10 @@ last_modified_at: 2026-09-20
 バックアップファイルやスナップショットは、ある時点の状態を戻すための情報です。
 
 しかし、トランザクション途中の取り消しでは、更新前ログが重要になります。
+
+ログには試験で扱う基本モデルでは更新前・更新後の情報の両方を記録します。ダンプ（バックアップ）の書き戻しだけはリストアであり、ロールフォワードではありません。古いバックアップほど再適用するログが増える場合があります。また、二重化は可用性を高める対策で、過去の状態を保存するバックアップとは目的が異なります。
+
+実際のログ形式や復旧手順はDBMSによって異なります。
 
 ## まとめ（試験直前用）
 
