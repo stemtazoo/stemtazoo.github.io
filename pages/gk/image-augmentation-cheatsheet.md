@@ -6,7 +6,7 @@ permalink: /gk/image-augmentation-cheatsheet/
 tags: [gk, cnn, cheatsheet]
 gk_section: ディープラーニングの応用例/画像認識/データ拡張
 gk_order: 11
-last_modified_at: 2026-08-21
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
@@ -63,6 +63,12 @@ ScaleやResizeは、単なる入力サイズ統一の前処理として使う場
 | Blur | ぼかす | ぼけ・解像感 |
 
 **Brightness＝明るさ、Contrast＝明暗差**を混同しないことがポイントです。
+
+#### noising（ノイズ付加）の使い方
+
+**noising**は、訓練画像の画素値に小さなランダムな変化を加えるデータ拡張です。例えば手書きの「3」の画像に撮影時のざらつきを想定したガウスノイズを加え、ラベルは「3」のまま学習させます。数字の形を判別できる範囲にノイズを抑え、学習に使っていない画像でも分類できるか確認します。
+
+[デノイジングオートエンコーダ（DAE）](/gk/dae/)もノイズ付き画像を入力に使います。画像分類では出力の正解は「3」というラベル、DAEではノイズを加える前の画像です。入力が同じでも、学習させる出力が異なります。
 
 ### 3. 一部を消す
 
@@ -128,5 +134,10 @@ MixUpは画像全体をなめらかに混ぜ、CutMixは領域を切って貼る
 - Brightness＝明るさ、Contrast＝明暗差
 - MixUp＝全体を混合、CutMix＝領域を貼り付け
 - 変換後も**ラベルの意味が保たれるか**が重要
+
+## 参考資料
+
+- [GaussianNoise｜Torchvision](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.v2.GaussianNoise.html)
+  - ガウス分布に従うノイズを加える画像変換を確認できます。
 
 {% include gk_article_footer.html %}
