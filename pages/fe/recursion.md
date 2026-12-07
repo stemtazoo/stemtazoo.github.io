@@ -17,11 +17,9 @@ last_modified_at: 2026-12-07
 
 科目Aでは、**関数が自分自身を呼び出すこと**を再帰呼出しの判断基準にします。科目Bでは、さらに**「再帰呼び出しの前」と「再帰呼び出しの後」で処理されるタイミングが違う**ことを理解しましょう。
 
-```text
-再帰呼び出しより前の処理 → 奥へ進むときに実行
-再帰呼び出し             → さらに奥へ進む
-再帰呼び出しより後の処理 → 戻ってくるときに実行
-```
+- **再帰呼び出し前**：奥へ進むときに実行
+- **再帰呼び出し**：自分自身を呼び出し、さらに奥へ進む
+- **再帰呼び出し後**：戻ってくるときに実行
 
 この「行き」と「戻り」を分けて考えるのが最大のポイントです。
 
@@ -133,29 +131,48 @@ function f(n) {
 
 次の対応を押さえます。
 
-```text
-自分自身を呼び出す
-→ 再帰
-
-処理を止める条件
-→ 終了条件
-
-呼び出し元へ戻る情報
-→ コールスタック
-```
+- 自分自身を呼び出す → **再帰**
+- 処理を止める条件 → **終了条件**
+- 呼び出し元へ戻る情報を保持する仕組み → **コールスタック**
 
 特に、終了条件があっても、引数がその条件に到達しなければ再帰呼び出しは止まりません。
 
 ### 再帰呼出しと混同しやすい処理
 
-| 処理 | 判断のポイント |
-|---|---|
-| 再帰呼出し | 実行中の関数が自分自身を呼ぶ |
-| 反復処理 | ループなどで同じ処理を繰り返す |
-| イベント駆動 | 発生した事象に応じて処理する |
-| 再入可能 | 実行中に別の処理から再度呼ばれても正しく動く |
-| 再使用可能 | 実行後に再ロードなどの特別な準備なしで再び利用できる |
-| ロールバック | 変更を取り消して以前の状態へ戻す |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="再帰呼出しと混同しやすい処理">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="recursion-comparison-term" scope="col" role="columnheader">処理</th>
+      <th id="recursion-comparison-rule" scope="col" role="columnheader">判断のポイント</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="recursion-comparison-row-1" scope="row" role="rowheader" headers="recursion-comparison-term">再帰呼出し</th>
+      <td role="cell" headers="recursion-comparison-row-1 recursion-comparison-rule"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>実行中の関数が自分自身を呼ぶ</td>
+    </tr>
+    <tr role="row">
+      <th id="recursion-comparison-row-2" scope="row" role="rowheader" headers="recursion-comparison-term">反復処理</th>
+      <td role="cell" headers="recursion-comparison-row-2 recursion-comparison-rule"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>ループなどで同じ処理を繰り返す</td>
+    </tr>
+    <tr role="row">
+      <th id="recursion-comparison-row-3" scope="row" role="rowheader" headers="recursion-comparison-term">イベント駆動</th>
+      <td role="cell" headers="recursion-comparison-row-3 recursion-comparison-rule"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>発生した事象に応じて処理する</td>
+    </tr>
+    <tr role="row">
+      <th id="recursion-comparison-row-4" scope="row" role="rowheader" headers="recursion-comparison-term">再入可能</th>
+      <td role="cell" headers="recursion-comparison-row-4 recursion-comparison-rule"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>実行中に別の処理から再度呼ばれても正しく動く</td>
+    </tr>
+    <tr role="row">
+      <th id="recursion-comparison-row-5" scope="row" role="rowheader" headers="recursion-comparison-term">再使用可能</th>
+      <td role="cell" headers="recursion-comparison-row-5 recursion-comparison-rule"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>実行後に再ロードなどの特別な準備なしで再び利用できる</td>
+    </tr>
+    <tr role="row">
+      <th id="recursion-comparison-row-6" scope="row" role="rowheader" headers="recursion-comparison-term">ロールバック</th>
+      <td role="cell" headers="recursion-comparison-row-6 recursion-comparison-rule"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>変更を取り消して以前の状態へ戻す</td>
+    </tr>
+  </tbody>
+</table>
 
 同じ関数を何度も使うだけでは再帰とは限りません。**関数の実行中に、その関数自身を呼ぶか**を確認しましょう。
 
@@ -207,10 +224,8 @@ f(...)
 
 なら、
 
-```text
-処理A → 行きで実行
-処理B → 戻りで実行
-```
+- 処理A：行きで実行
+- 処理B：戻りで実行
 
 とメモします。
 
@@ -293,10 +308,8 @@ f()
 
 これは典型的なひっかけです。
 
-```text
-before recursion → 行き
-after recursion  → 戻り
-```
+- 再帰呼び出し前：行き
+- 再帰呼び出し後：戻り
 
 と分けてください。
 
