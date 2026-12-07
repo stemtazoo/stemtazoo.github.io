@@ -8,7 +8,12 @@ tags: [ds, security, design]
 ds_area: dataengineering
 ds_section: security
 prev: /ds/access-control-list/
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-07
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/authentication-authorization.png"
+  width: 1200
+  height: 630
+  alt: "認証で社員証による本人確認を行い、認可で一般社員の閲覧を許可し、更新と削除を禁止する例"
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -25,6 +30,11 @@ last_modified_at: 2026-10-04
 
 DS検定では、**「本人確認」と「権限付与」を混同していないか**を問う問題がよく出ます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/authentication-authorization.png" width="1200" height="630" alt="認証で社員証による本人確認を行い、認可で一般社員の閲覧を許可し、更新と削除を禁止する例" style="display:block;width:100%;max-width:100%;height:auto;">
+  <figcaption style="font-size:0.88em;line-height:1.5;">一般社員のアクセス権限の例です。</figcaption>
+</figure>
 
 ## 直感的な説明
 
