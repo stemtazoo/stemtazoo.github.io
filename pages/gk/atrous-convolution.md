@@ -56,13 +56,30 @@ Dilated Convolutionは、**広い文脈を見ることと、位置情報を残�
 
 ## 定義・仕組み
 
+<style>
+/* Only the two compact numeric tables on this article; preserve normal font size. */
+table.atrous-compact-table {display:table;width:100%;max-width:100%;min-width:0;table-layout:fixed;white-space:normal;overflow-x:visible}
+table.atrous-compact-table th,table.atrous-compact-table td {box-sizing:border-box;min-width:0;white-space:normal;line-break:strict;word-break:normal;overflow-wrap:anywhere;vertical-align:middle}
+table.atrous-compact-table--rate thead th:first-child {width:30%}
+table.atrous-compact-table--rate tbody th {text-align:center;font-weight:normal}
+table.atrous-compact-table--size th,table.atrous-compact-table--size td {text-align:center}
+@media(max-width:640px){
+  table.atrous-compact-table th,table.atrous-compact-table td {padding:8px 4px}
+}
+</style>
+
 Dilated Convolutionでは、dilation rate（拡張率）によってカーネル要素の間隔を決めます。
 
-| dilation rate | 動き |
-|---:|---|
-| 1 | 通常の畳み込み |
-| 2 | カーネル要素の間に1マス空ける |
-| 3 | カーネル要素の間に2マス空ける |
+<table class="atrous-compact-table atrous-compact-table--rate" aria-label="拡張率と参照間隔">
+  <thead>
+    <tr><th id="atrous-rate-col-0" scope="col">dilation rate</th><th id="atrous-rate-col-1" scope="col">動き</th></tr>
+  </thead>
+  <tbody>
+    <tr><th id="atrous-rate-row-0" scope="row" headers="atrous-rate-col-0">1</th><td headers="atrous-rate-row-0 atrous-rate-col-1">通常の畳み込み</td></tr>
+    <tr><th id="atrous-rate-row-1" scope="row" headers="atrous-rate-col-0">2</th><td headers="atrous-rate-row-1 atrous-rate-col-1">カーネル要素の間に1マス空ける</td></tr>
+    <tr><th id="atrous-rate-row-2" scope="row" headers="atrous-rate-col-0">3</th><td headers="atrous-rate-row-2 atrous-rate-col-1">カーネル要素の間に2マス空ける</td></tr>
+  </tbody>
+</table>
 
 3×3カーネルの場合、dilation rateを大きくすると、チャネル数などを変えなくても、入力上で見る範囲が広がります。入力・出力が各1チャネルなら、重みの数は9個のままです（バイアスを除く）。
 
@@ -72,11 +89,16 @@ Dilated Convolutionでは、dilation rate（拡張率）によってカーネル
 
 Dilated Convolutionは、同じカーネルサイズ・チャネル構成で受容野を広げられます。ダウンサンプリングを避けられるかどうかは、ストライドとパディングの設定にもよります。
 
-| 手法 | 受容野 | 特徴マップの解像度 | 主な目的 |
-|---|---|---|---|
-| 通常の畳み込み | カーネルや層数に応じて広がる | 保ちやすい | 局所特徴の抽出 |
-| ストライド・プーリング | 広げやすい | 下がる | ダウンサンプリング |
-| Dilated Convolution | 広げられる | 保ちやすい | 広い文脈と位置情報の両立 |
+<table class="study-comparison study-comparison--stack" aria-label="受容野と解像度の手法比較" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="atrous-methods-col-0" scope="col" role="columnheader">手法</th><th id="atrous-methods-col-1" scope="col" role="columnheader">受容野</th><th id="atrous-methods-col-2" scope="col" role="columnheader">特徴マップの解像度</th><th id="atrous-methods-col-3" scope="col" role="columnheader">主な目的</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="atrous-methods-row-0" scope="row" headers="atrous-methods-col-0" role="rowheader">通常の畳み込み</th><td headers="atrous-methods-row-0 atrous-methods-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">受容野</span>カーネルや層数に応じて広がる</td><td headers="atrous-methods-row-0 atrous-methods-col-2" role="cell"><span class="study-comparison__label" aria-hidden="true">特徴マップの解像度</span>保ちやすい</td><td headers="atrous-methods-row-0 atrous-methods-col-3" role="cell"><span class="study-comparison__label" aria-hidden="true">主な目的</span>局所特徴の抽出</td></tr>
+    <tr role="row"><th id="atrous-methods-row-1" scope="row" headers="atrous-methods-col-0" role="rowheader">ストライド・プーリング</th><td headers="atrous-methods-row-1 atrous-methods-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">受容野</span>広げやすい</td><td headers="atrous-methods-row-1 atrous-methods-col-2" role="cell"><span class="study-comparison__label" aria-hidden="true">特徴マップの解像度</span>下がる</td><td headers="atrous-methods-row-1 atrous-methods-col-3" role="cell"><span class="study-comparison__label" aria-hidden="true">主な目的</span>ダウンサンプリング</td></tr>
+    <tr role="row"><th id="atrous-methods-row-2" scope="row" headers="atrous-methods-col-0" role="rowheader">Dilated Convolution</th><td headers="atrous-methods-row-2 atrous-methods-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">受容野</span>広げられる</td><td headers="atrous-methods-row-2 atrous-methods-col-2" role="cell"><span class="study-comparison__label" aria-hidden="true">特徴マップの解像度</span>保ちやすい</td><td headers="atrous-methods-row-2 atrous-methods-col-3" role="cell"><span class="study-comparison__label" aria-hidden="true">主な目的</span>広い文脈と位置情報の両立</td></tr>
+  </tbody>
+</table>
 
 ### 受容野と出力サイズは別のもの
 
@@ -84,12 +106,17 @@ dilation（拡張率）は参照点の間隔、stride（ストライド）はカ
 
 入力を7×7、カーネルを3×3、strideを1、入力・出力を各1チャネルとします。paddingは各辺に同じ数のゼロを補う設定です。
 
-| dilation | padding | 参照範囲 | 出力サイズ |
-|---:|---:|---|---|
-| 1 | 0 | 3×3 | 5×5 |
-| 1 | 1 | 3×3 | 7×7 |
-| 2 | 0 | 5×5 | 3×3 |
-| 2 | 2 | 5×5 | 7×7 |
+<table class="atrous-compact-table atrous-compact-table--size" aria-label="拡張率と出力サイズの計算例">
+  <thead>
+    <tr><th id="atrous-size-col-0" scope="col">dilation</th><th id="atrous-size-col-1" scope="col">padding</th><th id="atrous-size-col-2" scope="col">参照範囲</th><th id="atrous-size-col-3" scope="col">出力サイズ</th></tr>
+  </thead>
+  <tbody>
+    <tr><td headers="atrous-size-col-0">1</td><td headers="atrous-size-col-1">0</td><td headers="atrous-size-col-2">3×3</td><td headers="atrous-size-col-3">5×5</td></tr>
+    <tr><td headers="atrous-size-col-0">1</td><td headers="atrous-size-col-1">1</td><td headers="atrous-size-col-2">3×3</td><td headers="atrous-size-col-3">7×7</td></tr>
+    <tr><td headers="atrous-size-col-0">2</td><td headers="atrous-size-col-1">0</td><td headers="atrous-size-col-2">5×5</td><td headers="atrous-size-col-3">3×3</td></tr>
+    <tr><td headers="atrous-size-col-0">2</td><td headers="atrous-size-col-1">2</td><td headers="atrous-size-col-2">5×5</td><td headers="atrous-size-col-3">7×7</td></tr>
+  </tbody>
+</table>
 
 dilationが2なら、カーネルの端から端までの幅は5マスです。ただし、5×5の25点すべてではなく、間隔を空けた9点を参照します。
 
@@ -190,14 +217,19 @@ Dilated Convolutionの目的はダウンサンプリングではありません�
 
 ### 選択肢の判断基準
 
-| 問題文の表現 | 疑う技術 |
-|---|---|
-| カーネルの間隔・dilation rate | Dilated / Atrous Convolution |
-| 解像度を保ちながら受容野を拡大 | Dilated / Atrous Convolution |
-| 複数の拡張率を並列に利用 | ASPP |
-| チャネルごとに畳み込み、軽量化 | Depthwise Separable Convolution |
-| 特徴マップを小さくする | プーリング、ストライド |
-| 特徴マップを大きくする | 転置畳み込み、アップサンプリング |
+<table class="study-comparison study-comparison--stack" aria-label="選択肢の判断基準" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="atrous-exam-col-0" scope="col" role="columnheader">問題文の表現</th><th id="atrous-exam-col-1" scope="col" role="columnheader">疑う技術</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="atrous-exam-row-0" scope="row" headers="atrous-exam-col-0" role="rowheader">カーネルの間隔・dilation rate</th><td headers="atrous-exam-row-0 atrous-exam-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">疑う技術</span>Dilated / Atrous Convolution</td></tr>
+    <tr role="row"><th id="atrous-exam-row-1" scope="row" headers="atrous-exam-col-0" role="rowheader">解像度を保ちながら受容野を拡大</th><td headers="atrous-exam-row-1 atrous-exam-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">疑う技術</span>Dilated / Atrous Convolution</td></tr>
+    <tr role="row"><th id="atrous-exam-row-2" scope="row" headers="atrous-exam-col-0" role="rowheader">複数の拡張率を並列に利用</th><td headers="atrous-exam-row-2 atrous-exam-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">疑う技術</span>ASPP</td></tr>
+    <tr role="row"><th id="atrous-exam-row-3" scope="row" headers="atrous-exam-col-0" role="rowheader">チャネルごとに畳み込み、軽量化</th><td headers="atrous-exam-row-3 atrous-exam-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">疑う技術</span>Depthwise Separable Convolution</td></tr>
+    <tr role="row"><th id="atrous-exam-row-4" scope="row" headers="atrous-exam-col-0" role="rowheader">特徴マップを小さくする</th><td headers="atrous-exam-row-4 atrous-exam-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">疑う技術</span>プーリング、ストライド</td></tr>
+    <tr role="row"><th id="atrous-exam-row-5" scope="row" headers="atrous-exam-col-0" role="rowheader">特徴マップを大きくする</th><td headers="atrous-exam-row-5 atrous-exam-col-1" role="cell"><span class="study-comparison__label" aria-hidden="true">疑う技術</span>転置畳み込み、アップサンプリング</td></tr>
+  </tbody>
+</table>
 
 ## まとめ（試験直前用）
 
