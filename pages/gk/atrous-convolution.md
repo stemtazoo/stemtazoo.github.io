@@ -94,6 +94,45 @@ paddingが0なら、一辺7マスの入力上で幅5マスのカーネルを置�
 
 出力サイズの定義は、[PyTorch 公式ドキュメント：Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html) のShape欄を参照できます。
 
+### 触って覚える：拡張率と出力サイズ
+
+まず「パディング」を2から0に変えて、参照範囲と重みの数は同じでも、出力サイズが変わることを確認しましょう。次に拡張率やストライドを変えて比べてみます。
+
+<link rel="stylesheet" href="{{ '/assets/css/gk-interactive-pilot.css' | relative_url }}">
+<div class="gk-pilot" data-gk-atrous-demo>
+  <p>入力7×7・カーネル3×3・入出力各1チャネル（バイアスなし）</p>
+  <div class="gk-atrous-controls">
+    <label>拡張率（Dilation）<select data-atrous-d disabled><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+    <label>パディング（各辺）<select data-atrous-p disabled><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+    <label>ストライド（Stride）<select data-atrous-s disabled><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
+  </div>
+  <p class="gk-pilot-output" data-atrous-result aria-live="polite">参照範囲 5×5 ／ 出力 7×7 ／ 重み9個</p>
+  <div class="gk-atrous-panels">
+    <figure><figcaption>入力と左上の参照範囲</figcaption><svg data-atrous-input viewBox="0 0 240 240" role="img" aria-label="入力と参照範囲"></svg><p>破線：参照範囲、緑：入力の参照点、橙：参照するゼロ、灰色の0：パディング</p></figure>
+    <figure><figcaption>出力位置</figcaption><svg data-atrous-output viewBox="0 0 240 240" role="img" aria-label="出力位置"></svg><p>緑：左図に対応する左上の出力点。値ではなく位置を示します。</p></figure>
+  </div>
+  <p data-atrous-calc>出力の一辺：(11 − 5) ÷ 1 ＋ 1 = 7</p>
+  <p data-atrous-note>左上の出力1点は入力4点とゼロ補完5点を参照します。入力と出力のサイズは同じです。</p>
+  <button type="button" data-atrous-reset disabled>最初の設定に戻す</button>
+  <noscript><p>JavaScriptが無効です。拡張率2、ストライド1では、パディング0で出力3×3、パディング2で7×7になります。参照範囲は5×5、重みは9個のままです。</p></noscript>
+</div>
+<style>
+[data-gk-atrous-demo] {min-width:0;overflow-wrap:anywhere}
+[data-gk-atrous-demo] .gk-atrous-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem;margin:.7rem 0}
+[data-gk-atrous-demo] select,[data-gk-atrous-demo] button {box-sizing:border-box;min-height:44px;max-width:100%;font:inherit}
+[data-gk-atrous-demo] select {width:100%;min-width:0}
+[data-gk-atrous-demo] :is(select,button):focus-visible {outline:2px solid #1764a0;outline-offset:2px}
+[data-gk-atrous-demo] .gk-atrous-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.7rem 0}
+[data-gk-atrous-demo] figure {margin:0;min-width:0;padding:.4rem;border:1px solid #b9cbd0;border-radius:8px}
+[data-gk-atrous-demo] figcaption {font-weight:700;margin-bottom:.3rem}
+[data-gk-atrous-demo] svg {display:block;width:100%;height:auto;max-width:260px;margin:auto;background:#fff}
+[data-gk-atrous-demo] figure p {font-size:.9em;margin:.4rem 0 0}
+@media(max-width:640px){[data-gk-atrous-demo] .gk-atrous-panels{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script defer src="{{ '/assets/js/gk-atrous-demo.js' | relative_url }}"></script>
+
+より一般的な入力・カーネルサイズでの計算は、[CNNの畳み込み層の出力サイズ](/gk/cnn-output-size/)で確認できます。
+
 ### DeepLab・ASPPとの関係
 
 DeepLab系のモデルでは、Dilated Convolutionがセマンティックセグメンテーションに利用されます。
