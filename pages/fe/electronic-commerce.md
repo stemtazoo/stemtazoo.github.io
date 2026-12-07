@@ -151,21 +151,32 @@ CtoCでは取引相手を直接よく知らない場合があるため、代金�
 
 ### 触って覚える：価格決定方式の違い
 
-同じ提示価格でも、方式を切り替えると有利な参加者はどう変わるでしょうか。価格だけで選ぶモデルです。
+まず「取引方式」を切り替え、青の売り手と緑の買い手が入れ替わる様子を確認しましょう。価格スライダーを動かすと、有利な参加者も変わります。価格だけで選ぶモデルです。
 
-<div data-ec-auction-demo hidden style="max-width:420px;margin:1em auto;padding:1em;border:1px solid #94a3b8;border-radius:8px;">
+<div data-ec-auction-demo hidden data-ec-mode="normal" class="ec-auction-demo">
 <label for="ec-auction-mode">取引方式</label>
-<select id="ec-auction-mode" style="display:block;width:100%;min-height:44px;">
+<select id="ec-auction-mode">
 <option value="normal">通常のオークション</option>
 <option value="reverse">逆オークション</option>
 </select>
-<p data-ec-condition>売り手が商品を出品します。</p>
-<div style="margin:0.8em 0;"><label for="ec-auction-A"><span data-ec-role>買い手</span>A：<output for="ec-auction-A" data-ec-value>8,000円</output></label><input id="ec-auction-A" type="range" min="5000" max="15000" step="500" value="8000" style="display:block;width:100%;min-height:44px;box-sizing:border-box;"></div>
-<div style="margin:0.8em 0;"><label for="ec-auction-B"><span data-ec-role>買い手</span>B：<output for="ec-auction-B" data-ec-value>9,000円</output></label><input id="ec-auction-B" type="range" min="5000" max="15000" step="500" value="9000" style="display:block;width:100%;min-height:44px;box-sizing:border-box;"></div>
-<div style="margin:0.8em 0;"><label for="ec-auction-C"><span data-ec-role>買い手</span>C：<output for="ec-auction-C" data-ec-value>10,000円</output></label><input id="ec-auction-C" type="range" min="5000" max="15000" step="500" value="10000" style="display:block;width:100%;min-height:44px;box-sizing:border-box;"></div>
-<p data-ec-result role="status" aria-live="polite" style="font-weight:bold;overflow-wrap:anywhere;"></p>
-<button type="button" data-ec-reset style="min-height:44px;">初期状態に戻す</button>
+<div class="ec-auction-party" data-ec-offer-box data-ec-party="seller">
+<span class="ec-auction-party-caption">条件を提示する側（1人）</span>
+<strong data-ec-offer-role>売り手</strong>
+<span data-ec-condition>商品を出品する</span>
 </div>
+<div class="ec-auction-direction" aria-hidden="true">↑ 価格を提示</div>
+<div class="ec-auction-party" data-ec-bid-box data-ec-party="buyer">
+<span class="ec-auction-party-caption">価格を競う側（3人）</span>
+<strong data-ec-bid-role>買い手</strong>
+<span data-ec-bid-text>高い購入価格を競う</span>
+<div class="ec-auction-participant" data-ec-participant><label for="ec-auction-A"><strong><span data-ec-role>買い手</span>A</strong>：<output for="ec-auction-A" data-ec-value>8,000円</output><span data-ec-winner hidden>（有利）</span></label><input id="ec-auction-A" type="range" min="5000" max="15000" step="500" value="8000"></div>
+<div class="ec-auction-participant" data-ec-participant><label for="ec-auction-B"><strong><span data-ec-role>買い手</span>B</strong>：<output for="ec-auction-B" data-ec-value>9,000円</output><span data-ec-winner hidden>（有利）</span></label><input id="ec-auction-B" type="range" min="5000" max="15000" step="500" value="9000"></div>
+<div class="ec-auction-participant" data-ec-participant><label for="ec-auction-C"><strong><span data-ec-role>買い手</span>C</strong>：<output for="ec-auction-C" data-ec-value>10,000円</output><span data-ec-winner hidden>（有利）</span></label><input id="ec-auction-C" type="range" min="5000" max="15000" step="500" value="10000"></div>
+</div>
+<p data-ec-result role="status" aria-live="polite"></p>
+<button type="button" data-ec-reset>初期状態に戻す</button>
+</div>
+<link rel="stylesheet" href="{{ '/assets/css/fe-ec-auction-visualizer.css' | relative_url }}">
 <script src="{{ '/assets/js/fe-ec-auction-visualizer.js' | relative_url }}" defer></script>
 
 ### eマーケットプレイスとバーチャルモールの関係

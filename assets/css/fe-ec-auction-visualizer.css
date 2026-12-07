@@ -1,0 +1,18 @@
+.ec-auction-demo { max-width: 420px; margin: 1em auto; padding: 12px; border: 1px solid #94a3b8; border-radius: 8px; box-sizing: border-box; min-width: 0; }
+.ec-auction-demo select { display: block; width: 100%; max-width: 100%; min-height: 44px; box-sizing: border-box; font: inherit; }
+.ec-auction-demo .ec-auction-party { margin-top: 12px; padding: 10px; border: 2px solid var(--ec-role-border); border-radius: 8px; background: var(--ec-role-bg); color: #1e293b; overflow-wrap: anywhere; }
+.ec-auction-demo [data-ec-party="seller"] { --ec-role-border: #2563eb; --ec-role-bg: #dbeafe; }
+.ec-auction-demo [data-ec-party="buyer"] { --ec-role-border: #0f766e; --ec-role-bg: #ccfbf1; }
+.ec-auction-demo .ec-auction-party > span, .ec-auction-demo .ec-auction-party > strong { display: block; }
+.ec-auction-demo .ec-auction-party > strong { font-size: 1.25em; }
+.ec-auction-demo .ec-auction-party-caption { font-size: .9em; font-weight: bold; }
+.ec-auction-demo .ec-auction-direction { text-align: center; font-weight: bold; margin-top: 6px; }
+.ec-auction-demo .ec-auction-direction + .ec-auction-party { margin-top: 6px; }
+.ec-auction-demo .ec-auction-participant { margin-top: 8px; padding: 8px; border: 2px solid transparent; border-radius: 6px; background: #fff; color: #1e293b; }
+.ec-auction-demo .ec-auction-participant.is-favorable { border-color: var(--ec-role-border); }
+.ec-auction-demo [data-ec-winner] { font-weight: bold; }
+.ec-auction-demo [hidden] { display: none !important; }
+.ec-auction-demo input[type="range"] { display: block; width: 100%; min-height: 44px; box-sizing: border-box; accent-color: var(--ec-role-border); margin: 0; }
+.ec-auction-demo [data-ec-result] { font-weight: bold; overflow-wrap: anywhere; }
+.ec-auction-demo button { min-height: 44px; max-width: 100%; white-space: normal; }
+.ec-auction-demo :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
