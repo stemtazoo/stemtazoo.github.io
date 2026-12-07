@@ -129,11 +129,37 @@ else
 
 0～100の整数を入力し、60点以上を合格とする仕様で考えます。ここでは有効な入力の合否境界と、内部の一つの判定だけを扱います。
 
-30点と80点だけで、内部の二つの分岐と仕様上の合否境界をそれぞれ確認できるでしょうか。予想してから入力を選び、テストを実行してください。
+分岐網羅率は、真・偽の二つの分岐のうち実行した割合です。合否境界の確認数は、59点・60点のうち実行した数です。
 
+30点と80点だけで、両方の目標を達成できるでしょうか。まず30点を選んで「テストを実行」を押し、確認状況を見てみましょう。
+
+<style>
+#fe-test-design-demo { border:1px solid #93b0c2; border-radius:12px; padding:.75rem; margin:1rem 0 1.3rem; }
+#fe-test-design-demo [hidden] { display:none !important; }
+#fe-test-design-demo button { min-height:44px; min-width:0; border:1px solid #246d9b; border-radius:8px; background:transparent; color:inherit; font:inherit; padding:.4rem; cursor:pointer; overflow-wrap:anywhere; }
+#fe-test-design-demo button[aria-pressed="true"], #fe-test-design-run { background:#185a91; color:#fff; font-weight:700; }
+#fe-test-design-demo button:focus-visible { outline:3px solid #246d9b; outline-offset:2px; }
+#fe-test-design-demo .test-mode, #fe-test-design-demo .test-checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+#fe-test-design-demo .test-scores { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; }
+#fe-test-design-demo .test-checks > div { border:1px solid #93b0c2; border-radius:8px; padding:.4rem; text-align:center; overflow-wrap:anywhere; }
+#fe-test-design-demo .test-checks strong { display:block; }
+#fe-test-design-demo .test-checks .is-done { background:#e2efe8; color:#195538; border-color:#287c49; }
+#fe-test-design-demo progress { width:100%; height:1rem; accent-color:#287c49; }
+#fe-test-design-demo .test-flow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1.5fr) auto minmax(0,1fr); align-items:center; gap:.15rem; text-align:center; margin:.75rem 0; }
+#fe-test-design-demo .test-flow > div { border:1px solid #93b0c2; border-radius:6px; padding:.3rem .15rem; overflow-wrap:anywhere; }
+#fe-test-design-demo .test-flow .test-box { background:#263343; color:#fff; }
+#fe-test-design-demo .test-flow strong { display:block; }
+#fe-test-design-demo .test-feedback { border-left:4px solid #246d9b; padding:.5rem; margin:.75rem 0; background:rgba(36,109,155,.07); overflow-wrap:anywhere; }
+#fe-test-design-demo .test-feedback p { margin:.3rem 0; }
+#fe-test-design-demo .test-feedback.is-done { border-color:#287c49; }
+</style>
 <div id="fe-test-design-demo">
-  <label for="fe-test-design-mode">テストデータを選ぶ根拠</label>
-  <select id="fe-test-design-mode"><option value="white">内部の分岐</option><option value="black">仕様上の合否境界</option></select>
+  <p><strong>テスト手法を選ぶ</strong></p>
+  <div class="test-mode" role="group" aria-label="テスト手法">
+    <button type="button" data-mode="black" aria-pressed="false">ブラックボックス</button>
+    <button type="button" data-mode="white" aria-pressed="true">ホワイトボックス</button>
+  </div>
+  <p id="fe-test-design-goal">目標：内部の真・偽の分岐を両方通す</p>
   <div id="fe-test-design-flow" style="margin:0.75rem 0;max-width:100%;overflow-wrap:anywhere;">
     <svg viewBox="0 0 300 150" width="100%" style="max-width:360px;display:block;margin:auto;" role="img" aria-label="点数が60以上なら合格、そうでなければ不合格となる分岐図">
       <rect x="100" y="4" width="100" height="24" rx="4" fill="#e2e8f0" stroke="#64748b"/>
@@ -148,14 +174,32 @@ else
       <rect x="192" y="112" width="96" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/><text x="240" y="130" text-anchor="middle" font-size="12" fill="#172033">合格</text>
     </svg>
   </div>
-  <p id="fe-test-design-box" hidden>入力 → プログラム（内部非表示）→ 出力</p>
-  <label for="fe-test-design-score">入力する点数</label>
-  <select id="fe-test-design-score"><option>0</option><option selected>30</option><option>59</option><option>60</option><option>80</option><option>100</option></select>
-  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.75rem 0;">
-    <button type="button" id="fe-test-design-run">テストを実行</button>
-    <button type="button" id="fe-test-design-reset">リセット</button>
+  <div id="fe-test-design-box" class="test-flow" hidden>
+    <div>入力<strong id="fe-test-design-input">—</strong></div><span aria-hidden="true">→</span>
+    <div class="test-box">プログラム<br>内部非表示</div><span aria-hidden="true">→</span>
+    <div>出力<strong id="fe-test-design-output">—</strong></div>
   </div>
-  <div id="fe-test-design-result" role="status" aria-live="polite">まだ実行していません。</div>
+  <p><strong>テストする点数</strong></p>
+  <div class="test-scores" role="group" aria-label="入力する点数">
+    <button type="button" data-score="0" aria-pressed="false">0点</button>
+    <button type="button" data-score="30" aria-pressed="true">30点</button>
+    <button type="button" data-score="59" aria-pressed="false">59点</button>
+    <button type="button" data-score="60" aria-pressed="false">60点</button>
+    <button type="button" data-score="80" aria-pressed="false">80点</button>
+    <button type="button" data-score="100" aria-pressed="false">100点</button>
+  </div>
+  <button type="button" id="fe-test-design-run" style="width:100%;margin:.65rem 0;">テストを実行</button>
+  <div id="fe-test-design-feedback" class="test-feedback">
+    <p id="fe-test-design-result" role="status" aria-live="polite">まだ実行していません。</p>
+    <label for="fe-test-design-progress" id="fe-test-design-metric">分岐網羅率：0%</label>
+    <progress id="fe-test-design-progress" max="2" value="0"></progress>
+    <div class="test-checks">
+      <div id="fe-test-design-check0"><strong id="fe-test-design-label0">偽：不合格</strong><span id="fe-test-design-state0">○ 未確認</span></div>
+      <div id="fe-test-design-check1"><strong id="fe-test-design-label1">真：合格</strong><span id="fe-test-design-state1">○ 未確認</span></div>
+    </div>
+    <p id="fe-test-design-history">実行済み：なし</p>
+  </div>
+  <button type="button" id="fe-test-design-reset" style="width:100%;">両モードの履歴をリセット</button>
 </div>
 <script>
 (function () {
@@ -164,36 +208,37 @@ else
   var get = function (name) { return document.getElementById('fe-test-design-' + name); };
   var history = {white: [], black: []};
   var last = {white: null, black: null};
+  var mode = 'white', score = 30;
   function render() {
-    var mode = get('mode').value;
-    var values = history[mode];
-    var n = last[mode];
-    get('flow').hidden = mode !== 'white';
-    get('box').hidden = mode !== 'black';
-    ['yes', 'no'].forEach(function (key) {
-      var active = mode === 'white' && n !== null && (key === 'yes' ? n >= 60 : n < 60);
-      get(key).setAttribute('stroke', active ? '#16a34a' : '#64748b');
-      get(key).setAttribute('stroke-width', active ? '5' : '2');
+    var values = history[mode], n = last[mode], white = mode === 'white';
+    var checks = white ? [values.some(function(v){return v < 60;}), values.some(function(v){return v >= 60;})] : [values.indexOf(59) !== -1, values.indexOf(60) !== -1];
+    var count = Number(checks[0]) + Number(checks[1]);
+    get('flow').hidden = !white;
+    get('box').hidden = white;
+    get('goal').textContent = white ? '目標：内部の真・偽の分岐を両方通す' : '目標：仕様上の合否境界を確認する';
+    get('input').textContent = n === null ? '—' : n + '点';
+    get('output').textContent = n === null ? '—' : n >= 60 ? '合格' : '不合格';
+    ['no','yes'].forEach(function(key,i){
+      get(key).setAttribute('stroke', white && checks[i] ? '#16a34a' : '#64748b');
+      get(key).setAttribute('stroke-width', white && checks[i] ? '5' : '2');
     });
-    var prefix = n === null ? 'まだ実行していません。' : n + '点 → ' + (n >= 60 ? '合格' : '不合格') + '。';
-    var count = Number(values.some(function (v) { return v < 60; })) + Number(values.some(function (v) { return v >= 60; }));
-    var boundary = Number(values.indexOf(59) !== -1) + Number(values.indexOf(60) !== -1);
-    get('result').textContent = prefix + (mode === 'white' ? ' 分岐網羅率：' + count * 50 + '%（' + count + '/2）' : ' 合否境界の確認：' + boundary + '/2（59点・60点）') + '。実行済み：' + (values.length ? values.join('、') + '点' : 'なし');
+    root.querySelectorAll('[data-mode]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.mode === mode));});
+    root.querySelectorAll('[data-score]').forEach(function(btn){btn.setAttribute('aria-pressed',String(Number(btn.dataset.score) === score));});
+    get('metric').textContent = white ? '分岐網羅率：' + count * 50 + '%' : '合否境界の確認：' + count + '/2';
+    get('progress').value = count;
+    [0,1].forEach(function(i){
+      get('label'+i).textContent = (white ? ['偽：不合格','真：合格'] : ['59点：不合格','60点：合格'])[i];
+      get('state'+i).textContent = checks[i] ? '✓ 確認済み' : '○ 未確認';
+      get('check'+i).classList.toggle('is-done',checks[i]);
+    });
+    get('feedback').classList.toggle('is-done',count === 2);
+    get('result').textContent = (n === null ? 'まだ実行していません。' : n + '点 → ' + (n >= 60 ? '合格' : '不合格') + '。') + ' ' + (count === 2 ? 'この教材の目標達成！' : 'あと' + (2-count) + '項目を確認しましょう。');
+    get('history').textContent = '実行済み：' + (values.length ? values.join('、') + '点' : 'なし');
   }
-  get('mode').addEventListener('change', render);
-  get('run').addEventListener('click', function () {
-    var mode = get('mode').value;
-    var n = Number(get('score').value);
-    if (history[mode].indexOf(n) === -1) history[mode].push(n);
-    last[mode] = n;
-    render();
-  });
-  get('reset').addEventListener('click', function () {
-    history = {white: [], black: []};
-    last = {white: null, black: null};
-    get('score').value = '30';
-    render();
-  });
+  root.querySelectorAll('[data-mode]').forEach(function(btn){btn.addEventListener('click',function(){mode=btn.dataset.mode;render();});});
+  root.querySelectorAll('[data-score]').forEach(function(btn){btn.addEventListener('click',function(){score=Number(btn.dataset.score);render();});});
+  get('run').addEventListener('click',function(){if(history[mode].indexOf(score) === -1) history[mode].push(score);last[mode]=score;render();});
+  get('reset').addEventListener('click',function(){history={white:[],black:[]};last={white:null,black:null};score=30;render();});
   render();
 }());
 </script>
@@ -241,17 +286,17 @@ unused を計算 ← 結果に使わない
 
 問題文や選択肢の中で、次の言葉を探します。
 
-| 出てきた言葉 | 判断しやすいテスト |
-|---|---|
-| 機能仕様 | ブラックボックス |
-| インタフェース仕様 | ブラックボックス |
-| 入力と出力 | ブラックボックス |
-| 同値分割 | ブラックボックス |
-| 限界値分析 | ブラックボックス |
-| ソースコード | ホワイトボックス |
-| 処理手順 | ホワイトボックス |
-| 分岐・条件判定 | ホワイトボックス |
-| 命令網羅・分岐網羅 | ホワイトボックス |
+**ブラックボックステスト：仕様・入出力が根拠**
+
+- 機能仕様、インタフェース仕様
+- 入力と出力
+- 同値分割、境界値分析（限界値分析）
+
+**ホワイトボックステスト：内部構造が根拠**
+
+- ソースコード、処理手順
+- 分岐・条件判定
+- 命令網羅・分岐網羅
 
 ### 「検出できる不具合」で切り分ける
 
