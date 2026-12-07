@@ -67,10 +67,10 @@ DRAMは、Dynamic Random Access Memoryの略です。
     <text x="194" y="204">基準電位</text>
   </g>
   <g fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round">
-    <path d="M42 34 V197 M42 105 H113 M113 105 H128 M154 105 H180 V146"/>
-    <path d="M128 105 H154" stroke-width="5"/>
+    <path d="M42 34 V197 M42 105 H128 M154 105 H180 V146"/>
+    <path d="M128 105 H154" stroke-width="3"/>
     <path d="M128 94 H154 M141 94 V34"/>
-    <path d="M166 146 H194 M166 157 H194 M180 157 V184 H218"/>
+    <path d="M166 146 H194 M166 157 H194 M180 157 V184 H218 V190"/>
   </g>
   <circle cx="42" cy="105" r="4" fill="#334155"/>
   <rect x="164" y="140" width="32" height="23" rx="4" fill="none" stroke="#0f766e" stroke-width="2"/>
@@ -239,7 +239,7 @@ DRAMとSRAMは、どちらも電源を切ると内容が消える点に注意し
 
 電源が入っている間も、記憶した情報が時間とともに失われないよう定期的にリフレッシュを行うメモリがある。このメモリの一般的な1ビットの記憶セルで、情報の保持を担う素子はどれか。
 
-- ア：トランジスタ（読み書き用スイッチ）
+- ア：トランジスタ
 - イ：コンデンサ
 - ウ：フリップフロップ回路
 - エ：抵抗値が変化する記憶素子
