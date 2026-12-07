@@ -6,7 +6,7 @@ permalink: /gk/phoneme/
 tags: [gk, speech, nlp]
 gk_section: ディープラーニングの応用例/音声処理/音響特徴・音素
 gk_order: 4
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -29,7 +29,7 @@ G検定では、
 
 ## 定義・仕組み
 
-phonemeは**抽象的な言語単位**です。
+**音韻**を考えるときは、その言語が発話の音をどう区別し、どのような規則で組み合わせるかに注目します。音素は、その体系で単語を区別する最小単位です。英語の pat と bat のように、音を一つ替えるだけで別の単語になる組を**最小対**と呼びます。
 
 実際に発音された具体的な音は話者や文脈で異なり、同じ音素の異なる実現を**異音（allophone）**として扱うことがあります。
 
@@ -52,9 +52,15 @@ phonemeは**抽象的な言語単位**です。
 ## まとめ（試験直前用）
 
 - phoneme＝**音素**
-- 意味を区別する最小の音韻的単位
+- 音韻では、言語ごとの音の区別や組み合わせの決まりを扱う
+- 音素は意味を区別する最小の音韻的単位
 - 物理的な波形とは別
 - 形態素とも別
 - End-to-End ASRでは直接文字等を出す場合もある
+
+## 参考資料
+
+- [Essentials of Linguistics — Phonemes and Contrast](https://pressbooks.pub/essentialsoflinguistics/chapter/4-2-phonemes-and-contrast/)
+  - 単語を区別する音の対立と最小対を確認できます。
 
 {% include gk_article_footer.html %}
