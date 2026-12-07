@@ -3,13 +3,18 @@ layout: page
 title: バッチ処理とストリーム処理の違いとは？リアルタイム性で切り分ける【DS検定】
 description: "バッチ処理はデータをまとめて後から処理する方式、ストリーム処理はデータ発生に近いタイミングで連続的に処理する方式です。リアルタイム性、処理単位、使い分け、DS検定で迷いやすい判断ポイントを整理します。定義、具体例、似た概念との違い、選択肢の見分け方を整理します。"
 permalink: /ds/batch-vs-stream/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/batch-vs-stream.png
+  width: 1200
+  height: 630
+  alt: "バッチ処理はデータをためて一括処理し、ストリーム処理はデータの発生に合わせて連続的に処理する比較図"
 categories: [data-engineering]
 tags: [ds, data-processing]
 ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/self-join/
 next: /ds/etl/
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-07
 ---
 
 ## まず結論
@@ -23,6 +28,10 @@ DS検定では、細かい実装よりも、次の判断が重要です。
 - 後でまとめて処理してよい → バッチ処理
 
 つまり、判断基準は **リアルタイム性が必要かどうか** です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/batch-vs-stream.png" width="1200" height="630" alt="バッチ処理はデータをためて一括処理し、ストリーム処理はデータの発生に合わせて連続的に処理する比較図" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
