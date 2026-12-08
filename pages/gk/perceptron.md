@@ -6,7 +6,7 @@ permalink: /gk/perceptron/
 tags: [gk, neural_network, perceptron]
 gk_section: ディープラーニングの概要/ニューラルネットワークとディープラーニング
 gk_order: 1
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-09
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/perceptron.png"
   width: 1200
@@ -65,6 +65,12 @@ G検定では、次の対応を最優先で押さえます。
 
 歴史的には、フランク・ローゼンブラットが1950年代にパーセプトロンを提案したことで知られています。
 
+### 人間の神経回路と人工ニューロン
+
+**人間の神経回路**は、多数のニューロン（神経細胞）がシナプスでつながり、情報をやり取りする仕組みです。典型的なニューロンは、樹状突起などでほかの細胞から信号を受け取り、入力の影響をまとめます。発火すると電気信号が軸索を伝わり、シナプスを介して次の細胞に影響を与えます。信号には、受け手を発火しやすくするものと、しにくくするものがあります。
+
+単純パーセプトロンでは、いくつかの入力の影響を**重み付き和**で表し、しきい値を境に出力を決めます。入力をまとめて出力する発想が神経細胞と共通しています。実際の神経細胞では信号が届く順序や間隔も影響するため、パーセプトロンは働きの一部を取り出した数理モデルとして考えます。
+
 ### AND・ORとXOR
 
 | 問題 | 線形分離 | 単純パーセプトロン |
@@ -120,5 +126,10 @@ XORの詳しい理由は[XOR問題](/gk/xor-problem/)で確認できます。
   - Rosenblatt（1958）によるパーセプトロンの原論文です。入力の重み付き和に基づいて分類する初期の学習モデルを示しています。
 - [Perceptrons: An Introduction to Computational Geometry｜MIT Press](https://mitpress.mit.edu/9780262130431/perceptrons/)
   - Minsky・Papert（1969）。単層パーセプトロンの表現能力と限界を体系的に扱った一次資料です。
+
+### 神経回路の背景資料
+
+- [Neuroscience, 2nd edition — Nerve Cells｜NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK11103/)
+  - 神経細胞の構造と、シナプスを通じた情報伝達の基本を確認できます。
 
 {% include gk_article_footer.html %}

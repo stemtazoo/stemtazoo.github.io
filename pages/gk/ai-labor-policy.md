@@ -6,7 +6,7 @@ permalink: /gk/ai-labor-policy/
 tags: [gk, ethics, social_issues]
 gk_section: AIの法律と倫理/AI倫理・ガバナンス/労働政策
 gk_order: 1
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-09
 ---
 
 ## まず結論
@@ -78,6 +78,12 @@ AIへの「曝露」が高い職業でも、それだけで将来の失業を断
 
 導入方法、業務設計、経済状況、制度などによって結果は変わります。
 
+### 労働力不足に対し、AIで何を補える？
+
+**労働力不足**は、必要な仕事に対して、採用や配置で確保できる人手が足りない状態です。例えば物流拠点で配車担当が不足しているとき、AIが荷物量や時間帯を使って配送ルートの候補を作れば、担当者が計画にかける時間を減らせる場合があります。
+
+運転を担う人の不足は、配車計画だけでは解消しにくいこともあります。急な欠員や特殊な荷物への対応は担当者が確認し、必要に応じて勤務条件の改善や人材育成も進めます。効果は、計画作成時間と荷物の遅配件数などをあわせて測ります。**どの業務の人手が足りず、AIがどの作業を助けるのか**を分けて考えるのがポイントです。
+
 ## G検定ひっかけポイント
 
 ### AI導入＝失業？
@@ -108,5 +114,7 @@ AIへの「曝露」が高い職業でも、それだけで将来の失業を断
 
 - [Artificial Intelligence and the World of Work｜ILO](https://www.ilo.org/topics-and-sectors/artificial-intelligence)
 - [Skills for Artificial Intelligence and Digitalization｜ILO](https://www.ilo.org/topics-and-sectors/skills-and-lifelong-learning/skills-artificial-intelligence-and-digitalization)
+
+- [Labour shortages and productivity｜OECD](https://www.oecd.org/en/topics/sub-issues/human-capital-and-educational-policies/labour-shortages-and-productivity.html)
 
 {% include gk_article_footer.html %}
