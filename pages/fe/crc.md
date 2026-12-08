@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CRC方式とは？生成多項式で誤りを検出する方法【基本情報技術者試験】
-description: CRC方式を「送信データを生成多項式で割った余りを付加して誤りを検出する方式」として整理し、パリティチェック、チェックサム、ハミング符号との違いをFE試験向けに解説します。
+description: CRC方式を「生成多項式による割り算の余りを送信データに付加して誤りを検出する方式」として整理し、パリティチェック、チェックサム、ハミング符号との違いをFE試験向けに解説します。
 permalink: /fe/crc/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/crc.png
@@ -13,12 +13,12 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 10
 date: 2026-06-25
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
 
-CRC方式とは、**送信データを生成多項式で割った余りを付加して、受信側で誤りを検出する方式**です。
+CRC方式とは、**生成多項式による割り算の余りを送信データに付加し、受信側で誤りを検出する方式**です。
 
 基本情報技術者試験では、CRC方式は **生成多項式** というキーワードで判断しやすいです。
 
@@ -48,29 +48,68 @@ CRC方式は、**データに検査用の合い言葉を付けて送る**イメ�
 
 CRC方式は、Cyclic Redundancy Check の略で、日本語では **巡回冗長検査** と呼ばれます。
 
-CRC方式では、送信するビット列を、あらかじめ決めた **生成多項式** で割ります。
+CRC方式では、あらかじめ決めた **生成多項式** を使って、送信データから検査用の余りを計算します。
 
 そのときの余りを、誤り検出用のデータとして送信データに付加します。
 
 流れは次のようになります。
 
-1. 送信側で、送信データを生成多項式で割る
-2. 割った余りを送信データに付加する
-3. 受信側で、受信したビット列を同じ生成多項式で割る
-4. 割り切れるかどうかで、誤りの有無を判断する
+1. 送信側で、元データの末尾に生成多項式の次数と同じ個数の0を追加する。
+2. 生成多項式で割り、余りを求める。ここでの割り算は、引き算の代わりにXOR（排他的論理和）を使う。
+3. 元データに余りを付加して送信する。
+4. 受信側で、受信したビット列全体を同じ生成多項式で割る。余りが0以外なら誤りを検出し、0なら誤りを検出しなかったと判断する。
+
+これは初期値などを単純化した学習用のCRCモデルです。実際の規格では初期値や最終処理などが異なる場合があります。余りが0でも、誤りがないことを保証するわけではありません。
 
 試験では、細かい多項式計算そのものよりも、次の対応を押さえることが大切です。
 
-| 用語 | CRC方式での意味 |
-|---|---|
-| 生成多項式 | CRC方式で使う割り算のルール |
-| 余り | 誤り検出用として付加する値 |
-| 受信側の確認 | 同じ生成多項式で割り切れるかを見る |
-| 主な目的 | 誤りの検出 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="用語とCRC方式での意味">
+  <thead role="rowgroup"><tr role="row"><th id="crc-table-1-c0" scope="col" role="columnheader">用語</th><th id="crc-table-1-c1" scope="col" role="columnheader">CRC方式での意味</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="crc-table-1-r0" scope="row" role="rowheader" headers="crc-table-1-c0">生成多項式</th><td role="cell" headers="crc-table-1-r0 crc-table-1-c1"><span class="study-comparison__label" aria-hidden="true">CRC方式での意味</span>CRC方式で使う割り算のルール</td></tr>
+    <tr role="row"><th id="crc-table-1-r1" scope="row" role="rowheader" headers="crc-table-1-c0">余り</th><td role="cell" headers="crc-table-1-r1 crc-table-1-c1"><span class="study-comparison__label" aria-hidden="true">CRC方式での意味</span>誤り検出用として付加する値</td></tr>
+    <tr role="row"><th id="crc-table-1-r2" scope="row" role="rowheader" headers="crc-table-1-c0">受信側の確認</th><td role="cell" headers="crc-table-1-r2 crc-table-1-c1"><span class="study-comparison__label" aria-hidden="true">CRC方式での意味</span>同じ生成多項式で割り切れるかを見る</td></tr>
+    <tr role="row"><th id="crc-table-1-r3" scope="row" role="rowheader" headers="crc-table-1-c0">主な目的</th><td role="cell" headers="crc-table-1-r3 crc-table-1-c1"><span class="study-comparison__label" aria-hidden="true">CRC方式での意味</span>誤りの検出</td></tr>
+  </tbody>
+</table>
 
-CRC方式は、単純なパリティチェックよりも、複数ビットの誤りや連続した誤りを検出しやすい方式です。
+適切な生成多項式を選ぶと、CRC方式は単純なパリティチェックでは見逃す複数ビットの誤りや連続した誤りも検出できます。検出能力は生成多項式などの条件に依存します。
 
 このテーマは、基本情報技術者試験の「ネットワーク」や「データ伝送の誤り制御」と関係する内容です。公式の出題範囲やシラバスは、[IPA：基本情報技術者試験](https://www.ipa.go.jp/shiken/kubun/fe.html) から確認できます。
+
+### 触って覚える：CRCによる誤り検出
+
+元データを `1101`、生成多項式を `1011`（3次）とします。末尾に0を3個付けた `1101000` をXORで割ると、余りは `001` です。送信するビット列は `1101001` になります。
+
+**見るポイント：** 受信側のビットを1つ反転させると、割り算の余りはどう変わるでしょうか？ 余りは検査結果を表す3ビットです。
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-crc-demo.css' | relative_url }}">
+
+<div id="fe-crc-demo" class="fe-crc-demo">
+  <p><strong>生成多項式：</strong><code>1011</code></p>
+  <p><strong>送信側：</strong> 元データ + CRC</p>
+  <div class="fe-crc-demo__bits" aria-label="送信ビット列 1101001">
+    <span>1</span><span>1</span><span>0</span><span>1</span><span class="fe-crc-demo__check">0</span><span class="fe-crc-demo__check">0</span><span class="fe-crc-demo__check">1</span>
+  </div>
+  <p class="fe-crc-demo__legend">左4ビット：元データ ／ 右3ビット：CRC</p>
+  <p class="fe-crc-demo__arrow" aria-hidden="true">↓ 通信経路</p>
+  <p><strong>受信側：</strong> ビットを押して反転</p>
+  <div class="fe-crc-demo__bits" id="fe-crc-received" role="group" aria-label="受信ビット列"></div>
+  <p class="fe-crc-demo__legend">「反」の印が付いたビットは送信時と異なります。</p>
+  <div class="fe-crc-demo__result" role="status" aria-live="polite">
+    <p>割り算の余り：<strong id="fe-crc-remainder">000</strong></p>
+    <p><strong id="fe-crc-status">誤りを検出しなかった</strong></p>
+    <p id="fe-crc-detail">送信時と同じビット列です。</p>
+  </div>
+  <div class="fe-crc-demo__actions">
+    <button type="button" id="fe-crc-missed">検出できない誤りの例</button>
+    <button type="button" id="fe-crc-reset">リセット</button>
+  </div>
+  <noscript><p>操作にはJavaScriptが必要です。例えば末尾を反転した 1101000 の余りは001となり、誤りを検出します。</p></noscript>
+</div>
+<script defer src="{{ '/assets/js/fe-crc-demo.js' | relative_url }}"></script>
+
+「検出できない誤りの例」も試してみましょう。誤りのパターン自体が生成多項式で割り切れる場合、ビット列が変わっても余りは0になります。CRCは誤り検出の仕組みであり、誤り位置を特定して訂正する仕組みではありません。
 
 ## 科目Aでどう出る？
 
@@ -78,45 +117,29 @@ CRC方式は、単純なパリティチェックよりも、複数ビットの�
 
 判断するときは、**何を付加するか・何を計算するか** を見ると切り分けやすくなります。
 
-| 問題文の合図 | 判断 |
-|---|---|
-| 生成多項式で割る・余りを付加 | CRC方式 |
-| パリティビット・1の個数の偶数／奇数 | パリティチェック方式 |
-| 水平方向・垂直方向のパリティ | パリティチェック方式 |
-| 合計値・総和・補数 | チェックサム方式 |
-| 1ビット誤りを訂正・誤り位置を特定 | ハミング符号方式 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="問題文の合図と判断">
+  <thead role="rowgroup"><tr role="row"><th id="crc-table-2-c0" scope="col" role="columnheader">問題文の合図</th><th id="crc-table-2-c1" scope="col" role="columnheader">判断</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="crc-table-2-r0" scope="row" role="rowheader" headers="crc-table-2-c0">生成多項式で割る・余りを付加</th><td role="cell" headers="crc-table-2-r0 crc-table-2-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>CRC方式</td></tr>
+    <tr role="row"><th id="crc-table-2-r1" scope="row" role="rowheader" headers="crc-table-2-c0">パリティビット・1の個数の偶数／奇数</th><td role="cell" headers="crc-table-2-r1 crc-table-2-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>パリティチェック方式</td></tr>
+    <tr role="row"><th id="crc-table-2-r2" scope="row" role="rowheader" headers="crc-table-2-c0">水平方向・垂直方向のパリティ</th><td role="cell" headers="crc-table-2-r2 crc-table-2-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>パリティチェック方式</td></tr>
+    <tr role="row"><th id="crc-table-2-r3" scope="row" role="rowheader" headers="crc-table-2-c0">合計値・総和・補数</th><td role="cell" headers="crc-table-2-r3 crc-table-2-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>チェックサム方式</td></tr>
+    <tr role="row"><th id="crc-table-2-r4" scope="row" role="rowheader" headers="crc-table-2-c0">1ビット誤りを訂正・誤り位置を特定</th><td role="cell" headers="crc-table-2-r4 crc-table-2-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>ハミング符号方式</td></tr>
+  </tbody>
+</table>
 
 つまり、方式名を丸暗記するよりも、**検査用データをどう作るか** を見ます。
 
-```text
-生成多項式で割る
-→ CRC
-
-1の個数を偶数・奇数にそろえる
-→ パリティチェック
-
-値を足し合わせる
-→ チェックサム
-
-誤り位置を特定して1ビットを直す
-→ ハミング符号
-```
-
 例えば、次のような説明はCRC方式です。
 
-```text
-送信側では、ビット列を生成多項式で割った余りを付加して送信する。
-受信側では、同じ生成多項式で割り切れるかどうかで誤りを判断する。
-```
+> 送信側では、生成多項式による割り算で求めた余りを付加して送信する。受信側では、同じ生成多項式で割り切れるかどうかを確認する。
 
 この説明では、**生成多項式** と **余り** が出ています。  
 そのため、CRC方式と判断できます。
 
 一方で、次のような説明はCRC方式ではありません。
 
-```text
-データに検査用のパリティビットを付加して，1の個数が偶数か奇数かを確認する。
-```
+> データに検査用のパリティビットを付加して、1の個数が偶数か奇数かを確認する。
 
 この説明は、パリティチェック方式です。
 
@@ -130,15 +153,8 @@ CRC方式で大事なのは、送信側と受信側が **同じルールで確�
 
 例えば、次のような流れをイメージします。
 
-```text
-送信側：
-データを生成多項式で割る
-余りをデータに付けて送る
-
-受信側：
-受け取ったビット列を同じ生成多項式で割る
-割り切れるかを確認する
-```
+- **送信側：** 生成多項式で計算した余りを元データに付けて送る。
+- **受信側：** 受け取ったビット列全体を同じ生成多項式で割り、余りを確認する。
 
 問題文で通信や誤り検出の説明を読むときは、次の順で整理すると分かりやすいです。
 
@@ -153,13 +169,16 @@ CRC方式は、内部の細かい割り算を覚えるより、**余りを付加
 
 CRC方式で混同しやすいのは、パリティチェック方式、チェックサム方式、ハミング符号方式です。
 
-| 方式 | 主な目的 | 判断の合図 |
-|---|---|---|
-| CRC方式 | 誤り検出 | 生成多項式、余り、巡回冗長検査 |
-| 垂直パリティチェック方式 | 誤り検出 | 文字ごと・行方向のパリティ |
-| 水平パリティチェック方式 | 誤り検出 | 列方向・ブロック方向のパリティ |
-| チェックサム方式 | 誤り検出 | 合計値、総和、補数 |
-| ハミング符号方式 | 誤り検出と訂正 | 1ビット誤りの訂正、検査ビット |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="方式と主な目的と判断の合図">
+  <thead role="rowgroup"><tr role="row"><th id="crc-table-3-c0" scope="col" role="columnheader">方式</th><th id="crc-table-3-c1" scope="col" role="columnheader">主な目的</th><th id="crc-table-3-c2" scope="col" role="columnheader">判断の合図</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="crc-table-3-r0" scope="row" role="rowheader" headers="crc-table-3-c0">CRC方式</th><td role="cell" headers="crc-table-3-r0 crc-table-3-c1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>誤り検出</td><td role="cell" headers="crc-table-3-r0 crc-table-3-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>生成多項式、余り、巡回冗長検査</td></tr>
+    <tr role="row"><th id="crc-table-3-r1" scope="row" role="rowheader" headers="crc-table-3-c0">垂直パリティチェック方式</th><td role="cell" headers="crc-table-3-r1 crc-table-3-c1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>誤り検出</td><td role="cell" headers="crc-table-3-r1 crc-table-3-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>文字ごと・行方向のパリティ</td></tr>
+    <tr role="row"><th id="crc-table-3-r2" scope="row" role="rowheader" headers="crc-table-3-c0">水平パリティチェック方式</th><td role="cell" headers="crc-table-3-r2 crc-table-3-c1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>誤り検出</td><td role="cell" headers="crc-table-3-r2 crc-table-3-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>列方向・ブロック方向のパリティ</td></tr>
+    <tr role="row"><th id="crc-table-3-r3" scope="row" role="rowheader" headers="crc-table-3-c0">チェックサム方式</th><td role="cell" headers="crc-table-3-r3 crc-table-3-c1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>誤り検出</td><td role="cell" headers="crc-table-3-r3 crc-table-3-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>合計値、総和、補数</td></tr>
+    <tr role="row"><th id="crc-table-3-r4" scope="row" role="rowheader" headers="crc-table-3-c0">ハミング符号方式</th><td role="cell" headers="crc-table-3-r4 crc-table-3-c1"><span class="study-comparison__label" aria-hidden="true">主な目的</span>誤り検出と訂正</td><td role="cell" headers="crc-table-3-r4 crc-table-3-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>1ビット誤りの訂正、検査ビット</td></tr>
+  </tbody>
+</table>
 
 パリティチェック方式は、データにパリティビットを付けて、1の個数が偶数か奇数かを確認する考え方です。
 
@@ -184,14 +203,17 @@ FE試験では、次のように切り分けます。
 
 CRC方式では、次のようなひっかけにも注意します。
 
-| ひっかけ表現 | なぜ注意する？ |
-|---|---|
-| 誤りを自動的に訂正する | CRC方式は主に誤り検出。訂正まで行うとは考えない |
-| データを暗号化する | CRC方式は誤り検出であり、暗号化ではない |
-| データを圧縮する | CRC方式はデータ量を減らす方式ではない |
-| 受信側だけで誤り検査用データを作る | 送信側で余りを付加し、受信側で確認する |
-| 生成多項式ではなく合計値を使う | チェックサム方式の説明になりやすい |
-| 誤りを必ず検出できる | CRC方式でも、すべての誤りを必ず検出できるとは限らない |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="ひっかけ表現となぜ注意する？">
+  <thead role="rowgroup"><tr role="row"><th id="crc-table-4-c0" scope="col" role="columnheader">ひっかけ表現</th><th id="crc-table-4-c1" scope="col" role="columnheader">なぜ注意する？</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="crc-table-4-r0" scope="row" role="rowheader" headers="crc-table-4-c0">誤りを自動的に訂正する</th><td role="cell" headers="crc-table-4-r0 crc-table-4-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>CRC方式は主に誤り検出。訂正まで行うとは考えない</td></tr>
+    <tr role="row"><th id="crc-table-4-r1" scope="row" role="rowheader" headers="crc-table-4-c0">データを暗号化する</th><td role="cell" headers="crc-table-4-r1 crc-table-4-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>CRC方式は誤り検出であり、暗号化ではない</td></tr>
+    <tr role="row"><th id="crc-table-4-r2" scope="row" role="rowheader" headers="crc-table-4-c0">データを圧縮する</th><td role="cell" headers="crc-table-4-r2 crc-table-4-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>CRC方式はデータ量を減らす方式ではない</td></tr>
+    <tr role="row"><th id="crc-table-4-r3" scope="row" role="rowheader" headers="crc-table-4-c0">受信側だけで誤り検査用データを作る</th><td role="cell" headers="crc-table-4-r3 crc-table-4-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>送信側で余りを付加し、受信側で確認する</td></tr>
+    <tr role="row"><th id="crc-table-4-r4" scope="row" role="rowheader" headers="crc-table-4-c0">生成多項式ではなく合計値を使う</th><td role="cell" headers="crc-table-4-r4 crc-table-4-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>チェックサム方式の説明になりやすい</td></tr>
+    <tr role="row"><th id="crc-table-4-r5" scope="row" role="rowheader" headers="crc-table-4-c0">誤りを必ず検出できる</th><td role="cell" headers="crc-table-4-r5 crc-table-4-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>CRC方式でも、すべての誤りを必ず検出できるとは限らない</td></tr>
+  </tbody>
+</table>
 
 特に、**CRC方式は暗号化でも圧縮でもない** という点は押さえておくと安心です。
 
@@ -203,7 +225,7 @@ FE試験では「誤り検出方式」として扱い、「必ずすべての誤
 
 ## まとめ（試験直前用）
 
-- CRC方式は、生成多項式で割った余りを付加して誤りを検出する方式
+- CRC方式は、生成多項式による割り算の余りを付加して誤りを検出する方式
 - 「生成多項式」「余り」「巡回冗長検査」が出たらCRC方式を疑う
 - CRC方式は、主に誤り検出のための方式で、暗号化や圧縮ではない
 - パリティビットならパリティチェック、合計値ならチェックサム、1ビット訂正ならハミング符号と切り分ける

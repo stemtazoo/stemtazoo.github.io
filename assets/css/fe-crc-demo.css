@@ -1,0 +1,14 @@
+.fe-crc-demo { box-sizing: border-box; border: 1px solid #c5d4df; border-radius: 12px; padding: 12px; margin: 16px 0 24px; background: #f8fafc; color: #172b3c; }
+.fe-crc-demo p { margin: 8px 0; line-height: 1.55; }
+.fe-crc-demo__bits { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+.fe-crc-demo__bits span, .fe-crc-demo__bits button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 2px; border: 1px solid #185898; border-radius: 6px; background: #185898; color: white; font: inherit; font-weight: 700; }
+.fe-crc-demo__bits .fe-crc-demo__check { background: #08776e; border-color: #08776e; }
+.fe-crc-demo__bits button { background: white; color: #173a52; cursor: pointer; }
+.fe-crc-demo__bits button.is-changed { background: #a32020; border-color: #a32020; color: white; font-size: .875rem; }
+.fe-crc-demo__legend { font-size: .875rem; }
+.fe-crc-demo__arrow { text-align: center; }
+.fe-crc-demo__result { margin-top: 12px; border-left: 4px solid #08776e; padding: 4px 10px; background: white; overflow-wrap: anywhere; }
+.fe-crc-demo[data-result="detected"] .fe-crc-demo__result, .fe-crc-demo[data-result="missed"] .fe-crc-demo__result { border-color: #a32020; }
+.fe-crc-demo__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fe-crc-demo__actions button { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid #185898; border-radius: 6px; background: white; color: #173a52; font: inherit; white-space: normal; cursor: pointer; }
+.fe-crc-demo button:focus-visible { outline: 3px solid #172b3c; outline-offset: 2px; }
