@@ -6,7 +6,7 @@ permalink: /gk/nlp-cheatsheet/
 tags: [gk, nlp, cheatsheet]
 gk_section: ディープラーニングの応用例/自然言語処理
 gk_order: 1
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-09
 ---
 
 ## まず結論
@@ -32,6 +32,12 @@ NLPは、モデル名を年代順に暗記するより、**何を表現・予測
 - ここまでの文章から次は？ → **GPT**
 
 ## 定義・仕組み
+
+### コーパスとは？
+
+**コーパス**は、言語を分析したりモデルを学習したりするために集めた文章や発話などのデータのまとまりです。例えば国立国語研究所の**現代日本語書き言葉均衡コーパス（BCCWJ）**は、書籍・新聞・ブログなど複数のジャンルから文章を集めています。語の頻度や使い方をジャンルごとに比較する用途に使えます。
+
+翻訳には原文と訳文を対応付けた対訳コーパスが役立つなど、目的によって必要な構成が異なります。選ぶときは、対象の言語や分野、文体の偏りに加え、学習や再配布が利用条件の範囲に入るかを確認します。
 
 ### BoW
 
@@ -118,5 +124,8 @@ Transformer Encoderを使い、文脈に応じて各位置の表現を作りま�
 
 - [Speech and Language Processing｜Jurafsky・Martin](https://web.stanford.edu/~jurafsky/slp3/)
 - [Get To The Point: Summarization with Pointer-Generator Networks｜ACL Anthology](https://aclanthology.org/P17-1099/)
+
+- [現代日本語書き言葉均衡コーパス（BCCWJ）の概要｜国立国語研究所](https://clrd.ninjal.ac.jp/bccwj/)
+  - 収録ジャンルと公開方法を確認できます。
 
 {% include gk_article_footer.html %}
