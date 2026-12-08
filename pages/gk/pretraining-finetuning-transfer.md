@@ -6,7 +6,7 @@ permalink: /gk/pretraining-finetuning-transfer/
 tags: [gk, neural_network]
 gk_section: ディープラーニングの応用例/転移学習・ファインチューニング/事前学習・少数例学習
 gk_order: 2
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
@@ -84,6 +84,17 @@ last_modified_at: 2026-09-23
 
 一方、元の学習と目的タスクが大きく異なると**負の転移**が起こる場合があります。
 
+### 文章分類と画像分類でどれだけ改善した？
+
+転移学習の効果は、**同じ評価タスクで、何を変えたときに指標がどう変わったか**を見ると理解しやすくなります。
+
+| 研究例 | 比較した条件 | 論文で報告された結果 |
+| --- | --- | --- |
+| ULMFiT（文章分類） | 一から学習した分類モデルと、事前学習済みの言語モデルを使い全体を調整した分類モデル | 検証時の誤り率は映画レビューの感情分類（IMDb）で9.93% → 6.87%、質問の種類の分類（TREC-6）で13.36% → 6.86% |
+| [Vision Transformer（ViT）](/gk/vit/)（画像分類） | 同じ構成のViT-L/16をImageNetで事前学習した場合と、より広いImageNet-21kで事前学習した場合。いずれもCIFAR-100に調整 | 一番確からしいクラスの正解率（Top-1）は86.35% → 93.44% |
+
+[BERT](/gk/bert/)も言語モデルを事前学習し、文章の感情分類や文同士の関係判定などに調整する代表例です。改善幅は、事前学習のデータや目的タスクとの近さ、調整方法、評価条件によって変わります。上の値はそれぞれの論文の条件で得られた結果です。
+
 ## G検定ひっかけポイント
 
 ### 事前学習＝転移学習？
@@ -114,5 +125,10 @@ last_modified_at: 2026-09-23
 
 - [Improving Language Understanding by Generative Pre-Training｜OpenAI](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)
 - [Parameter-Efficient Transfer Learning for NLP｜arXiv](https://arxiv.org/abs/1902.00751)
+
+- [Universal Language Model Fine-tuning for Text Classification｜ACL 2018](https://aclanthology.org/P18-1031/)
+  - 表7で一から学ぶ設定と全体を調整する設定の検証誤り率を比較しています。
+- [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale｜ICLR 2021](https://arxiv.org/abs/2010.11929)
+  - 表5で事前学習用データセットを変えた場合の各タスクのTop-1正解率を比較しています。
 
 {% include gk_article_footer.html %}
