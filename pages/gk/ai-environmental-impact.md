@@ -6,7 +6,7 @@ permalink: /gk/ai-environmental-impact/
 tags: [gk, ethics, sustainability]
 gk_section: AIの法律と倫理/AI倫理・ガバナンス/環境保護
 gk_order: 1
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-09
 ---
 
 ## まず結論
@@ -79,6 +79,12 @@ OECDは、AIコンピューティングの環境影響をライフサイクル�
 
 ハードウェア、利用頻度、電源構成などによって実際の環境影響は変わります。
 
+### 気候変動に対する緩和と適応
+
+**気候変動の緩和**は、温室効果ガスの排出を減らすなどして、変化の原因に働きかけることです。例えば気温や利用状況から建物の空調需要を予測し、空調の運転を調整して消費電力を減らせれば、電力に由来する排出の削減につながる場合があります。導入前後は、外気温や建物の使われ方の違いも考慮し、AIの計算に伴う排出を含めて比較します。
+
+**気候変動への適応**は、すでに起きている、または予想される影響に備えることです。例えば豪雨時の浸水リスクを予測し、自治体が避難の準備をする用途は、被害を減らすための適応です。試験では、排出などの原因に働きかけるのか、影響に備えるのかを見分けます。
+
 ## G検定ひっかけポイント
 
 ### 環境負荷＝学習時の電力だけ？
@@ -108,5 +114,8 @@ OECDは、AIコンピューティングの環境影響をライフサイクル�
 
 - [AI Compute｜OECD](https://www.oecd.org/en/topics/sub-issues/ai-compute.html)
 - [Measuring the Environmental Impacts of AI Compute and Applications｜OECD](https://www.oecd.org/en/publications/measuring-the-environmental-impacts-of-artificial-intelligence-compute-and-applications_7babf571-en.html)
+
+- [Climate Change 2023: Synthesis Report｜IPCC](https://www.ipcc.ch/report/ar6/syr/longer-report/)
+- [Energy and AI — AI for energy optimisation and innovation｜IEA](https://www.iea.org/reports/energy-and-ai/ai-for-energy-optimisation-and-innovation)
 
 {% include gk_article_footer.html %}
