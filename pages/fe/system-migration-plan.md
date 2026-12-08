@@ -8,10 +8,12 @@ fe_section: マネジメント系
 fe_subsection: システム開発技術
 fe_order: 80
 date: 2026-07-22
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
+
+システム移行計画とは、旧システムから新システムへ業務やデータを安全に移すための計画です。
 
 システム移行計画では、**新システムへの切替え手順だけでなく、失敗した場合に旧システムへ戻す条件と手順まで決めておくこと**が重要です。
 
@@ -25,10 +27,10 @@ last_modified_at: 2026-10-25
 → リスクが高い
 
 新旧システムの一部環境を共有
-→ 確認しにくくなる
+→ 確認しにくくなる場合がある
 
 新旧システムを並行運用
-→ 安全性は高まるが、費用は増えやすい
+→ 結果を比較しやすいが、費用は増えやすい
 ```
 
 ## 直感的な説明
@@ -69,16 +71,19 @@ last_modified_at: 2026-10-25
 
 主な検討事項は次のとおりです。
 
-| 検討事項 | 内容 |
-|---|---|
-| 移行対象 | データ、プログラム、設定、端末、業務手順など |
-| 移行方式 | 一括移行、段階移行、並行運用など |
-| 移行手順 | 実施順序、担当者、日時、作業時間 |
-| 確認方法 | 件数、金額、データ内容、処理結果の照合 |
-| 切替え条件 | 新システムへ切り替えてよい判断基準 |
-| 切り戻し条件 | 旧システムへ戻す判断基準 |
-| 復旧手順 | 旧システムへ戻す具体的な方法 |
-| 教育・周知 | 利用者への説明、操作教育、問い合わせ対応 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="migration-table-1-c0">検討事項</th><th role="columnheader" scope="col" id="migration-table-1-c1">内容</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r0" headers="migration-table-1-c0">移行対象</th><td role="cell" headers="migration-table-1-r0 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>データ、プログラム、設定、端末、業務手順など</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r1" headers="migration-table-1-c0">移行方式</th><td role="cell" headers="migration-table-1-r1 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>一括移行、段階移行、並行運用など</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r2" headers="migration-table-1-c0">移行手順</th><td role="cell" headers="migration-table-1-r2 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>実施順序、担当者、日時、作業時間</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r3" headers="migration-table-1-c0">確認方法</th><td role="cell" headers="migration-table-1-r3 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>件数、金額、データ内容、処理結果の照合</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r4" headers="migration-table-1-c0">切替え条件</th><td role="cell" headers="migration-table-1-r4 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>新システムへ切り替えてよい判断基準</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r5" headers="migration-table-1-c0">切り戻し条件</th><td role="cell" headers="migration-table-1-r5 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>旧システムへ戻す判断基準</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r6" headers="migration-table-1-c0">復旧手順</th><td role="cell" headers="migration-table-1-r6 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>旧システムへ戻す具体的な方法</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-1-r7" headers="migration-table-1-c0">教育・周知</th><td role="cell" headers="migration-table-1-r7 migration-table-1-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>利用者への説明、操作教育、問い合わせ対応</td></tr>
+  </tbody>
+</table>
 
 ### 切り戻しとは
 
@@ -137,7 +142,7 @@ last_modified_at: 2026-10-25
 新システムの結果
 ```
 
-確認しやすく、安全性は高まります。
+新旧の結果を照合できるため、移行時のリスクを抑えやすくなります。ただし、旧システムに戻せるかどうかは、データの整合性や復旧手順にも依存します。
 
 一方で、二つのシステムを維持するため、次の負担が増えます。
 
@@ -150,17 +155,56 @@ last_modified_at: 2026-10-25
 
 ### 一斉移行・段階移行・並行運用の比較
 
-| 観点 | 一斉移行（一括移行） | 段階移行 | 並行運用 |
-|---|---|---|---|
-| 切替え方 | ある時点で全体を切り替える | 部門・機能などを順番に切り替える | 一定期間、新旧を同時に動かして比較する |
-| 移行期間 | 比較的短い | 長くなりやすい | 二重運用期間が必要 |
-| トラブル時の影響 | 全体に及びやすい | 切替えた範囲に限定しやすい | 旧システムを利用できる場合がある |
-| 新旧間の連携 | 原則として必須ではない | 移行中に連携が必要な場合がある | 結果照合やデータ同期の負担がある |
-| 運用コスト | 二重運用の負担を抑えやすい | 併存期間の管理が必要な場合がある | 二重運用のコストが増えやすい |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="migration-table-2-c0">観点</th><th role="columnheader" scope="col" id="migration-table-2-c1">一斉移行（一括移行）</th><th role="columnheader" scope="col" id="migration-table-2-c2">段階移行</th><th role="columnheader" scope="col" id="migration-table-2-c3">並行運用</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-2-r0" headers="migration-table-2-c0">切替え方</th><td role="cell" headers="migration-table-2-r0 migration-table-2-c1"><span class="study-comparison__label" aria-hidden="true">一斉移行（一括移行）</span>ある時点で全体を切り替える</td><td role="cell" headers="migration-table-2-r0 migration-table-2-c2"><span class="study-comparison__label" aria-hidden="true">段階移行</span>部門・機能などを順番に切り替える</td><td role="cell" headers="migration-table-2-r0 migration-table-2-c3"><span class="study-comparison__label" aria-hidden="true">並行運用</span>一定期間、新旧を同時に動かして比較する</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-2-r1" headers="migration-table-2-c0">移行期間</th><td role="cell" headers="migration-table-2-r1 migration-table-2-c1"><span class="study-comparison__label" aria-hidden="true">一斉移行（一括移行）</span>比較的短い</td><td role="cell" headers="migration-table-2-r1 migration-table-2-c2"><span class="study-comparison__label" aria-hidden="true">段階移行</span>長くなりやすい</td><td role="cell" headers="migration-table-2-r1 migration-table-2-c3"><span class="study-comparison__label" aria-hidden="true">並行運用</span>二重運用期間が必要</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-2-r2" headers="migration-table-2-c0">トラブル時の影響</th><td role="cell" headers="migration-table-2-r2 migration-table-2-c1"><span class="study-comparison__label" aria-hidden="true">一斉移行（一括移行）</span>全体に及びやすい</td><td role="cell" headers="migration-table-2-r2 migration-table-2-c2"><span class="study-comparison__label" aria-hidden="true">段階移行</span>切替えた範囲に限定しやすい</td><td role="cell" headers="migration-table-2-r2 migration-table-2-c3"><span class="study-comparison__label" aria-hidden="true">並行運用</span>旧システムを利用できる場合がある</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-2-r3" headers="migration-table-2-c0">新旧間の連携</th><td role="cell" headers="migration-table-2-r3 migration-table-2-c1"><span class="study-comparison__label" aria-hidden="true">一斉移行（一括移行）</span>原則として必須ではない</td><td role="cell" headers="migration-table-2-r3 migration-table-2-c2"><span class="study-comparison__label" aria-hidden="true">段階移行</span>移行中に連携が必要な場合がある</td><td role="cell" headers="migration-table-2-r3 migration-table-2-c3"><span class="study-comparison__label" aria-hidden="true">並行運用</span>結果照合やデータ同期の負担がある</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-2-r4" headers="migration-table-2-c0">運用コスト</th><td role="cell" headers="migration-table-2-r4 migration-table-2-c1"><span class="study-comparison__label" aria-hidden="true">一斉移行（一括移行）</span>二重運用の負担を抑えやすい</td><td role="cell" headers="migration-table-2-r4 migration-table-2-c2"><span class="study-comparison__label" aria-hidden="true">段階移行</span>併存期間の管理が必要な場合がある</td><td role="cell" headers="migration-table-2-r4 migration-table-2-c3"><span class="study-comparison__label" aria-hidden="true">並行運用</span>二重運用のコストが増えやすい</td></tr>
+  </tbody>
+</table>
 
 **段階移行**は「どの単位で、どの順番に切り替えるか」、**並行運用**は「新旧を同時に動かす期間があるか」という別の観点です。例えば、部門ごとに段階移行しながら、その部門では一時的に新旧を並行運用することもできます。
 
 また、一斉移行で**新旧システムをつなぐ専用アプリが必ず必要というわけではありません**。連携の必要性は、システム構成や切替えの方法によって変わります。
+
+### 触って覚える：システム移行方式
+
+3部門を移行する例です。「次へ」を押して、どの部門が旧システム・新システムを使っているかを確認しましょう。
+
+<div id="fe-migration-demo" hidden>
+  <fieldset>
+    <legend>移行方式</legend>
+    <label for="fe-migration-mode">比較する方式：</label>
+    <select id="fe-migration-mode">
+      <option value="all">一斉移行</option>
+      <option value="phase">段階移行</option>
+      <option value="parallel">並行運用</option>
+    </select>
+  </fieldset>
+  <p id="fe-migration-step">開始前（0 / 3）</p>
+  <div class="fe-migration-grid" aria-label="各部門の稼働状況">
+    <div><strong>部門A</strong><span data-migration-state>旧システム</span></div>
+    <div><strong>部門B</strong><span data-migration-state>旧システム</span></div>
+    <div><strong>部門C</strong><span data-migration-state>旧システム</span></div>
+  </div>
+  <div class="fe-migration-controls">
+    <button type="button" data-migration-action="back">戻る</button>
+    <button type="button" data-migration-action="next">次へ</button>
+    <button type="button" data-migration-action="reset">最初から</button>
+  </div>
+  <p id="fe-migration-feedback" role="status" aria-live="polite"></p>
+  <button type="button" data-migration-action="failure" aria-pressed="false">新システムで障害を発生させる</button>
+  <p id="fe-migration-failure" role="status" aria-live="polite"></p>
+</div>
+<link rel="stylesheet" href="{{ '/assets/css/fe-system-migration-demo.css' | relative_url }}">
+<script src="{{ '/assets/js/fe-system-migration-demo.js' | relative_url }}" defer></script>
+
+この例では、一斉移行は移行②で全3部門を切り替え、段階移行は1部門ずつ切り替えます。並行運用は移行①・②で新旧を同時に稼働させ、移行完了で新システムだけにします。
+
+※ 部門間の依存関係や実際の復旧時間は省略した学習用モデルです。段階移行と並行運用は組み合わせることができます。障害時に旧システムを利用できるかどうかは、データの整合性や切り戻し条件によります。
 
 実務上の移行方式の考え方は、[AWS公式：一斉切替えと段階切替え](https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html)でも説明されています。
 
@@ -172,15 +216,18 @@ last_modified_at: 2026-10-25
 
 ### 選択肢を切る判断基準
 
-| 問題文の表現 | 判断 |
-|---|---|
-| 失敗時に旧システムへ戻す判断基準を決める | 適切 |
-| 大量データを切替え直前にすべて一括移行する | リスクが高い |
-| 新旧システムで環境の一部を共有する | 確認が難しくなる可能性 |
-| 並行運用すると費用が低減する | 誤り |
-| 一斉移行は切替え失敗時の影響が全体に及びやすい | 正しい |
-| 段階移行と並行運用は必ず同じ方式を指す | 誤り。組み合わせることもできる |
-| 一斉移行には新旧システム間の接続アプリが必須 | 誤り。構成による |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="migration-table-3-c0">問題文の表現</th><th role="columnheader" scope="col" id="migration-table-3-c1">判断</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-3-r0" headers="migration-table-3-c0">失敗時に旧システムへ戻す判断基準を決める</th><td role="cell" headers="migration-table-3-r0 migration-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>適切</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-3-r1" headers="migration-table-3-c0">大量データを切替え直前にすべて一括移行する</th><td role="cell" headers="migration-table-3-r1 migration-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>リスクが高い</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-3-r2" headers="migration-table-3-c0">新旧システムで環境の一部を共有する</th><td role="cell" headers="migration-table-3-r2 migration-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>確認が難しくなる可能性</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-3-r3" headers="migration-table-3-c0">並行運用すると費用が低減する</th><td role="cell" headers="migration-table-3-r3 migration-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>誤り</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-3-r4" headers="migration-table-3-c0">一斉移行は切替え失敗時の影響が全体に及びやすい</th><td role="cell" headers="migration-table-3-r4 migration-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>正しい</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-3-r5" headers="migration-table-3-c0">段階移行と並行運用は必ず同じ方式を指す</th><td role="cell" headers="migration-table-3-r5 migration-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>誤り。組み合わせることもできる</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="migration-table-3-r6" headers="migration-table-3-c0">一斉移行には新旧システム間の接続アプリが必須</th><td role="cell" headers="migration-table-3-r6 migration-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>誤り。構成による</td></tr>
+  </tbody>
+</table>
 
 ### 切り戻しの判断
 
@@ -323,6 +370,6 @@ last_modified_at: 2026-10-25
 - 並行運用は安全性を高めやすいが、費用や作業量は増えやすい
 - **一斉移行はトラブル時の影響が大きい。段階移行と並行運用は別の観点**
 - 新旧環境の共有は、結果比較や原因切り分けを難しくすることがある
-- 「失敗時に旧システムへ戻す基準」が見えたら適切な選択肢を疑う
+- 「失敗時に旧システムへ戻す基準」が見えたら適切な選択肢の有力候補と考える
 
 {% include fe_article_footer.html %}
