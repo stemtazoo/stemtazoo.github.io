@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: data-understanding
 prev: /ds/nosql-datastore/
 next: /ds/primary-key/
-last_modified_at: 2026-08-16
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/olap.png
+  width: 1200
+  height: 630
+  alt: "売上データを年・地域・商品という3つの軸から分析するOLAPのデータキューブ"
+last_modified_at: 2026-12-09
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -26,6 +31,12 @@ DS検定では、次の操作をOLAPの代表例として整理します。
 - ダイス
 - ドリルダウン
 - ドリルアップ
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/olap.png" width="1200" height="630"
+       alt="売上データを年・地域・商品という3つの軸から分析するOLAPのデータキューブ"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
