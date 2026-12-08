@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         track.replaceChildren(...cells);
         const direction = exponent === 0 ? "移動なし" : (exponent > 0 ? "右" : "左") + "に" + Math.abs(exponent) + "桁";
-        const caption = f.toString(r) + " → " + (f * factor).toString(r) + "（" + direction + "）";
+        const caption = f.toString(r) + " → " + (r === 10 ? (f * factor).toLocaleString("en-US", {useGrouping: false, maximumFractionDigits: 12}) : (f * factor).toString(2)) + "（" + direction + "）";
         get("shift-radix").textContent = r;
         get("shift-caption").textContent = caption;
         get("shift-text").textContent = r + "進数の小数点：" + caption;
