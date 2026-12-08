@@ -6,7 +6,7 @@ permalink: /gk/rnn/
 tags: [gk, neural_network, rnn]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 1
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
@@ -121,6 +121,12 @@ $$
 
 **見るポイント：** 時刻2では現在の入力と時刻1の隠れ状態を利用します。時刻3でも同じように前の隠れ状態を利用します。3つのRNNは別々に学習するモデルではなく、同じ重みW・Uとバイアスbを共有する処理を時間方向に並べたものです。
 
+### 双方向RNN（Bidirectional RNN）
+
+**双方向RNN**は、同じ入力系列を先頭から処理するRNNと、末尾から処理するRNNを使います。各位置で両方向の隠れ状態を結合することで、その位置より前と後ろの両方を手掛かりにできます。
+
+例えば「はしを渡る」という音声の文字起こしでは、後ろの「渡る」まで聞くと、最初の「はし」を「橋」と判断する手掛かりが増えます。発話全体を使える処理に向く一方、その位置より後ろのデータがまだ届いていない場面では、両方向の情報を使うために後続の入力を待つ必要があります。
+
 ### BPTT
 
 学習時にはRNNを時間方向へ展開し、誤差を過去へ伝える[BPTT](/gk/bptt/)を使います。
@@ -181,5 +187,8 @@ RNNは、
   - Elman（1990）。再帰結合を使って時間的な文脈を内部状態へ持たせるSimple Recurrent Networkの代表的な一次資料です。
 - [Backpropagation Through Time: What It Does and How to Do It｜IEEE](https://doi.org/10.1109/5.58337)
   - Werbos（1990）。時間方向へ展開したネットワークで誤差逆伝播を行うBPTTを整理した代表的な一次資料です。
+
+- [Bidirectional Recurrent Neural Networks｜IEEE](https://doi.org/10.1109/78.650093)
+  - SchusterとPaliwal（1997）。入力を両方向から処理して、過去と未来の情報を利用する構成を提案した論文です。
 
 {% include gk_article_footer.html %}
