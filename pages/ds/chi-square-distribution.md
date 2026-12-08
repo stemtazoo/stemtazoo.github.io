@@ -3,13 +3,18 @@ layout: page
 title: カイ二乗分布とは？（χ²分布の使いどころを整理）【DS検定】
 description: "カイ二乗分布を、標準正規分布に従う変数の二乗和として生まれる0以上の確率分布として整理します。適合度検定、独立性の検定、分散の検定、自由度、t分布・F分布との違いをDS検定向けに確認します。"
 permalink: /ds/chi-square-distribution/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/chi-square-distribution.png
+  width: 1200
+  height: 630
+  alt: "自由度3と12のカイ二乗分布を比較し、自由度が大きいほど左右対称に近づくことを示す確率密度のグラフ"
 categories: [data-science]
 tags: [ds, statistics]
 ds_area: datascience
 ds_section: statistics
 prev: /ds/binomial-bernoulli/
 next: /ds/correlation-and-causation/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
@@ -21,6 +26,10 @@ DS検定では、次の切り分けが重要です。
 - 度数やカテゴリのズレを見る → カイ二乗検定
 - 平均の差を見る → t検定
 - 分散の比を見る → F検定
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/chi-square-distribution.png" width="1200" height="630" alt="自由度3と12のカイ二乗分布を比較し、自由度が大きいほど左右対称に近づくことを示す確率密度のグラフ" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
