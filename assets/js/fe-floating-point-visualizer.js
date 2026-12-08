@@ -17,6 +17,28 @@ document.addEventListener("DOMContentLoaded", () => {
       get("notation").textContent = r === 2
         ? "仮数は2進数で表示しています（10進数では " + f + "）。"
         : "仮数は10進数で表示しています。";
+      const digits = f.toString(r).split(".");
+      const whole = digits[0];
+      const fraction = digits[1] || "";
+      const origin = 5 + whole.length - 1;
+      const point = origin + exponent;
+      const track = get("digits");
+      if (track) {
+        const values = ("00000" + whole + fraction).padEnd(11, "0");
+        const cells = Array.from(values, (value, index) => {
+          const cell = document.createElement("span");
+          cell.textContent = value;
+          if (index === origin) cell.classList.add("fe-float-demo__origin");
+          if (index === point) cell.classList.add("fe-float-demo__point");
+          return cell;
+        });
+        track.replaceChildren(...cells);
+        const direction = exponent === 0 ? "移動なし" : (exponent > 0 ? "右" : "左") + "に" + Math.abs(exponent) + "桁";
+        const caption = f.toString(r) + " → " + (r === 10 ? (f * factor).toLocaleString("en-US", {useGrouping: false, maximumFractionDigits: 12}) : (f * factor).toString(2)) + "（" + direction + "）";
+        get("shift-radix").textContent = r;
+        get("shift-caption").textContent = caption;
+        get("shift-text").textContent = r + "進数の小数点：" + caption;
+      }
       get("factor").textContent = format(factor);
       get("result").textContent = format(f * factor);
       get("status").textContent = reason + " " + format(f) + "（10進数）× " + format(factor) + " = " + format(f * factor) + "。";

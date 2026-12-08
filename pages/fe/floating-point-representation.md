@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 10
 date: 2026-06-24
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
@@ -79,12 +79,18 @@ $$
     </div>
     <button type="button" class="fe-learning-demo__button" data-float-reset>最初から</button>
   </div>
+  <div class="fe-float-demo__shift" aria-hidden="true">
+    <p>小数点の移動（<span data-float-shift-radix>10</span>進数）<br>上の破線：元の位置／下の丸：移動後の位置</p>
+    <div class="fe-float-demo__digits" data-float-digits><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="fe-float-demo__origin">1</span><span>2</span><span class="fe-float-demo__point">5</span><span>0</span><span>0</span><span>0</span></div>
+    <p data-float-shift-caption>1.25 → 125（右に2桁）</p>
+  </div>
   <div class="fe-learning-demo__result" role="status" aria-atomic="true">
     <p>倍率：<span data-float-factor>100</span></p>
     <p>計算結果（10進数）<strong data-float-result>125</strong></p>
+    <p data-float-shift-text>10進数の小数点を右に2桁移動：1.25 → 125</p>
     <p data-float-status>1.25 に100を掛けると125になります。</p>
   </div>
-  <p class="fe-learning-demo__hint">見るポイント：仮数を固定して指数を1増やすと、結果は基数の値だけ倍になります。基数を2に切り替えて比べましょう。</p>
+  <p class="fe-learning-demo__hint">見るポイント：仮数を固定して指数を1増やすと、結果は基数の値だけ倍になります。基数を2に切り替えると、2進数の小数点が移動します。計算結果は10進数で表示します。</p>
   <noscript><p>JavaScriptなしでも、1.25 × 10² = 125、指数を3にすると1,250になることを確認できます。</p></noscript>
 </div>
 
