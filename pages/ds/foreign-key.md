@@ -9,7 +9,12 @@ ds_area: dataengineering
 ds_section: database
 prev: /ds/datalake-vs-nosql/
 next: /ds/normalization-2nf-3nf/
-last_modified_at: 2026-08-16
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/foreign-key.png
+  width: 1200
+  height: 630
+  alt: "注文テーブルの外部キー（顧客ID 1）が顧客テーブルの主キー（顧客ID 1）を参照する関係"
+last_modified_at: 2026-12-08
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,12 @@ last_modified_at: 2026-08-16
 **外部キー（Foreign Key）とは、別テーブルの主キーなどを参照して、テーブル同士の関係を表す列**です。
 
 DS検定では、**主キー = 識別 / 外部キー = 関係**と切り分けられることが重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/foreign-key.png" width="1200" height="630"
+       alt="注文テーブルの外部キー（顧客ID 1）が顧客テーブルの主キー（顧客ID 1）を参照する関係"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
