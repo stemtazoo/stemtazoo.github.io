@@ -83,7 +83,7 @@ CRC方式では、あらかじめ決めた **生成多項式** を使って、�
 
 **見るポイント：** 受信側のビットを1つ反転させると、割り算の余りはどう変わるでしょうか？ 余りは検査結果を表す3ビットです。
 
-<link rel="stylesheet" href="{{ '/assets/css/fe-crc-demo.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/fe-crc-demo.css' | relative_url }}?v=2">
 
 <div id="fe-crc-demo" class="fe-crc-demo">
   <p><strong>生成多項式：</strong><code>1011</code></p>
@@ -102,14 +102,28 @@ CRC方式では、あらかじめ決めた **生成多項式** を使って、�
     <p id="fe-crc-detail">送信時と同じビット列です。</p>
   </div>
   <div class="fe-crc-demo__actions">
+    <button type="button" id="fe-crc-single">1ビット誤りの例</button>
     <button type="button" id="fe-crc-missed">検出できない誤りの例</button>
     <button type="button" id="fe-crc-reset">リセット</button>
   </div>
+  <section class="fe-crc-demo__trace" id="fe-crc-trace" aria-label="XORによる割り算の過程" hidden>
+    <p><strong>割り算を1ステップずつ確認</strong></p>
+    <p>同じビット同士のXORは0、異なるビット同士は1です。左から4ビットずつ確認します。</p>
+    <p id="fe-crc-step" aria-live="polite"></p>
+    <div class="fe-crc-demo__trace-grid" id="fe-crc-trace-grid" role="group" aria-label="現在の計算"></div>
+    <p class="fe-crc-demo__legend">枠内：今回の計算対象 ／ 下線：最後に残る3ビット</p>
+    <p id="fe-crc-explanation" aria-live="polite"></p>
+    <div class="fe-crc-demo__actions">
+      <button type="button" id="fe-crc-back">戻る</button>
+      <button type="button" id="fe-crc-next">次の計算へ</button>
+      <button type="button" id="fe-crc-restart">最初の計算へ</button>
+    </div>
+  </section>
   <noscript><p>操作にはJavaScriptが必要です。例えば末尾を反転した 1101000 の余りは001となり、誤りを検出します。</p></noscript>
 </div>
-<script defer src="{{ '/assets/js/fe-crc-demo.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/fe-crc-demo.js' | relative_url }}?v=2"></script>
 
-「検出できない誤りの例」も試してみましょう。誤りのパターン自体が生成多項式で割り切れる場合、ビット列が変わっても余りは0になります。CRCは誤り検出の仕組みであり、誤り位置を特定して訂正する仕組みではありません。
+「リセット」「1ビット誤りの例」「検出できない誤りの例」を切り替えて、各ビット列を同じルールで4ステップ計算してみましょう。受信データを変更すると計算は最初に戻ります。正常な1101001と誤りを含む1100010は、どちらも最後の3ビットが000になります。CRCは元の送信データと直接比較するのではなく、この余りだけで検査するため、区別できません。誤りのパターン自体が生成多項式で割り切れる場合、ビット列が変わっても余りは0になります。CRCは誤り検出の仕組みであり、誤り位置を特定して訂正する仕組みではありません。
 
 ## 科目Aでどう出る？
 
