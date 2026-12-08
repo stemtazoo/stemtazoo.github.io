@@ -2,13 +2,18 @@
 layout: page
 title: NoSQLデータストアとは？四つのデータモデルと保存・検索【DS検定】
 permalink: /ds/nosql-datastore/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/nosql-datastore.png
+  width: 1200
+  height: 630
+  alt: "NoSQLの4種類のデータモデルを比較する図。キーバリュー型はキーと値、ドキュメント型は文書、列族型は行キーと列のまとまり、グラフ型はノードと関係で表す。"
 categories: [data-engineering]
 tags: [ds, data-storage, database]
 ds_area: dataengineering
 ds_section: data-storage
 next: /ds/olap/
 description: "NoSQLをキーバリュー・ドキュメント・列族・グラフの保存モデルで整理します。セッションやプロフィールの例から保存・検索の形を学び、RDBとの要件比較へつなぎます。"
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-08
 prev: /ds/normalization-2nf-3nf/
 ---
 
@@ -23,6 +28,10 @@ prev: /ds/normalization-2nf-3nf/
 まず「どんな形でデータを保存し、どんな操作で使うか」を見ます。大量データや柔軟な構造を扱う製品も多いですが、**整合性・トランザクション・拡張方法は製品と設定によって異なります。**
 
 このページは保存モデルの概説です。注文やログの要件から選ぶ練習は、[RDBとNoSQLの選び方](/ds/rdb-vs-nosql/)で扱います。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/nosql-datastore.png" width="1200" height="630" alt="NoSQLの4種類のデータモデルを比較する図。キーバリュー型はキーと値、ドキュメント型は文書、列族型は行キーと列のまとまり、グラフ型はノードと関係で表す。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
