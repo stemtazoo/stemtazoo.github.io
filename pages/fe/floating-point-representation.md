@@ -80,14 +80,20 @@ $$
     <button type="button" class="fe-learning-demo__button" data-float-reset>最初から</button>
   </div>
   <div class="fe-float-demo__shift" aria-hidden="true">
-    <p>小数点の移動（<span data-float-shift-radix>10</span>進数）<br>上の破線：元の位置／下の丸：移動後の位置</p>
-    <div class="fe-float-demo__digits" data-float-digits><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="fe-float-demo__origin">1</span><span>2</span><span class="fe-float-demo__point">5</span><span>0</span><span>0</span><span>0</span></div>
-    <p data-float-shift-caption>1.25 → 125（右に2桁）</p>
+    <p class="fe-float-demo__shift-title">小数点の移動（<span data-float-shift-radix>10</span>進数）</p>
+    <p class="fe-float-demo__row-label">移動前（指数 0）：<strong data-float-before-value>1.25</strong></p>
+    <div class="fe-float-demo__digits" data-float-before><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="fe-float-demo__significant fe-float-demo__point">1</span><span class="fe-float-demo__significant">2</span><span class="fe-float-demo__significant">5</span><span>0</span><span>0</span><span>0</span></div>
+    <div class="fe-float-demo__arrow" data-float-arrow style="--shift-left:54.545%;--shift-width:18.182%">
+      <span data-float-direction>右に2桁 →</span>
+      <div class="fe-float-demo__arrow-track"><span data-float-arrow-line></span></div>
+    </div>
+    <p class="fe-float-demo__row-label">移動後（指数 <span data-float-after-exponent>2</span>）：<strong data-float-after-value>125</strong></p>
+    <div class="fe-float-demo__digits" data-float-after><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="fe-float-demo__significant">1</span><span class="fe-float-demo__significant">2</span><span class="fe-float-demo__significant fe-float-demo__point">5</span><span>0</span><span>0</span><span>0</span></div>
+    <p class="fe-float-demo__legend">青：仮数の数字 ／ 丸：小数点</p>
   </div>
   <div class="fe-learning-demo__result" role="status" aria-atomic="true">
-    <p>倍率：<span data-float-factor>100</span></p>
-    <p>計算結果（10進数）<strong data-float-result>125</strong></p>
-    <p data-float-shift-text>10進数の小数点を右に2桁移動：1.25 → 125</p>
+    <p>倍率：<span data-float-factor>100</span> ／ 計算結果（10進数）<strong data-float-result>125</strong></p>
+    <p class="fe-float-demo__sr-only" data-float-shift-text>10進数の小数点を右に2桁移動：1.25 → 125</p>
     <p data-float-status>1.25 に100を掛けると125になります。</p>
   </div>
   <p class="fe-learning-demo__hint">見るポイント：仮数を固定して指数を1増やすと、結果は基数の値だけ倍になります。基数を2に切り替えると、2進数の小数点が移動します。計算結果は10進数で表示します。</p>
