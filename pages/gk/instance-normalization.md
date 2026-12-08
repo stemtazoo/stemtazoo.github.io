@@ -6,7 +6,12 @@ permalink: /gk/instance-normalization/
 tags: [gk, neural_network, cnn]
 gk_section: ディープラーニングの要素技術/ネットワークの構成要素
 gk_order: 9
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-08
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/instance-normalization.png"
+  width: 1200
+  height: 630
+  alt: "画像A・Bの各2チャネルを4つの独立したグループに分け、各グループの空間方向の平均・分散で正規化する図。"
 ---
 
 ## まず結論
@@ -14,6 +19,10 @@ last_modified_at: 2026-10-19
 Instance Normalization（IN）は、**各サンプル・各チャネルごとに、空間方向の平均と分散を使って正規化する手法**です。
 
 ここでは、画像テンソルの**どの値を一緒に平均するか**を数値で確認します。BN・LN・INの軸の一覧は[正規化手法の比較](/gk/normalization-cheatsheet/)へ進んでください。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/instance-normalization.png" width="1200" height="630" alt="画像A・Bの各2チャネルを4つの独立したグループに分け、各グループの空間方向の平均・分散で正規化する図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
