@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/normal-and-standard-normal/
 next: /ds/point-interval-estimation/
-last_modified_at: 2026-06-21
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/pearson-correlation.png
+  width: 1200
+  height: 630
+  alt: "ピアソンの相関係数が−1に近い負の相関、0の直線関係なし、+1に近い正の相関を散布図で比較"
+last_modified_at: 2026-12-09
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -22,6 +27,12 @@ last_modified_at: 2026-06-21
 
 DS検定では、「相関の強さ」と「因果関係」を区別できるかどうかを判断させる問題がよく出ます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/pearson-correlation.png" width="1200" height="630"
+       alt="ピアソンの相関係数が−1に近い負の相関、0の直線関係なし、+1に近い正の相関を散布図で比較"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
