@@ -8,47 +8,17 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 240
 date: 2026-10-03
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-09
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/memory-compaction.png
+  width: 1200
+  height: 630
+  alt: "使用中の800KBを左へ移動し、分散した空き100KBと800KBを連続した900KBにまとめるコンパクションの前後比較"
 related_articles:
   - /fe/memory-management-methods/
   - /fe/memory-fragmentation/
   - /fe/variable-partition-memory-allocation/
 ---
-
-<style>
-.compaction-demo {
-  margin: 1.2rem 0;
-  padding: 1rem;
-  border: 1px solid #d8dee4;
-  border-radius: 10px;
-}
-.memory-row {
-  display: flex;
-  width: 100%;
-  min-height: 58px;
-  margin: .6rem 0;
-}
-.memory-row > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: .45rem .25rem;
-  border: 1px solid #8c959f;
-  text-align: center;
-  font-size: .9rem;
-  box-sizing: border-box;
-}
-.memory-used { background: #eef4f8; }
-.memory-free { background: #fafafa; }
-.compaction-arrow {
-  text-align: center;
-  font-weight: 700;
-  margin: .4rem 0;
-}
-@media (max-width: 600px) {
-  .memory-row > div { font-size: .78rem; padding: .35rem .15rem; }
-}
-</style>
 
 ## まず結論
 
@@ -78,22 +48,9 @@ FEでは、次の2段階で考えると判断しやすくなります。
 
 途中の荷物を取り出すと、空きスペースが離れた場所にできます。
 
-<div class="compaction-demo">
-<strong>解放後：空きが分散</strong>
-<div class="memory-row">
-  <div class="memory-used" style="width:23%">使用中<br>500KB</div>
-  <div class="memory-free" style="width:8%">空き<br>100KB</div>
-  <div class="memory-used" style="width:35%">使用中<br>800KB</div>
-  <div class="memory-free" style="width:34%">空き<br>800KB</div>
-</div>
-<div class="compaction-arrow">↓ 使用中の800KBを左へ移動</div>
-<strong>動的再配置後：空きが連続</strong>
-<div class="memory-row">
-  <div class="memory-used" style="width:23%">使用中<br>500KB</div>
-  <div class="memory-used" style="width:35%">使用中<br>800KB</div>
-  <div class="memory-free" style="width:42%">連続した空き<br>900KB</div>
-</div>
-</div>
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/memory-compaction.png" width="1200" height="630" alt="使用中の800KBを左へ移動し、分散した空き100KBと800KBを連続した900KBにまとめるコンパクションの前後比較" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 空き容量そのものは、
 
