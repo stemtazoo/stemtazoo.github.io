@@ -22,22 +22,35 @@ document.addEventListener("DOMContentLoaded", () => {
       const fraction = digits[1] || "";
       const origin = 5 + whole.length - 1;
       const point = origin + exponent;
-      const track = get("digits");
-      if (track) {
+      const before = get("before");
+      if (before) {
         const values = ("00000" + whole + fraction).padEnd(11, "0");
-        const cells = Array.from(values, (value, index) => {
-          const cell = document.createElement("span");
-          cell.textContent = value;
-          if (index === origin) cell.classList.add("fe-float-demo__origin");
-          if (index === point) cell.classList.add("fe-float-demo__point");
-          return cell;
-        });
-        track.replaceChildren(...cells);
+        function renderRow(track, position) {
+          const cells = Array.from(values, (value, index) => {
+            const cell = document.createElement("span");
+            cell.textContent = value;
+            if (index >= 5 && index < 5 + whole.length + fraction.length) cell.classList.add("fe-float-demo__significant");
+            if (index === position) cell.classList.add("fe-float-demo__point");
+            return cell;
+          });
+          track.replaceChildren(...cells);
+        }
+        renderRow(before, origin);
+        renderRow(get("after"), point);
         const direction = exponent === 0 ? "移動なし" : (exponent > 0 ? "右" : "左") + "に" + Math.abs(exponent) + "桁";
-        const caption = f.toString(r) + " → " + (r === 10 ? (f * factor).toLocaleString("en-US", {useGrouping: false, maximumFractionDigits: 12}) : (f * factor).toString(2)) + "（" + direction + "）";
+        const afterValue = r === 10 ? (f * factor).toLocaleString("en-US", {useGrouping: false, maximumFractionDigits: 12}) : (f * factor).toString(2);
         get("shift-radix").textContent = r;
-        get("shift-caption").textContent = caption;
-        get("shift-text").textContent = r + "進数の小数点：" + caption;
+        get("before-value").textContent = f.toString(r);
+        get("after-value").textContent = afterValue;
+        get("after-exponent").textContent = exponent;
+        get("direction").textContent = exponent < 0 ? "← " + direction : exponent > 0 ? direction + " →" : direction;
+        const arrow = get("arrow");
+        arrow.style.setProperty("--shift-left", ((Math.min(origin, point) + 1) / values.length * 100) + "%");
+        arrow.style.setProperty("--shift-width", (Math.abs(exponent) / values.length * 100) + "%");
+        const line = get("arrow-line");
+        line.hidden = exponent === 0;
+        line.classList.toggle("fe-float-demo__arrow-left", exponent < 0);
+        get("shift-text").textContent = r + "進数の小数点：" + f.toString(r) + " → " + afterValue + "（" + direction + "）";
       }
       get("factor").textContent = format(factor);
       get("result").textContent = format(f * factor);
