@@ -1,0 +1,22 @@
+#fe-migration-demo { box-sizing: border-box; max-width: 100%; margin: 1rem 0 1.5rem; padding: 12px; border: 1px solid #c5d4df; border-radius: 10px; background: #f8fafc; color: #172b3c; }
+#fe-migration-demo[hidden] { display: none; }
+#fe-migration-demo fieldset { min-width: 0; margin: 0 0 12px; padding: 8px; border: 1px solid #c5d4df; }
+#fe-migration-demo select, #fe-migration-demo button { font: inherit; max-width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #597486; border-radius: 6px; background: #fff; color: #172b3c; white-space: normal; }
+#fe-migration-demo button:focus-visible, #fe-migration-demo select:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+#fe-migration-demo button:disabled { opacity: .55; }
+#fe-migration-demo .fe-migration-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+#fe-migration-demo .fe-migration-grid > div { min-width: 0; text-align: center; }
+#fe-migration-demo [data-migration-state] { display: block; padding: 10px 5px; margin-top: 4px; border: 1px solid #64748b; border-radius: 6px; background: #e2e8f0; color: #25364b; line-break: strict; overflow-wrap: anywhere; }
+#fe-migration-demo [data-state="new"] { background: #ccfbf1; color: #134e4a; border-color: #0f766e; }
+#fe-migration-demo [data-state="both"] { background: linear-gradient(#e2e8f0 50%,#ccfbf1 50%); border-color: #0f766e; }
+#fe-migration-demo .is-failed { outline: 2px solid #b91c1c; }
+#fe-migration-demo .fe-migration-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#fe-migration-demo [data-migration-action="next"]:not(:disabled) { background: #075985; color: white; }
+#fe-migration-demo p { margin: 12px 0; }
+#fe-migration-demo #fe-migration-failure:empty { display: none; }
+#fe-migration-demo #fe-migration-failure { color: #991b1b; }
+@media (max-width: 480px) {
+  #fe-migration-demo .fe-migration-grid { grid-template-columns: minmax(0,1fr); }
+  #fe-migration-demo .fe-migration-grid > div { display: grid; grid-template-columns: 4.5em minmax(0,1fr); align-items: center; text-align: left; }
+  #fe-migration-demo [data-migration-state] { margin-top: 0; text-align: center; }
+}
