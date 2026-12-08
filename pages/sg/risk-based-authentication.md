@@ -5,14 +5,27 @@ description: "リスクベース認証は、IPアドレスや端末などの利�
 permalink: /sg/risk-based-authentication/
 prev: /sg/mfa-vs-step-auth/
 next: /sg/challenge-response-authentication/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/risk-based-authentication.png
+  width: 1200
+  height: 630
+  alt: "リスクベース認証の例。いつもの端末で低リスクと判断された場合は通常認証、初めての端末で高リスクと判断された場合は追加認証を行う。"
 tags: [sg, sg-security-measures, crypto_auth, access_control, it_security_operations]
-last_modified_at: 2026-06-11
+last_modified_at: 2026-12-08
 ---
 
 ## まず結論
 リスクベース認証は、ログイン時の利用環境を見てリスクを判断し、**いつもと違うアクセスに対して追加認証を行う仕組み**です。
 
 SG試験では、単に「認証を強くする」ではなく、**状況に応じて認証の強さを変えるか**で判断します。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/risk-based-authentication.png"
+       width="1200" height="630"
+       alt="リスクベース認証の例。いつもの端末で低リスクと判断された場合は通常認証、初めての端末で高リスクと判断された場合は追加認証を行う。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ---
 
