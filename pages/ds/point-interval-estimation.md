@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/pearson-correlation/
 next: /ds/population-sample-unbiased-variance/
-last_modified_at: 2026-09-26
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/point-interval-estimation.png
+  width: 1200
+  height: 630
+  alt: "製品の平均寿命の点推定1,000時間と、区間推定の95%信頼区間950〜1,050時間を数直線で比較"
+last_modified_at: 2026-12-09
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -24,6 +29,12 @@ last_modified_at: 2026-09-26
 DS検定では、  
 **「1点で言い切っているか」「幅と信頼度がセットになっているか」**を判断させる問題が多いです。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/point-interval-estimation.png" width="1200" height="630"
+       alt="製品の平均寿命の点推定1,000時間と、区間推定の95%信頼区間950〜1,050時間を数直線で比較"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
