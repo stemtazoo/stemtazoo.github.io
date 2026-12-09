@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 170
 date: 2026-08-14
-last_modified_at: 2026-10-27
+last_modified_at: 2026-12-10
 ---
 
 ## まず結論
@@ -105,6 +105,74 @@ FEの問題では、さらに **「手続部分は共有し、呼出しごとの
 
 FE試験では実装条件を細かく暗記するより、**「複数の処理から重なって呼び出されても干渉しない」**という意味を押さえることが優先です。
 
+### 触って覚える：途中状態が上書きされるとどうなる？
+
+入力値を一時変数に保存し、その値を2倍にして返す処理を考えます。タスクAの入力は10（期待値20）、タスクBの入力は20（期待値40）です。
+
+見るポイント：まず「次の処理へ」を押して、Aの処理途中でBが値を保存したときの変数と結果を確認しましょう。その後、個別変数に切り替えて比較します。
+
+<div id="reentrant-demo" style="border:1px solid #aab5c0;border-radius:10px;padding:12px;margin:16px 0;">
+  <label for="reentrant-mode">一時変数の持ち方</label>
+  <select id="reentrant-mode" disabled style="max-width:100%;margin:8px 0;">
+    <option value="shared">共有変数（1つのメモ欄）</option>
+    <option value="local">個別変数（呼出しごとのメモ欄）</option>
+  </select>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0;">
+    <div style="border:2px solid #3677b5;border-radius:8px;padding:8px;overflow-wrap:anywhere;">
+      <strong>タスクA</strong><p>入力：10<br>期待値：20</p><p id="reentrant-a">結果：未実行</p>
+    </div>
+    <div style="border:2px solid #258477;border-radius:8px;padding:8px;overflow-wrap:anywhere;">
+      <strong>タスクB</strong><p>入力：20<br>期待値：40</p><p id="reentrant-b">結果：未実行</p>
+    </div>
+  </div>
+  <p id="reentrant-memory">共有変数：未設定</p>
+  <p id="reentrant-event" role="status" aria-live="polite">開始前（0 / 4）</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <button type="button" id="reentrant-next" disabled style="padding:10px 14px;background:#245b91;color:white;border:1px solid #245b91;border-radius:6px;">次の処理へ</button>
+    <button type="button" id="reentrant-reset" disabled style="padding:10px 14px;">同じ条件で最初から</button>
+  </div>
+  <noscript>操作にはJavaScriptが必要です。以下の説明で結果を確認できます。</noscript>
+</div>
+<script>
+(function () {
+  'use strict';
+  const root = document.getElementById('reentrant-demo');
+  if (!root) return;
+  const el = (name) => root.querySelector('#reentrant-' + name);
+  const mode = el('mode'), next = el('next'), reset = el('reset');
+  let step = 0, shared = null, a = null, b = null, resultA = null, resultB = null;
+  const show = (v) => v === null ? '未設定' : String(v);
+  function render() {
+    const local = mode.value === 'local';
+    el('memory').textContent = local ? '個別変数 A：' + show(a) + ' ／ B：' + show(b) : '共有変数：' + show(shared);
+    el('a').textContent = resultA === null ? '結果：未実行' : '結果：' + resultA + (resultA === 20 ? '（✓ 正しい）' : '（✕ 誤り）');
+    el('b').textContent = resultB === null ? '結果：未実行' : '結果：' + resultB + (resultB === 40 ? '（✓ 正しい）' : '（✕ 誤り）');
+    const messages = ['開始前', 'Aが10を保存', local ? 'Bが自身の変数に20を保存（Aは10のまま）' : 'Bが共有変数を20に上書き', local ? 'Aが10を2倍して20を返す' : 'Aが上書きされた20を2倍して40を返す（期待値20と不一致）', local ? 'Bも40を返す。両方とも正しい' : 'Bは40を返すが、Aの結果は誤り'];
+    el('event').textContent = '手順 ' + step + ' / 4：' + messages[step];
+    next.disabled = step === 4;
+  }
+  function restart() {
+    step = 0; shared = a = b = resultA = resultB = null; render();
+  }
+  next.addEventListener('click', function () {
+    if (step === 4) return;
+    step += 1;
+    const local = mode.value === 'local';
+    if (step === 1) { if (local) a = 10; else shared = 10; }
+    if (step === 2) { if (local) b = 20; else shared = 20; }
+    if (step === 3) resultA = 2 * (local ? a : shared);
+    if (step === 4) resultB = 2 * (local ? b : shared);
+    render();
+  });
+  mode.addEventListener('change', restart);
+  reset.addEventListener('click', restart);
+  mode.disabled = reset.disabled = false;
+  restart();
+}());
+</script>
+
+共有変数の場合、Bが20に上書きしてからAが計算すると、Aは期待値20ではなく40を返します。個別変数の場合、Aは10、Bは20を保持できるため、Aは20、Bは40を返します。この例では呼出しごとに途中状態を分けることで干渉を防げます。
+
 ### 再帰的（リカーシブ）
 
 再帰的とは、**処理の中から自分自身を呼び出せる性質**です。
@@ -139,6 +207,17 @@ f()
 同時に使用しても安全
 ```
 
+<svg viewBox="0 0 320 206" role="img" aria-label="再使用の例はAの終了後にBが開始し、再入の例はAの終了前にBが開始する" style="width:100%;height:auto;max-width:560px;display:block;margin:16px auto;">
+  <g fill="currentColor" font-size="13"><text x="8" y="17">再使用可能だけの場合の例</text><text x="8" y="42">A</text><text x="8" y="68">B</text><text x="8" y="115">再入可能の場合の例</text><text x="8" y="140">A</text><text x="8" y="166">B</text></g>
+  <g fill="#3677b5"><rect x="32" y="25" width="110" height="22" rx="4"/><rect x="32" y="123" width="174" height="22" rx="4"/></g>
+  <g fill="#258477"><rect x="148" y="51" width="126" height="22" rx="4"/><rect x="112" y="149" width="162" height="22" rx="4"/></g>
+  <g fill="white" font-size="12" text-anchor="middle"><text x="87" y="40">実行</text><text x="211" y="66">実行</text><text x="119" y="138">実行中</text><text x="193" y="164">実行</text></g>
+  <g stroke="currentColor" fill="none"><path d="M32 84 H291 l-6 -4 m6 4 l-6 4"/><path d="M32 188 H291 l-6 -4 m6 4 l-6 4"/><path d="M112 173 v5 h94 v-5" stroke-dasharray="3 2"/></g>
+  <g fill="currentColor" font-size="11"><text x="280" y="99">時間</text><text x="280" y="202">時間</text><text x="117" y="202">実行期間が重なる</text></g>
+</svg>
+
+再入可能では、Aの終了前にBが開始しても正しく動作できることが重要です。時間軸は呼出しから終了までの期間を表し、CPUを常に同時に使用するという意味ではありません。
+
 ### 再配置可能（リロケータブル）
 
 再配置可能とは、**プログラムを主記憶上の別のアドレスへ配置しても実行できる性質**です。
@@ -153,16 +232,22 @@ f()
 
 これは実行回数や同時実行ではなく、**メモリ上の配置場所**の話です。
 
+| 種類 | 判断の合図 |
+|---|---|
+| 静的再配置可能 | ロード時にアドレスを調整する |
+| 動的再配置可能 | 実行中も配置場所を変更できる |
+
+詳しくは[再配置の仕組み](/fe/relocation/)を参照してください。
+
 ### 4語を比較する
 {: #program-properties-comparison}
 
-| 観点 | 再入可能 | 再帰的 | 再使用可能 | 再配置可能 |
-|---|---|---|---|---|
-| 中心テーマ | 同時呼出しの安全性 | 自己呼出し | 再使用 | メモリ上の再配置 |
-| 同時実行が重要か | はい | いいえ | いいえ | いいえ |
-| 自分自身を呼ぶか | 関係なし | はい | 関係なし | 関係なし |
-| 実行後にもう一度使うか | 関係なし | 関係なし | はい | 関係なし |
-| 配置アドレスを変えるか | 関係なし | 関係なし | 関係なし | はい |
+| 性質 | 判断する観点 |
+|---|---|
+| 再入可能 | 実行中の再呼出しでも正しく動くか |
+| 再帰的 | 自分自身を呼び出すか |
+| 再使用可能 | 終了後、再ロードせずに使えるか |
+| 再配置可能 | 主記憶上の配置アドレスを変えられるか |
 
 このテーマは、基本情報技術者試験の「ソフトウェア」「オペレーティングシステム」と関係します。公式の出題範囲やシラバスは、[IPA：試験要綱・シラバスについて](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html)から確認できます。
 
