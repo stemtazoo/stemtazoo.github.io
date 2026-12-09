@@ -6,7 +6,7 @@ permalink: /gk/ai-ethics/
 tags: [gk, ethics, cheatsheet]
 gk_section: AIの法律と倫理/AI倫理・ガバナンス/基礎・原則
 gk_order: 1
-last_modified_at: 2026-08-27
+last_modified_at: 2026-12-10
 ---
 
 ## まず結論
@@ -67,6 +67,19 @@ G検定では、単に「個人情報かどうか」だけでなく、**デー�
 
 AI倫理は開発時だけで終わるものではありません。導入後も性能低下、偏り、事故などを監視し、必要に応じて修正・停止します。
 
+### 国内外のガイドラインに共通する価値原則
+
+**価値原則**は、AIを開発・利用するときに、何を守り、何を目指すかを示す判断の基準です。日本のAI事業者ガイドライン、OECDのAI原則、UNESCOのAI倫理勧告では、文書の構成や呼び方が異なりますが、次のような観点が共通して議論されています。
+
+| 共通の観点 | 日本のAI事業者ガイドライン | OECDのAI原則 | UNESCOのAI倫理勧告 |
+| --- | --- | --- | --- |
+| 人権・公平性 | 人間中心、公平性 | 人権と民主的価値、公平性とプライバシー | 人権と尊厳、公平性と非差別 |
+| 透明性 | 透明性 | 透明性と説明可能性 | 透明性と説明可能性 |
+| 安全性 | 安全性、セキュリティ確保 | 頑健性、セキュリティ、安全性 | 安全性とセキュリティ |
+| 説明責任 | アカウンタビリティ | アカウンタビリティ | 責任とアカウンタビリティ |
+
+例えば図書館のAI案内で、利用者が必要な情報へ公平にアクセスできるかを見るのは**公平性**です。AIの利用と回答の限界を示すのは**透明性**、誤案内を受け付けて訂正する担当を決めるのは**説明責任**です。AIを使う一つの場面に複数の原則が関わります。
+
 ## いつ使う？（得意・不得意）
 
 問題文の表現から、どの論点かを切り分けます。
@@ -108,5 +121,7 @@ AI倫理は開発時だけで終わるものではありません。導入後も
 - [AI事業者ガイドライン（第1.2版）｜総務省・経済産業省](https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html)
 - [人間中心のAI社会原則｜内閣府](https://www8.cao.go.jp/cstp/ai/ningen/ningen.html)
 - [Recommendation on the Ethics of Artificial Intelligence｜UNESCO](https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence)
+
+- [OECD AI Principles｜OECD](https://oecd.ai/en/ai-principles)
 
 {% include gk_article_footer.html %}
