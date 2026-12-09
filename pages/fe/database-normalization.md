@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 165
 date: 2026-07-02
-last_modified_at: 2026-11-01
+last_modified_at: 2026-12-10
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/database-normalization.png
   width: 1200
@@ -18,7 +18,7 @@ image:
 
 ## まず結論
 
-データベース正規化とは、**データの重複を減らし、更新・挿入・削除のときに起こる不整合を防ぐために、表を適切に分ける考え方**です。
+データベース正規化とは、**論理的なデータ構造を設計する際に、不要な重複や矛盾を減らし、データの整合性と一貫性を保つために、表を適切に分ける技法**です。
 
 <figure style="margin:16px 0 20px;">
   <picture>
@@ -33,7 +33,7 @@ FE試験では、まず第3正規形までを判断できれば十分です。
 - **第2正規形**：複合主キーの一部だけで決まる項目を分ける
 - **第3正規形**：主キー以外を経由して決まる項目を分ける
 
-> **正規化の目的は、表を細かくすることではなく、重複による更新時異状を防ぐことです。**
+> **正規化の目的は、データの整合性を保つことです。レコードを短くすることや、アクセス速度・格納効率を向上させること自体が主目的ではありません。**
 
 このページでは、**表構造を第1〜第3正規形へ整理する設計**を中心に扱います。正規化した表をSQLで集計する基本は[SQLの集計関数](/fe/sql-aggregate-functions/)、更新処理を安全にまとめる考え方は[トランザクション](/fe/transaction/)で確認できます。
 
@@ -117,7 +117,7 @@ FE試験では、**「別表へ移す情報」と「表同士をつなぐキー�
     </div>
   </div>
   <p id="fe-norm-check" class="fe-normalization-demo__check" aria-live="polite">整合性：一致しています。</p>
-  <p class="fe-normalization-demo__note">「1行だけ変更」は分割前の**更新漏れを意図的に再現する操作**です。分割後は顧客表の該当1行を変更し、注文表の顧客番号で参照します。既存の注文が指す顧客名もすべて新しい値になります。実際のDBMSのSQL実行や制約の自動検証を行うものではありません。</p>
+  <p class="fe-normalization-demo__note">「1行だけ変更」は分割前の<strong>更新漏れを意図的に再現する操作</strong>です。分割後は顧客表の該当1行を変更し、注文表の顧客番号で参照します。既存の注文が指す顧客名もすべて新しい値になります。実際のDBMSのSQL実行や制約の自動検証を行うものではありません。</p>
 </div>
 <noscript><p>JavaScriptを使わない場合：分割前の注文表にC01が3行あれば、1行だけ名前を変更すると「山田商事」と「山田工業」が混在します。分割後は顧客表でC01の名前を1か所変更し、注文表には顧客番号だけを保存します。</p></noscript>
 
@@ -135,6 +135,8 @@ FE試験では、**「別表へ移す情報」と「表同士をつなぐキー�
 .fe-normalization-demo__dimensions[hidden]{display:none}
 .fe-normalization-demo__step{font-weight:700}
 .fe-normalization-demo__check{padding:.6rem;border-left:4px solid #64748b;background:rgba(100,116,139,.08)}
+.fe-normalization-demo__check[data-state="ok"]{border-color:#15803d;background:#dcfce7;color:#14532d;font-weight:700}
+.fe-normalization-demo__check[data-state="error"]{border-color:#b91c1c;background:#fee2e2;color:#7f1d1d;font-weight:700}
 .fe-normalization-demo__note{font-size:.9rem}
 .fe-normalization-demo :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media(max-width:650px){.fe-normalization-demo{padding:.65rem}.fe-normalization-demo__dimensions{grid-template-columns:1fr}.fe-normalization-demo__buttons button{flex:1 1 45%}}
@@ -184,7 +186,9 @@ FE試験では、**「別表へ移す情報」と「表同士をつなぐキー�
     const products=$("fe-norm-products");products.replaceChildren();
     [["P01","商品A"],["P02","商品B"],["P03","商品C"]].forEach(row=>products.appendChild(makeRow(row,-1)));
     const names=new Set(flat.filter(r=>r.customer==="C01").map(r=>r.name));
-    $("fe-norm-check").textContent=normalized?"整合性：C01の顧客名は顧客表の1か所で管理します。":"整合性："+(names.size>1?"不一致！同じC01に異なる顧客名が混在しています。":"C01の顧客名は一致しています。");
+    const inconsistent=!normalized&&names.size>1;
+    $("fe-norm-check").dataset.state=inconsistent?"error":"ok";
+    $("fe-norm-check").textContent=inconsistent?"不整合あり：同じC01に異なる顧客名が混在しています。":normalized?"整合性OK：C01の顧客名は顧客表の1か所で管理しています。":"整合性OK：C01の顧客名は全行で一致しています。";
     $("fe-norm-tip").textContent=normalized?"C01の名前を変えるには、顧客表の1行だけ更新すればよい。":"C01は3行に重複しています。1行だけ更新するとどうなる？";
     $("fe-norm-update-one").textContent=normalized?"顧客表のC01を更新":"C01の名前を1行だけ変更";
     $("fe-norm-update-all").hidden=normalized;
@@ -273,7 +277,7 @@ FE試験では、**「別表へ移す情報」と「表同士をつなぐキー�
 | 1つのセルに複数の値がある | 第1正規形を疑う |
 | 複合主キーの一部だけで属性が決まる | 第2正規形を疑う |
 | 主キー以外の属性を経由して決まる | 第3正規形を疑う |
-| 冗長性を減らして更新時異状を防ぐ | 正規化の目的 |
+| 論理的なデータ構造を設計し、不要な重複や矛盾を防ぐ | 正規化の目的 |
 | 検索性能のために重複を持たせる | 非正規化を疑う |
 
 「第3正規形まで正規化する目的」を問われた場合は、次の流れで判断します。
@@ -286,10 +290,11 @@ FE試験では、**「別表へ移す情報」と「表同士をつなぐキー�
 
 一方、次の説明は外します。
 
-- 必ず処理を高速化する
+- アクセス効率を向上させるためのチューニングである
+- レコードをできるだけ短く分割する
 - 整合性制約を不要にする
 - ロック待ちをなくす
-- 格納容量の削減だけを目的とする
+- 格納効率の向上を主目的とする
 
 ### 正規化問題を解く順番
 
@@ -699,7 +704,7 @@ FE試験では歴史を暗記するより、**部分関数従属・推移的関�
 
 ## まとめ（試験直前用）
 
-- 正規化の目的は、冗長性を減らして更新時異状を防ぐこと
+- 正規化は論理データ設計の技法であり、不要な重複や矛盾を減らして整合性・一貫性を保つことが目的
 - 第1正規形は繰返しをなくし、1セル1値にする
 - 第2正規形は複合主キーの一部だけで決まる項目を分離する
 - 第3正規形は主キー以外の項目から決まる項目を分離する
