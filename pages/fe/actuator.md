@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 98
 date: 2026-09-27
-last_modified_at: 2026-09-27
+last_modified_at: 2026-12-10
 ---
 
 ## まず結論
@@ -140,6 +140,8 @@ last_modified_at: 2026-09-27
 > **センサーは「状態を知る側」**
 
 です。
+
+測定対象ごとのセンサーの選び方は、[ひずみゲージと代表的なセンサーの違い](/fe/strain-gauge/)で確認できます。
 
 ### コントローラー
 
