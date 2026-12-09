@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/deviation-score/
 next: /ds/f-test/
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-10
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">
@@ -50,6 +50,23 @@ last_modified_at: 2026-10-07
 連続型では、特定の一点の確率は0です。ただし、その値付近の区間に入る確率まで0になるわけではありません。
 
 確率密度は曲線の高さであり、確率そのものではありません。曲線の高さが1を超えることもありますが、全体の面積は1です。
+
+#### 定積分で区間の確率を求める
+
+連続型の確率変数 $X$ の密度が $0\le x\le 2$ で $f(x)=x/2$、それ以外で0とします。密度のグラフ全体は底辺2、高さ1の三角形なので、面積は1です。
+
+$X$ が1から2の範囲に入る確率は、密度を1から2まで積分して求めます。
+
+$$
+\begin{aligned}
+P(1\le X\le 2)
+&=\int_1^2 \frac{x}{2}\,dx\\
+&=\left[\frac{x^2}{4}\right]_1^2\\
+&=1-\frac14=\frac34
+\end{aligned}
+$$
+
+密度の高さは、たとえば $x=2$ で1です。区間に入る確率は、積分で求めた面積の75％です。
 
 ### 測定値の表示とモデルの違い
 
