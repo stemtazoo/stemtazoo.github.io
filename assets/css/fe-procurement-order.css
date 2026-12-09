@@ -1,0 +1,7 @@
+.fe-procurement-flow{list-style:decimal;padding-left:2rem;margin:1rem 0;max-width:100%;box-sizing:border-box}
+.fe-procurement-flow li{position:relative;padding:.7rem .8rem;border:1px solid #9cb7c5;border-radius:8px;background:#f3f8fb;color:#213547;margin:0 0 1.7rem;overflow-wrap:anywhere}
+.fe-procurement-flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;top:100%;line-height:1.7rem;color:currentColor;font-weight:bold}
+.fe-procurement-flow li strong,.fe-procurement-flow li span{display:block}
+#fe-procurement-demo[hidden]{display:none}
+#fe-procurement-demo .fe-order-demo__sequence li[data-result="ok"]{color:#135f43;font-weight:600}
+#fe-procurement-demo .fe-order-demo__sequence li[data-result="retry"]{color:#9b3619;font-weight:600}
