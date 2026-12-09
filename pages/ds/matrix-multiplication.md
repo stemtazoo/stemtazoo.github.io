@@ -14,7 +14,7 @@ ds_area: datascience
 ds_section: linear-algebra
 prev: /ds/inverse-matrix/
 next: /ds/pca/
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-10
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -61,6 +61,19 @@ DS検定では、次のように問われがちです。
 
 * 「この2つは掛け算できますか？」（サイズの条件）
 * 「AB と BA は同じですか？」（順番）
+
+### 2つの線形式を行列とベクトルの積で表す
+
+入力を $x$ と $y$ とし、1つ目の出力を $2x+3y$、2つ目の出力を $x+2y$ とします。各式の係数を行に並べ、入力を列ベクトルにすると、2つの出力をまとめて表せます。
+
+$$
+\begin{pmatrix}2&3\\1&2\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}2x+3y\\x+2y\end{pmatrix}
+$$
+
+$x=2$、$y=3$ を入れると、1行目の積和は $2\cdot 2+3\cdot 3=13$、2行目は $1\cdot 2+2\cdot 3=8$ です。係数行列の各行が1つの出力に対応するため、2行2列の行列に2行1列のベクトルを掛けると、結果は2行1列になります。
 
 ## どんな場面で使う？
 
