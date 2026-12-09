@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/interpret-statistics/
 next: /ds/pearson-correlation/
-last_modified_at: 2026-12-02
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/normal-and-standard-normal.png
+  width: 1200
+  height: 630
+  alt: "正規分布を平均と標準偏差で標準化し、平均0・標準偏差1の標準正規分布へ変換する図"
+last_modified_at: 2026-12-10
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -29,6 +34,12 @@ DS検定では
 
 を理解しているかが問われます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/normal-and-standard-normal.png" width="1200" height="630"
+       alt="正規分布を平均と標準偏差で標準化し、平均0・標準偏差1の標準正規分布へ変換する図"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
