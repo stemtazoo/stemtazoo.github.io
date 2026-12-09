@@ -33,9 +33,12 @@ DS検定では、次の操作をOLAPの代表例として整理します。
 - ドリルアップ
 
 <figure style="margin:16px 0 20px;">
-  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/olap.png" width="1672" height="941"
-       alt="年・地域・商品のデータキューブと、スライス、ダイス、ドリルダウン、ドリルアップの4操作の比較"
-       style="display:block;width:100%;max-width:100%;height:auto;">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/olap-mobile.png" width="1122" height="1402">
+    <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/olap.png" width="1672" height="941"
+         alt="年・地域・商品のデータキューブと、スライス、ダイス、ドリルダウン、ドリルアップの4操作の比較"
+         style="display:block;width:100%;max-width:100%;height:auto;">
+  </picture>
 </figure>
 
 ## 直感的な説明
