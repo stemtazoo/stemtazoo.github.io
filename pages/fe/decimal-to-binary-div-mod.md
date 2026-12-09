@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 10進数を2進数へ変換する方法｜divとmodの使い分け【基本情報技術者試験】
-description: 10進整数を2進数へ変換するときの「2で割った余りを下位ビットから保存し、商を次の処理へ回す」手順を整理します。divとmodの役割、処理順序のひっかけ、疑似コードをトレースする判断ポイントまでFE試験向けに確認します。
+description: 10進整数を2進数へ直す基数変換で、「2で割った余りを下位ビットから保存し、商を次の処理へ回す」手順を整理します。divとmodの役割、処理順序のひっかけ、疑似コードをトレースする判断ポイントまでFE試験向けに確認します。
 permalink: /fe/decimal-to-binary-div-mod/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/decimal-to-binary-div-mod.png
@@ -13,12 +13,14 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 20
 date: 2026-08-25
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-09
 ---
 
 ## まず結論
 
 10進整数を2進数へ変換するときは、**2で割った余りを下位ビットから記録し、商を次に処理する値へ更新する**と考えます。
+
+ここで扱う**基数変換**は、10進整数から2進数への書き換えです。逆方向や8進数・16進数への変換は、[基数変換の総まとめ](/fe/radix-conversion/)で手順を比較できます。
 
 FE試験では、次の対応を最初に思い出すと選択肢を切りやすくなります。
 
