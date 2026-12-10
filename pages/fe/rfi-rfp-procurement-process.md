@@ -183,14 +183,12 @@ IPAの基本情報技術者試験シラバス Ver.9.2 では、ストラテジ�
 <ol class="fe-procurement-flow" aria-label="調達プロセスの5工程">
   <li><strong>提案評価方法の決定</strong><span>比較する基準を先に決める</span></li>
   <li><strong>提案依頼書（RFP）の発行</strong><span>候補へ具体的な提案を依頼する</span></li>
-  <li><strong>提案評価</strong><span>届いた提案書を基準に沿って比較する</span></li>
+  <li><strong>提案評価</strong><span>届いた提案書を評価基準で比較する</span></li>
   <li><strong>調達先の選定</strong><span>評価結果を基に調達先を決める</span></li>
   <li><strong>調達の実施</strong><span>契約・発注などを進める</span></li>
 </ol>
 
 この5工程は提案評価方法の決定から始まる試験用の整理です。RFIによる情報収集などの準備が先行する場合もあります。
-
-という形です。
 
 このとき、途中の用語を忘れても、次の考え方でかなり絞れます。
 
@@ -233,14 +231,17 @@ IPAの基本情報技術者試験シラバス Ver.9.2 では、ストラテジ�
 
 ### 用語を問われたとき
 
-| 問題文のキーワード | 判断する用語 |
-|---|---|
-| 情報を集める | RFI |
-| 具体的な提案を求める | RFP |
-| 見積りを求める | RFQ |
-| 提案を比較する | 提案評価 |
-| ベンダーを決める | 調達先の選定 |
-| 条件を確認して正式に合意する | 契約 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="procurement-terms-c0">問題文のキーワード</th><th role="columnheader" scope="col" id="procurement-terms-c1">判断する用語</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="procurement-terms-r0" headers="procurement-terms-c0">情報を集める</th><td role="cell" headers="procurement-terms-r0 procurement-terms-c1"><span class="study-comparison__label" aria-hidden="true">判断する用語</span>RFI</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="procurement-terms-r1" headers="procurement-terms-c0">具体的な提案を求める</th><td role="cell" headers="procurement-terms-r1 procurement-terms-c1"><span class="study-comparison__label" aria-hidden="true">判断する用語</span>RFP</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="procurement-terms-r2" headers="procurement-terms-c0">見積りを求める</th><td role="cell" headers="procurement-terms-r2 procurement-terms-c1"><span class="study-comparison__label" aria-hidden="true">判断する用語</span>RFQ</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="procurement-terms-r3" headers="procurement-terms-c0">提案を比較する</th><td role="cell" headers="procurement-terms-r3 procurement-terms-c1"><span class="study-comparison__label" aria-hidden="true">判断する用語</span>提案評価</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="procurement-terms-r4" headers="procurement-terms-c0">ベンダーを決める</th><td role="cell" headers="procurement-terms-r4 procurement-terms-c1"><span class="study-comparison__label" aria-hidden="true">判断する用語</span>調達先の選定</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="procurement-terms-r5" headers="procurement-terms-c0">条件を確認して正式に合意する</th><td role="cell" headers="procurement-terms-r5 procurement-terms-c1"><span class="study-comparison__label" aria-hidden="true">判断する用語</span>契約</td></tr>
+  </tbody>
+</table>
 
 ## どんな場面で使う？
 
@@ -248,17 +249,14 @@ RFIやRFPは、企業が外部ベンダーからシステムやサービスを�
 
 例えば、
 
-```text
-新しい生産管理システムを導入したい
-↓
-どんな製品・ベンダーがあるか調べる
-↓
-候補へRFPを出す
-↓
-提案を比較する
-↓
-調達先を決める
-```
+<ol class="fe-procurement-flow" aria-label="生産管理システムの調達例">
+  <li><strong>導入目的の明確化</strong><span>新しい生産管理システムを導入したい</span></li>
+  <li><strong>情報収集（RFI）</strong><span>製品やベンダーの情報を集める</span></li>
+  <li><strong>提案評価方法の決定</strong><span>機能・費用・納期などの基準を決める</span></li>
+  <li><strong>提案依頼（RFP）</strong><span>候補へ具体的な提案を依頼する</span></li>
+  <li><strong>提案評価</strong><span>各社の提案を比較する</span></li>
+  <li><strong>調達先の選定</strong><span>依頼するベンダーを決める</span></li>
+</ol>
 
 という流れです。
 
