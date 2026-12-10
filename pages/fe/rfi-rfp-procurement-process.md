@@ -8,7 +8,7 @@ fe_section: ストラテジ系
 fe_subsection: システム企画
 fe_order: 90
 date: 2026-09-05
-last_modified_at: 2026-09-05
+last_modified_at: 2026-12-10
 ---
 
 ## まず結論
@@ -93,6 +93,11 @@ RFPは `Request For Proposal` の略で、**ベンダーに具体的な提案を
 
 調達対象のシステムや条件などを示し、ベンダーに提案書を作成してもらいます。
 
+- 発注側 → ベンダー：RFP（提案依頼書）
+- ベンダー → 発注側：提案書
+
+RFPは依頼する文書であり、回答として提出される提案書とは異なります。
+
 試験では、
 
 ```text
@@ -108,6 +113,10 @@ RFPは `Request For Proposal` の略で、**ベンダーに具体的な提案を
 RFQは `Request For Quotation` の略で、**見積りを求める文書**です。
 
 RFPが「どう実現するかを含めて提案してほしい」という意味合いなのに対し、RFQは価格や費用の提示に注目します。
+
+### 提案評価方法の決定
+
+提案を依頼する前に、何を基準に比較するかを決めます。例えば、要求への適合度、費用、納期の評価基準や配点を先に決めておけば、提案を見てから特定のベンダーに有利な基準へ変えてしまうことを防ぎやすくなります。
 
 ### 提案評価
 
@@ -171,17 +180,15 @@ IPAの基本情報技術者試験シラバス Ver.9.2 では、ストラテジ�
 
 例えば、
 
-```text
-提案評価方法の決定
-↓
-RFPの発行
-↓
-提案評価
-↓
-調達先の選定
-↓
-調達の実施
-```
+<ol class="fe-procurement-flow" aria-label="調達プロセスの5工程">
+  <li><strong>提案評価方法の決定</strong><span>比較する基準を先に決める</span></li>
+  <li><strong>提案依頼書（RFP）の発行</strong><span>候補へ具体的な提案を依頼する</span></li>
+  <li><strong>提案評価</strong><span>届いた提案書を基準に沿って比較する</span></li>
+  <li><strong>調達先の選定</strong><span>評価結果を基に調達先を決める</span></li>
+  <li><strong>調達の実施</strong><span>契約・発注などを進める</span></li>
+</ol>
+
+この5工程は提案評価方法の決定から始まる試験用の整理です。RFIによる情報収集などの準備が先行する場合もあります。
 
 という形です。
 
@@ -202,6 +209,27 @@ RFPの発行
 > **お願いする → 比べる → 決める → 実施する**
 
 です。
+
+### 触って覚える：調達プロセスの順番
+
+生産管理システムを調達する場面を想定し、提案評価方法の決定から調達の実施までを順番に選んでみましょう。
+
+<div id="fe-procurement-demo" class="fe-order-demo" hidden>
+  <p class="fe-order-demo__heading">最初に行う工程から順番にタップ</p>
+  <p class="fe-order-demo__hint">選んだ工程は下のリストに追加されます。間違えたら「1つ戻す」で修正できます。</p>
+  <div class="fe-order-demo__choices" data-choices></div>
+  <p><strong>選んだ順番</strong></p>
+  <ol class="fe-order-demo__sequence" data-sequence></ol>
+  <div class="fe-order-demo__controls">
+    <button type="button" data-check>判定する</button>
+    <button type="button" data-undo>1つ戻す</button>
+    <button type="button" data-reset>最初から</button>
+  </div>
+  <p class="fe-order-demo__status" data-status role="status" aria-live="polite"></p>
+</div>
+<link rel="stylesheet" href="{{ '/assets/css/fe-three-tier-processing-order.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/fe-procurement-order.css' | relative_url }}">
+<script src="{{ '/assets/js/fe-procurement-order.js' | relative_url }}" defer></script>
 
 ### 用語を問われたとき
 
@@ -295,6 +323,7 @@ RFPを出すと、ベンダーから提案書が返ってきます。
 - **RFI**：情報を集める
 - **RFP**：具体的な提案を求める
 - **RFQ**：見積りを求める
+- **提案評価方法の決定**：提案依頼前に評価基準を決める
 - **提案評価**：提案を比較する
 - **調達先選定**：ベンダーを決める
 - **契約**：選定後に正式な条件を決める
