@@ -19,28 +19,27 @@ last_modified_at: 2026-12-10
 
 基本情報技術者試験では、次の4語を切り分けられるようにしておくと判断しやすくなります。
 
-| 用語 | 一言でいうと | 問題文の合図 |
-|---|---|---|
-| 再入可能（リエントラント） | 同時に呼ばれても安全 | 同時実行、並行、干渉しない |
-| 再帰的（リカーシブ） | 自分自身を呼び出す | 再帰、自己呼出し |
-| 再使用可能（リユーザブル） | 実行後に再び使える | 再使用、再ロード不要 |
-| 再配置可能（リロケータブル） | 配置場所を変えて使える | 再配置、別アドレス |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="reentrant-table-1-c0" scope="col" role="columnheader">用語</th><th id="reentrant-table-1-c1" scope="col" role="columnheader">一言でいうと</th><th id="reentrant-table-1-c2" scope="col" role="columnheader">問題文の合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="reentrant-table-1-r0" headers="reentrant-table-1-c0" scope="row" role="rowheader">再入可能（リエントラント）</th><td role="cell" headers="reentrant-table-1-r0 reentrant-table-1-c1"><span class="study-comparison__label" aria-hidden="true">一言でいうと</span>同時に呼ばれても安全</td><td role="cell" headers="reentrant-table-1-r0 reentrant-table-1-c2"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>同時実行、並行、干渉しない</td></tr>
+    <tr role="row"><th id="reentrant-table-1-r1" headers="reentrant-table-1-c0" scope="row" role="rowheader">再帰的（リカーシブ）</th><td role="cell" headers="reentrant-table-1-r1 reentrant-table-1-c1"><span class="study-comparison__label" aria-hidden="true">一言でいうと</span>自分自身を呼び出す</td><td role="cell" headers="reentrant-table-1-r1 reentrant-table-1-c2"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>再帰、自己呼出し</td></tr>
+    <tr role="row"><th id="reentrant-table-1-r2" headers="reentrant-table-1-c0" scope="row" role="rowheader">再使用可能（リユーザブル）</th><td role="cell" headers="reentrant-table-1-r2 reentrant-table-1-c1"><span class="study-comparison__label" aria-hidden="true">一言でいうと</span>実行後に再び使える</td><td role="cell" headers="reentrant-table-1-r2 reentrant-table-1-c2"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>再使用、再ロード不要</td></tr>
+    <tr role="row"><th id="reentrant-table-1-r3" headers="reentrant-table-1-c0" scope="row" role="rowheader">再配置可能（リロケータブル）</th><td role="cell" headers="reentrant-table-1-r3 reentrant-table-1-c1"><span class="study-comparison__label" aria-hidden="true">一言でいうと</span>配置場所を変えて使える</td><td role="cell" headers="reentrant-table-1-r3 reentrant-table-1-c2"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>再配置、別アドレス</td></tr>
+  </tbody>
+</table>
 
 試験中は、次の対応で切るのが最も簡単です。
 
-```text
-同時に呼ばれても大丈夫
-→ 再入可能
+- **同時に呼ばれても大丈夫**：再入可能
 
-自分自身を呼ぶ
-→ 再帰的
+- **自分自身を呼ぶ**：再帰的
 
-もう一度使える
-→ 再使用可能
+- **もう一度使える**：再使用可能
 
-別のアドレスへ移して使える
-→ 再配置可能
-```
+- **別のアドレスへ移して使える**：再配置可能
 
 ## 直感的な説明
 
@@ -48,13 +47,11 @@ last_modified_at: 2026-12-10
 
 手順書の中に、利用者ごとに分けずに共有して書き換えるメモ欄があるとします。
 
-```text
-利用者Aがメモを書く
-↓
-利用者Bも同じ欄を書き換える
-↓
+利用者Aがメモを書く  
+↓  
+利用者Bも同じ欄を書き換える  
+↓  
 Aの途中状態が壊れる
-```
 
 これでは、同時に使うと正しく動きません。
 
@@ -79,9 +76,9 @@ FEの問題では、さらに **「手続部分は共有し、呼出しごとの
              ↗            ↖
        プロセスA          プロセスB
        データA            データB
-
-→ 処理手順は共有しても、途中状態は混ぜない
 ```
+
+処理手順は共有しても、途中状態は混ぜません。
 
 同じ処理を複数のプロセスが利用しても、それぞれのデータを分けて持てれば、互いの途中状態を壊しにくくなります。
 
@@ -191,21 +188,17 @@ f()
 
 再使用可能とは、**一度実行したプログラムを、再ロードなどの特別な準備をせず再び使用できる性質**です。
 
-```text
-1回目の実行
-↓
-終了
-↓
+1回目の実行  
+↓  
+終了  
+↓  
 再び実行
-```
 
 ポイントは、**1回目が終わってから2回目を使える**という再使用の話であり、同時に使えるかどうかとは別です。
 
-```text
-再使用できる
-≠
+再使用できる  
+≠  
 同時に使用しても安全
-```
 
 <svg viewBox="0 0 320 206" role="img" aria-label="再使用の例はAの終了後にBが開始し、再入の例はAの終了前にBが開始する" style="width:100%;height:auto;max-width:560px;display:block;margin:16px auto;">
   <g fill="currentColor" font-size="13"><text x="8" y="17">再使用可能だけの場合の例</text><text x="8" y="42">A</text><text x="8" y="68">B</text><text x="8" y="115">再入可能の場合の例</text><text x="8" y="140">A</text><text x="8" y="166">B</text></g>
@@ -222,32 +215,38 @@ f()
 
 再配置可能とは、**プログラムを主記憶上の別のアドレスへ配置しても実行できる性質**です。
 
-```text
-アドレス1000番地に配置
-→ 実行可能
+- **アドレス1000番地に配置**：実行可能
 
-アドレス5000番地に配置
-→ 実行可能
-```
+- **アドレス5000番地に配置**：実行可能
 
 これは実行回数や同時実行ではなく、**メモリ上の配置場所**の話です。
 
-| 種類 | 判断の合図 |
-|---|---|
-| 静的再配置可能 | ロード時にアドレスを調整する |
-| 動的再配置可能 | 実行中も配置場所を変更できる |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="reentrant-table-2-c0" scope="col" role="columnheader">種類</th><th id="reentrant-table-2-c1" scope="col" role="columnheader">判断の合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="reentrant-table-2-r0" headers="reentrant-table-2-c0" scope="row" role="rowheader">静的再配置可能</th><td role="cell" headers="reentrant-table-2-r0 reentrant-table-2-c1"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>ロード時にアドレスを調整する</td></tr>
+    <tr role="row"><th id="reentrant-table-2-r1" headers="reentrant-table-2-c0" scope="row" role="rowheader">動的再配置可能</th><td role="cell" headers="reentrant-table-2-r1 reentrant-table-2-c1"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>実行中も配置場所を変更できる</td></tr>
+  </tbody>
+</table>
 
 詳しくは[再配置の仕組み](/fe/relocation/)を参照してください。
 
 ### 4語を比較する
 {: #program-properties-comparison}
 
-| 性質 | 判断する観点 |
-|---|---|
-| 再入可能 | 実行中の再呼出しでも正しく動くか |
-| 再帰的 | 自分自身を呼び出すか |
-| 再使用可能 | 終了後、再ロードせずに使えるか |
-| 再配置可能 | 主記憶上の配置アドレスを変えられるか |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="reentrant-table-3-c0" scope="col" role="columnheader">性質</th><th id="reentrant-table-3-c1" scope="col" role="columnheader">判断する観点</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="reentrant-table-3-r0" headers="reentrant-table-3-c0" scope="row" role="rowheader">再入可能</th><td role="cell" headers="reentrant-table-3-r0 reentrant-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断する観点</span>実行中の再呼出しでも正しく動くか</td></tr>
+    <tr role="row"><th id="reentrant-table-3-r1" headers="reentrant-table-3-c0" scope="row" role="rowheader">再帰的</th><td role="cell" headers="reentrant-table-3-r1 reentrant-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断する観点</span>自分自身を呼び出すか</td></tr>
+    <tr role="row"><th id="reentrant-table-3-r2" headers="reentrant-table-3-c0" scope="row" role="rowheader">再使用可能</th><td role="cell" headers="reentrant-table-3-r2 reentrant-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断する観点</span>終了後、再ロードせずに使えるか</td></tr>
+    <tr role="row"><th id="reentrant-table-3-r3" headers="reentrant-table-3-c0" scope="row" role="rowheader">再配置可能</th><td role="cell" headers="reentrant-table-3-r3 reentrant-table-3-c1"><span class="study-comparison__label" aria-hidden="true">判断する観点</span>主記憶上の配置アドレスを変えられるか</td></tr>
+  </tbody>
+</table>
 
 このテーマは、基本情報技術者試験の「ソフトウェア」「オペレーティングシステム」と関係します。公式の出題範囲やシラバスは、[IPA：試験要綱・シラバスについて](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html)から確認できます。
 
@@ -257,36 +256,27 @@ f()
 
 長い定義文を丸暗記するより、中心となる言葉を拾います。
 
-```text
-複数のプロセスやタスクから同時に呼び出す
-互いに干渉しない
+複数のプロセスやタスクから同時に呼び出す  
+互いに干渉しない  
 → 再入可能
 
-自分自身を呼び出す
-→ 再帰的
+- **自分自身を呼び出す**：再帰的
 
-実行後に再ロードせず再び使える
-→ 再使用可能
+- **実行後に再ロードせず再び使える**：再使用可能
 
-主記憶上の別の場所へ配置しても実行できる
-→ 再配置可能
-```
+- **主記憶上の別の場所へ配置しても実行できる**：再配置可能
 
 ### 「手続部分」と「データ部分」が出たらどう考える？
 
 問題文に、**手続部分とデータ部分を分離し、データをプロセスごとに持つ**という説明があれば、再入可能を考えます。
 
-```text
-手続部分
-→ 複数の処理で共有
+- **手続部分**：複数の処理で共有
 
-データ部分
-→ プロセスごとに分ける
+- **データ部分**：プロセスごとに分ける
 
-結果
-→ 同じ手続へ重なって入っても状態が混ざりにくい
+結果  
+→ 同じ手続へ重なって入っても状態が混ざりにくい  
 → 再入可能
-```
 
 ここでのポイントは、単に「プログラムを分割する」ことではありません。**同時・並行して利用したときに、各呼出しの状態を混ぜないための分離**だと考えます。
 
@@ -294,19 +284,13 @@ f()
 
 4語とも日本語では「再」が付くため、文字だけで覚えると混同しやすくなります。
 
-```text
-再入可能
-→ 実行中にもう一度入れる
+- **再入可能**：実行中にもう一度入れる
 
-再帰的
-→ 自分自身へ戻って呼ぶ
+- **再帰的**：自分自身へ戻って呼ぶ
 
-再使用可能
-→ もう一度使う
+- **再使用可能**：もう一度使う
 
-再配置可能
-→ 場所を変える
-```
+- **再配置可能**：場所を変える
 
 **何が再び起きるのか**を見るのがポイントです。
 
@@ -316,13 +300,9 @@ f()
 
 OSが複数タスクへCPUを割り当てる仕組み自体は、[CPUスケジューリング方式とは？](/fe/cpu-scheduling/)で整理しています。
 
-```text
-複数タスクを実行する順番を決める
-→ CPUスケジューリング
+- **複数タスクを実行する順番を決める**：CPUスケジューリング
 
-同じ処理を重なって使っても安全
-→ 再入可能
-```
+- **同じ処理を重なって使っても安全**：再入可能
 
 役割は別なので混同しないようにします。
 
@@ -344,13 +324,9 @@ OSが複数タスクへCPUを割り当てる仕組み自体は、[CPUスケジ�
 
 ただし、マルチコアであることと再入可能であることは別です。
 
-```text
-マルチコア
-→ 複数の処理を並列実行できるハードウェア側の仕組み
+- **マルチコア**：複数の処理を並列実行できるハードウェア側の仕組み
 
-再入可能
-→ 同じ処理が重なって呼ばれても安全というプログラム側の性質
-```
+- **再入可能**：同じ処理が重なって呼ばれても安全というプログラム側の性質
 
 ## よくある誤解・混同
 
@@ -358,13 +334,9 @@ OSが複数タスクへCPUを割り当てる仕組み自体は、[CPUスケジ�
 
 違います。
 
-```text
-再入可能
-→ 複数の実行主体から重なって呼び出されても安全
+- **再入可能**：複数の実行主体から重なって呼び出されても安全
 
-再帰的
-→ 自分自身を呼び出す
-```
+- **再帰的**：自分自身を呼び出す
 
 「再び呼ばれる」という点だけで混同しないようにします。
 
@@ -374,13 +346,9 @@ OSが複数タスクへCPUを割り当てる仕組み自体は、[CPUスケジ�
 
 一度の実行が終わったあとに再使用できても、2つの実行を重ねたときに共有状態が壊れるなら再入可能ではありません。
 
-```text
-順番に何度も使える
-→ 再使用可能
+- **順番に何度も使える**：再使用可能
 
-重ねて使っても安全
-→ 再入可能
-```
+- **重ねて使っても安全**：再入可能
 
 ### 再配置可能は物理的な場所を変えること？
 
@@ -394,22 +362,23 @@ PCやサーバそのものを別の場所へ移動する話ではありません
 
 オーバーレイは、**大きなプログラムを複数の部分に分け、実行時に必要な部分だけ主記憶へ読み込む方式**です。再入可能とは、解決する問題が異なります。
 
-| 問題文の合図 | 判断する用語 |
-|---|---|
-| 複数のタスクから重なって呼び出されても正しい結果を返す | **再入可能** |
-| 手続の中から自分自身を呼び出す | 再帰的 |
-| 主記憶の別アドレスへ配置して実行する | 再配置可能 |
-| 主記憶に収まらないプログラムの必要部分だけを読み込む | **オーバーレイ** |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="reentrant-table-4-c0" scope="col" role="columnheader">判断する用語</th><th id="reentrant-table-4-c1" scope="col" role="columnheader">問題文の合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="reentrant-table-4-r0" headers="reentrant-table-4-c0" scope="row" role="rowheader"><strong>再入可能</strong></th><td role="cell" headers="reentrant-table-4-r0 reentrant-table-4-c1"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>複数のタスクから重なって呼び出されても正しい結果を返す</td></tr>
+    <tr role="row"><th id="reentrant-table-4-r1" headers="reentrant-table-4-c0" scope="row" role="rowheader">再帰的</th><td role="cell" headers="reentrant-table-4-r1 reentrant-table-4-c1"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>手続の中から自分自身を呼び出す</td></tr>
+    <tr role="row"><th id="reentrant-table-4-r2" headers="reentrant-table-4-c0" scope="row" role="rowheader">再配置可能</th><td role="cell" headers="reentrant-table-4-r2 reentrant-table-4-c1"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>主記憶の別アドレスへ配置して実行する</td></tr>
+    <tr role="row"><th id="reentrant-table-4-r3" headers="reentrant-table-4-c0" scope="row" role="rowheader"><strong>オーバーレイ</strong></th><td role="cell" headers="reentrant-table-4-r3 reentrant-table-4-c1"><span class="study-comparison__label" aria-hidden="true">問題文の合図</span>主記憶に収まらないプログラムの必要部分だけを読み込む</td></tr>
+  </tbody>
+</table>
 
 特に、**「プログラムを分割する」だけで再入可能と判断しない**ことが大切です。
 
-```text
-手続部分を共有し、呼出しごとのデータを分ける
-→ 再入可能（同時利用で状態を混ぜない）
+- **手続部分を共有し、呼出しごとのデータを分ける**：再入可能（同時利用で状態を混ぜない）
 
-必要なプログラム部分を交代で読み込む
-→ オーバーレイ（主記憶を節約する）
-```
+- **必要なプログラム部分を交代で読み込む**：オーバーレイ（主記憶を節約する）
 
 オーバーレイの仕組みは、[オーバーレイ・ページング・スワッピング](/fe/overlay-paging-swapping/)で詳しく整理しています。
 
@@ -423,10 +392,7 @@ PCやサーバそのものを別の場所へ移動する話ではありません
 
 FEでは、まず次の判断で十分です。
 
-```text
-実行中に別の処理から再度呼び出されても正しく動く
-→ 再入可能
-```
+- **実行中に別の処理から再度呼び出されても正しく動く**：再入可能
 
 ### 再入可能なら共有資源の競合は絶対に起こらない？
 
