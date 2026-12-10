@@ -6,7 +6,7 @@ permalink: /gk/ai-security-attacks-cheatsheet/
 tags: [gk, security, cheatsheet]
 gk_section: AIの法律と倫理/AIセキュリティ・プライバシー攻撃/比較・まとめ
 gk_order: 0
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-11
 ---
 
 ## まず結論
@@ -40,6 +40,12 @@ AIセキュリティ攻撃は、**いつ・何を狙うか**で切ります。
 [Data Poisoning](/gk/data-poisoning-attack/)は学習データやラベルを汚染します。
 
 [Backdoor Poisoning](/gk/backdoor-poisoning/)は、特定トリガーに対する攻撃者指定挙動を仕込みます。
+
+### データ汚染とモデル汚染は何が変わる？
+
+**モデル汚染**は、学習済みモデルが意図しない挙動をするよう細工されることです。学習データの汚染を通じてモデルが影響を受ける場合もあれば、学習済みの重みなど、モデルの成果物そのものが改変される場合もあります。
+
+データを受け入れるときは出所と変更履歴を確認します。モデルを受け入れるときは、承認済みの配布元と版を確認し、信頼できる配布元が別途示したハッシュ値や署名で改変の有無を確かめます。導入前には業務上重要な条件で動作を評価し、異常が見つかれば配備を保留します。ハッシュの一致で確認できるのは、比較対象と同じ内容であることです。
 
 ### 推論段階
 
@@ -80,5 +86,10 @@ AIセキュリティ攻撃は、**いつ・何を狙うか**で切ります。
 - Privacy attacks＝学習情報を探る
 - Model Extraction＝モデル能力を模倣
 - **攻撃名より「何を狙う？」で切る**
+
+## 公式・一次情報
+
+- [Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations｜NIST](https://doi.org/10.6028/NIST.AI.100-2e2025)
+  - 学習データやモデルを対象とするリスクと対策の分類を確認できます。
 
 {% include gk_article_footer.html %}
