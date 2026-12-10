@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 130
 date: 2026-10-06
-last_modified_at: 2026-10-06
+last_modified_at: 2026-12-10
 ---
 
 ## まず結論
@@ -95,6 +95,90 @@ C&Cは **Command and Control（指令・制御）** の略です。C2と表記�
 
 **サーバ名ではなく「何をしているか」を読む**のが判断ポイントです。
 
+### 通信の許可と安全性は別の判断 {#cc-traffic-security}
+
+Web閲覧などに必要な通信は、組織のファイアウォールのルールで許可される場合があります。ただし、ポート番号だけでは通信の目的や安全性は保証できません。感染端末からの外向き通信についても監視が必要です。
+
+<figure class="cc-security-figure" aria-label="通信の許可と安全性の判断の違い">
+  <div class="cc-security-step"><strong>通信要求</strong><span>社内端末から外部へ</span></div>
+  <div class="cc-security-arrow" aria-hidden="true">↓</div>
+  <div class="cc-security-step"><strong>ファイアウォール</strong><span>設定されたルールで許可・拒否</span></div>
+  <div class="cc-security-arrow" aria-hidden="true">↓</div>
+  <div class="cc-security-step"><strong>許可された通信も監視</strong><span>IDSやログで不審な兆候を確認</span></div>
+  <figcaption>通信の許可は、安全性の保証ではない。</figcaption>
+</figure>
+
+<style>
+.cc-security-figure{display:grid;gap:.4rem;max-width:32rem;margin:1rem auto 1.5rem;text-align:center}
+.cc-security-step{padding:.8rem;border:1px solid #8eaaba;border-radius:8px;background:#eef5f8;color:#173a52;overflow-wrap:anywhere}
+.cc-security-step strong,.cc-security-step span{display:block}
+.cc-security-step span{margin-top:.25rem}
+.cc-security-arrow{font-weight:700}
+.cc-security-figure figcaption{margin-top:.4rem}
+</style>
+
+FE科目Aでは、通信の許可・拒否を行うファイアウォールと、不審な通信を検知・通知するIDSを区別します。基本的なポート番号の対応は[代表的なポート番号](/fe/tcp-udp-port-number/#common-service-ports)、監視と通信制御の違いは[IDSとファイアウォール](/fe/ids-ips-firewall/#ids-firewall-difference)を参照してください。
+
+### 触って覚える：通信制御と安全性 {#cc-security-quiz}
+
+選択肢を選ぶと正誤と理由が表示されます。JavaScriptが利用できない場合は、各問題の解説を開いて確認できます。
+
+<div id="cc-quiz-ui" hidden>
+  <p id="cc-quiz-progress"></p>
+  <p id="cc-quiz-question" tabindex="-1"></p>
+  <div class="cc-quiz-buttons" role="group" aria-label="解答の選択肢"></div>
+  <p id="cc-quiz-feedback" role="status" aria-atomic="true"></p>
+  <div class="cc-quiz-buttons"><button type="button" id="cc-quiz-next" disabled>次の問題</button><button type="button" id="cc-quiz-reset">最初から</button></div>
+</div>
+
+<div id="cc-quiz-fallback" markdown="1">
+
+**問題1：** ファイアウォールで許可された通信について、適切な説明はどちらでしょうか。
+
+- ア：許可された通信は必ず安全である。
+- イ：許可された通信でも不審な兆候がないか監視する必要がある。
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：イ**
+
+アは誤りです。通信ルールに合うことは、安全性の保証ではありません。イは適切です。外向き通信についても監視が必要です。
+
+</details>
+
+**問題2：** ネットワークの不審な通信を検知して管理者に通知する仕組みはどちらでしょうか。
+
+- ア：IDS
+- イ：ポート番号
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：ア**
+
+IDSは不審な通信などを検知し、通知する仕組みです。ポート番号は通信先のサービスなどを識別するための番号であり、検知機能ではありません。
+
+</details>
+
+</div>
+
+<style>
+#cc-quiz-ui[hidden],#cc-quiz-fallback[hidden]{display:none!important}
+#cc-quiz-ui{margin:1rem 0 1.5rem;padding:1rem;border:1px solid #8eaaba;border-radius:10px}
+#cc-quiz-question,#cc-quiz-progress{font-weight:700}
+.cc-quiz-buttons{display:grid;gap:.6rem;margin:.7rem 0}
+.cc-quiz-buttons button{min-height:44px;width:100%;white-space:normal;overflow-wrap:anywhere;font:inherit;padding:.65rem;border:1px solid #42738e;border-radius:8px;background:#fff;color:#173a52}
+.cc-quiz-buttons button:focus-visible{outline:3px solid #0b6fae;outline-offset:2px}
+.cc-quiz-buttons button[data-result="correct"]{background:#e5f4eb;color:#155334;border-color:#24734c}
+.cc-quiz-buttons button[data-result="incorrect"]{background:#fae9e9;color:#842222;border-color:#ad3434}
+.cc-quiz-buttons button:disabled:not([data-result]){background:#eef2f5;color:#52616b}
+#cc-quiz-feedback:empty{display:none}
+#cc-quiz-feedback{overflow-wrap:anywhere}
+</style>
+
+<script defer src="{{ '/assets/js/fe-cc-security-quiz.js' | relative_url }}"></script>
+
 ## 科目Bでどう使う？
 
 科目Bの情報セキュリティでは、不審な通信や感染端末への対応を考える材料になります。
@@ -168,5 +252,6 @@ FEでは攻撃手法を細かく暗記するより、次の関係を押さえる
 - DDoS = ボットネットなどが実行する攻撃の一つ
 - 「命令・遠隔操作・応答」が出たらC&Cを疑う
 - 感染端末から外部への不審な通信にも注意する
+- ファイアウォールによる通信の許可は、安全性の保証ではない
 
 {% include fe_article_footer.html %}
