@@ -121,7 +121,17 @@ FE科目Aでは、通信の許可・拒否を行うファイアウォールと�
 
 ### 触って覚える：通信制御と安全性 {#cc-security-quiz}
 
-選択肢を選んでから、解説を開いて判断の理由を確認しましょう。
+選択肢を選ぶと正誤と理由が表示されます。JavaScriptが利用できない場合は、各問題の解説を開いて確認できます。
+
+<div id="cc-quiz-ui" hidden>
+  <p id="cc-quiz-progress"></p>
+  <p id="cc-quiz-question" tabindex="-1"></p>
+  <div class="cc-quiz-buttons" role="group" aria-label="解答の選択肢"></div>
+  <p id="cc-quiz-feedback" role="status" aria-atomic="true"></p>
+  <div class="cc-quiz-buttons"><button type="button" id="cc-quiz-next" disabled>次の問題</button><button type="button" id="cc-quiz-reset">最初から</button></div>
+</div>
+
+<div id="cc-quiz-fallback" markdown="1">
 
 **問題1：** ファイアウォールで許可された通信について、適切な説明はどちらでしょうか。
 
@@ -150,6 +160,24 @@ FE科目Aでは、通信の許可・拒否を行うファイアウォールと�
 IDSは不審な通信などを検知し、通知する仕組みです。ポート番号は通信先のサービスなどを識別するための番号であり、検知機能ではありません。
 
 </details>
+
+</div>
+
+<style>
+#cc-quiz-ui[hidden],#cc-quiz-fallback[hidden]{display:none!important}
+#cc-quiz-ui{margin:1rem 0 1.5rem;padding:1rem;border:1px solid #8eaaba;border-radius:10px}
+#cc-quiz-question,#cc-quiz-progress{font-weight:700}
+.cc-quiz-buttons{display:grid;gap:.6rem;margin:.7rem 0}
+.cc-quiz-buttons button{min-height:44px;width:100%;white-space:normal;overflow-wrap:anywhere;font:inherit;padding:.65rem;border:1px solid #42738e;border-radius:8px;background:#fff;color:#173a52}
+.cc-quiz-buttons button:focus-visible{outline:3px solid #0b6fae;outline-offset:2px}
+.cc-quiz-buttons button[data-result="correct"]{background:#e5f4eb;color:#155334;border-color:#24734c}
+.cc-quiz-buttons button[data-result="incorrect"]{background:#fae9e9;color:#842222;border-color:#ad3434}
+.cc-quiz-buttons button:disabled:not([data-result]){background:#eef2f5;color:#52616b}
+#cc-quiz-feedback:empty{display:none}
+#cc-quiz-feedback{overflow-wrap:anywhere}
+</style>
+
+<script defer src="{{ '/assets/js/fe-cc-security-quiz.js' | relative_url }}"></script>
 
 ## 科目Bでどう使う？
 
