@@ -9,7 +9,12 @@ ds_section: statistics
 prev: /ds/point-interval-estimation/
 next: /ds/quartile/
 description: "母分散・標本分散・不偏分散を、記述と不偏推定の目的から区別します。2・4・6の数値例、独立同分布と標本平均の前提、nで割る推定量、NumPyのddofを整理します。"
-last_modified_at: 2026-10-19
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/population-sample-unbiased-variance.png"
+  width: 1200
+  height: 630
+  alt: "母分散と、標本2・4・6から求める標本分散（8÷3≒2.67）・不偏分散（8÷2＝4）の目的と分母の比較"
+last_modified_at: 2026-12-11
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">
@@ -24,6 +29,12 @@ last_modified_at: 2026-10-19
 この記事では、標本平均からの偏差の二乗和を **nで割る量を「標本分散」、n−1で割る量を「不偏分散」**と呼びます。資料によって「標本分散」の呼び方が異なるため、分母も確認してください。
 
 判断のポイントは、**「このデータのばらつきを記述する」のか、「母分散を不偏に推定する」のか**です。「推定」と書いてあるだけで、必ずn−1と判断するのは避けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/population-sample-unbiased-variance.png" width="1200" height="630"
+       alt="母分散と、標本2・4・6から求める標本分散（8÷3≒2.67）・不偏分散（8÷2＝4）の目的と分母の比較"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
