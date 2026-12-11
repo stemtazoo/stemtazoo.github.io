@@ -6,13 +6,22 @@ permalink: /gk/pca/
 tags: [gk, unsupervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/次元削減
 gk_order: 1
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-11
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/pca.png"
+  width: 1200
+  height: 630
+  alt: "点群が最も広がる第1主成分PC1と直交する第2主成分PC2を示し、PC1へ射影して2次元から1次元へ削減する図"
 ---
 
 ## まず結論
 
 * **主成分分析（PCA）**とは、ラベルを使わずに**データの分散が最大となる方向（主成分）**を見つけ、次元削減を行う**教師なし学習手法**。
 * G検定では**「教師ありではない」「分散最大化」「主成分は直交」**を正しく判断できるかが問われる。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/pca.png" width="1200" height="630" alt="点群が最も広がる第1主成分PC1と直交する第2主成分PC2を示し、PC1へ射影して2次元から1次元へ削減する図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
