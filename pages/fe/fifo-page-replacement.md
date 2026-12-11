@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 300
 date: 2026-07-02
-last_modified_at: 2026-10-23
+last_modified_at: 2026-12-11
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/fifo-page-replacement.png
+  width: 1200
+  height: 630
+  alt: "ページ枠が満杯のとき、新しいページ9を読み込むと最初に入ったページ2を置き換える。ヒットしても入った順番は変わらない。"
 related_articles:
   - /fe/paging/
   - /fe/lru-page-replacement/
@@ -23,6 +28,10 @@ FIFOは、First In First Out の略です。
 基本情報技術者試験では、FIFO方式は **「先に入ったものを先に出す」ページ置換方式** と考えると判断しやすいです。
 
 特に重要なのは、ページが途中で再び参照されても、**主記憶に入った順番は更新しない**ことです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/fifo-page-replacement.png" width="1200" height="630" alt="ページ枠が満杯のとき、新しいページ9を読み込むと最初に入ったページ2を置き換える。ヒットしても入った順番は変わらない。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ```text
 FIFO
