@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/random-sampling-methods/
 next: /ds/spearman-rank-correlation/
-last_modified_at: 2026-10-04
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/significance-level-and-pvalue.png
+  width: 1200
+  height: 630
+  alt: "データから計算したp値3%が事前に決めた有意水準5%以下なので、帰無仮説を棄却する比較図"
+last_modified_at: 2026-12-11
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -30,6 +35,12 @@ DS検定では、
 
 ここを迷わないことが最重要です。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/significance-level-and-pvalue.png" width="1200" height="630"
+       alt="データから計算したp値3%が事前に決めた有意水準5%以下なので、帰無仮説を棄却する比較図"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
