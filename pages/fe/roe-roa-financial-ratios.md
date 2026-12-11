@@ -8,7 +8,7 @@ fe_section: ストラテジ系
 fe_subsection: 企業活動
 fe_order: 290
 date: 2026-09-05
-last_modified_at: 2026-09-05
+last_modified_at: 2026-12-11
 ---
 
 ## まず結論
@@ -49,7 +49,7 @@ A = Assets
 
 例えば、ある会社の当期純利益が100万円だったとします。
 
-株主から預かった自己資本が1,000万円なら、
+株主の出資や蓄積した利益などからなる自己資本が1,000万円なら、
 
 ```text
 ROE
@@ -161,6 +161,81 @@ ROEが株主の資本に注目するのに対し、ROAは負債も含めた会�
 また、「投資額に対してどれだけ利益を得たか」を見るROIは、ROEやROAとは分母の意味が異なります。[ROIとは？投資利益率の計算と案件比較の考え方]({{ '/fe/roi/' | relative_url }}) で切り分けを確認できます。
 
 このテーマは、基本情報技術者試験の企業活動・会計・財務に関係します。公式の出題範囲は、[IPA：基本情報技術者試験](https://www.ipa.go.jp/shiken/kubun/fe.html) から確認できます。
+
+### 触って覚える：財務指標の分子と分母
+
+売上高3,000万円、当期純利益100万円、自己資本1,000万円、負債1,000万円の架空の企業を考えます。総資産（総資本）は自己資本と負債の合計2,000万円です。
+
+見るポイント：「負債」を増やすと、ROEとROAのどちらが変わるでしょうか。ほかの条件を固定して比較します。
+
+<div id="fe-ratio-lab" style="border:1px solid #94a3b8;border-radius:8px;padding:12px;margin:16px 0 24px;">
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+    <div style="flex:1 1 120px;border:2px solid #2563eb;border-radius:5px;padding:8px;">自己資本<br><strong id="fr-equity">1,000</strong>万円</div>
+    <div style="flex:1 1 120px;border:2px solid #b45309;border-radius:5px;padding:8px;">負債<br><strong id="fr-debt">1,000</strong>万円</div>
+  </div>
+  <div aria-hidden="true" style="display:flex;height:16px;border-radius:4px;overflow:hidden;margin-bottom:8px;">
+    <div id="fr-equity-bar" style="width:50%;background:#2563eb;"></div><div style="flex:1;background:#b45309;"></div>
+  </div>
+  <p>総資産（総資本）：<strong id="fr-total">2,000</strong>万円</p>
+  <div id="fr-controls" hidden>
+    <label for="fr-e">自己資本（万円）</label><input id="fr-e" type="range" min="500" max="3000" step="100" value="1000" style="display:block;width:100%;margin:4px 0 12px;">
+    <label for="fr-d">負債（万円）</label><input id="fr-d" type="range" min="0" max="3000" step="100" value="1000" style="display:block;width:100%;margin:4px 0 12px;">
+    <label for="fr-p">当期純利益（万円）：<span id="fr-profit">100</span></label><input id="fr-p" type="range" min="0" max="500" step="10" value="100" style="display:block;width:100%;margin:4px 0 12px;">
+    <label for="fr-s">売上高（万円）：<span id="fr-sales">3,000</span></label><input id="fr-s" type="range" min="500" max="10000" step="100" value="3000" style="display:block;width:100%;margin:4px 0 12px;">
+    <button type="button" id="fr-reset" style="min-height:44px;">初期値に戻す</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px;margin-top:12px;">
+    <div style="border:1px solid #94a3b8;border-radius:5px;padding:8px;">ROE・収益性<br><strong id="fr-roe">10.0%</strong><br><small id="fr-roe-formula">100 ÷ 1,000 × 100</small></div>
+    <div style="border:1px solid #94a3b8;border-radius:5px;padding:8px;">ROA・収益性<br><strong id="fr-roa">5.0%</strong><br><small id="fr-roa-formula">100 ÷ 2,000 × 100</small></div>
+    <div style="border:1px solid #94a3b8;border-radius:5px;padding:8px;">自己資本比率・安全性<br><strong id="fr-ratio">50.0%</strong><br><small id="fr-ratio-formula">1,000 ÷ 2,000 × 100</small></div>
+    <div style="border:1px solid #94a3b8;border-radius:5px;padding:8px;">総資本回転率・効率性<br><strong id="fr-turn">1.50回</strong><br><small id="fr-turn-formula">3,000 ÷ 2,000</small></div>
+  </div>
+  <p id="fr-feedback" role="status" style="margin:12px 0 0;">初期値では、ROEは10%、ROAは5%です。</p>
+</div>
+<script>
+(function () {
+  const root = document.getElementById('fe-ratio-lab');
+  if (!root) return;
+  const get = id => root.querySelector('#fr-' + id);
+  const fmt = n => n.toLocaleString('ja-JP');
+  const defaults = [1000, 1000, 100, 3000];
+  const keys = ['e', 'd', 'p', 's'];
+  const reasons = {
+    e: '自己資本が変わると、ROEの分母と総資本が変わります。',
+    d: '負債が変わると総資本が変わります。自己資本と利益が同じならROEは変わりません。',
+    p: '利益が変わるとROEとROAが変わります。自己資本比率と総資本回転率は変わりません。',
+    s: '売上高が変わると総資本回転率が変わります。他の3指標は変わりません。'
+  };
+  function render(reason) {
+    const [e,d,p,s] = keys.map(k => Number(get(k).value));
+    const t = e+d;
+    const values = {
+      equity:fmt(e), debt:fmt(d), total:fmt(t), profit:fmt(p), sales:fmt(s),
+      roe:(100*p/e).toFixed(1)+'%', roa:(100*p/t).toFixed(1)+'%',
+      ratio:(100*e/t).toFixed(1)+'%', turn:(s/t).toFixed(2)+'回',
+      'roe-formula':fmt(p)+' ÷ '+fmt(e)+' × 100',
+      'roa-formula':fmt(p)+' ÷ '+fmt(t)+' × 100',
+      'ratio-formula':fmt(e)+' ÷ '+fmt(t)+' × 100',
+      'turn-formula':fmt(s)+' ÷ '+fmt(t)
+    };
+    Object.keys(values).forEach(k => { get(k).textContent = values[k]; });
+    get('equity-bar').style.width = (100*e/t)+'%';
+    get('feedback').textContent = reason;
+  }
+  keys.forEach(k => {
+    get(k).addEventListener('input', () => render(reasons[k]));
+  });
+  get('reset').addEventListener('click', () => {
+    keys.forEach((k,i) => { get(k).value = defaults[i]; });
+    render('初期値に戻しました。ROEは10%、ROAは5%です。');
+  });
+  get('controls').hidden = false;
+})();
+</script>
+
+例えば、負債だけを2,000万円に増やすと、総資本は3,000万円になり、ROAは約3.3%、自己資本比率は約33.3%、総資本回転率は1回になります。一方、ROEは10%のままです。
+
+この教材では各入力を独立に変え、期中平均を用いない簡易計算で比較しています。実際の企業活動で借入を増やした場合には、利息や利益なども変化する可能性があります。
 
 ## 科目Aでどう出る？
 
