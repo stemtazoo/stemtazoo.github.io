@@ -3,10 +3,15 @@ layout: page
 title: MACとは？メッセージ認証コードで改ざんを検出する仕組み【SG試験】
 permalink: /sg/mac-message-authentication-code/
 tags: [sg, sg-security-overview, cryptography, authentication, integrity]
-last_modified_at: 2026-10-20
+last_modified_at: 2026-12-11
 description: "共通鍵でMAC値を生成し、受信側で再計算・照合する流れを学びます。メッセージ認証符号という別名、HMACとの関係、暗号化・鍵なしハッシュ・署名・MACアドレスとの違いを整理し、共有鍵では否認防止を提供しない理由も確認します。"
 prev: /sg/message-authentication/
 next: /sg/digital-signature/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/mac-message-authentication-code.png
+  width: 1200
+  height: 630
+  alt: "送信側はメッセージと共通鍵からMAC値を生成し、メッセージとMAC値だけを送信する。受信側は同じ共通鍵でMAC値を再計算して照合し、不一致なら改ざんなどを疑う。"
 ---
 
 ## まず結論
@@ -21,6 +26,14 @@ SG試験では、次のように押さえると判断しやすくなります。
 - **ステガノグラフィ**：情報の存在そのものを隠す
 
 特に、MACは「暗号化して秘密にする技術」ではなく、**改ざんされていないことを確認する技術**として理解するのがポイントです。
+
+<picture>
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/mac-message-authentication-code.png"
+       width="1200" height="630"
+       alt="送信側はメッセージと共通鍵からMAC値を生成し、メッセージとMAC値だけを送信する。受信側は同じ共通鍵でMAC値を再計算して照合し、不一致なら改ざんなどを疑う。"
+       loading="lazy" decoding="async"
+       style="display:block;width:100%;max-width:100%;height:auto;">
+</picture>
 
 ---
 
