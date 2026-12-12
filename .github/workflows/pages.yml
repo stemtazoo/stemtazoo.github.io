@@ -62,6 +62,25 @@ jobs:
           name: rendered-content-audit
           path: artifacts/rendered-content-audit.json
 
+      - name: Audit rendered URL integrity
+        id: url_audit
+        continue-on-error: true
+        run: |
+          python -m unittest discover -s tests -p 'test_rendered_urls.py' -v
+          python scripts/audit_rendered_urls.py
+
+      - name: Upload rendered URL audit
+        if: steps.url_audit.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-url-audit
+          path: artifacts/rendered-url-audit.json
+
+      - name: Report URL audit execution failure
+        if: steps.url_audit.outcome == 'failure'
+        run: echo "::warning::URL audit failed to execute; no clean result can be inferred."
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
