@@ -4,7 +4,7 @@ title: 情報セキュリティマネジメント試験 全記事一覧
 description: 情報セキュリティマネジメント試験（SG）の全記事を分野別・タイトル順で探せる索引ページです。学習目的に合わせて関連テーマへ素早く移動できます。 試験対策として重要語の定義・具体例・よくある誤解をまとめ、短時間で復習できるように整理しています。
 permalink: /sg/all/
 categories: [business]
-last_modified_at: 2026-06-24
+last_modified_at: 2026-12-12
 
 ---
 
@@ -28,7 +28,11 @@ last_modified_at: 2026-06-24
 <ul>
 {% for p in sg_pages %}
   {% if p.path contains "pages/sg/" and p.url != "/sg/" and p.url != "/sg/all/" %}
+    {% unless p.redirect_to %}
+      {% unless p.sitemap == false and p.layout == nil %}
   <li><a href="{{ p.url }}">{{ p.title }}</a></li>
+      {% endunless %}
+    {% endunless %}
   {% endif %}
 {% endfor %}
 </ul>
