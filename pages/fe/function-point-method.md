@@ -8,7 +8,7 @@ fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 30
 date: 2026-06-27
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-12
 ---
 
 ## まず結論
@@ -20,11 +20,11 @@ last_modified_at: 2026-12-01
 ```text
 1. 各機能の個数 × 重み付け係数
 2. すべて合計する
-3. 複雑さの補正係数を掛ける
+3. 補正係数が指定されていれば掛ける
 4. ファンクションポイント値を求める
 ```
 
-プログラムの行数を数える方法ではありません。
+プログラムの行数を数える方法ではありません。重み付き合計は未調整FP（UFP）であり、補正係数は設問で指定された場合に適用します。FPは機能規模の単位であり、人月そのものではありません。
 
 このページでは、**機能の個数・重み・補正係数からFP値そのものを求める計算**を中心に扱います。求めたFPを生産性から人月へ変換する問題は、[ファンクションポイント法とは？FPから工数を計算する考え方](/fe/function-point-effort/) を参照してください。
 
@@ -73,6 +73,15 @@ FE試験では、**外部入出力や内部論理ファイルなどの個数や�
 
 つまり、ファンクションポイント法は **コード量ではなく、利用者から見た機能量で見積もる方法** です。
 
+### 図解：見積りの出発点を比較する
+
+<div class="fe-fp-map" role="group" aria-label="4種類の見積り手法の比較">
+  <div><strong>機能の数・複雑さ</strong><span aria-hidden="true">↓</span>ファンクションポイント法（FP法）</div>
+  <div><strong>プログラムのステップ数</strong><span aria-hidden="true">↓</span>プログラムステップ法</div>
+  <div><strong>WBSで分解した作業</strong><span aria-hidden="true">↓</span>標準タスク法</div>
+  <div><strong>過去の類似システム</strong><span aria-hidden="true">↓</span>類推見積法</div>
+</div>
+
 ## 定義・仕組み
 
 ファンクションポイント法は、ソフトウェアが利用者に提供する機能を分類し、それぞれの個数や複雑さに重みを付けて、開発規模を見積もる方法です。
@@ -81,11 +90,11 @@ FE試験では、次の5つの要素が出やすいです。
 
 | 要素 | 意味 | 例 |
 |---|---|---|
-| 外部入力 | 外部からシステムへデータを入力する機能 | 登録画面、更新画面 |
-| 外部出力 | システムから外部へデータを出力する機能 | 帳票、集計表、出力ファイル |
-| 外部照会 | 入力に対して検索結果などを返す機能 | 検索、照会、一覧表示 |
-| 内部論理ファイル | システム内部で管理するデータのまとまり | 顧客マスタ、注文データ |
-| 外部インタフェースファイル | 他システムが管理し、自システムが参照するデータ | 他システムのマスタ参照 |
+| 外部入力（EI） | 外部から入力を受け、データの更新などを行う機能 | 商品登録、注文更新 |
+| 外部出力（EO） | 集計や計算などを伴う情報を外部へ出力する機能 | 売上集計表 |
+| 外部照会（EQ） | データの更新や新たな計算を伴わず情報を取り出す機能 | 商品情報の検索 |
+| 内部論理ファイル（ILF） | システム内部で管理するデータのまとまり | 顧客マスタ、注文データ |
+| 外部インタフェースファイル（EIF） | 他システムが管理し、自システムが参照するデータ | 他システムのマスタ参照 |
 
 ファンクションポイント法では、これらの個数を数え、複雑さに応じた重み付けを行います。
 
@@ -171,7 +180,7 @@ FE試験では、次の5つの要素が出やすいです。
 
 科目Aでは、用語の説明だけでなく、表に示された個数と重み付け係数からファンクションポイント値を計算する問題もあります。
 
-基本の式は、次のように考えます。ファンクションポイント値を $FP$、機能タイプ数を $n$、各タイプの個数を $N_i$、重み付け係数を $w_i$、複雑さの補正係数を $C$ とします。
+補正係数が指定される計算問題では、次の式を使います。ファンクションポイント値を $FP$、機能タイプ数を $n$、各タイプの個数を $N_i$、重み付け係数を $w_i$、複雑さの補正係数を $C$ とします。
 
 $$
 FP=C\sum_{i=1}^{n} N_iw_i
@@ -211,7 +220,7 @@ $$
 1. 各ファンクションタイプの個数を確認する
 2. 個数 × 重み付け係数を計算する
 3. すべて足し合わせる
-4. 最後に複雑さの補正係数を掛ける
+4. 補正係数が指定されていれば最後に掛ける
 
 | ひっかけ | 注意点 |
 |---|---|
@@ -227,6 +236,28 @@ $$
 → 掛けた後は小さくなる
 → 割って大きくするのは不自然
 ```
+
+### 触って覚える：機能数と複雑さでFPはどう変わる？
+
+見るポイント：個数を1つ増やしたときは重みの分だけ、複雑さを変えたときは個数に応じて小計が変化します。初期値は計算例と同じです。各分類内の機能が同じ複雑さであると仮定した学習用モデルです。
+
+<form class="fe-fp-demo" id="fe-fp-demo" hidden>
+<div class="fe-fp-results" aria-live="polite" aria-atomic="true">
+<strong>未調整FP：<output data-total>30</output></strong>
+<strong>補正後：<output data-adjusted>24</output> FP</strong>
+<span data-expression>8 + 5 + 0 + 10 + 7 = 30</span>
+</div>
+<div class="fe-fp-grid">
+<fieldset class="fe-fp-item" data-weights="3,4,6"><legend>外部入力（EI）</legend><div class="fe-fp-controls"><label>個数 <input type="number" min="0" max="99" step="1" value="2" data-count></label><label>複雑さ <select data-level><option value="0">低（3）</option><option value="1" selected>中（4）</option><option value="2">高（6）</option></select></label></div><p>小計：<output data-subtotal>8</output> FP</p></fieldset>
+<fieldset class="fe-fp-item" data-weights="4,5,7"><legend>外部出力（EO）</legend><div class="fe-fp-controls"><label>個数 <input type="number" min="0" max="99" step="1" value="1" data-count></label><label>複雑さ <select data-level><option value="0">低（4）</option><option value="1" selected>中（5）</option><option value="2">高（7）</option></select></label></div><p>小計：<output data-subtotal>5</output> FP</p></fieldset>
+<fieldset class="fe-fp-item" data-weights="3,4,6"><legend>外部照会（EQ）</legend><div class="fe-fp-controls"><label>個数 <input type="number" min="0" max="99" step="1" value="0" data-count></label><label>複雑さ <select data-level><option value="0">低（3）</option><option value="1" selected>中（4）</option><option value="2">高（6）</option></select></label></div><p>小計：<output data-subtotal>0</output> FP</p></fieldset>
+<fieldset class="fe-fp-item" data-weights="7,10,15"><legend>内部論理ファイル（ILF）</legend><div class="fe-fp-controls"><label>個数 <input type="number" min="0" max="99" step="1" value="1" data-count></label><label>複雑さ <select data-level><option value="0">低（7）</option><option value="1" selected>中（10）</option><option value="2">高（15）</option></select></label></div><p>小計：<output data-subtotal>10</output> FP</p></fieldset>
+<fieldset class="fe-fp-item" data-weights="5,7,10"><legend>外部インタフェースファイル（EIF）</legend><div class="fe-fp-controls"><label>個数 <input type="number" min="0" max="99" step="1" value="1" data-count></label><label>複雑さ <select data-level><option value="0">低（5）</option><option value="1" selected>中（7）</option><option value="2">高（10）</option></select></label></div><p>小計：<output data-subtotal>7</output> FP</p></fieldset>
+</div>
+<label class="fe-fp-factor">設問で指定された補正係数 <select data-factor><option value="0.8" selected>0.8</option><option value="1">1.0（補正なし）</option><option value="1.2">1.2</option></select></label>
+<button type="reset">初期値に戻す</button>
+</form>
+<noscript>JavaScriptが無効の場合も、計算例の未調整FPは30、補正後は24です。</noscript>
 
 ## どんな場面で使う？
 
@@ -345,16 +376,52 @@ $$
 
 </details>
 
+### 確認問題：見積り手法を選ぶ
+
+開発言語が未定の業務システムについて、登録・集計・照会などの機能とその複雑さを調べ、ソフトウェアの規模を見積もりたい。適切な方法はどれか。
+
+- ア. 標準タスク法
+- イ. 類推見積法
+- ウ. プログラムステップ法
+- エ. ファンクションポイント法
+
+<div class="fe-fp-quiz" id="fe-fp-quiz" hidden>
+<fieldset><legend>選択肢を選ぶ</legend>
+<label><input type="radio" name="fe-fp-answer" value="a"> ア</label>
+<label><input type="radio" name="fe-fp-answer" value="b"> イ</label>
+<label><input type="radio" name="fe-fp-answer" value="c"> ウ</label>
+<label><input type="radio" name="fe-fp-answer" value="d"> エ</label>
+</fieldset>
+<button type="button" data-check>答え合わせ</button>
+<button type="button" data-retry>もう一度</button>
+<p data-feedback role="status"></p>
+</div>
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：エ**
+
+- ア：WBSで作業を分解し工数を積み上げる方法です。
+- イ：類似する過去の実績を基準にする方法です。
+- ウ：プログラムのステップ数を基準にする方法です。
+- エ：機能の数と複雑さを基準にするため、ファンクションポイント法です。
+
+</details>
+
 ## まとめ（試験直前用）
 
 - ファンクションポイント法は、機能の数と複雑さで開発規模を見積もる方法
 - 外部入力、外部出力、外部照会、内部論理ファイル、外部インタフェースファイルが並んだら強い合図
 - 「機能を数える＋重み付けする」ならファンクションポイント法
 - 個数 × 重み付け係数を計算し、すべて合計する
-- 複雑さの補正係数は、合計を出したあとに最後に掛ける
+- 補正係数が指定されている場合は、合計を出したあとに掛ける
 - ステップ数や行数で見積もるのはプログラムステップ法
 - 規模から工数・期間を推定するならCOCOMOなどの見積モデル
 - WBSで作業工数を積み上げるのは標準タスク法
 - 過去の類似例から見積もるのは類推見積法
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-function-point.css' | relative_url }}">
+<script defer src="{{ '/assets/js/fe-function-point.js' | relative_url }}"></script>
 
 {% include fe_article_footer.html %}
