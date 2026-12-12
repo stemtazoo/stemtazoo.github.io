@@ -17,11 +17,9 @@ last_modified_at: 2026-12-12
 
 基本情報技術者試験では、次の表現が出たら特性要因図と判断しやすいです。
 
-```text
-原因と結果
-魚の骨
-原因を体系的に整理
-```
+- 原因と結果
+- 魚の骨
+- 原因を体系的に整理
 
 中心となる判断軸は、次です。
 
@@ -34,7 +32,16 @@ last_modified_at: 2026-12-12
 このとき、すぐに一つの原因へ決めつけるのではなく、原因の候補を大きな分類から細かな内容へ分けて整理します。
 
 <figure style="margin:16px 0 20px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 222" role="img" aria-label="人・設備・材料・方法の原因候補が不良増加という結果に向かう魚骨図" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b"><rect width="100%" height="100%" rx="8" fill="#f1f5f9"/><g fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"><path d="M12 111H249 M241 105L249 111L241 117 M38 37L85 111 M145 37L192 111 M38 185L85 111 M145 185L192 111 M12 62H54 M29 83H67 M119 62H161 M136 83H174 M12 160H54 M29 139H67 M119 160H161 M136 139H174"/></g><g font-weight="bold" text-anchor="middle"><text x="38" y="24">人</text><text x="145" y="24">設備</text><text x="38" y="205">材料</text><text x="145" y="205">方法</text></g><g font-size="12"><text x="12" y="55">教育不足</text><text x="29" y="76">手順理解</text><text x="119" y="55">摩耗</text><text x="136" y="76">設定ずれ</text><text x="12" y="177">保管状態</text><text x="29" y="133">品質差</text><text x="119" y="177">検査方法</text><text x="136" y="133">作業条件</text></g><rect x="252" y="87" width="65" height="48" rx="5" fill="#ffedd5" stroke="#b45309"/><g text-anchor="middle" fill="#78350f"><text x="284" y="104">結果</text><text x="284" y="122" font-weight="bold">不良増加</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 314" role="img" aria-label="人・設備・材料・方法の原因候補が不良増加という結果に向かう魚骨図" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b">
+<rect width="320" height="314" rx="8" fill="#f1f5f9"/>
+<g fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 157H252 M244 151L252 157L244 163 M81 37L123 157 M169 37L211 157 M81 277L123 157 M169 277L211 157"/>
+<path d="M10 79H95.7 M10 119H109.7 M126 79H183.7 M126 119H197.7 M10 235H95.7 M10 195H109.7 M126 235H183.7 M126 195H197.7"/>
+</g>
+<g font-weight="bold" text-anchor="middle"><text x="81" y="25">人</text><text x="169" y="25">設備</text><text x="81" y="298">材料</text><text x="169" y="298">方法</text></g>
+<g font-size="13"><text x="10" y="68">教育不足</text><text x="10" y="108">手順理解不足</text><text x="126" y="68">摩耗</text><text x="126" y="108">設定ずれ</text><text x="10" y="184">品質差</text><text x="10" y="224">保管状態</text><text x="126" y="184">作業条件</text><text x="126" y="224">検査方法</text></g>
+<rect x="252" y="133" width="65" height="48" rx="5" fill="#ffedd5" stroke="#b45309"/><g text-anchor="middle" fill="#78350f"><text x="284" y="150">結果</text><text x="284" y="168" font-weight="bold">不良増加</text></g>
+</svg>
 </figure>
 
 人（教育不足・作業手順の理解不足）、設備（摩耗・設定ずれ）、材料（品質差・保管状態）、方法（作業条件・検査方法）を原因候補として整理しています。
@@ -49,10 +56,12 @@ last_modified_at: 2026-12-12
 
 名前を分けると理解しやすくなります。
 
-| 用語 | 意味 |
-|---|---|
-| 特性 | 調べたい結果・問題 |
-| 要因 | その結果に影響した原因候補 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="qc-stack-0-key">用語</th><th scope="col" role="columnheader" id="qc-stack-0-value">意味</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-0-0">特性</th><td role="cell" headers="qc-stack-0-0 qc-stack-0-value"><span class="study-comparison__label" aria-hidden="true">意味</span>調べたい結果・問題</td></tr>
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-0-1">要因</th><td role="cell" headers="qc-stack-0-1 qc-stack-0-value"><span class="study-comparison__label" aria-hidden="true">意味</span>その結果に影響した原因候補</td></tr>
+</tbody></table>
 
 図の右側に結果である「特性」を置き、そこへ向かって大きな原因分類を伸ばします。さらに、それぞれの大きな原因から細かな原因候補を枝分かれさせます。
 
@@ -73,24 +82,22 @@ last_modified_at: 2026-12-12
 <figure style="margin:0;min-width:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-label="パレート図：件数の降順の棒と100%に達する累積割合の折れ線" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b"><rect width="100%" height="100%" rx="8" fill="#f1f5f9"/><path d="M39 15V122H298" fill="none" stroke="#475569" stroke-width="1.5"/><path d="M298 15V122" stroke="#475569"/><g fill="#93c5fd" stroke="#1d4ed8"><rect x="52" y="42" width="32" height="80"/><rect x="99" y="72" width="32" height="50"/><rect x="146" y="92" width="32" height="30"/><rect x="193" y="102" width="32" height="20"/><rect x="240" y="102" width="32" height="20"/></g><polyline points="68,81.2 115,55.7 162,40.400000000000006 209,30.200000000000003 256,20" fill="none" stroke="#b45309" stroke-width="2.5"/><circle cx="68" cy="81.2" r="3" fill="#b45309"/><circle cx="115" cy="55.7" r="3" fill="#b45309"/><circle cx="162" cy="40.400000000000006" r="3" fill="#b45309"/><circle cx="209" cy="30.200000000000003" r="3" fill="#b45309"/><circle cx="256" cy="20" r="3" fill="#b45309"/><text x="4" y="14" font-size="11">件数</text><text x="215" y="13" font-size="11">累積割合100%</text><text x="160" y="145" text-anchor="middle">不良の種類 →</text></svg><figcaption style="margin-top:6px;text-align:center;"><strong>パレート図</strong><br>重点対策の項目を選ぶ</figcaption></figure>
 </div>
 
-| 判断の合図 | 図 |
-|---|---|
-| 原因と結果、魚の骨 | 特性要因図 |
-| 時系列、管理限界線 | 管理図 |
-| 区間、度数、分布 | ヒストグラム |
-| 大きい順、累積割合 | パレート図 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="qc-stack-1-key">判断の合図</th><th scope="col" role="columnheader" id="qc-stack-1-value">図</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-1-0">原因と結果、魚の骨</th><td role="cell" headers="qc-stack-1-0 qc-stack-1-value"><span class="study-comparison__label" aria-hidden="true">図</span>特性要因図</td></tr>
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-1-1">時系列、管理限界線</th><td role="cell" headers="qc-stack-1-1 qc-stack-1-value"><span class="study-comparison__label" aria-hidden="true">図</span>管理図</td></tr>
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-1-2">区間、度数、分布</th><td role="cell" headers="qc-stack-1-2 qc-stack-1-value"><span class="study-comparison__label" aria-hidden="true">図</span>ヒストグラム</td></tr>
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-1-3">大きい順、累積割合</th><td role="cell" headers="qc-stack-1-3 qc-stack-1-value"><span class="study-comparison__label" aria-hidden="true">図</span>パレート図</td></tr>
+</tbody></table>
 
 たとえば、次の説明は特性要因図です。
 
-```text
-問題となっている結果と、その原因候補を魚の骨のように整理する。
-```
+> 問題となっている結果と、その原因候補を魚の骨のように整理する。
 
 一方で、次の説明は管理図です。
 
-```text
-時系列のデータを折れ線で表し、管理限界線を使って工程を監視する。
-```
+> 時系列のデータを折れ線で表し、管理限界線を使って工程を監視する。
 
 試験では、図の見た目だけでなく、**何を確認するための図か**を見ると判断しやすくなります。
 
@@ -176,12 +183,14 @@ last_modified_at: 2026-12-12
 
 製造現場では、原因分類として次の4Mを使うことがあります。
 
-| 分類 | 内容 |
-|---|---|
-| Man | 人 |
-| Machine | 設備・機械 |
-| Material | 材料 |
-| Method | 方法 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="qc-stack-2-key">分類</th><th scope="col" role="columnheader" id="qc-stack-2-value">内容</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-2-0">Man</th><td role="cell" headers="qc-stack-2-0 qc-stack-2-value"><span class="study-comparison__label" aria-hidden="true">内容</span>人</td></tr>
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-2-1">Machine</th><td role="cell" headers="qc-stack-2-1 qc-stack-2-value"><span class="study-comparison__label" aria-hidden="true">内容</span>設備・機械</td></tr>
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-2-2">Material</th><td role="cell" headers="qc-stack-2-2 qc-stack-2-value"><span class="study-comparison__label" aria-hidden="true">内容</span>材料</td></tr>
+<tr role="row"><th scope="row" role="rowheader" id="qc-stack-2-3">Method</th><td role="cell" headers="qc-stack-2-3 qc-stack-2-value"><span class="study-comparison__label" aria-hidden="true">内容</span>方法</td></tr>
+</tbody></table>
 
 必要に応じて、測定や環境を加えた6Mで整理することもあります。
 
@@ -191,32 +200,26 @@ last_modified_at: 2026-12-12
 
 ### 特性要因図と管理図
 
-| 比較 | 特性要因図 | 管理図 |
-|---|---|---|
-| 主な目的 | 原因候補を整理する | 工程の安定性を監視する |
-| 判断の合図 | 原因と結果、魚の骨 | 時系列、管理限界線 |
+<table class="study-comparison study-comparison--pair" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">比較</th><th id="qc-fish-col" scope="col" role="columnheader">特性要因図</th><th id="qc-control-col" scope="col" role="columnheader">管理図</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="qc-purpose" scope="row" role="rowheader">主な目的</th><td role="cell" headers="qc-purpose qc-fish-col"><span class="study-comparison__label" aria-hidden="true">特性要因図</span>原因候補を整理する</td><td role="cell" headers="qc-purpose qc-control-col"><span class="study-comparison__label" aria-hidden="true">管理図</span>工程の安定性を監視する</td></tr>
+<tr role="row"><th id="qc-clue" scope="row" role="rowheader">判断の合図</th><td role="cell" headers="qc-clue qc-fish-col"><span class="study-comparison__label" aria-hidden="true">特性要因図</span>原因と結果、魚の骨</td><td role="cell" headers="qc-clue qc-control-col"><span class="study-comparison__label" aria-hidden="true">管理図</span>時系列、管理限界線</td></tr>
+</tbody></table>
 
 管理図は、時間の経過に沿って測定値を並べ、工程が通常のばらつきの範囲内かを確認します。
 
-```text
-原因を考える
-→ 特性要因図
+- 原因を考える → 特性要因図
 
-工程を監視する
-→ 管理図
-```
+- 工程を監視する → 管理図
 
 ### 特性要因図とヒストグラム
 
 [ヒストグラム](/fe/histogram/)は、データを区間に分けて件数を棒グラフで表し、分布やばらつきを確認する図です。
 
-```text
-原因を整理する
-→ 特性要因図
+- 原因を整理する → 特性要因図
 
-分布やばらつきを見る
-→ ヒストグラム
-```
+- 分布やばらつきを見る → ヒストグラム
 
 「ばらつき」という言葉が出たら、ヒストグラムや管理図を疑います。
 
@@ -224,13 +227,9 @@ last_modified_at: 2026-12-12
 
 [パレート図](/fe/pareto-chart/)は、問題の件数を多い順に並べ、累積割合を折れ線で示す図です。
 
-```text
-なぜ起きたかを考える
-→ 特性要因図
+- なぜ起きたかを考える → 特性要因図
 
-どの問題から対策するか決める
-→ パレート図
-```
+- どの問題から対策するか決める → パレート図
 
 たとえば、不良の種類が複数ある場合は、まずパレート図で件数の多い不良を絞り込み、その後に特性要因図で原因候補を掘り下げる使い方ができます。
 
@@ -238,13 +237,9 @@ last_modified_at: 2026-12-12
 
 いいえ。特性要因図に書かれるのは、基本的に**原因候補**です。
 
-```text
-特性要因図
-→ 原因候補を整理
+- 特性要因図 → 原因候補を整理
 
-データ分析・現場確認
-→ 真因かどうかを検証
-```
+- データ分析・現場確認 → 真因かどうかを検証
 
 この違いを押さえておくと、実務でも使いやすくなります。
 
