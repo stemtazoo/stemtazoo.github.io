@@ -107,16 +107,18 @@ related_articles:
 
 ### 問題文の判断基準
 
-| 問題文の着目点 | 曲線 |
-|---|---|
-| 開発資源と技術進歩 | 技術のSカーブ |
-| 価格と需要量 | 需要曲線 |
-| 使用時間と故障率 | [バスタブ曲線](/fe/bathtub-curve/) |
-| 学習量・経験と習熟度 | ラーニングカーブ |
-| 市場への普及率 | [成長曲線（ロジスティック曲線）](/fe/logistic-curve/) |
-| 期待度・話題性の推移 | ハイプ曲線 |
-| 累積生産量と単位コスト | 経験曲線 |
-{: .study-prose-table}
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="tsc-judgment-point">問題文の着目点</th><th role="columnheader" scope="col" id="tsc-judgment-curve">曲線</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r0" headers="tsc-judgment-point">開発資源と技術進歩</th><td role="cell" headers="tsc-judgment-r0 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span>技術のSカーブ</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r1" headers="tsc-judgment-point">価格と需要量</th><td role="cell" headers="tsc-judgment-r1 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span>需要曲線</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r2" headers="tsc-judgment-point">使用時間と故障率</th><td role="cell" headers="tsc-judgment-r2 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span><a href="/fe/bathtub-curve/">バスタブ曲線</a></td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r3" headers="tsc-judgment-point">学習量・経験と習熟度</th><td role="cell" headers="tsc-judgment-r3 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span>ラーニングカーブ</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r4" headers="tsc-judgment-point">市場への普及率</th><td role="cell" headers="tsc-judgment-r4 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span><a href="/fe/logistic-curve/">成長曲線（ロジスティック曲線）</a></td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r5" headers="tsc-judgment-point">期待度・話題性の推移</th><td role="cell" headers="tsc-judgment-r5 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span>ハイプ曲線</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r6" headers="tsc-judgment-point">累積生産量と単位コスト</th><td role="cell" headers="tsc-judgment-r6 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span>経験曲線</td></tr>
+  </tbody>
+</table>
 
 技術の進歩、製品の普及、人の習熟は異なる指標です。似た形のグラフでも、軸の意味を読めば区別できます。
 
