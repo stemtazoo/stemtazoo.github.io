@@ -1,5 +1,6 @@
 ---
 layout: post
+permalink: /learning-log/2026-05-28-articles-updated/
 title: "今日追加・更新した学習記事まとめ"
 description: 今日追加・更新した学習記事の一覧です。情報セキュリティマネジメント試験、DS検定、G検定などの学習記事をまとめて確認できます。
 date: 2026-05-28 09:00:00 +0900
