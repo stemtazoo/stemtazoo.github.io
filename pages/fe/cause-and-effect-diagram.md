@@ -35,11 +35,11 @@ last_modified_at: 2026-12-12
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 314" role="img" aria-label="人・設備・材料・方法の原因候補が不良増加という結果に向かう魚骨図" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b">
 <rect width="320" height="314" rx="8" fill="#f1f5f9"/>
 <g fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M10 157H249 M241 151L249 157L241 163 M81 37L123 157 M169 37L211 157 M81 277L123 157 M169 277L211 157"/>
-<path d="M10 79H95.7 M10 119H109.7 M117 79H183.7 M117 119H197.7 M10 235H95.7 M10 195H109.7 M117 235H183.7 M117 195H197.7"/>
+<path d="M10 157H252 M244 151L252 157L244 163 M81 37L123 157 M169 37L211 157 M81 277L123 157 M169 277L211 157"/>
+<path d="M10 79H95.7 M10 119H109.7 M126 79H183.7 M126 119H197.7 M10 235H95.7 M10 195H109.7 M126 235H183.7 M126 195H197.7"/>
 </g>
 <g font-weight="bold" text-anchor="middle"><text x="81" y="25">人</text><text x="169" y="25">設備</text><text x="81" y="298">材料</text><text x="169" y="298">方法</text></g>
-<g font-size="13"><text x="10" y="68">教育不足</text><text x="10" y="108">手順理解不足</text><text x="117" y="68">摩耗</text><text x="117" y="108">設定ずれ</text><text x="10" y="184">品質差</text><text x="10" y="224">保管状態</text><text x="117" y="184">作業条件</text><text x="117" y="224">検査方法</text></g>
+<g font-size="13"><text x="10" y="68">教育不足</text><text x="10" y="108">手順理解不足</text><text x="126" y="68">摩耗</text><text x="126" y="108">設定ずれ</text><text x="10" y="184">品質差</text><text x="10" y="224">保管状態</text><text x="126" y="184">作業条件</text><text x="126" y="224">検査方法</text></g>
 <rect x="252" y="133" width="65" height="48" rx="5" fill="#ffedd5" stroke="#b45309"/><g text-anchor="middle" fill="#78350f"><text x="284" y="150">結果</text><text x="284" y="168" font-weight="bold">不良増加</text></g>
 </svg>
 </figure>
