@@ -8,7 +8,11 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 40
 date: 2026-07-09
-last_modified_at: 2026-08-14
+last_modified_at: 2026-12-12
+related_articles:
+  - /fe/qr-code-barcode/
+  - /fe/tamper-resistance/
+  - /fe/input-devices/
 ---
 
 ## まず結論
@@ -31,29 +35,87 @@ RFIDとは、**ICタグを電波や電磁界で非接触に読み取って、人
 
 RFIDは、物に小さな名札を付けて、少し離れた場所から無線で読む仕組みです。
 
-```text
-ICタグ
-↓ 電波・電磁界
-RFIDリーダー
-↓
-ID情報を取得
-↓
-人や物を識別・管理
-```
+<svg viewBox="0 0 320 164" role="img" aria-labelledby="rfid-diagram-title" style="display:block;width:100%;max-width:540px;height:auto;margin:1rem auto">
+  <title id="rfid-diagram-title">箱の中のICタグとリーダーが電波で通信し、ID情報を取得する図</title>
+  <rect x="8" y="30" width="102" height="86" rx="6" fill="#fef3c7" stroke="#92400e"/>
+  <rect x="27" y="49" width="64" height="39" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="4 3"/>
+  <rect x="36" y="56" width="46" height="25" rx="3" fill="none" stroke="#1d4ed8"/>
+  <rect x="52" y="62" width="14" height="13" fill="#1d4ed8"/>
+  <text x="59" y="104" text-anchor="middle" font-size="12" fill="#78350f">ICタグ</text>
+  <text x="59" y="135" text-anchor="middle" font-size="13" fill="currentColor">段ボール箱</text>
+  <text x="160" y="24" text-anchor="middle" font-size="12" fill="currentColor">電波・電磁界</text>
+  <path d="M122 55 Q145 74 122 93 M140 45 Q177 74 140 103 M160 35 Q211 74 160 113" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <rect x="224" y="30" width="88" height="86" rx="6" fill="#e2e8f0" stroke="#475569"/>
+  <rect x="234" y="44" width="68" height="34" rx="3" fill="#dcfce7" stroke="#15803d"/>
+  <text x="268" y="65" text-anchor="middle" font-size="13" fill="#166534">ID: 001</text>
+  <circle cx="268" cy="96" r="5" fill="#15803d"/>
+  <text x="268" y="135" text-anchor="middle" font-size="12" fill="currentColor">リーダー</text>
+  <text x="160" y="157" text-anchor="middle" font-size="12" fill="currentColor">取得したIDを管理システムへ</text>
+</svg>
 
-バーコードやQRコードは、印刷された模様を光で読み取ります。
+バーコードやQRコードは印刷された模様を光で読み取ります。一方、RFIDは電波や電磁界を使うため、段ボールなどでタグが隠れていても、条件が合えば読み取れます。
 
-一方、RFIDは電波を使うため、タグが箱の中にあったり、表面が少し汚れていたりしても読み取れる場合があります。
+### 触って覚える：箱の中のタグは読める？
 
-```text
-バーコード・QRコード
-→ 印刷面を直接見る
+段ボールで識別情報を覆ったとき、RFIDとバーコードのどちらが読み取れるか予想してみましょう。「読み取る」を押すと結果を確認できます。
 
-RFID
-→ ICタグと無線で通信する
-```
+<div id="rfid-learning" style="border:1px solid #94a3b8;border-radius:8px;padding:12px;margin:1rem 0;max-width:100%;box-sizing:border-box">
+  <fieldset style="min-width:0;margin:0 0 12px;padding:8px;border:1px solid #94a3b8">
+    <legend>読取り方式</legend>
+    <label style="display:block;padding:6px"><input type="radio" name="rfid-method" value="rfid" checked> RFID（ICタグ）</label>
+    <label style="display:block;padding:6px"><input type="radio" name="rfid-method" value="barcode"> バーコード</label>
+  </fieldset>
+  <label style="display:block;margin:8px 0;padding:6px"><input type="checkbox" data-cover checked> 段ボールで覆う</label>
+  <svg viewBox="0 0 300 122" role="img" aria-labelledby="rfid-demo-title" style="display:block;width:100%;height:auto;max-width:460px;margin:8px auto">
+    <title id="rfid-demo-title">段ボールで覆ったICタグと読取り装置</title>
+    <rect x="8" y="12" width="110" height="80" rx="6" fill="#fef3c7" stroke="#92400e"/>
+    <g data-tag><rect x="28" y="30" width="70" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><rect x="35" y="37" width="56" height="28" rx="3" fill="none" stroke="#1d4ed8"/><rect x="55" y="44" width="16" height="14" fill="#1d4ed8"/></g>
+    <g data-barcode style="display:none"><rect x="25" y="30" width="76" height="42" fill="white"/><path d="M33 36v30 M39 36v30 M47 36v30 M51 36v30 M60 36v30 M68 36v30 M72 36v30 M82 36v30 M90 36v30" stroke="#111827" stroke-width="3"/></g>
+    <g data-mask><rect x="17" y="21" width="92" height="62" rx="4" fill="#a16207"/><text x="63" y="57" text-anchor="middle" font-size="13" fill="white">覆いあり</text></g>
+    <path data-wave d="M130 35 Q154 52 130 69 M148 26 Q183 52 148 78" stroke="#0d9488" stroke-width="2.5" fill="none"/>
+    <path data-light d="M210 52 L120 35 L120 69 Z" fill="#fca5a5" stroke="#b91c1c" style="display:none"/>
+    <rect x="210" y="12" width="82" height="80" rx="6" fill="#e2e8f0" stroke="#475569"/>
+    <rect x="218" y="30" width="66" height="34" rx="3" fill="#fff" stroke="#64748b"/>
+    <text data-screen x="251" y="51" text-anchor="middle" font-size="12" fill="#1e293b">未読取り</text>
+    <text x="63" y="111" text-anchor="middle" font-size="12" fill="currentColor">識別情報</text>
+    <text x="251" y="111" text-anchor="middle" font-size="12" fill="currentColor">読取り装置</text>
+  </svg>
+  <button type="button" data-read style="background:#1d4ed8;color:white;border:0;border-radius:6px;padding:10px 16px;font:inherit;min-height:44px;cursor:pointer">読み取る</button>
+  <p data-result role="status" aria-live="polite" style="margin:12px 0 0;overflow-wrap:anywhere">条件を選び、「読み取る」を押してください。</p>
+  <noscript>この教材はJavaScriptを使用します。下の説明で読取り条件を確認できます。</noscript>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('rfid-learning');
+  if (!root) return;
+  var cover = root.querySelector('[data-cover]');
+  var result = root.querySelector('[data-result]');
+  var screen = root.querySelector('[data-screen]');
+  function isRFID() { return root.querySelector('input[name="rfid-method"]:checked').value === 'rfid'; }
+  function show(selector, visible) { root.querySelector(selector).style.display = visible ? '' : 'none'; }
+  function reset() {
+    var radio = isRFID();
+    show('[data-tag]', radio);
+    show('[data-barcode]', !radio);
+    show('[data-mask]', cover.checked);
+    show('[data-wave]', radio);
+    show('[data-light]', !radio);
+    root.querySelector('#rfid-demo-title').textContent = (cover.checked ? '段ボールで覆った' : '覆いのない') + (radio ? 'ICタグ' : 'バーコード') + 'と読取り装置';
+    screen.textContent = '未読取り';
+    result.textContent = '条件を選び、「読み取る」を押してください。';
+  }
+  root.querySelectorAll('input').forEach(function (input) { input.addEventListener('change', reset); });
+  root.querySelector('[data-read]').addEventListener('click', function () {
+    var radio = isRFID();
+    var success = radio || !cover.checked;
+    screen.textContent = success ? 'ID: 001' : '読取不可';
+    result.textContent = radio ? (cover.checked ? '読取り成功：電波を利用するため、段ボール越しでも読める場合があります。' : '読取り成功：ICタグと無線で通信します。') : (success ? '読取り成功：印刷面を光学的に読み取ります。' : '読取り失敗：段ボールで印刷面が隠れ、光学的に読み取れません。');
+  });
+  reset();
+})();
+</script>
 
-ただし、どのような障害物でも必ず通過して読めるわけではありません。
+この教材は距離やタグの向きなどが適切な場合の簡易モデルです。実際のRFIDは金属、水分、距離、周波数などの影響を受けます。
 
 ## 定義・仕組み
 
@@ -86,8 +148,8 @@ HDDやSSDのように、大量の画像や動画を保存する外部記憶装�
 RFIDでは、タグを読取り装置へ挿入する必要はありません。
 
 ```text
-装置へ挿入して読む
-→ 磁気カードなど
+磁気ストライプを磁気ヘッドで読む
+→ 磁気カード
 
 近づけて非接触で読む
 → RFID
@@ -144,7 +206,9 @@ RFIDの読取り性能は、周波数、距離、タグの向き、周囲の材�
 | 白黒の格子状パターンを光学的に読み取る | QRコード |
 | 指紋・静脈など身体的特徴で本人確認 | バイオメトリクス認証 |
 | 人工衛星からの信号で現在位置を求める | GPS |
-| 磁気ストライプを装置で読む | 磁気カード |
+| 磁気ストライプを磁気ヘッドで読む | 磁気カード |
+| 印刷されたバーの太さや間隔を光で読む | バーコード |
+| フラッシュメモリにデータを保存する | メモリカード |
 | スマートフォンなどを近距離でかざして通信 | NFC |
 
 試験中は、次のように切り分けると判断しやすくなります。
@@ -254,86 +318,29 @@ RFIDの役割は、通信速度を上げることではなく、**対象を識�
 
 ## よくある誤解・混同
 
-### RFIDと電子マネーは同じである
+### ICタグ・磁気カード・バーコード・メモリカードの違い
 
-電子マネーは、貨幣的価値を電子的に記録・利用する決済の仕組みです。
+選択肢にこれらの媒体が並んだときは、情報をどう記録し、どう読み取るかで区別します。
 
-一方、RFIDはICタグを無線で読み取って識別する技術です。
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th id="rfid-h-medium" scope="col" role="columnheader">媒体</th><th id="rfid-h-method" scope="col" role="columnheader">仕組み・目的</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="rfid-r-tag" scope="row" role="rowheader">ICタグ</th><td headers="rfid-r-tag rfid-h-method" role="cell"><span class="study-comparison__label" aria-hidden="true">仕組み・目的</span>電波や電磁界で非接触にIDを読み取る。RFIDに利用する。</td></tr>
+    <tr role="row"><th id="rfid-r-mag" scope="row" role="rowheader">磁気カード</th><td headers="rfid-r-mag rfid-h-method" role="cell"><span class="study-comparison__label" aria-hidden="true">仕組み・目的</span>磁気ストライプに記録し、磁気ヘッドで読み取る。</td></tr>
+    <tr role="row"><th id="rfid-r-bar" scope="row" role="rowheader">バーコード</th><td headers="rfid-r-bar rfid-h-method" role="cell"><span class="study-comparison__label" aria-hidden="true">仕組み・目的</span>印刷された模様を光学的に読み取る。</td></tr>
+    <tr role="row"><th id="rfid-r-memory" scope="row" role="rowheader">メモリカード</th><td headers="rfid-r-memory rfid-h-method" role="cell"><span class="study-comparison__label" aria-hidden="true">仕組み・目的</span>フラッシュメモリに写真やファイルなどを保存する。</td></tr>
+  </tbody>
+</table>
 
-```text
-無線でICタグを識別する
-→ RFID
+ICタグとメモリカードはどちらも半導体を利用しますが、RFIDの判断軸は **無線で識別すること** です。
 
-貨幣的価値を使って決済する
-→ 電子マネー
-```
+### 非接触なら必ず読める？
 
-交通系ICカードなどでは両方の要素が組み合わさるため、用語の役割を混同しないようにします。
+RFIDはバーコードより見通しを必要としにくく、方式によっては複数タグの一括読取りも可能です。ただし、遮蔽物の材質や距離によっては読み取れません。
 
-### RFIDとQRコードは同じである
+### 用途と技術を混同しない
 
-QRコードは、白黒の格子状パターンに情報を表し、カメラやスキャナで光学的に読み取ります。
-
-RFIDはICタグと電波で通信します。
-
-```text
-白黒パターンを読む
-→ QRコード
-
-ICタグを無線で読む
-→ RFID
-```
-
-### RFIDとバイオメトリクス認証は同じである
-
-バイオメトリクス認証は、人の身体的・行動的特徴を使って本人確認する技術です。
-
-```text
-ICタグのIDを読む
-→ RFID
-
-指紋・静脈・顔などで本人確認
-→ バイオメトリクス認証
-```
-
-RFIDカードを入退室管理に使うことはありますが、カードを読むことと、生体情報で本人を確認することは別の仕組みです。
-
-### RFIDはGPSを利用して位置を表示する
-
-RFIDは、タグのID情報を読み取る技術です。
-
-GPSのように人工衛星を使って現在位置を測る技術ではありません。
-
-### RFIDタグは読取り装置へ挿入して使う
-
-RFIDは非接触通信を使います。
-
-磁気カードのように装置へ挿入する必要はありません。
-
-### RFIDは大量情報を扱う外部記憶装置である
-
-ICタグは内部のICに識別情報などを記録します。
-
-大量データ用の外部記憶装置ではありません。
-
-### RFIDは汚れや遮蔽物の影響を全く受けない
-
-バーコードより読み取りやすい場合がありますが、RFIDも周囲の材質や距離の影響を受けます。
-
-```text
-汚れていても読める場合がある
-≠
-どんな条件でも必ず読める
-```
-
-### バーコードとRFIDは同じである
-
-| 項目 | RFID | バーコード |
-|---|---|---|
-| 読取り方法 | 電波・電磁界 | 光学的読取り |
-| 見通し | 不要な場合がある | 必要 |
-| 複数読取り | 可能な場合がある | 基本的に一つずつ |
-| 情報媒体 | ICタグ | 印刷された模様 |
+電子マネーは決済の仕組み、GPSは位置測定、生体認証は身体的特徴などによる本人確認です。RFIDを使ったカードが決済や入退室管理に使われても、RFIDそのものの役割は識別情報の取得です。
 
 ### RFIDはBluetoothと同じである
 
@@ -360,6 +367,27 @@ RFIDは、ICタグに記録された情報を、電波や電磁界を使って�
 - アは電子マネーの説明です。
 - ウはQRコードの説明です。
 - エはバイオメトリクス認証の説明です。
+
+</details>
+
+### もう一問：媒体を見分ける
+
+倉庫で、段ボール箱を開けずに中の商品IDを無線で取得したい。適した媒体はどれか。
+
+- ア：磁気ストライプカード
+- イ：SDメモリカード
+- ウ：RFID用ICタグ
+- エ：印刷されたバーコード
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：ウ**
+
+- ア：磁気ヘッドによる読取りが必要です。
+- イ：ファイルなどの記録を目的とした記憶媒体です。
+- ウ：条件が合えば段ボール越しに無線で識別情報を取得できます。
+- エ：印刷面を光学的に読み取る必要があります。
 
 </details>
 
