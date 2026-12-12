@@ -8,7 +8,7 @@ fe_section: マネジメント系
 fe_subsection: サービスマネジメント
 fe_order: 30
 date: 2026-07-17
-last_modified_at: 2026-07-17
+last_modified_at: 2026-12-12
 ---
 
 ## まず結論
@@ -33,21 +33,11 @@ last_modified_at: 2026-07-17
 
 このとき、すぐに一つの原因へ決めつけるのではなく、原因の候補を大きな分類から細かな内容へ分けて整理します。
 
-```text
-製品の不良
-├─ 人
-│  ├─ 作業手順の理解不足
-│  └─ 教育不足
-├─ 設備
-│  ├─ 摩耗
-│  └─ 設定ずれ
-├─ 材料
-│  ├─ 品質のばらつき
-│  └─ 保管状態
-└─ 方法
-   ├─ 作業条件
-   └─ 検査方法
-```
+<figure style="margin:16px 0 20px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 222" role="img" aria-label="人・設備・材料・方法の原因候補が不良増加という結果に向かう魚骨図" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b"><rect width="100%" height="100%" rx="8" fill="#f1f5f9"/><g fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"><path d="M12 111H249 M241 105L249 111L241 117 M38 37L85 111 M145 37L192 111 M38 185L85 111 M145 185L192 111 M12 62H54 M29 83H67 M119 62H161 M136 83H174 M12 160H54 M29 139H67 M119 160H161 M136 139H174"/></g><g font-weight="bold" text-anchor="middle"><text x="38" y="24">人</text><text x="145" y="24">設備</text><text x="38" y="205">材料</text><text x="145" y="205">方法</text></g><g font-size="12"><text x="12" y="55">教育不足</text><text x="29" y="76">手順理解</text><text x="119" y="55">摩耗</text><text x="136" y="76">設定ずれ</text><text x="12" y="177">保管状態</text><text x="29" y="133">品質差</text><text x="119" y="177">検査方法</text><text x="136" y="133">作業条件</text></g><rect x="252" y="87" width="65" height="48" rx="5" fill="#ffedd5" stroke="#b45309"/><g text-anchor="middle" fill="#78350f"><text x="284" y="104">結果</text><text x="284" y="122" font-weight="bold">不良増加</text></g></svg>
+</figure>
+
+人（教育不足・作業手順の理解不足）、設備（摩耗・設定ずれ）、材料（品質差・保管状態）、方法（作業条件・検査方法）を原因候補として整理しています。
 
 このように、**結果を一つ決め、その原因候補を枝分かれさせる**のが特性要因図です。
 
@@ -66,18 +56,6 @@ last_modified_at: 2026-07-17
 
 図の右側に結果である「特性」を置き、そこへ向かって大きな原因分類を伸ばします。さらに、それぞれの大きな原因から細かな原因候補を枝分かれさせます。
 
-```text
-細かな原因   細かな原因
-     \       /
-      大きな原因
-           \
--------------> 結果
-           /
-      大きな原因
-     /       \
-細かな原因   細かな原因
-```
-
 重要なのは、特性要因図に書いた内容は、**確認済みの真因とは限らない**ことです。
 
 特性要因図は、原因候補を漏れなく整理するための道具です。実際の原因かどうかは、現場確認やデータ分析で検証します。
@@ -86,7 +64,14 @@ last_modified_at: 2026-07-17
 
 ## 科目Aでどう出る？
 
-科目Aでは、特性要因図そのものより、管理図・ヒストグラム・パレート図などと並べて、説明に合う図を選ぶ問題が出やすいです。
+科目Aでは、管理図・ヒストグラム・パレート図などと比較し、説明に合う図を選ぶ問題があります。
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0 24px;">
+<figure style="margin:0;min-width:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-label="特性要因図：原因候補の枝が結果に向かう" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b"><rect width="100%" height="100%" rx="8" fill="#f1f5f9"/><g stroke="#475569" stroke-width="2.5" fill="none"><path d="M12 80H241 M233 74L241 80L233 86 M42 22L95 80 M130 22L183 80 M42 138L95 80 M130 138L183 80 M20 40H58 M108 40H146 M20 120H58 M108 120H146"/></g><rect x="245" y="59" width="68" height="42" rx="5" fill="#ffedd5" stroke="#b45309"/><text x="279" y="85" text-anchor="middle">結果</text></svg><figcaption style="margin-top:6px;text-align:center;"><strong>特性要因図</strong><br>原因候補を整理する</figcaption></figure>
+<figure style="margin:0;min-width:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-label="管理図：時系列の測定値と上下の管理限界線" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b"><rect width="100%" height="100%" rx="8" fill="#f1f5f9"/><path d="M39 15V122H298" fill="none" stroke="#475569" stroke-width="1.5"/><g stroke="#b45309" stroke-dasharray="5 4"><path d="M40 30H298 M40 107H298"/></g><path d="M40 69H298" stroke="#64748b" stroke-dasharray="3 3"/><polyline points="50,72 85,58 120,81 155,64 190,88 225,57 260,20" stroke="#2563eb" stroke-width="2.5" fill="none"/><circle cx="260" cy="20" r="4" fill="#b45309"/><text x="44" y="25" font-size="11">上方管理限界</text><text x="44" y="102" font-size="11">下方管理限界</text><text x="6" y="14" font-size="11">測定値</text><text x="248" y="144">時間 →</text></svg><figcaption style="margin-top:6px;text-align:center;"><strong>管理図</strong><br>工程の安定性を見る</figcaption></figure>
+<figure style="margin:0;min-width:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-label="ヒストグラム：隣接する等幅区間ごとの度数" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b"><rect width="100%" height="100%" rx="8" fill="#f1f5f9"/><path d="M39 15V122H298" fill="none" stroke="#475569" stroke-width="1.5"/><rect x="50" y="107" width="43" height="15" fill="#93c5fd" stroke="#1d4ed8"/><rect x="93" y="78" width="43" height="44" fill="#93c5fd" stroke="#1d4ed8"/><rect x="136" y="39" width="43" height="83" fill="#93c5fd" stroke="#1d4ed8"/><rect x="179" y="57" width="43" height="65" fill="#93c5fd" stroke="#1d4ed8"/><rect x="222" y="96" width="43" height="26" fill="#93c5fd" stroke="#1d4ed8"/><text x="8" y="14">度数</text><text x="160" y="145" text-anchor="middle">測定値の区間 →</text></svg><figcaption style="margin-top:6px;text-align:center;"><strong>ヒストグラム</strong><br>数値の分布を見る</figcaption></figure>
+<figure style="margin:0;min-width:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-label="パレート図：件数の降順の棒と100%に達する累積割合の折れ線" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;" font-size="13" font-family="sans-serif" fill="#24364b"><rect width="100%" height="100%" rx="8" fill="#f1f5f9"/><path d="M39 15V122H298" fill="none" stroke="#475569" stroke-width="1.5"/><path d="M298 15V122" stroke="#475569"/><g fill="#93c5fd" stroke="#1d4ed8"><rect x="52" y="42" width="32" height="80"/><rect x="99" y="72" width="32" height="50"/><rect x="146" y="92" width="32" height="30"/><rect x="193" y="102" width="32" height="20"/><rect x="240" y="102" width="32" height="20"/></g><polyline points="68,81.2 115,55.7 162,40.400000000000006 209,30.200000000000003 256,20" fill="none" stroke="#b45309" stroke-width="2.5"/><circle cx="68" cy="81.2" r="3" fill="#b45309"/><circle cx="115" cy="55.7" r="3" fill="#b45309"/><circle cx="162" cy="40.400000000000006" r="3" fill="#b45309"/><circle cx="209" cy="30.200000000000003" r="3" fill="#b45309"/><circle cx="256" cy="20" r="3" fill="#b45309"/><text x="4" y="14" font-size="11">件数</text><text x="215" y="13" font-size="11">累積割合100%</text><text x="160" y="145" text-anchor="middle">不良の種類 →</text></svg><figcaption style="margin-top:6px;text-align:center;"><strong>パレート図</strong><br>重点対策の項目を選ぶ</figcaption></figure>
+</div>
 
 | 判断の合図 | 図 |
 |---|---|
@@ -108,6 +93,76 @@ last_modified_at: 2026-07-17
 ```
 
 試験では、図の見た目だけでなく、**何を確認するための図か**を見ると判断しやすくなります。
+
+### 触って覚える：目的に合うQC手法を選ぼう
+
+状況を読み、適切な図を選んでから解説を確認しましょう。図の名前ではなく、何を知りたいかが判断のポイントです。
+
+<div id="fe-qc-choice" hidden style="border:1px solid #94a3b8;border-radius:8px;padding:12px;margin:12px 0 20px;box-sizing:border-box;">
+<p data-progress></p>
+<p data-question style="font-weight:bold;"></p>
+<div data-options style="display:grid;gap:8px;"><button type="button" data-choice="0" style="min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:8px;">特性要因図</button><button type="button" data-choice="1" style="min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:8px;">管理図</button><button type="button" data-choice="2" style="min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:8px;">ヒストグラム</button><button type="button" data-choice="3" style="min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:8px;">パレート図</button></div>
+<p data-feedback role="status" aria-live="polite" style="margin:12px 0;overflow-wrap:anywhere;"></p>
+<button type="button" data-next hidden style="min-height:44px;padding:8px 16px;">次の問題</button>
+</div>
+
+<div id="fe-qc-fallback" markdown="1">
+
+**問1：製品の不良が増えた理由を、人・設備・材料・方法に分けて考えたい。**
+
+選択肢：特性要因図、管理図、ヒストグラム、パレート図
+
+<details markdown="1">
+<summary>正解と解説を見る</summary>
+
+**正解：特性要因図**
+
+原因候補を体系的に整理するため、特性要因図を使います。
+
+</details>
+
+**問2：日ごとの測定値から工程の異常の兆候を調べたい。**
+
+選択肢：特性要因図、管理図、ヒストグラム、パレート図
+
+<details markdown="1">
+<summary>正解と解説を見る</summary>
+
+**正解：管理図**
+
+時系列と管理限界線を使って工程を監視する管理図が適切です。
+
+</details>
+
+**問3：部品の寸法がどの範囲に多く集まるかを知りたい。**
+
+選択肢：特性要因図、管理図、ヒストグラム、パレート図
+
+<details markdown="1">
+<summary>正解と解説を見る</summary>
+
+**正解：ヒストグラム**
+
+数値を区間に分けて度数を確認するヒストグラムが適切です。
+
+</details>
+
+**問4：不良の種類別の件数から優先的に対策する項目を選びたい。**
+
+選択肢：特性要因図、管理図、ヒストグラム、パレート図
+
+<details markdown="1">
+<summary>正解と解説を見る</summary>
+
+**正解：パレート図**
+
+件数の降順と累積割合で重点項目を見つけるパレート図が適切です。
+
+</details>
+
+</div>
+
+<script src="{{ '/assets/js/fe-qc-choice-visualizer.js' | relative_url }}" defer></script>
 
 ## どんな場面で使う？
 
@@ -153,7 +208,7 @@ last_modified_at: 2026-07-17
 
 ### 特性要因図とヒストグラム
 
-ヒストグラムは、データを区間に分けて件数を棒グラフで表し、分布やばらつきを確認する図です。
+[ヒストグラム](/fe/histogram/)は、データを区間に分けて件数を棒グラフで表し、分布やばらつきを確認する図です。
 
 ```text
 原因を整理する
@@ -167,7 +222,7 @@ last_modified_at: 2026-07-17
 
 ### 特性要因図とパレート図
 
-パレート図は、問題の件数を多い順に並べ、累積割合を折れ線で示す図です。
+[パレート図](/fe/pareto-chart/)は、問題の件数を多い順に並べ、累積割合を折れ線で示す図です。
 
 ```text
 なぜ起きたかを考える
@@ -202,6 +257,6 @@ last_modified_at: 2026-07-17
 - 大きい順と累積割合ならパレート図
 - 特性要因図に書いた内容は、確定した原因ではなく原因候補
 
-> **原因を魚の骨で整理するなら特性要因図。分布ならヒストグラム、優先順位ならパレート図。**
+> **原因を魚の骨で整理するなら特性要因図。工程監視なら管理図、分布ならヒストグラム、優先順位ならパレート図。**
 
 {% include fe_article_footer.html %}
