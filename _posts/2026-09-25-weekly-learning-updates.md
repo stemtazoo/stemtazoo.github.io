@@ -1,5 +1,6 @@
 ---
 layout: post
+permalink: /learning-log/2026-09-25-weekly-learning-updates/
 title: "今週追加・更新した学習記事まとめ（2026年9月21日〜25日）"
 description: 2026年9月21日〜25日に追加・更新した学習記事の主なトピックを、G検定・FE試験・SG試験・DS検定ごとにまとめました。
 date: 2026-09-25 20:00:00 +0900
