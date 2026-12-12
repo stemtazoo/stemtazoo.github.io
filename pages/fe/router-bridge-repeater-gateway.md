@@ -8,12 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 10
 date: 2026-07-18
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-12
 ---
 
 ## まず結論
 
-ネットワーク接続装置は、**どの層で動作し、何を見て中継するか**で切り分けます。
+LAN間接続装置（ネットワーク接続装置）は、**どの層で動作し、何を見て中継するか**で切り分けます。
 
 ```text
 信号を再生する
@@ -43,7 +43,7 @@ IPアドレスで経路を選ぶ
 
 ```text
 リピータ
-→ 信号が弱くなっていないかを見る
+→ 宛先を判断せず信号を再生する
 
 ブリッジ
 → MACアドレスを見る
@@ -56,6 +56,45 @@ IPアドレスで経路を選ぶ
 ```
 
 この違いを理解すると、「LAN同士を接続する装置」という似た表現が並んでも、選択肢を切り分けられます。
+
+### 図で比較：装置が扱う情報
+
+<div role="img" aria-label="リピータは信号を再生、ブリッジはMACアドレスでフレーム転送、ルータはIPアドレスでパケット転送、ゲートウェイは通信方式を変換する比較図" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:1rem 0;">
+  <div style="border:1px solid currentColor;border-radius:8px;padding:12px;text-align:center;min-width:0;overflow-wrap:anywhere;">
+    <div style="font-size:.9rem;">第1層：物理層</div>
+    <div style="margin:8px 0;">弱い信号</div>
+    <div aria-hidden="true">↓</div>
+    <div style="border:1px solid currentColor;border-radius:6px;padding:8px;margin:5px 0;"><strong>リピータ</strong><div>信号を再生・整形</div></div>
+    <div aria-hidden="true">↓</div>
+    <div style="margin-top:8px;">再生した信号</div>
+  </div>
+  <div style="border:1px solid currentColor;border-radius:8px;padding:12px;text-align:center;min-width:0;overflow-wrap:anywhere;">
+    <div style="font-size:.9rem;">第2層：データリンク層</div>
+    <div style="margin:8px 0;">フレーム</div>
+    <div aria-hidden="true">↓</div>
+    <div style="border:1px solid currentColor;border-radius:6px;padding:8px;margin:5px 0;"><strong>ブリッジ</strong><div>宛先MACで判断</div></div>
+    <div aria-hidden="true">↓</div>
+    <div style="margin-top:8px;">必要な側へ転送</div>
+  </div>
+  <div style="border:1px solid currentColor;border-radius:8px;padding:12px;text-align:center;min-width:0;overflow-wrap:anywhere;">
+    <div style="font-size:.9rem;">第3層：ネットワーク層</div>
+    <div style="margin:8px 0;">パケット</div>
+    <div aria-hidden="true">↓</div>
+    <div style="border:1px solid currentColor;border-radius:6px;padding:8px;margin:5px 0;"><strong>ルータ</strong><div>宛先IPで経路選択</div></div>
+    <div aria-hidden="true">↓</div>
+    <div style="margin-top:8px;">次の経路へ転送</div>
+  </div>
+  <div style="border:1px solid currentColor;border-radius:8px;padding:12px;text-align:center;min-width:0;overflow-wrap:anywhere;">
+    <div style="font-size:.9rem;">上位層も含む</div>
+    <div style="margin:8px 0;">通信方式A</div>
+    <div aria-hidden="true">↓</div>
+    <div style="border:1px solid currentColor;border-radius:6px;padding:8px;margin:5px 0;"><strong>ゲートウェイ</strong><div>プロトコル・形式を変換</div></div>
+    <div aria-hidden="true">↓</div>
+    <div style="margin-top:8px;">通信方式B</div>
+  </div>
+</div>
+
+**見るポイント：** 信号、フレーム、パケット、通信方式のどれを扱うかに注目します。
 
 ## 定義・仕組み
 
@@ -119,7 +158,7 @@ IPアドレスの変換まで問われる場合は、[NATとは？プライベ�
 
 ゲートウェイは、異なるプロトコルやデータ形式を変換し、通信できるようにする装置や機能です。
 
-試験では、ネットワーク層より上位の層を含めて処理する装置として整理されます。
+試験では、ネットワーク層より上位の層を含めたプロトコル変換を担う装置として整理されます。第1〜3層だけに限定されません。ただし、実際のゲートウェイが必ず7層すべてを変換するわけではなく、処理する層は機能によって異なります。
 
 ```text
 異なる通信方式
@@ -224,6 +263,79 @@ IPアドレス
 ```
 
 つまり、選択肢に「伝送媒体が異なる」「アクセス制御方式が異なる」と書かれていても、後半に**IPアドレス**や**経路選択**があれば、そちらをより強い判断材料として見ます。
+
+### 触って覚える：LAN間接続装置の判断
+
+説明に合う装置を選び、判断の理由を確認しましょう。
+
+<div id="fe-lan-device-quiz" style="border:1px solid currentColor;border-radius:8px;padding:12px;margin:1rem 0;">
+  <div data-quiz-ui hidden>
+    <p data-progress></p>
+    <p data-question tabindex="-1" style="font-weight:bold;"></p>
+    <div data-options style="display:grid;gap:8px;"></div>
+    <p data-feedback role="status" aria-live="polite" style="margin:12px 0;overflow-wrap:anywhere;"></p>
+    <button type="button" data-next hidden style="min-height:44px;max-width:100%;white-space:normal;">次の問題</button>
+    <button type="button" data-reset style="min-height:44px;max-width:100%;white-space:normal;">最初からやり直す</button>
+  </div>
+  <div data-fallback>
+    <p>信号の減衰による伝送距離の制約を緩和する装置はどれでしょうか？</p>
+    <details><summary>判断の理由を見る</summary><p>リピータです。物理層で信号を再生・整形し、次の区間へ伝えます。</p></details>
+  </div>
+</div>
+<script>
+(function () {
+  const root = document.getElementById('fe-lan-device-quiz');
+  if (!root) return;
+  const get = name => root.querySelector('[data-' + name + ']');
+  const names = ['リピータ', 'ブリッジ', 'ルータ', 'ゲートウェイ'];
+  const questions = [
+    ['同種の伝送区間をつなぎ、信号を再生して伝送距離を延ばす装置は？', 0, '物理層で信号を再生・整形します。宛先アドレスで判断しません。'],
+    ['宛先MACアドレスを基に、LANセグメント間でフレームを転送する装置は？', 1, 'データリンク層でMACアドレスを使います。IPアドレスではありません。'],
+    ['宛先IPアドレスを基に、異なるIPネットワークへの経路を選ぶ装置は？', 2, 'ネットワーク層でIPアドレスと経路表を使います。'],
+    ['異なるプロトコルやデータ形式を変換し、相互通信を可能にする機能は？', 3, 'プロトコル変換を担うゲートウェイは第1〜3層だけに限定されません。'],
+    ['OSIの第1層だけで動作し、MACアドレスもIPアドレスも参照しない代表的な装置は？', 0, 'リピータの判断材料は宛先ではなく、扱う対象が信号そのものであることです。']
+  ];
+  let index = 0, score = 0, answered = false;
+  function render(focus) {
+    answered = false;
+    get('progress').textContent = (index + 1) + ' / ' + questions.length + '問　正解数：' + score;
+    get('question').textContent = questions[index][0];
+    get('feedback').textContent = '';
+    get('options').textContent = '';
+    get('next').hidden = true;
+    names.forEach((name, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = name;
+      button.style.cssText = 'min-height:44px;width:100%;white-space:normal;padding:8px;overflow-wrap:anywhere;text-align:left;';
+      button.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const q = questions[index];
+        const correct = i === q[1];
+        if (correct) score++;
+        Array.from(get('options').children).forEach((b, j) => {
+          b.setAttribute('aria-disabled', 'true');
+          if (j === q[1]) b.textContent += '（正解）';
+          else if (j === i) b.textContent += '（選択・不正解）';
+        });
+        get('progress').textContent = (index + 1) + ' / ' + questions.length + '問　正解数：' + score;
+        get('feedback').textContent = (correct ? '正解！ ' : '不正解。正解は' + names[q[1]] + 'です。 ') + q[2] + (index === questions.length - 1 ? ' 結果：' + score + ' / ' + questions.length + '問正解。' : '');
+        get('next').hidden = index === questions.length - 1;
+      });
+      get('options').appendChild(button);
+    });
+    if (focus) get('question').focus();
+  }
+  get('next').addEventListener('click', () => { if (answered && index + 1 < questions.length) { index++; render(true); } });
+  get('reset').addEventListener('click', () => { index = 0; score = 0; render(true); });
+  render(false);
+  get('quiz-ui').hidden = false;
+  get('fallback').hidden = true;
+})();
+</script>
+
+OSIの層そのものは[OSI基本参照モデル](/fe/osi-reference-model/)、アドレスの使い分けは[IPアドレスとMACアドレスの違い](/fe/ip-mac-address-routing/)で確認できます。
 
 ## どんな場面で使う？
 
