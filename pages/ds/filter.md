@@ -7,7 +7,7 @@ categories: [business]
 tags: [ds, data-processing, visualization, design]
 ds_area: datascience
 ds_section: data-understanding
-prev: /ds/file-transfer-protocol/
+prev: /ds/ftp-ssh/
 next: /ds/hdfs/
 last_modified_at: 2026-06-21
 ---

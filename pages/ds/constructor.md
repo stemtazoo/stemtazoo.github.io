@@ -7,7 +7,7 @@ categories: [business]
 tags: [ds, design]
 ds_area: dataengineering
 ds_section: programming
-prev: /ds/authentication-vs-authorization/
+prev: /ds/authentication-authorization/
 next: /ds/contract-ukeoi-juninin/
 last_modified_at: 2026-06-21
 ---
