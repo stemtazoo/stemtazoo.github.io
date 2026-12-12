@@ -58,7 +58,7 @@ last_modified_at: 2026-09-24
 
 1. [情報セキュリティ管理とは？](/sg/security-management-overview/)
 2. [技術的セキュリティ対策まとめ](/sg/security-measures-overview/)
-3. [認証・アクセス制御まとめ](/sg/auth-access-summary/)
+3. [認証・アクセス制御まとめ](/sg/auth-access-control-summary/)
 4. [情報セキュリティ対策まとめ](/sg/category/security-measures/)
 
 ### 3. 頻出対策：攻撃・認証・ネットワークを整理する
