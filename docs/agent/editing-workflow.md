@@ -85,6 +85,39 @@ Run `python -m unittest discover -s tests -p 'test_rendered_content.py' -v`
 when modifying the detector. Cross-article audit decisions remain in study-site-audit;
 this check lives here because it reads the exact Jekyll build output.
 
+## Rendered URL integrity audit
+
+After the Jekyll build and agent-resource generation, run
+`python scripts/audit_rendered_urls.py --site _site` and inspect
+`artifacts/rendered-url-audit.json`. The PR workflow **Rendered URL integrity**
+builds a preview, runs the URL fixture tests and uploads
+`rendered-url-preview-audit` (14-day retention). The Pages workflow separately
+runs the audit on the deployment build and uploads `rendered-url-audit`.
+Review both when relevant; preview success is not proof of deployment.
+
+The PR check fails for missing study-link/redirect targets, redirect loops,
+duplicate sitemap entries and missing sitemap targets. Other candidates require
+review, not automatic editing. The production audit is nonblocking; inspect
+individual step outcomes and distinguish failed/unrun checks from zero findings.
+Branch protection is separate. The static check covers study-to-study HTML links
+and sitemap consistency; it does not verify live HTTP, headers, robots.txt,
+JavaScript, fragments, external links or Google indexing.
+
+When merging articles, retain intended old URL transfers, update internal links
+to confirmed canonical articles, and exclude transfer-only entries from indexes.
+Do not guess source filenames from permalinks: inspect the actual front matter
+and directory inventory if search is incomplete. Remove obsolete self-references
+rather than mechanically substituting URLs. Historical posts sharing a filename
+slug need distinct explicit permalinks; preserve the currently served old URL
+using deployed build evidence before separating colliding posts. Do not change
+global permalink settings merely to repair individual collisions.
+
+When changing the detector, run
+`python -m unittest discover -s tests -p 'test_rendered_urls.py' -v`.
+Record commit, Actions run, scope, counts, failures and remaining limits;
+keep project-specific audit history in study-site-audit. A zero finding count
+only applies to the implemented checks, not all site or SEO defects.
+
 ## Communication Preferences
 
 - Explain build failures using the actual failing file and line when available.
