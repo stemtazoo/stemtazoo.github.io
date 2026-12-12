@@ -8,7 +8,7 @@ fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 124
 date: 2026-08-28
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 related_articles:
   - /fe/bathtub-curve/
   - /fe/logistic-curve/
@@ -107,7 +107,7 @@ related_articles:
 
 ### 問題文の判断基準
 
-<table class="study-comparison study-comparison--stack" role="table">
+<table class="study-comparison study-comparison--stack tsc-judgment-table" role="table">
   <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="tsc-judgment-point">問題文の着目点</th><th role="columnheader" scope="col" id="tsc-judgment-curve">曲線</th></tr></thead>
   <tbody role="rowgroup">
     <tr role="row"><th role="rowheader" scope="row" id="tsc-judgment-r0" headers="tsc-judgment-point">開発資源と技術進歩</th><td role="cell" headers="tsc-judgment-r0 tsc-judgment-curve"><span class="study-comparison__label" aria-hidden="true">曲線</span>技術のSカーブ</td></tr>

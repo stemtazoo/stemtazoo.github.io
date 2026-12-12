@@ -15,13 +15,13 @@
       if(d===p){balance-=80;parts.push('支払い80万円');}
       min=Math.min(min,balance);
       path+=' H'+x+' V'+(140-balance*.8);
-      events.push(d+'日：'+parts.join('・')+' → 残高'+fmt(balance)+'万円');
+      events.push(d+'日後：'+parts.join('・')+' → 残高'+fmt(balance)+'万円');
     }
     get('[data-line]').setAttribute('d',path+' H312');
     get('[data-min]').textContent=fmt(min);
     get('[data-status]').textContent=min<0?'支払いが先なので、'+Math.abs(min)+'万円の資金不足が発生します。':'日末残高で資金不足は発生しません。';
     get('[data-events]').textContent=events.join('。')+'。';
-    get('#cf-chart-desc').textContent='0日：50万円。'+events.join('。')+'。60日：70万円。';
+    get('#cf-chart-desc').textContent='0日後：50万円。'+events.join('。')+'。60日後：70万円。';
   }
   receive.addEventListener('change',render);
   pay.addEventListener('change',render);
