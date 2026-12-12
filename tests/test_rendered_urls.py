@@ -48,6 +48,21 @@ class UrlAuditTests(unittest.TestCase):
         self.sitemap("/gk/d/")
         self.assertTrue({"redirect_loop", "redirect_target_missing", "canonical_not_self", "canonical_target_missing"} <= self.codes())
 
+    def test_duplicate_sitemap_entries_for_learning_logs(self):
+        self.page("/fe/a/", "/fe/a/")
+        self.page("/学習記録/articles-updated/", "/学習記録/articles-updated/")
+        self.sitemap("/fe/a/", "/学習記録/articles-updated/", "/学習記録/articles-updated/")
+        report = scan(self.root)
+        self.assertEqual({"sitemap_duplicate": 1}, report["finding_counts"])
+        self.assertEqual("2", report["findings"][0]["target"])
+
+    def test_direct_link_after_merge_has_no_redirect_finding(self):
+        self.page("/sg/summary/", "/sg/summary/", '<a href="/sg/current/">current</a>')
+        self.page("/sg/current/", "/sg/current/")
+        self.page("/sg/old/", "/sg/current/", '<meta http-equiv="refresh" content="0;url=/sg/current/"><meta name="robots" content="noindex">')
+        self.sitemap("/sg/summary/", "/sg/current/")
+        self.assertEqual(set(), self.codes())
+
     def test_missing_sitemap_is_execution_error(self):
         self.page("/fe/a/", "/fe/a/")
         with self.assertRaises(FileNotFoundError):
