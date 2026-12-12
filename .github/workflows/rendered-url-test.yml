@@ -1,0 +1,89 @@
+name: Rendered URL integrity
+
+on:
+  pull_request:
+    paths:
+      - 'pages/**'
+      - '_posts/**'
+      - '_gk_terms/**'
+      - '_includes/**'
+      - '_layouts/**'
+      - '_data/**'
+      - '_config.yml'
+      - 'Gemfile*'
+      - '**.md'
+      - '**.html'
+      - '**.xml'
+      - 'scripts/audit_rendered_urls.py'
+      - 'scripts/generate_agent_resources.py'
+      - 'tests/test_rendered_urls.py'
+      - '.github/workflows/pages.yml'
+      - '.github/workflows/rendered-url-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: url-integrity-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test URL audit
+        run: python -m unittest discover -s tests -p 'test_rendered_urls.py' -v
+      - name: Build actual Jekyll preview
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Generate agent resources
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" ./_site
+          python scripts/generate_agent_resources.py
+      - name: Audit rendered URLs
+        run: python scripts/audit_rendered_urls.py
+      - name: Upload preview report
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-url-preview-audit
+          path: artifacts/rendered-url-audit.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Enforce high-confidence integrity checks
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path('artifacts/rendered-url-audit.json').read_text())
+          blocking_codes = {
+              'internal_target_missing', 'redirect_target_missing',
+              'redirect_loop', 'sitemap_duplicate', 'sitemap_target_missing',
+          }
+          findings = report['findings']
+          blocking = [f for f in findings if f['code'] in blocking_codes]
+          summary = [
+              '# Rendered URL integrity',
+              '',
+              f"Study pages: {report['study_pages']}",
+              f"Review candidates: {len(findings)}; blocking candidates: {len(blocking)}",
+              '',
+          ]
+          for f in findings:
+              summary.append(f"- {f['code']}: {f['source']} -> {f['target']}")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+              output.write('\n'.join(summary) + '\n')
+          if blocking:
+              raise SystemExit('High-confidence URL integrity findings: review preview artifact.')
+          if findings:
+              print('::warning::Nonblocking URL candidates require review.')
+          PY
