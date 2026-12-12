@@ -37,22 +37,25 @@ related_articles:
 
 ### 売掛金・買掛金・手形の違い
 
-| 用語 | 意味 | 決済時の現金 |
-|---|---|---|
-| 売掛金 | 販売代金を後で受け取る権利 | 入金 |
-| 買掛金 | 仕入代金を後で支払う義務 | 出金 |
-| 受取手形 | 手形で代金を受け取る権利 | 入金 |
-| 支払手形 | 手形で代金を支払う義務 | 出金 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="cf-table-1-c0">用語</th><th role="columnheader" scope="col" id="cf-table-1-c1">意味</th><th role="columnheader" scope="col" id="cf-table-1-c2">決済時の現金</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-1-r0" headers="cf-table-1-c0">売掛金</th><td role="cell" headers="cf-table-1-r0 cf-table-1-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>販売代金を後で受け取る権利</td><td role="cell" headers="cf-table-1-r0 cf-table-1-c2"><span class="study-comparison__label" aria-hidden="true">決済時の現金</span>入金</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-1-r1" headers="cf-table-1-c0">買掛金</th><td role="cell" headers="cf-table-1-r1 cf-table-1-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>仕入代金を後で支払う義務</td><td role="cell" headers="cf-table-1-r1 cf-table-1-c2"><span class="study-comparison__label" aria-hidden="true">決済時の現金</span>出金</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-1-r2" headers="cf-table-1-c0">受取手形</th><td role="cell" headers="cf-table-1-r2 cf-table-1-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>手形で代金を受け取る権利</td><td role="cell" headers="cf-table-1-r2 cf-table-1-c2"><span class="study-comparison__label" aria-hidden="true">決済時の現金</span>入金</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-1-r3" headers="cf-table-1-c0">支払手形</th><td role="cell" headers="cf-table-1-r3 cf-table-1-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>手形で代金を支払う義務</td><td role="cell" headers="cf-table-1-r3 cf-table-1-c2"><span class="study-comparison__label" aria-hidden="true">決済時の現金</span>出金</td></tr>
+  </tbody>
+</table>
 
 受取手形・支払手形は、期日に決済する単純な取引を想定しています。売掛金と受取手形は資産、買掛金と支払手形は負債です。分類の詳細は[貸借対照表](/fe/balance-sheet/)で確認できます。
 
 ### 触って覚える：入金日と支払日を変える
 
-最初の現金は50万円、売上は100万円、売上原価は80万円です。売上と原価は0日に計上したものとします。
+最初の現金は50万円、売上は100万円、売上原価は80万円です。売上と原価は取引開始日（0日後）に計上したものとします。
 
 最低現金残高は期間中の最も少ない残高です。マイナスは実際に現金が負になるという意味ではなく、追加の資金調達が必要な金額を表します。
 
-まず「売掛金の回収日」を15日に変更すると、最低現金残高がどう変わるか確認しましょう。
+まず「売掛金の回収日」で「15日後」を選択すると、最低現金残高がどう変わるか確認しましょう。
 
 <link rel="stylesheet" href="{{ '/assets/css/fe-cash-flow-visualizer.css' | relative_url }}">
 
@@ -67,21 +70,21 @@ related_articles:
     <button type="button" data-reset>初期条件に戻す</button>
   </div>
   <div aria-live="polite">
-    <p><strong>最低現金残高：<span data-min>−30</span>万円</strong> ／ 利益：20万円</p>
+    <div class="cf-metrics"><p><strong>最低現金残高：<span class="cf-amount"><span data-min>−30</span>万円</span></strong></p><p>利益：<span class="cf-amount">20万円</span></p></div>
     <p data-status>支払いが先なので、30万円の資金不足が発生します。</p>
   </div>
   <svg viewBox="0 0 340 218" role="img" aria-labelledby="cf-chart-title cf-chart-desc">
     <title id="cf-chart-title">現金残高の推移（万円）</title>
-    <desc id="cf-chart-desc">0日50万円、15日マイナス30万円、30日70万円、60日70万円。</desc>
+    <desc id="cf-chart-desc">0日後50万円、15日後マイナス30万円、30日後70万円、60日後70万円。</desc>
     <rect x="42" y="140" width="270" height="40" fill="#dc2626" opacity=".09"/>
     <g stroke="currentColor" opacity=".2"><path d="M42 20H312 M42 60H312 M42 100H312 M42 140H312 M42 180H312"/></g>
     <path d="M42 140H312" stroke="currentColor" stroke-dasharray="4 3"/>
     <g fill="currentColor" font-size="11" text-anchor="end"><text x="36" y="24">150</text><text x="36" y="64">100</text><text x="36" y="104">50</text><text x="36" y="144">0</text><text x="36" y="184">−50</text></g>
-    <g fill="currentColor" font-size="11" text-anchor="middle"><text x="42" y="198">0日</text><text x="109.5" y="198">15日</text><text x="177" y="198">30日</text><text x="244.5" y="198">45日</text><text x="312" y="198">60日</text></g>
+    <g fill="currentColor" font-size="11" text-anchor="middle"><text x="42" y="198">0日後</text><text x="109.5" y="198">15日後</text><text x="177" y="198">30日後</text><text x="244.5" y="198">45日後</text><text x="312" y="198">60日後</text></g>
     <path data-line d="M42 100 H109.5 V164 H177 V84 H312" stroke="#0d9488" stroke-width="3" fill="none" stroke-linejoin="round"/>
     <g fill="currentColor" font-size="11"><text x="45" y="12">現金残高（万円）</text><text x="48" y="175">資金不足</text></g>
   </svg>
-  <p data-events>15日：支払い80万円 → 残高 −30万円。30日：入金100万円 → 残高70万円。</p>
+  <p data-events>15日後：支払い80万円 → 残高 −30万円。30日後：入金100万円 → 残高70万円。</p>
   <p>60日後の残高：70万円（期間全体の純キャッシュフローは20万円）</p>
 </div>
 <script defer src="{{ '/assets/js/fe-cash-flow-visualizer.js' | relative_url }}"></script>
@@ -100,12 +103,15 @@ related_articles:
 
 ## 科目Aでどう出る？
 
-| 行為 | 資金繰りへの影響 |
-|---|---|
-| 売掛金の回収を早める | 改善：入金が早い |
-| 受取手形の期日を長くする | 悪化：入金が遅い |
-| 買掛金の支払いを早める | 悪化：出金が早い |
-| 支払手形の期日を長くする | 改善：出金が遅い |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" id="cf-table-2-c0">行為</th><th role="columnheader" scope="col" id="cf-table-2-c1">資金繰りへの影響</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-2-r0" headers="cf-table-2-c0">売掛金の回収を早める</th><td role="cell" headers="cf-table-2-r0 cf-table-2-c1"><span class="study-comparison__label" aria-hidden="true">資金繰りへの影響</span>改善：入金が早い</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-2-r1" headers="cf-table-2-c0">受取手形の期日を長くする</th><td role="cell" headers="cf-table-2-r1 cf-table-2-c1"><span class="study-comparison__label" aria-hidden="true">資金繰りへの影響</span>悪化：入金が遅い</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-2-r2" headers="cf-table-2-c0">買掛金の支払いを早める</th><td role="cell" headers="cf-table-2-r2 cf-table-2-c1"><span class="study-comparison__label" aria-hidden="true">資金繰りへの影響</span>悪化：出金が早い</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="cf-table-2-r3" headers="cf-table-2-c0">支払手形の期日を長くする</th><td role="cell" headers="cf-table-2-r3 cf-table-2-c1"><span class="study-comparison__label" aria-hidden="true">資金繰りへの影響</span>改善：出金が遅い</td></tr>
+  </tbody>
+</table>
 
 いずれも他の条件が同じ場合の短期的な判断です。支払期日を一方的に変更してよいという意味ではありません。
 
