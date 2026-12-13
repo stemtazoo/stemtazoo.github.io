@@ -1,12 +1,12 @@
 ---
 layout: page
 title: SegNetとは？プーリング位置で復元するセグメンテーションモデル【G検定】
-description: "SegNetの最大値プーリングとDecoderの配置を、2×2の値と保存する位置で追います。プーリング位置を使ってDecoder側の値を戻す流れを確認し、元の全画素値が完全復元されるという誤解を防ぎます。"
+description: "SegNetは最大値プーリングの位置を保存し、Decoderのアップサンプリングで再利用するセマンティックセグメンテーションモデルです。2×2の値を使った配置例から元の全画素値が完全復元されない理由を確認し、特徴マップを渡すU-Netやチャネルを重み付けするSENetとの違いを整理します。"
 permalink: /gk/segnet/
 tags: [gk, neural_network, cnn]
 gk_section: ディープラーニングの応用例/画像認識/セグメンテーションタスク
 gk_order: 2
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

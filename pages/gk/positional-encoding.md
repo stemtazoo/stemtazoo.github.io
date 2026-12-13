@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 位置エンコーディングとは？Transformerに順序情報を与える【G検定】
-description: "位置エンコーディングを、Self-Attentionだけではトークン順序を区別できないTransformerへ位置情報を与える仕組みとして整理します。原典のsin/cos固定表現、学習可能な位置埋め込み、相対位置表現などを区別します。"
+description: "位置エンコーディングは、Self-Attentionだけでは入力順序を区別できないTransformerへトークンの位置情報を与える仕組みです。原典のsin/cosによる固定表現と学習可能な位置埋め込み、相対位置表現、RoPEを比較し、順序を扱うRNNとの違いも整理します。"
 permalink: /gk/positional-encoding/
 tags: [gk, attention, transformer]
 gk_section: ディープラーニングの要素技術/トランスフォーマー (Transformer)
 gk_order: 6
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
