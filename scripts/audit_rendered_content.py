@@ -149,7 +149,7 @@ def inspect_headings(html, redirect=False):
         return [{'code': 'multiple_h1', 'excerpt': f'{len(headings)} H1 tags: {headings[:3]!r}'}]
     title = ' '.join(''.join(parser.title_parts).split())
     findings = []
-    if len(title) > 70:
+    if len(title) >= 70:
         findings.append({'code': 'title_too_long',
                          'excerpt': f'{len(title)} characters: {title[:115]!r}'})
     # A search-only title may intentionally differ from the visible H1.
@@ -237,7 +237,11 @@ def main():
     args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f"Scanned {result['scanned_pages']} pages; {len(result['findings'])} review candidates. Report: {args.report}")
     # Keep reports out of published _site. Warnings are review cues, not failures.
-    for item in result['findings'][:50]:
+    title_findings = [item for item in result['findings'] if item['code'] == 'title_too_long']
+    print(f'Title length review (70 or more characters): {len(title_findings)} pages')
+    # Show every title finding, even if other review candidates fill the first 50.
+    other_findings = [item for item in result['findings'] if item['code'] != 'title_too_long']
+    for item in title_findings + other_findings[:50]:
         message = f"{item['path']}: {item['code']}: {item['excerpt']}"
         message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
         print('::warning::' + message)
