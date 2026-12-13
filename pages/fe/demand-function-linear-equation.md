@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 需要関数とは？価格と需要の一次式を2点から求める方法【基本情報技術者試験】
-description: 需要関数を、価格と需要の2点から傾きを求める考え方で整理し、FE科目Aで未知の需要量を求める判断手順とひっかけポイントを解説します。
+description: 需要関数を一次式で表す問題では、価格と需要量の二つの点から傾きを求め、価格の変化に対応する需要量を計算します。価格が上がると需要が減る場合の負の傾きや、基準点からの変化量を使う解き方を数値例で整理します。基本情報技術者試験で単純に中間値を選ばないための判断も扱います。
 permalink: /fe/demand-function-linear-equation/
 tags: [fe, fe-strategy, business-strategy, economics]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 80
 date: 2026-07-28
-last_modified_at: 2026-07-28
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 直流給電とは？データセンターで電力変換の損失を減らす仕組み【基本情報技術者試験】
-description: 直流給電の利点を、交流給電との電力経路の比較図と変換効率の数値例で理解し、UPSや電圧変換に関するFE科目Aの誤答を見分けます。
+description: 直流給電は、データセンターなどで交流と直流の変換回数を減らし、電力変換に伴う損失を抑える方式です。交流給電との電力経路の違いを図で比較し、変換効率90%の数値例から損失が積み重なる仕組みを理解します。直流給電でも電圧変換や停電対策が必要な理由を解説します。
 permalink: /fe/dc-power-feeding/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 46
 date: 2026-10-11
-last_modified_at: 2026-10-11
+last_modified_at: 2026-12-13
 related_articles:
   - /fe/ups/
   - /fe/electric-power-energy-wh/

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: "フリップフロップとは？順序回路と1ビット記憶の仕組み【基本情報技術者試験】"
-description: "フリップフロップを、二つの安定状態で1ビットを保持する順序回路として整理します。組合せ回路・NANDゲート・加算器・コンデンサとの違い、SRAMとの関係を科目Aの判断軸で解説します。"
+description: フリップフロップは二つの安定状態を利用して1ビットを保持する順序回路です。現在の入力だけで出力が決まる組合せ回路との違いや、NANDゲート、ラッチとの関係を整理します。SRAMとDRAMの記憶方式を比較し、基本情報技術者試験で加算器やコンデンサと混同しない判断基準を解説します。
 permalink: /fe/flip-flop-sequential-circuit/
 tags: [fe, fe-technology, computer-system, logic-circuit]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 54
 date: 2026-07-31
-last_modified_at: 2026-08-29
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

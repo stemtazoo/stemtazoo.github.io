@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ファイルのブロック割当とは？セクタ数と切り上げ計算【基本情報技術者試験】
-description: ファイルのブロック割当で必要なセクタ数を求める方法を、ファイルごとの切り上げ、未使用領域、容量変更を試せる図解で整理します。
+description: ファイルのブロック割当では、ファイル容量をブロック容量で割り、端数をファイルごとに切り上げます。セクタとブロックの関係、割当セクタ数と未使用領域の求め方を数値例で確認します。容量を変更できる図解で、複数ファイルの容量を合計してから切り上げると誤る理由も理解できます。
 permalink: /fe/file-block-allocation/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 231
 date: 2026-10-10
-last_modified_at: 2026-10-10
+last_modified_at: 2026-12-13
 related_articles:
   - /fe/memory-fragmentation/
 ---

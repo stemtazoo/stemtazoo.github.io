@@ -1,14 +1,14 @@
 ---
 layout: page
 title: クラスタシステムとは？HAクラスタとHPCクラスタの違い【基本情報技術者試験】
-description: クラスタシステムを複数のコンピュータが連携する構成として説明し、HAの負荷分散型・フェールオーバー型とHPCの目的、故障時の違いを触って学べます。
+description: クラスタシステムは複数のコンピュータを連携させる構成です。HAクラスタの負荷分散型とフェールオーバー型、並列計算を行うHPCクラスタを目的と障害時の動作から比較します。サーバが故障した場合を操作できる教材や、共有ディスクとミラーリングの違いも取り上げます。
 permalink: /fe/cluster-system/
 tags: [fe, fe-technology, computer-system, reliability]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 47
 date: 2026-11-04
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-13
 related_articles:
   - /fe/dual-duplex-system/
   - /fe/standby-system/

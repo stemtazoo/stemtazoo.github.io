@@ -1,14 +1,14 @@
 ---
 layout: page
 title: CGIとは？Webサーバと外部プログラムを連携させる仕組み【基本情報技術者試験】
-description: CGIを「Webサーバが外部プログラムを呼び出し、処理結果をブラウザへ返すための仕組み」として整理し、CSS、PHP、SSI、HTML、Web APIとの違いをFE試験で切れるように解説します。
+description: CGIとはWebサーバが外部プログラムを呼び出し、その処理結果をブラウザへ返すための仕組みです。表示を指定するCSS、プログラミング言語のPHPやPerl、HTMLに内容を差し込むSSI、機能を提供するWeb APIとの違いを整理し、基本情報技術者試験で連携方式を見分ける基準を解説します。
 permalink: /fe/cgi/
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 53
 date: 2026-07-10
-last_modified_at: 2026-10-27
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
