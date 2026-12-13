@@ -1,0 +1,80 @@
+name: Mobile historical evaluation
+on:
+  pull_request:
+    paths:
+      - 'scripts/compare_mobile_history.py'
+      - 'tests/mobile-layout-history.json'
+      - '.github/workflows/mobile-layout-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: risc-before
+            ref: '7cdfede91377410e8f0374d3d58b51d11c4442b7'
+            page: '/fe/risc-cisc/'
+          - name: risc-after
+            ref: 'd3c79e7867eb45e9ca99450c956b068bf5af804f'
+            page: '/fe/risc-cisc/'
+          - name: trace-before
+            ref: '119f1b0ff80483be2ad9d6c5c6db3283483bfcd1'
+            page: '/fe/dfs-vs-bfs/'
+          - name: trace-after
+            ref: 'fd663eb8f5bba9b892000554c9539b29709ada41'
+            page: '/fe/dfs-vs-bfs/'
+          - name: prose-before
+            ref: 'e86ea839472f7400bdb809855d7d6b3cde002194'
+            page: '/fe/dfs-vs-bfs/'
+          - name: prose-after
+            ref: '847b84ae7bc02c9dbef55b96fcc8f5da28fc6151'
+            page: '/fe/dfs-vs-bfs/'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: historical
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./historical
+          destination: ./historical/_site
+      - run: python -m pip install -r tests/browser/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/check_mobile_layout.py --site historical/_site --page "${{ matrix.page }}" --output "artifacts/${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-${{ matrix.name }}
+          path: artifacts/
+          retention-days: 14
+  compare:
+    if: always()
+    needs: historical
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: history-*
+          merge-multiple: true
+          path: artifacts
+      - run: python scripts/compare_mobile_history.py --input artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-history-comparison
+          path: artifacts/comparison.json
+          retention-days: 14
