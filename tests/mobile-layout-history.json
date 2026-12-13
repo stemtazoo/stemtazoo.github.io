@@ -1,0 +1,29 @@
+[
+  {
+    "id": "risc",
+    "pr": 883,
+    "page": "/fe/risc-cisc/",
+    "before": "7cdfede91377410e8f0374d3d58b51d11c4442b7",
+    "after": "d3c79e7867eb45e9ca99450c956b068bf5af804f",
+    "marker": "基本思想",
+    "expect": "reduce"
+  },
+  {
+    "id": "trace",
+    "pr": 1084,
+    "page": "/fe/dfs-vs-bfs/",
+    "before": "119f1b0ff80483be2ad9d6c5c6db3283483bfcd1",
+    "after": "fd663eb8f5bba9b892000554c9539b29709ada41",
+    "marker": "操作後のキュー（左が先頭）",
+    "expect": "reduce"
+  },
+  {
+    "id": "prose",
+    "pr": 1072,
+    "page": "/fe/dfs-vs-bfs/",
+    "before": "e86ea839472f7400bdb809855d7d6b3cde002194",
+    "after": "847b84ae7bc02c9dbef55b96fcc8f5da28fc6151",
+    "marker": "初めて訪れる順序",
+    "expect": "retain-mobile"
+  }
+]

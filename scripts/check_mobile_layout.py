@@ -49,7 +49,14 @@ MEASURE = r"""() => {
     if(e.tagName==='BUTTON' && !e.disabled && (r.width<24 || r.height<24))
       add('small-target-review',e,{width:r.width,height:r.height});
   }
-  return {viewport, documentWidth:width, findings:issues};
+  const tables = Array.from(root.querySelectorAll('table')).filter(visible).map(e => {
+    const p = scrollParent(e);
+    const pixels = Math.max(0, e.scrollWidth-e.clientWidth,
+      p ? p.scrollWidth-p.clientWidth : 0);
+    return {id:e.id, text:e.textContent.trim().replace(/\s+/g,' ').slice(0,500),
+      scroll:pixels>1, pixels};
+  });
+  return {viewport, documentWidth:width, findings:issues, tables};
 }"""
 
 def fixture_checks(browser):
