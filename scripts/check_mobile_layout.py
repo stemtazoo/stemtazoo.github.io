@@ -15,7 +15,17 @@ PAGES = ("/fe/cpu-scheduling/", "/fe/risc-cisc/", "/gk/confusion-matrix/",
 MEASURE = r"""() => {
   const viewport = document.documentElement.clientWidth;
   const issues = [];
+  // A deliberately clipped 1px semantic header is not a visual box.
+  // Keep its accessibility semantics; do not suppress ordinary clipped content.
+  const clippedHeader = e => {
+    const h = e.closest('thead');
+    if (!h || !h.closest('table.study-comparison')) return false;
+    const s = getComputedStyle(h), r = h.getBoundingClientRect();
+    return s.position === 'absolute' && r.width <= 2 && r.height <= 2
+      && s.overflow === 'hidden' && s.clipPath === 'inset(50%)';
+  };
   const visible = e => {
+    if (clippedHeader(e)) return false;
     const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility === 'visible'
       && s.display !== 'none' && !e.closest('[aria-hidden="true"]');
@@ -72,7 +82,13 @@ def fixture_checks(browser):
         page.set_content('<style>button{width:18px;height:18px;padding:0}td{display:block;width:30px;overflow:hidden;white-space:nowrap}</style><main><button>X</button><table><tr><td>LongUnbreakableText</td></tr></table></main>')
         small = page.evaluate(MEASURE)["findings"]
         assert {"small-target-review", "possible-text-clipping"} <= {x["kind"] for x in small}, small
-        return {"status": "passed", "cases": 3}
+        page.set_content('<style>body{margin:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} th{min-width:700px}</style><main><table class="study-comparison"><thead><tr><th id="semantic-header">Hidden header</th></tr></thead><tbody><tr><td>Visible value</td></tr></tbody></table></main>')
+        hidden = page.evaluate(MEASURE)["findings"]
+        assert not any(x["id"] == "semantic-header" for x in hidden), hidden
+        page.set_content('<style>body{margin:0}th{min-width:700px}</style><main><table class="study-comparison"><thead><tr><th id="visible-header">Visible header</th></tr></thead></table></main>')
+        visible = page.evaluate(MEASURE)["findings"]
+        assert any(x["id"] == "visible-header" and x["kind"] == "element-outside-viewport" for x in visible), visible
+        return {"status": "passed", "cases": 5}
     finally:
         page.close()
 
