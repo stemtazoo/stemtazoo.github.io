@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ホワイトボックステストの網羅基準｜命令・判定・条件・複数条件【FE】
-description: ホワイトボックステストの命令・判定・条件・複数条件網羅を整理。アサーションチェッカ・シミュレーター・静的解析との比較とpytest-covで未実行コードを見つける例も解説します。
+description: ホワイトボックステストの命令網羅・判定条件網羅・条件網羅・複数条件網羅を、分岐や条件の真偽に着目して比較します。テストケースを選ぶ教材で各網羅基準の達成条件を確認し、pytest-covによる未実行コードの検出例や、静的コード解析・アサーションチェッカとの違いも整理します。
 permalink: /fe/white-box-test-coverage/
 tags: [fe, fe-technology, software-testing, quality]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 180
 date: 2026-08-14
-last_modified_at: 2026-11-14
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

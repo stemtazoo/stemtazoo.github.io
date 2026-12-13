@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 暗号アルゴリズムの種類とは？AES・RSA・SHA-256の見分け方【基本情報技術者試験】
-description: AESやKCipher-2などの共通鍵暗号、RSAやECCなどの公開鍵暗号、SHA-256などのハッシュ関数を、鍵の使い方と目的から見分ける方法をFE試験向けに整理します。
+description: AES・KCipher-2、RSA・ECC、SHA-256を、共通鍵暗号・公開鍵暗号・ハッシュ関数の3種類に分類します。同じ秘密鍵を使う方式と公開鍵・秘密鍵の組を使う方式、復号を目的とせず固定長の値を生成する方式の違いを比較し、基本情報技術者試験でアルゴリズムの用途と分類を判断する方法を解説します。
 permalink: /fe/cryptographic-algorithm-types/
 tags: [fe, fe-technology, security, cryptography]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 98
 date: 2026-09-09
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

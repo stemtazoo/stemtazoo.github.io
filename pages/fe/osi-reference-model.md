@@ -1,14 +1,14 @@
 ---
 layout: page
 title: OSI基本参照モデルとは？7層の役割とネットワーク層の見分け方【基本情報技術者試験】
-description: OSI基本参照モデルの7層を、ネットワーク層・データリンク層・トランスポート層の違いを中心に整理し、FE試験で選択肢を切る判断軸を解説します。
+description: OSI基本参照モデルの7層を、通信で扱うデータや各層の役割から理解します。IPアドレスと経路制御はネットワーク層、MACアドレスとフレームはデータリンク層、TCP・UDPとポート番号はトランスポート層という違いを整理し、基本情報技術者試験で似た説明を見分ける判断基準を解説します。
 permalink: /fe/osi-reference-model/
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 5
 date: 2026-07-20
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

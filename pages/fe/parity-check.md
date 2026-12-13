@@ -1,14 +1,14 @@
 ---
 layout: page
 title: パリティチェックとは？偶数パリティ・奇数パリティと16進数問題の解き方【基本情報技術者試験】
-description: パリティチェックを、偶数パリティ・奇数パリティ、7ビット文字コードへのパリティビット追加、16進数と2進数の変換、垂直・水平パリティ、CRCやハミング符号との違いから整理します。
+description: パリティチェックは、データ中の1の個数を偶数または奇数にそろえて通信の誤りを検出する方式です。7ビット文字コードにパリティビットを追加する計算を16進数の例で確認し、単純なパリティでは偶数個のビット誤りを見逃す理由や、垂直・水平パリティ、CRC、ハミング符号との違いを整理します。
 permalink: /fe/parity-check/
 tags: [fe, fe-technology, network, error-detection]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 30
 date: 2026-06-25
-last_modified_at: 2026-11-03
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

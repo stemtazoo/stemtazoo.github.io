@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ビットマスクとは？特定のビットを取り出す・立てる・反転する考え方【基本情報技術者試験】
-description: ビットマスクを「操作したいビット位置を指定するためのビット列」として整理し、ANDで取り出す、ORで1にする、XORで反転する考え方をFE試験向けに解説します。
+description: ビットマスクは、操作したいビットの位置を指定するビット列です。ANDで必要なビットを残す、ORで1にする、XORで反転する仕組みを具体例で比較します。16進数の0FとF0で下位・上位4ビットを取り出す方法や、基本情報技術者試験で演算とマスクの組合せを判断する方法も扱います。
 permalink: /fe/bit-mask/
 tags: [fe, fe-technology, algorithm]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 30
 date: 2026-07-02
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
