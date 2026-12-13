@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "ホット・ウォーム・コールドスタンバイとは？待機系の違い【SG試験】"
-description: "ホットスタンバイ、ウォームスタンバイ、コールドスタンバイは、障害に備えた待機系をどの状態で準備しておくかの違いです。SG試験で迷いやすい切替時間、コスト、フェールオーバーとの関係を整理します。"
+description: "ホット・ウォーム・コールドスタンバイは、障害に備えた待機系をどこまで準備しておくかで区別します。すぐに切替可能な状態、一部準備済みの状態、障害後に起動する状態を、切替時間や費用の傾向から比較します。待機系への切替動作を指すフェールオーバーとの違いも整理します。"
 permalink: /sg/standby-system/
 tags: [sg, risk_assessment, it_security_operations, sg-security-management]
-last_modified_at: 2026-09-14
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
