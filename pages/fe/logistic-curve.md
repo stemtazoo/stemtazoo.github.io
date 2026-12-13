@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ロジスティック曲線とは？普及率や成長を表すS字カーブ【基本情報技術者試験】
-description: ロジスティック曲線を「最初はゆっくり増え、途中で急増し、最後に上限へ近づくS字型の成長曲線」として整理し、OC曲線、ゴンペルツ曲線、バスタブ曲線との違いをFE試験で切れるように解説します。
+description: ロジスティック曲線は、普及率や成長が初期には緩やかに増え、中期に急増し、最後に上限へ近づくS字型の曲線です。抜取り検査のOC曲線、テスト進捗とバグ検出を表すゴンペルツ曲線、故障率の時間変化を表すバスタブ曲線と比較し、基本情報技術者試験で曲線の形と意味から判断する方法を解説します。
 permalink: /fe/logistic-curve/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略・業務システム
 fe_order: 69
 date: 2026-07-11
-last_modified_at: 2026-07-25
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

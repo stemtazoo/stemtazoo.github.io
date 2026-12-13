@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 楕円曲線暗号（ECC）とは？RSAとの違いと短い鍵長の見方【基本情報技術者試験】
-description: 楕円曲線暗号（ECC）を公開鍵暗号方式として整理し、RSAとの違い、短い鍵長で同程度の安全性を実現しやすい特徴、共通鍵暗号との切り分けをFE科目A向けに解説します。
+description: 楕円曲線暗号（ECC）は公開鍵と秘密鍵を利用する暗号技術で、RSAより短い鍵長で同程度の安全性を実現しやすい特徴があります。安全性の根拠となる数学的問題の違いや、電子署名ECDSA・鍵共有ECDHでの利用を整理し、基本情報技術者試験で共通鍵暗号のAESと混同しない判断基準を解説します。
 permalink: /fe/ecc/
 tags: [fe, fe-technology, security, cryptography]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 99
 date: 2026-09-10
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

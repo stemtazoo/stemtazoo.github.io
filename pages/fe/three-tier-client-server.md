@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 3層クライアントサーバシステムとは？各層の役割と2層構成との違い【基本情報技術者試験】
-description: 3層クライアントサーバシステムを、プレゼンテーション層・ファンクション層・データベースアクセス層の役割から整理し、2層構成との違いと選択肢の切り分け方を解説します。
+description: 3層クライアントサーバシステムは、画面表示・入力受付、業務処理、データベースアクセスの役割を分離する構成です。ブラウザからWebシステムを利用する際の要求と応答、SQLの実行やデータ加工をどの層が担当するかを整理します。2層構成との違いや処理順序を並べる教材も収録しています。
 permalink: /fe/three-tier-client-server/
 tags: [fe, fe-technology, system-architecture, client-server]
 fe_section: テクノロジ系
 fe_subsection: システム構成要素
 fe_order: 70
 date: 2026-08-02
-last_modified_at: 2026-11-10
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

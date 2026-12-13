@@ -1,14 +1,14 @@
 ---
 layout: page
 title: エンベロープ暗号化とは？共通鍵・公開鍵暗号との違い【基本情報技術者試験】
-description: エンベロープ暗号化の仕組みを、データ暗号化鍵と鍵暗号化鍵の役割、共通鍵暗号・公開鍵暗号との違いから基本情報技術者試験向けに整理します。
+description: エンベロープ暗号化とは、データ本体をデータ暗号化鍵で暗号化し、その鍵をさらに鍵暗号化鍵で保護する方式です。クラウドやバックアップでの利用例を通じて、共通鍵暗号・公開鍵暗号・ハイブリッド暗号との関係を整理し、基本情報技術者試験で鍵の保護に着目して方式を見分ける方法を解説します。
 permalink: /fe/envelope-encryption/
 tags: [fe, fe-technology, security, cryptography]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 42
 date: 2026-09-16
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
