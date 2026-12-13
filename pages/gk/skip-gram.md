@@ -1,12 +1,12 @@
 ---
 layout: page
 title: Skip-gramとは？中心語から周囲の単語を予測【G検定対策】
-description: "Skip-gramを、中心語から周囲の単語を予測して単語埋め込みを学ぶWord2Vecの方式として整理します。CBOWとの予測方向の違い、RNNや教師強制との混同を防ぎ、G検定で『中心→周囲』から判断できるようにまとめます。"
+description: "Skip-gramはWord2Vecで中心語から周囲の文脈語を予測し、静的な単語の分散表現を学習する方式です。周囲語から中心語を予測するCBOWとの違いを入力と予測対象から整理します。系列を扱うRNNや教師強制を用いた学習方法との混同も防ぎ、選択肢の判断基準を確認します。"
 permalink: /gk/skip-gram/
 tags: [gk, nlp]
 gk_section: ディープラーニングの応用例/自然言語処理/分散表現
 gk_order: 6
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

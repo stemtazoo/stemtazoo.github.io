@@ -1,12 +1,12 @@
 ---
 layout: page
 title: MDS（多次元尺度構成法）とは？G検定対策
-description: "MDS（多次元尺度構成法）は、データ間の距離や非類似度をできるだけ保ちながら低次元空間へ配置する次元削減・可視化手法です。PCAやt-SNE・UMAPとの違いを、G検定の判断軸で整理します。"
+description: "MDS（多次元尺度構成法）は、対象間の距離や非類似度をなるべく保ちながら低次元空間へ配置する次元削減・可視化手法です。距離行列から地図を作るイメージで仕組みを理解し、分散を重視するPCAや近傍関係を重視するt-SNE・UMAPとの違いをG検定向けに整理します。"
 permalink: /gk/mds/
 tags: [gk, unsupervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/次元削減
 gk_order: 4
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

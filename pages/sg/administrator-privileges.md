@@ -1,10 +1,10 @@
 ---
 layout: page
 title: 管理者権限とは？特権的アクセス権との違いを整理【SG試験】
-description: "管理者権限を「システム全体に強い操作ができる権限」として整理し、特権ID・一般利用者権限との違いを確認します。貸与・共有・棚卸し・操作ログ管理で問われる責任範囲を切り分け、便利さ優先の誤答を避けます。"
+description: "管理者権限は設定変更やユーザー管理など、通常利用者にはできない管理操作を行うための権限です。特権的アクセス権と、その権限を持つアカウントである特権IDの違いを整理します。必要最小限の付与、共有IDの回避、操作ログ、承認や棚卸しから適切な管理方法を判断します。"
 permalink: /sg/administrator-privileges/
 tags: [sg, sg-security-management, access_control, id_management, system_operations]
-last_modified_at: 2026-09-14
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
