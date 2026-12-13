@@ -30,25 +30,46 @@
     render();
     demo.hidden = false;
   }
-  const quiz = document.getElementById('fe-fp-quiz');
-  if (quiz) {
+  const questions = {
+    calculation: {
+      correct: 'a',
+      explanations: {
+        a: '正解！ 重み付き合計32に0.8を掛けると25.6 FPです。',
+        b: '不正解：32は補正前の値です。',
+        c: '不正解：補正係数で割るのではなく掛けます。',
+        d: '不正解：0.8を掛けるので、結果は補正前の32より小さくなります。'
+      }
+    },
+    method: {
+      correct: 'd',
+      explanations: {
+        a: '不正解：標準タスク法は作業を分解し、工数を積み上げます。',
+        b: '不正解：類推見積法は過去の類似例を基準にします。',
+        c: '不正解：プログラムステップ法はコードのステップ数を基準にします。',
+        d: '正解！ 機能の数と複雑さを基準にするのがFP法です。'
+      }
+    }
+  };
+  document.querySelectorAll('.fe-fp-quiz[data-quiz]').forEach(quiz => {
+    const question = questions[quiz.dataset.quiz];
+    if (!question) return;
     const feedback = quiz.querySelector('[data-feedback]');
-    const explanations = {
-      a: '不正解：標準タスク法は作業を分解し、工数を積み上げます。',
-      b: '不正解：類推見積法は過去の類似例を基準にします。',
-      c: '不正解：プログラムステップ法はコードのステップ数を基準にします。',
-      d: '正解！ 機能の数と複雑さを基準にするのがFP法です。'
+    const clearFeedback = () => {
+      feedback.textContent = '';
+      delete feedback.dataset.state;
     };
     quiz.querySelector('[data-check]').addEventListener('click', () => {
       const selected = quiz.querySelector('input:checked');
-      feedback.textContent = selected ? explanations[selected.value] : '選択肢を選んでください。';
+      feedback.textContent = selected ? question.explanations[selected.value] : '選択肢を選んでください。';
+      feedback.dataset.state = !selected ? 'empty' : selected.value === question.correct ? 'correct' : 'incorrect';
     });
-    quiz.addEventListener('change', () => { feedback.textContent = ''; });
+    quiz.addEventListener('change', clearFeedback);
     quiz.querySelector('[data-retry]').addEventListener('click', () => {
       quiz.querySelectorAll('input').forEach(input => { input.checked = false; });
-      feedback.textContent = '';
+      clearFeedback();
       quiz.querySelector('input').focus();
     });
-    quiz.hidden = false;
-  }
+    quiz.querySelector('.fe-fp-quiz-actions').hidden = false;
+    feedback.hidden = false;
+  });
 })();
