@@ -1939,7 +1939,56 @@ def database_index(page, expect):
     contained(page, selector)
 
 
-CHECKS = {'cio': cio_quiz, 'stored-procedure': stored_procedure,
+def inspection_choice_quizzes(page, expect):
+    method = page.locator('#fe-review-method-quiz')
+    role = page.locator('#fe-inspection-role-quiz')
+    def field(root, name):
+        return root.locator('[data-' + name + ']')
+    def initial(root, count):
+        expect(field(root, 'counter')).to_have_text(f'問題 1 / {count}')
+        expect(field(root, 'feedback')).to_be_hidden()
+        expect(field(root, 'prev')).to_be_disabled()
+        expect(root.locator('.study-choice-quiz__fallback')).to_be_hidden()
+    initial(method, 4)
+    initial(role, 5)
+    for root, answers, wrong, count in (
+        (method, ['walkthrough', 'inspection', 'roundrobin', 'passaround'], 'inspection', 4),
+        (role, ['inspector', 'moderator', 'scribe', 'owner', 'presenter'], 'owner', 5),
+    ):
+        root.locator(f'[data-answer="{wrong}"]').press('Enter')
+        expect(field(root, 'feedback')).to_have_attribute('data-result', 'incorrect')
+        expect(field(root, 'feedback')).to_contain_text('不正解')
+        for i, answer in enumerate(answers):
+            expect(field(root, 'counter')).to_have_text(f'問題 {i+1} / {count}')
+            root.locator(f'[data-answer="{answer}"]').click()
+            expect(field(root, 'feedback')).to_have_attribute('data-result', 'correct')
+            expect(field(root, 'feedback')).to_contain_text('正解です！')
+            expect(root.locator(f'[data-answer="{answer}"]')).to_have_attribute('aria-pressed', 'true')
+            assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+            if i == 0:
+                other, total = (role, 5) if root is method else (method, 4)
+                initial(other, total)
+                field(root, 'reset').click()
+                expect(field(root, 'feedback')).to_be_hidden()
+                expect(root.locator('[aria-pressed="true"]')).to_have_count(0)
+            if i == count - 1:
+                expect(field(root, 'next')).to_have_text('最初の問題に戻る')
+            field(root, 'next').click()
+            expect(field(root, 'feedback')).to_be_hidden()
+        initial(root, count)
+        field(root, 'next').click()
+        field(root, 'prev').click()
+        initial(root, count)
+        contained(page, '#' + root.get_attribute('id'))
+    # Re-run a response with dark-mode media settings on the same local page.
+    page.emulate_media(color_scheme='dark')
+    role.locator('[data-answer="owner"]').click()
+    expect(field(role, 'feedback')).to_have_attribute('data-result', 'incorrect')
+    assert role.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    page.emulate_media(color_scheme='light')
+
+
+CHECKS = {'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
           'database-index': database_index,
           'atrous-convolution': atrous_position,
           'variance-standard-deviation': sigma_probability_regions,
