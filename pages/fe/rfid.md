@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 40
 date: 2026-07-09
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 related_articles:
   - /fe/qr-code-barcode/
   - /fe/tamper-resistance/
@@ -123,23 +123,24 @@ RFIDは、Radio Frequency Identificationの略です。
 
 主に次の要素で構成されます。
 
-| 要素 | 役割 |
-|---|---|
-| ICタグ・RFタグ | ID情報などを保持する |
-| アンテナ | 電波や電磁界を送受信する |
-| リーダー／ライター | タグの情報を読み取り、方式によっては書き込む |
-| 管理システム | 読み取ったIDを在庫管理などに利用する |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th id="rfid-mobile-1-c0" scope="col" role="columnheader">要素</th><th id="rfid-mobile-1-c1" scope="col" role="columnheader">役割</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="rfid-mobile-1-r0" scope="row" role="rowheader" headers="rfid-mobile-1-c0">ICタグ・RFタグ</th><td role="cell" headers="rfid-mobile-1-r0 rfid-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>ID情報などを保持する</td></tr>
+    <tr role="row"><th id="rfid-mobile-1-r1" scope="row" role="rowheader" headers="rfid-mobile-1-c0">アンテナ</th><td role="cell" headers="rfid-mobile-1-r1 rfid-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>電波や電磁界を送受信する</td></tr>
+    <tr role="row"><th id="rfid-mobile-1-r2" scope="row" role="rowheader" headers="rfid-mobile-1-c0">リーダー／ライター</th><td role="cell" headers="rfid-mobile-1-r2 rfid-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>タグの情報を読み取り、方式によっては書き込む</td></tr>
+    <tr role="row"><th id="rfid-mobile-1-r3" scope="row" role="rowheader" headers="rfid-mobile-1-c0">管理システム</th><td role="cell" headers="rfid-mobile-1-r3 rfid-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">役割</span>読み取ったIDを在庫管理などに利用する</td></tr>
+  </tbody>
+</table>
 
 ### ICタグに記録する情報
 
 RFIDタグは、商品番号や管理番号などの比較的小さな情報を内部のICに記録します。
 
-```text
-商品ID
-部品番号
-利用者ID
-管理番号
-```
+- 商品ID
+- 部品番号
+- 利用者ID
+- 管理番号
 
 HDDやSSDのように、大量の画像や動画を保存する外部記憶装置ではありません。
 
@@ -147,13 +148,8 @@ HDDやSSDのように、大量の画像や動画を保存する外部記憶装�
 
 RFIDでは、タグを読取り装置へ挿入する必要はありません。
 
-```text
-磁気ストライプを磁気ヘッドで読む
-→ 磁気カード
-
-近づけて非接触で読む
-→ RFID
-```
+- 磁気ストライプを磁気ヘッドで読む → 磁気カード
+- 近づけて非接触で読む → RFID
 
 交通系ICカードのように、リーダーへ近づけて利用する例もあります。
 
@@ -163,13 +159,8 @@ RFIDは光ではなく電波を使います。
 
 そのため、バーコードのように印刷面を直接見せなくても、条件が合えば梱包の外から読み取れます。
 
-```text
-光学読取り
-→ 見通しが必要
-
-電波による読取り
-→ 見通しが不要な場合がある
-```
+- 光学読取り → 見通しが必要
+- 電波による読取り → 見通しが不要な場合がある
 
 また、方式や利用環境によっては、複数のタグをまとめて読み取ることもできます。
 
@@ -181,11 +172,9 @@ RFIDの読取り性能は、周波数、距離、タグの向き、周囲の材�
 
 したがって、次のような理解は誤りです。
 
-```text
-どんな材質でも読める
-無制限の距離から読める
-必ず障害物を通過する
-```
+- どんな材質でも読める
+- 無制限の距離から読める
+- 必ず障害物を通過する
 
 試験では、バーコードと比べて**見通しを必要としにくい**と捉えるのが安全です。
 
@@ -199,47 +188,31 @@ RFIDの読取り性能は、周波数、距離、タグの向き、周囲の材�
 
 似た技術が並んだときは、用途だけでなく、**使っている媒体・仕組みと目的の組合せ**で判断します。
 
-| 問題文の中心 | 用語 |
-|---|---|
-| ICタグ＋アンテナ＋無線で人や物を識別 | RFID |
-| ICカードなどに貨幣的価値を記録して決済 | 電子マネー |
-| 白黒の格子状パターンを光学的に読み取る | QRコード |
-| 指紋・静脈など身体的特徴で本人確認 | バイオメトリクス認証 |
-| 人工衛星からの信号で現在位置を求める | GPS |
-| 磁気ストライプを磁気ヘッドで読む | 磁気カード |
-| 印刷されたバーの太さや間隔を光で読む | バーコード |
-| フラッシュメモリにデータを保存する | メモリカード |
-| スマートフォンなどを近距離でかざして通信 | NFC |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th id="rfid-mobile-2-c0" scope="col" role="columnheader">問題文の中心</th><th id="rfid-mobile-2-c1" scope="col" role="columnheader">用語</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="rfid-mobile-2-r0" scope="row" role="rowheader" headers="rfid-mobile-2-c0">ICタグ＋アンテナ＋無線で人や物を識別</th><td role="cell" headers="rfid-mobile-2-r0 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>RFID</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r1" scope="row" role="rowheader" headers="rfid-mobile-2-c0">ICカードなどに貨幣的価値を記録して決済</th><td role="cell" headers="rfid-mobile-2-r1 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>電子マネー</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r2" scope="row" role="rowheader" headers="rfid-mobile-2-c0">白黒の格子状パターンを光学的に読み取る</th><td role="cell" headers="rfid-mobile-2-r2 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>QRコード</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r3" scope="row" role="rowheader" headers="rfid-mobile-2-c0">指紋・静脈など身体的特徴で本人確認</th><td role="cell" headers="rfid-mobile-2-r3 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>バイオメトリクス認証</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r4" scope="row" role="rowheader" headers="rfid-mobile-2-c0">人工衛星からの信号で現在位置を求める</th><td role="cell" headers="rfid-mobile-2-r4 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>GPS</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r5" scope="row" role="rowheader" headers="rfid-mobile-2-c0">磁気ストライプを磁気ヘッドで読む</th><td role="cell" headers="rfid-mobile-2-r5 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>磁気カード</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r6" scope="row" role="rowheader" headers="rfid-mobile-2-c0">印刷されたバーの太さや間隔を光で読む</th><td role="cell" headers="rfid-mobile-2-r6 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>バーコード</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r7" scope="row" role="rowheader" headers="rfid-mobile-2-c0">フラッシュメモリにデータを保存する</th><td role="cell" headers="rfid-mobile-2-r7 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>メモリカード</td></tr>
+    <tr role="row"><th id="rfid-mobile-2-r8" scope="row" role="rowheader" headers="rfid-mobile-2-c0">スマートフォンなどを近距離でかざして通信</th><td role="cell" headers="rfid-mobile-2-r8 rfid-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">用語</span>NFC</td></tr>
+  </tbody>
+</table>
 
 試験中は、次のように切り分けると判断しやすくなります。
 
-```text
-ICタグ＋無線＋識別
-→ RFID
-
-貨幣的価値＋決済
-→ 電子マネー
-
-白黒パターン＋光学読取り
-→ QRコード
-
-指紋・静脈＋本人確認
-→ バイオメトリクス認証
-```
+- ICタグ＋無線＋識別 → RFID
+- 貨幣的価値＋決済 → 電子マネー
+- 白黒パターン＋光学読取り → QRコード
+- 指紋・静脈＋本人確認 → バイオメトリクス認証
 
 ### RFIDを見抜く判断語
 
-```text
-ICタグ
-RFタグ
-アンテナ
-無線
-非接触
-識別
-電子荷札
-在庫管理
-→ RFID
-```
+- ICタグ RFタグ アンテナ 無線 非接触 識別 電子荷札 在庫管理 → RFID
 
 「電子荷札」という用途だけで覚えるより、**ICタグを無線で読み取って識別する**という仕組みまでセットで覚えると、別の聞かれ方にも対応できます。
 
@@ -249,13 +222,8 @@ RFIDはタグを識別する技術です。
 
 GPSは人工衛星からの信号を使って位置を求める技術です。
 
-```text
-人や物を識別する
-→ RFID
-
-緯度・経度を求める
-→ GPS
-```
+- 人や物を識別する → RFID
+- 緯度・経度を求める → GPS
 
 RFIDリーダーを設置した場所から、タグがどこを通過したかを管理することはできますが、RFID自体がGPSと同じ方法で位置を測るわけではありません。
 
@@ -263,13 +231,8 @@ RFIDリーダーを設置した場所から、タグがどこを通過したか�
 
 NFCは、非常に近い距離で通信する近距離無線通信です。
 
-```text
-RFID
-→ ICタグを無線で読み取り、識別・管理する広い技術
-
-NFC
-→ 近距離で通信する方式の一つ
-```
+- RFID → ICタグを無線で読み取り、識別・管理する広い技術
+- NFC → 近距離で通信する方式の一つ
 
 スマートフォンのかざす決済など、距離の短い具体例ではNFCが選択肢になることがあります。
 
@@ -279,15 +242,10 @@ RFIDは、人や物を自動的に識別し、その情報を管理システム�
 
 ### 在庫・物流管理
 
-```text
-商品にICタグを付ける
-↓
-入荷・出荷時にリーダーで読み取る
-↓
-商品IDを確認する
-↓
-在庫や配送状況を更新する
-```
+1. 商品にICタグを付ける
+2. 入荷・出荷時にリーダーで読み取る
+3. 商品IDを確認する
+4. 在庫や配送状況を更新する
 
 複数タグを一括で読み取れる場合があるため、棚卸しや検品の効率化に使われます。
 
@@ -307,12 +265,10 @@ RFIDやNFCは情報を非接触でやり取りするための技術であり、�
 
 部品、治具、製品などにタグを付け、工程管理や取り違え防止に使います。
 
-```text
-部品の識別
-工程の通過確認
-工具や治具の管理
-保守履歴とのひも付け
-```
+- 部品の識別
+- 工程の通過確認
+- 工具や治具の管理
+- 保守履歴とのひも付け
 
 RFIDの役割は、通信速度を上げることではなく、**対象を識別して管理につなげること**です。
 
