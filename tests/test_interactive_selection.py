@@ -11,6 +11,24 @@ REGISTRY = {'lock': {'source': 'pages/fe/shared-exclusive-lock.md'},
 
 
 class SelectionTests(unittest.TestCase):
+    def test_registry_and_scenarios_have_identical_keys(self):
+        import ast
+        import json
+        root = Path(__file__).resolve().parents[1]
+        registry = json.loads((root / 'tests/browser/pilot.json').read_text())
+        tree = ast.parse((root / 'scripts/check_interactive_demos.py').read_text())
+        mapping = next(node.value for node in tree.body
+                       if isinstance(node, ast.Assign)
+                       and any(isinstance(t, ast.Name) and t.id == 'CHECKS' for t in node.targets))
+        keys = [ast.literal_eval(key) for key in mapping.keys]
+        functions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(set(keys), set(registry))
+        self.assertTrue(all(isinstance(value, ast.Name) and value.id in functions
+                            for value in mapping.values))
+        for item in registry.values():
+            self.assertTrue((root / item['source']).is_file(), item['source'])
+
     def test_article_changes_only_select_registered_page(self):
         self.assertEqual(selection.select(['pages/fe/shared-exclusive-lock.md'], REGISTRY)['pages'], ['lock'])
 

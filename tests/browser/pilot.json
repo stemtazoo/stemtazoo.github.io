@@ -363,5 +363,32 @@
       "selector": "[data-gk-atrous-demo] noscript p",
       "text": "参照範囲は5×5"
     }
+  },
+  "cio": {
+    "source": "pages/fe/cio.md",
+    "root": "[data-cio-quiz]",
+    "url": "/fe/cio/",
+    "static": {
+      "selector": "[data-cio-fallback]",
+      "text": "役職と理由を確認する"
+    }
+  },
+  "stored-procedure": {
+    "source": "pages/fe/stored-procedure.md",
+    "root": "[data-fe-proc-demo]",
+    "url": "/fe/stored-procedure/",
+    "static": {
+      "selector": "[data-fe-proc-demo] noscript p",
+      "text": "DBMS内のSQL処理数はどちらも3件"
+    }
+  },
+  "database-index": {
+    "source": "pages/fe/database-index.md",
+    "root": "[data-fe-dbidx]",
+    "url": "/fe/database-index/",
+    "static": {
+      "selector": "[data-fe-dbidx] noscript p",
+      "text": "5行目へ直接アクセスすると1行"
+    }
   }
 }

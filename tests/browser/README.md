@@ -87,3 +87,7 @@ universal prerequisite for adding useful interactive explanations.
 
 Implementation reference checked 2026-11-02:
 [Playwright Python CI](https://playwright.dev/python/docs/ci).
+
+## Registration follow-up (2026-12-13)
+
+CIO (#1312), stored procedure (#1309/#1310) and database index (#1311) are added as representative regression scenarios. CIO public display, interaction and smartphone display were accepted by the user; exact device, viewport and operation trace were not supplied. Automated checks remain separate. When a useful new interaction is added, consider registering its representative scenario in the same PR when proportionate; otherwise state the uncovered page and manual check. Registration stays opt-in. A mechanical test verifies registry/scenario key parity and source existence. No generic automatic inference of correct answers. Existing shared-change selection remains unchanged; harness changes run all registered lessons.
