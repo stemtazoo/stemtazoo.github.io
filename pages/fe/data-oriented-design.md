@@ -1,14 +1,14 @@
 ---
 layout: page
 title: データ中心設計とは？プロセス中心設計との違い【基本情報技術者試験】
-description: データ中心設計を、データを共有資源として一元管理する考え方から整理し、プロセス中心設計との違いやFE試験での選択肢の切り方を解説します。
+description: データ中心設計は、データを部門間で共有する資源と考え、定義や関係を整理して一元管理する設計方法です。業務手順を中心に考えるプロセス中心設計と比較し、顧客情報や商品情報の重複・不整合を減らす考え方を解説します。一元管理が必ず一つのデータベースを意味するわけではない点も確認します。
 permalink: /fe/data-oriented-design/
 tags: [fe, fe-strategy, system-planning]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 50
 date: 2026-07-23
-last_modified_at: 2026-07-23
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

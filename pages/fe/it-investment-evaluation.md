@@ -1,14 +1,14 @@
 ---
 layout: page
 title: IT投資評価とは？事前評価・中間評価・事後評価の違い【基本情報技術者試験】
-description: IT投資評価の事前評価・中間評価・事後評価を、実施時期と判断内容で整理し、基本情報技術者試験で選択肢を切る基準を解説します。
+description: IT投資評価は、投資の実施前・実施中・実施後で判断する内容が異なります。事前評価では目的と効果目標を設定して実施可否を判断し、中間評価では計画と実績から継続・変更・中止を検討します。事後評価では期待した効果の達成度を確認するという違いを、基本情報技術者試験の判断軸で整理します。
 permalink: /fe/it-investment-evaluation/
 tags: [fe, fe-strategy, it-investment]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 16
 date: 2026-07-20
-last_modified_at: 2026-08-29
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

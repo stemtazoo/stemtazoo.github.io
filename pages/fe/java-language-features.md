@@ -1,14 +1,14 @@
 ---
 layout: page
 title: Javaの特徴とは？GC・プリミティブ型・継承・ポインタを切り分ける【基本情報技術者試験】
-description: Javaの代表的な特徴を、ガベージコレクション、プリミティブ型、クラスの多重継承、ポインタの観点から基本情報技術者試験向けに整理します。
+description: Javaの特徴を、不要なオブジェクトを回収するガベージコレクション、intやcharなどのプリミティブ型、クラスの継承、参照の扱いから整理します。クラスの多重継承ができないことや、C言語のような直接的なポインタ操作を行わないことを比較し、基本情報技術者試験の誤答を見分けます。
 permalink: /fe/java-language-features/
 tags: [fe, fe-technology, programming, java]
 fe_section: テクノロジ系
 fe_subsection: プログラミング
 fe_order: 70
 date: 2026-10-06
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

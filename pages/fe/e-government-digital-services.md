@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 電子行政サービスとは？マイナンバーカード・マイナポータル・電子申請の違い【基本情報技術者試験】
-description: 電子政府・電子行政、マイナンバーカード、マイナポータル、e-Tax、電子証明書、GtoC・GtoBの違いをFE科目Aの判断基準で整理。
+description: 電子行政サービスは行政手続や情報提供をオンラインで行う仕組みです。マイナンバーとカード、行政サービスの窓口となるマイナポータル、国税の電子申告・納税を行うe-Taxを区別します。利用者証明用と署名用の電子証明書の用途も比較し、基本情報技術者試験で役割を判断する基準を解説します。
 permalink: /fe/e-government-digital-services/
 tags: [fe, fe-strategy, business-industry, e-government]
 fe_section: ストラテジ系
 fe_subsection: ビジネスインダストリ
 fe_order: 83
 date: 2026-11-05
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-13
 related_articles:
   - /fe/electronic-commerce/
   - /fe/public-key-cryptography/

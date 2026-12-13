@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 減価償却とは？定額法・定率法と棚卸資産の評価方法を切り分ける【基本情報技術者試験】
-description: 減価償却の意味と定額法・定率法の違いを初心者向けに整理し、移動平均法などの棚卸資産評価や持分法との混同をFE試験の判断基準から解説します。
+description: 減価償却は固定資産の取得費用を使用期間にわたって配分する考え方です。毎期の償却費が一定となる定額法と、未償却残高を基に計算する定率法を簡略化した数値例で比較します。棚卸資産の評価に使う移動平均法や関連会社への投資に関する持分法との違いも試験の判断基準として整理します。
 permalink: /fe/depreciation-methods/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 企業活動
 fe_order: 21
 date: 2026-10-04
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 事業ドメインとは？企業が戦う領域を決める考え方【基本情報技術者試験】
-description: 事業ドメインを「企業がどの市場・顧客・技術・商品サービスの領域で事業を行うか」として整理し、コアコンピタンスや経営資源との違いをFE試験向けに解説します。
+description: 事業ドメインとは、企業がどの市場や顧客に向けて、どのような技術・商品・サービスで事業を展開するかという領域です。企業独自の中核能力を指すコアコンピタンス、ヒト・モノ・カネ・情報などの経営資源、市場セグメントとの違いを整理し、基本情報技術者試験で領域と能力を切り分けます。
 permalink: /fe/business-domain/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 20
 date: 2026-06-24
-last_modified_at: 2026-08-29
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

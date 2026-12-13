@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 行動ターゲティング広告とは？検索連動型・コンテンツ連動型との違い【基本情報技術者試験】
-description: 行動ターゲティング広告について、検索連動型広告・コンテンツ連動型広告・地域ターゲティングとの違いを、基本情報技術者試験向けに整理します。
+description: 行動ターゲティング広告は、利用者の過去の検索・閲覧・購買履歴などを基に広告を配信する手法です。入力した検索語を使う検索連動型広告、閲覧中のページ内容に合わせるコンテンツ連動型広告、現在地を使う地域ターゲティングと比較し、広告配信の判断に用いる情報から方式を見分けます。
 permalink: /fe/behavioral-targeting/
 tags: [fe, fe-strategy, marketing, advertising]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 47
 date: 2026-09-17
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-13
 ---
 
 ## 1. まず結論
