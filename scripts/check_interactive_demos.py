@@ -1817,7 +1817,131 @@ def atrous_position(page, expect):
     contained(page, '[data-gk-atrous-demo]')
 
 
-CHECKS = {'atrous-convolution': atrous_position,
+def cio_quiz(page, expect):
+    selector = '[data-cio-quiz]'
+    root = page.locator(selector)
+    progress = root.locator('[data-cio-progress]')
+    question = root.locator('[data-cio-question]')
+    feedback = root.locator('[data-cio-feedback]')
+    choices = root.locator('[data-cio-choice]')
+    next_button = root.locator('[data-cio-next]')
+    reset = root.locator('[data-cio-reset]')
+    expect(page.locator('[data-cio-fallback]')).to_be_hidden()
+    cases = [('IT投資計画', 'CIO'), ('研究開発方針', 'CTO'),
+             ('資金調達方針', 'CFO'), ('経営方針', 'CEO'), ('情報セキュリティ方針', 'CISO')]
+    for wrong_first, expected_score in [(True, 4), (False, 5)]:
+        for i, (phrase, answer) in enumerate(cases):
+            expect(progress).to_have_text(f'第{i+1}問 / 5問')
+            expect(question).to_contain_text(phrase)
+            expect(feedback).to_have_text('')
+            expect(next_button).to_be_disabled()
+            expect(choices).to_have_count(5)
+            assert choices.evaluate_all('es => es.every(e => !e.disabled && !e.hasAttribute("data-result"))')
+            chosen = 'CEO' if wrong_first and i == 0 else answer
+            button = root.locator(f'[data-cio-choice="{chosen}"]')
+            if i == 0:
+                button.press('Enter')
+            else:
+                button.click()
+            expect(root.locator(f'[data-cio-choice="{answer}"]')).to_have_attribute('data-result', 'correct')
+            expect(feedback).to_contain_text('不正解。' if chosen != answer else '正解！')
+            if chosen != answer:
+                expect(button).to_have_attribute('data-result', 'incorrect')
+            assert choices.evaluate_all('es => es.every(e => e.disabled)')
+            contained(page, selector)
+            if i < 4:
+                expect(next_button).to_be_focused()
+                next_button.press('Enter')
+                expect(question).to_be_focused()
+            else:
+                expect(next_button).to_be_hidden()
+                expect(reset).to_be_focused()
+                expect(feedback).to_contain_text(f'{expected_score} / 5問正解')
+        reset.press('Enter')
+        expect(progress).to_have_text('第1問 / 5問')
+    contained(page, selector)
+
+
+def stored_procedure(page, expect):
+    selector = '[data-fe-proc-demo]'
+    root = page.locator(selector)
+    count = root.locator('[data-proc-count]')
+    individual = root.locator('input[value="individual"]')
+    procedure = root.locator('input[value="procedure"]')
+    def check(n, bundled):
+        expect(root.locator('[data-proc-requests]')).to_have_text(f'{1 if bundled else n}回')
+        expect(root.locator('[data-proc-sql]')).to_have_text(f'{n}件')
+        expect(root.locator('[data-proc-flow] li')).to_have_count(n+2 if bundled else n)
+        expect(root.locator('[data-proc-flow] [data-internal]')).to_have_count(n if bundled else 0)
+        contained(page, selector)
+    expect(count).to_have_value('3')
+    expect(individual).to_be_checked()
+    check(3, False)
+    procedure.check()
+    check(3, True)
+    for n in (1, 5):
+        count.select_option(str(n))
+        check(n, True)
+    individual.check()
+    check(5, False)
+    root.locator('[data-proc-reset]').press('Enter')
+    expect(count).to_have_value('3')
+    expect(individual).to_be_checked()
+    check(3, False)
+
+
+def database_index(page, expect):
+    selector = '[data-fe-dbidx]'
+    root = page.locator(selector)
+    target = root.locator('[data-target]')
+    scan = root.locator('input[value="scan"]')
+    indexed = root.locator('input[value="index"]')
+    next_button = root.locator('[data-next]')
+    reset = root.locator('[data-reset]')
+    count = root.locator('[data-count]')
+    status = root.locator('[data-status]')
+    expect(target).to_have_value('107')
+    expect(scan).to_be_checked()
+    expect(count).to_have_text('0')
+    for i in range(1, 6):
+        if i == 1:
+            next_button.press('Enter')
+        else:
+            next_button.click()
+        expect(count).to_have_text(str(i))
+    expect(status).to_contain_text('発見！ 5行目')
+    expect(next_button).to_be_disabled()
+    indexed.check()
+    expect(count).to_have_text('0')
+    expect(root.locator('[data-index]')).to_contain_text('5行目')
+    next_button.click()
+    expect(count).to_have_text('1')
+    expect(status).to_contain_text('発見！ 5行目')
+    reset.click()
+    expect(count).to_have_text('0')
+    expect(indexed).to_be_checked()
+    expect(target).to_have_value('107')
+    expect(next_button).to_be_enabled()
+    target.select_option('999')
+    expect(count).to_have_text('0')
+    expect(status).to_contain_text('該当なし')
+    expect(next_button).to_be_disabled()
+    scan.check()
+    for i in range(1, 9):
+        next_button.click()
+        expect(count).to_have_text(str(i))
+    expect(status).to_contain_text('該当なし')
+    expect(next_button).to_be_disabled()
+    target.select_option('105')
+    next_button.click()
+    expect(count).to_have_text('1')
+    expect(status).to_contain_text('発見！ 1行目')
+    contained(page, selector)
+
+
+CHECKS = {'cio': cio_quiz, 'stored-procedure': stored_procedure,
+          'database-index': database_index,
+          'atrous-convolution': atrous_position,
           'variance-standard-deviation': sigma_probability_regions,
           'pooling': pooling_comparison,
           'roc-auc': roc_auc_threshold,
