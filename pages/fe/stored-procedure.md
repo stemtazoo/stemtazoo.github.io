@@ -17,12 +17,12 @@ last_modified_at: 2026-12-13
 
 基本情報技術者試験では、次の表現が判断の決め手になります。
 
-```text
-よく使う命令群をDBMS側に用意する
-＋
-クライアントからまとめて呼び出す
-→ ストアドプロシージャ
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">よく使う命令群をDBMS側に用意する<br>
+    ＋<br>
+    クライアントからまとめて呼び出す<br>
+    → ストアドプロシージャ</p>
+</div>
 
 複数のSQLをクライアントから1回ずつ送る代わりに、DBMS内へ保存した処理を呼び出すため、クライアントとサーバ間の通信回数を減らせます。
 
@@ -32,29 +32,29 @@ last_modified_at: 2026-12-13
 
 例えば、注文を確定するときに次の処理が必要だとします。
 
-```text
-1. 在庫数を減らす
-2. 注文履歴を登録する
-3. 売上を記録する
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">1. 在庫数を減らす<br>
+    2. 注文履歴を登録する<br>
+    3. 売上を記録する</p>
+</div>
 
 クライアントから各処理を別々に要求すると、何度も通信が発生します。
 
-```text
-クライアント → 在庫更新 → DBMS
-クライアント → 注文登録 → DBMS
-クライアント → 売上記録 → DBMS
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">クライアント → 在庫更新 → DBMS<br>
+    クライアント → 注文登録 → DBMS<br>
+    クライアント → 売上記録 → DBMS</p>
+</div>
 
 ストアドプロシージャでは、この手順をDBMS側に保存しておきます。
 
-```text
-クライアント
-  ↓ 1回呼び出す
-ストアドプロシージャ
-  ↓
-DBMS内で複数の処理を実行
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">クライアント<br>
+    ↓ 1回呼び出す<br>
+    ストアドプロシージャ<br>
+    ↓<br>
+    DBMS内で複数の処理を実行</p>
+</div>
 
 クライアントは、細かいSQLをすべて送る代わりに、保存済みの処理を呼び出します。
 
@@ -62,20 +62,20 @@ DBMS内で複数の処理を実行
 
 ストアドプロシージャは、データベースに対する一連の処理をまとめ、DBMS内に保存した手続きです。
 
-```text
-Stored    = 保存された
-Procedure = 手続き
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">Stored    = 保存された<br>
+    Procedure = 手続き</p>
+</div>
 
 主な流れは次のとおりです。
 
-```text
-1. 複数のSQLや処理手順を作成する
-2. DBMS内へ保存する
-3. クライアントから名前を指定して呼び出す
-4. DBMS側で処理を実行する
-5. 必要な結果をクライアントへ返す
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">1. 複数のSQLや処理手順を作成する<br>
+    2. DBMS内へ保存する<br>
+    3. クライアントから名前を指定して呼び出す<br>
+    4. DBMS側で処理を実行する<br>
+    5. 必要な結果をクライアントへ返す</p>
+</div>
 
 ### 通信回数を減らせる理由
 
@@ -133,13 +133,12 @@ Procedure = 手続き
 
 この「全部成功したら確定し、途中で失敗したら取り消す」という考え方は、[トランザクション](/fe/transaction/)と関係します。
 
-```text
-ストアドプロシージャ
-→ DBMS側に保存した処理手順
-
-トランザクション
-→ 途中で分けてはいけない処理単位
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">ストアドプロシージャ<br>
+    → DBMS側に保存した処理手順</p>
+  <p style="margin:0 0 .6em;">トランザクション<br>
+    → 途中で分けてはいけない処理単位</p>
+</div>
 
 同じものではないので、役割を分けて覚えます。
 
@@ -149,35 +148,53 @@ Procedure = 手続き
 
 科目Aでは、目的や仕組みの説明から用語を選ぶ問題が中心です。
 
-| 問題文の表現 | 選ぶ用語 |
-|---|---|
-| よく使う命令群をDBMS側に保存する | ストアドプロシージャ |
-| 複数のデータベース処理をまとめて呼び出す | ストアドプロシージャ |
-| 複数サイトの更新可否を確認して全体を確定する | 2相コミット |
-| 複数のコミットログをまとめてディスクへ書き込む | グループコミット |
-| 1つのプロセス内で複数の処理単位を並行実行する | マルチスレッド |
+<table id="proc-mobile-1" class="study-comparison study-comparison--stack" role="table" aria-label="問題文の表現と選ぶ用語">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="proc-mobile-1-c0">問題文の表現</th><th scope="col" role="columnheader" id="proc-mobile-1-c1">選ぶ用語</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-1-r0" headers="proc-mobile-1-c0">よく使う命令群をDBMS側に保存する</th>
+      <td role="cell" headers="proc-mobile-1-r0 proc-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ストアドプロシージャ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-1-r1" headers="proc-mobile-1-c0">複数のデータベース処理をまとめて呼び出す</th>
+      <td role="cell" headers="proc-mobile-1-r1 proc-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ストアドプロシージャ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-1-r2" headers="proc-mobile-1-c0">複数サイトの更新可否を確認して全体を確定する</th>
+      <td role="cell" headers="proc-mobile-1-r2 proc-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>2相コミット</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-1-r3" headers="proc-mobile-1-c0">複数のコミットログをまとめてディスクへ書き込む</th>
+      <td role="cell" headers="proc-mobile-1-r3 proc-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>グループコミット</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-1-r4" headers="proc-mobile-1-c0">1つのプロセス内で複数の処理単位を並行実行する</th>
+      <td role="cell" headers="proc-mobile-1-r4 proc-mobile-1-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>マルチスレッド</td>
+    </tr>
+  </tbody>
+</table>
 
 問題文では、まず「何をどこへ保存するのか」を確認します。
 
-```text
-SQLや処理手順をDBMSへ保存
-→ ストアドプロシージャ
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">SQLや処理手順をDBMSへ保存<br>
+    → ストアドプロシージャ</p>
+</div>
 
 「大量のSQL文が発生し、クライアントとサーバ間の通信負荷が問題」という条件なら、DBMS側に処理をまとめて呼び出せるストアドプロシージャが判断候補になります。
 
 次に、「何の負荷を減らしたいのか」を見ます。
 
-```text
-クライアントとサーバ間の通信回数
-→ ストアドプロシージャ
-
-コミットログのディスク書込み回数
-→ グループコミット
-
-サーバ内の並行処理
-→ マルチスレッド
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">クライアントとサーバ間の通信回数<br>
+    → ストアドプロシージャ</p>
+  <p style="margin:0 0 .6em;">コミットログのディスク書込み回数<br>
+    → グループコミット</p>
+  <p style="margin:0 0 .6em;">サーバ内の並行処理<br>
+    → マルチスレッド</p>
+</div>
 
 ### 通信の削減とDB内部の負荷を区別する
 
@@ -194,11 +211,11 @@ SQLや処理手順をDBMSへ保存
 
 ### 選択肢を切る順番
 
-```text
-1. DBMS側に命令群を保存するか
-2. クライアントからまとめて呼び出すか
-3. 通信回数の削減が目的か
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">1. DBMS側に命令群を保存するか<br>
+    2. クライアントからまとめて呼び出すか<br>
+    3. 通信回数の削減が目的か</p>
+</div>
 
 この3点がそろえば、ストアドプロシージャを選びます。
 
@@ -206,26 +223,40 @@ SQLや処理手順をDBMSへ保存
 
 性能改善に見える選択肢が並んだときは、**何を改善する技術か**で切ります。
 
-| 選択肢の方向性 | 主に改善・実現するもの |
-|---|---|
-| [インデックス](/fe/database-index/) | 検索・アクセス効率 |
-| ストアドプロシージャ | DB側への処理集約、通信回数の削減 |
-| データベース再編成 | 断片化などデータ配置の整理 |
-| 動的SQL | 実行時の条件に応じたSQL文の組立て |
+<table id="proc-mobile-2" class="study-comparison study-comparison--stack" role="table" aria-label="選択肢の方向性と主に改善・実現するもの">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="proc-mobile-2-c0">選択肢の方向性</th><th scope="col" role="columnheader" id="proc-mobile-2-c1">主に改善・実現するもの</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-2-r0" headers="proc-mobile-2-c0"><a href="/fe/database-index/">インデックス</a></th>
+      <td role="cell" headers="proc-mobile-2-r0 proc-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">主に改善・実現するもの</span>検索・アクセス効率</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-2-r1" headers="proc-mobile-2-c0">ストアドプロシージャ</th>
+      <td role="cell" headers="proc-mobile-2-r1 proc-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">主に改善・実現するもの</span>DB側への処理集約、通信回数の削減</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-2-r2" headers="proc-mobile-2-c0">データベース再編成</th>
+      <td role="cell" headers="proc-mobile-2-r2 proc-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">主に改善・実現するもの</span>断片化などデータ配置の整理</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-2-r3" headers="proc-mobile-2-c0">動的SQL</th>
+      <td role="cell" headers="proc-mobile-2-r3 proc-mobile-2-c1"><span class="study-comparison__label" aria-hidden="true">主に改善・実現するもの</span>実行時の条件に応じたSQL文の組立て</td>
+    </tr>
+  </tbody>
+</table>
 
-```text
-検索を速くしたい
-→ インデックス
-
-大量のSQLによる通信負荷を減らしたい
-→ ストアドプロシージャ
-
-実行時にSQLを組み立てたい
-→ 動的SQL
-
-断片化などを整理したい
-→ データベース再編成
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">検索を速くしたい<br>
+    → インデックス</p>
+  <p style="margin:0 0 .6em;">大量のSQLによる通信負荷を減らしたい<br>
+    → ストアドプロシージャ</p>
+  <p style="margin:0 0 .6em;">実行時にSQLを組み立てたい<br>
+    → 動的SQL</p>
+  <p style="margin:0 0 .6em;">断片化などを整理したい<br>
+    → データベース再編成</p>
+</div>
 
 なお、**動的SQL＝通信量を増やす仕組み**と覚えるのは正確ではありません。動的SQLの本質は、実行時にSQL文を組み立てることです。通信量はシステム構成や実装によって変わります。
 
@@ -235,12 +266,12 @@ SQLや処理手順をDBMSへ保存
 
 例えば、次のような処理です。
 
-```text
-注文確定
-月次集計
-在庫引当て
-請求情報の登録
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">注文確定<br>
+    月次集計<br>
+    在庫引当て<br>
+    請求情報の登録</p>
+</div>
 
 処理をDBMS側にまとめることで、次の効果を期待できます。
 
@@ -257,73 +288,92 @@ SQLや処理手順をDBMSへ保存
 
 インデックスは検索を効率化するための索引です。ストアドプロシージャは、処理をDBMS側に保存して呼び出す仕組みです。
 
-```text
-検索速度が問題
-→ インデックス
-
-クライアント―DBサーバ間の通信が問題
-→ ストアドプロシージャ
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">検索速度が問題<br>
+    → インデックス</p>
+  <p style="margin:0 0 .6em;">クライアント―DBサーバ間の通信が問題<br>
+    → ストアドプロシージャ</p>
+</div>
 
 ### ストアドプロシージャと動的SQL
 
-```text
-SQLなどの処理をDBMS側に保存して呼び出す
-→ ストアドプロシージャ
-
-実行時にSQL文を組み立てる
-→ 動的SQL
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">SQLなどの処理をDBMS側に保存して呼び出す<br>
+    → ストアドプロシージャ</p>
+  <p style="margin:0 0 .6em;">実行時にSQL文を組み立てる<br>
+    → 動的SQL</p>
+</div>
 
 「SQL」という言葉だけで判断せず、**保存済み処理を呼び出すのか、実行時にSQLを作るのか**を確認します。
 
 ### ストアドプロシージャと2相コミット
 
-| 用語 | 目的 |
-|---|---|
-| ストアドプロシージャ | DBMS側に処理を保存し、まとめて呼び出す |
-| [2相コミット](/fe/two-phase-commit/) | 分散DBで複数サイトの更新結果をそろえる |
+<table id="proc-mobile-3" class="study-comparison study-comparison--stack" role="table" aria-label="用語と目的">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="proc-mobile-3-c0">用語</th><th scope="col" role="columnheader" id="proc-mobile-3-c1">目的</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-3-r0" headers="proc-mobile-3-c0">ストアドプロシージャ</th>
+      <td role="cell" headers="proc-mobile-3-r0 proc-mobile-3-c1"><span class="study-comparison__label" aria-hidden="true">目的</span>DBMS側に処理を保存し、まとめて呼び出す</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-3-r1" headers="proc-mobile-3-c0"><a href="/fe/two-phase-commit/">2相コミット</a></th>
+      <td role="cell" headers="proc-mobile-3-r1 proc-mobile-3-c1"><span class="study-comparison__label" aria-hidden="true">目的</span>分散DBで複数サイトの更新結果をそろえる</td>
+    </tr>
+  </tbody>
+</table>
 
-```text
-命令群を保存して呼び出す
-→ ストアドプロシージャ
-
-全参加者へ更新可能か確認する
-→ 2相コミット
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">命令群を保存して呼び出す<br>
+    → ストアドプロシージャ</p>
+  <p style="margin:0 0 .6em;">全参加者へ更新可能か確認する<br>
+    → 2相コミット</p>
+</div>
 
 ### ストアドプロシージャとグループコミット
 
 グループコミットは、複数のトランザクションのコミットログをまとめてディスクへ書き込む仕組みです。
 
-| 用語 | まとめるもの | 主な目的 |
-|---|---|---|
-| ストアドプロシージャ | SQLやデータベース処理 | 通信回数の削減・処理の共通化 |
-| グループコミット | 複数のコミットログ | ディスク書込みの効率化 |
+<table id="proc-mobile-4" class="study-comparison study-comparison--stack" role="table" aria-label="用語とまとめるものと主な目的">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="proc-mobile-4-c0">用語</th><th scope="col" role="columnheader" id="proc-mobile-4-c1">まとめるもの</th><th scope="col" role="columnheader" id="proc-mobile-4-c2">主な目的</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-4-r0" headers="proc-mobile-4-c0">ストアドプロシージャ</th>
+      <td role="cell" headers="proc-mobile-4-r0 proc-mobile-4-c1"><span class="study-comparison__label" aria-hidden="true">まとめるもの</span>SQLやデータベース処理</td>
+      <td role="cell" headers="proc-mobile-4-r0 proc-mobile-4-c2"><span class="study-comparison__label" aria-hidden="true">主な目的</span>通信回数の削減・処理の共通化</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="proc-mobile-4-r1" headers="proc-mobile-4-c0">グループコミット</th>
+      <td role="cell" headers="proc-mobile-4-r1 proc-mobile-4-c1"><span class="study-comparison__label" aria-hidden="true">まとめるもの</span>複数のコミットログ</td>
+      <td role="cell" headers="proc-mobile-4-r1 proc-mobile-4-c2"><span class="study-comparison__label" aria-hidden="true">主な目的</span>ディスク書込みの効率化</td>
+    </tr>
+  </tbody>
+</table>
 
 「まとめる」という言葉だけで判断せず、何をまとめるかを確認します。
 
 ### ストアドプロシージャとマルチスレッド
 
-```text
-ストアドプロシージャ
-→ DBMSに保存した処理を呼び出す
-
-マルチスレッド
-→ 1つのプロセス内で複数の処理単位を動かす
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">ストアドプロシージャ<br>
+    → DBMSに保存した処理を呼び出す</p>
+  <p style="margin:0 0 .6em;">マルチスレッド<br>
+    → 1つのプロセス内で複数の処理単位を動かす</p>
+</div>
 
 マルチスレッドはサーバ内の並行処理に関する仕組みであり、SQLや命令群をDBMSへ保存する仕組みではありません。
 
 ### ストアドプロシージャとトランザクション
 
-```text
-ストアドプロシージャ
-→ 処理手順をどこに保存するか
-
-トランザクション
-→ どこまでを一括して確定・取消しするか
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">ストアドプロシージャ<br>
+    → 処理手順をどこに保存するか</p>
+  <p style="margin:0 0 .6em;">トランザクション<br>
+    → どこまでを一括して確定・取消しするか</p>
+</div>
 
 複数のSQLを扱う点は似ていますが、判断する観点が違います。トランザクションの基本は、[トランザクションとは？](/fe/transaction/)で整理しています。
 
@@ -350,13 +400,13 @@ Oracle Databaseでも、`CREATE PROCEDURE` によって名前を指定して呼�
 
 これらは製品ごとの実装例なので、FEでは構文を暗記する必要はありません。
 
-```text
-処理手順をDBMS側に用意する
-↓
-クライアントから名前を指定して呼び出す
-↓
-DBMS側で一連の処理を実行する
-```
+<div class="fe-proc-explanation" style="margin:1rem 0;padding:.75rem 1rem;border:1px solid #c5d4df;border-radius:8px;background:#f1f5f9;color:#243b4b;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict;">
+  <p style="margin:0 0 .6em;">処理手順をDBMS側に用意する<br>
+    ↓<br>
+    クライアントから名前を指定して呼び出す<br>
+    ↓<br>
+    DBMS側で一連の処理を実行する</p>
+</div>
 
 という共通する仕組みを押さえます。
 
