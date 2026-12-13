@@ -1,12 +1,12 @@
 ---
 layout: page
 title: CRISP-ML(Q)とは？CRISP-DMとの違い【G検定対策】
-description: "CRISP-ML(Q)を、機械学習プロジェクトのライフサイクルと品質保証を整理するプロセスモデルとして説明します。CRISP-DMとの関係、6つのフェーズ、運用・監視、MLOpsとの違いをG検定向けに整理します。"
+description: "CRISP-ML(Q)は機械学習アプリケーションのライフサイクルと品質保証を整理するプロセスモデルです。六つのフェーズを通じてデータ品質やモデル劣化などのリスクを管理する考え方を確認し、監視・保守を明示する点でのCRISP-DMとの違いとMLOpsとの役割差を整理します。"
 permalink: /gk/crisp-ml/
 tags: [gk, ml_process]
 gk_section: AIの社会実装に向けて/プロセス・方法論
 gk_order: 2
-last_modified_at: 2026-09-04
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

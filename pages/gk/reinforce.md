@@ -1,12 +1,12 @@
 ---
 layout: page
 title: REINFORCEとは？（方策勾配法）G検定対策
-description: REINFORCEを、エピソード終了後の収益を使って確率的方策を直接更新するモンテカルロ型の方策勾配法として整理します。Q学習、Actor-Critic、ベースラインとの違いと、G検定での判断基準を確認できます。
+description: "REINFORCEはエピソード終了後の収益を使い、確率的方策を直接更新するモンテカルロ型の方策勾配法です。行動価値を学ぶQ学習や価値推定で更新を補助するActor-Criticとの違いを比較します。基本形で勾配推定の分散が大きくなりやすい理由とベースラインの関係も整理します。"
 permalink: /gk/reinforce/
 tags: [gk, reinforcement_learning]
 gk_section: 機械学習の概要/代表的な手法/強化学習/方策勾配・Actor-Critic
 gk_order: 1
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

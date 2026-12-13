@@ -2,8 +2,8 @@
 layout: page
 permalink: /sg/clear-desk/
 tags: [sg, sg-security-measures, data_leakage, asset_management, security_awareness]
-last_modified_at: 2026-10-20
-description: "紙やUSBメモリを机上に放置しないクリアデスクと、離席時の画面を守るクリアスクリーンを対象別に整理します。施錠・印刷物の回収・手動と自動の画面ロックを具体例で確認し、入退室管理や他の漏えい対策で代替できるかを判断します。"
+last_modified_at: 2026-12-14
+description: "クリアデスクは書類やUSBメモリの放置を防ぎ、クリアスクリーンは離席時などの画面の情報漏えいを防ぐ運用です。書類の施錠保管、印刷物の回収、手動・自動の画面ロックを具体例で比較し、入退室管理や暗号化など他の対策で代替できるかを判断する基準を整理します。"
 title: "クリアデスク・クリアスクリーンとは？紙・媒体と画面を守る運用【SG試験】"
 prev: /sg/anti-passback/
 next: /sg/surveillance-camera/

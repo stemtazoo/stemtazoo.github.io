@@ -1,10 +1,10 @@
 ---
 layout: page
 title: CHAPとは？パスワードをそのまま送らない認証方式【SG試験】
-description: "CHAPをチャレンジレスポンスでパスワードそのものを送らずに認証するPPP向け方式として整理し、平文送信を避ける仕組みを確認します。PAP、RADIUS、PPTPとの役割差を押さえ、認証方式と通信方式を混同しないようにします。"
+description: "CHAPはPPPで利用される認証方式で、チャレンジレスポンスによってパスワードそのものを送信せずに相手を認証します。IDとパスワードを平文で送るPAP、認証や利用記録を一元管理するRADIUS、VPNのトンネルを作るPPTPと比較し、認証と通信の役割を見分けます。"
 permalink: /sg/chap/
 tags: [sg, sg-security-measures, access_control, crypto_auth, network]
-last_modified_at: 2026-06-30
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

@@ -1,12 +1,12 @@
 ---
 layout: page
 title: ポアソン回帰とは？カウントデータを扱う回帰【G検定対策】
-description: "ポアソン回帰を、0以上の件数・回数を目的変数とし、対数リンクで平均発生回数を説明する一般化線形モデルとして整理します。ロジスティック回帰との違い、exposure・offset、過分散との関係をG検定向けに確認します。"
+description: "ポアソン回帰は事故件数や故障件数など非負整数のカウントデータの平均発生回数を扱う一般化線形モデルです。対数リンクの役割や観測時間・人口などが異なる場合のexposureとoffsetを整理し、ロジスティック回帰との違いや過分散時に負の二項回帰を検討する理由を確認します。"
 permalink: /gk/poisson-regression/
 tags: [gk, machine_learning, probability]
 gk_section: 機械学習の概要/確率分布・統計モデル
 gk_order: 3
-last_modified_at: 2026-09-04
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
