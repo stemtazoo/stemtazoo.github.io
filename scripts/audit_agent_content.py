@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -42,15 +43,64 @@ def main() -> int:
     add_status_findings(findings, pages)
     add_related_role_findings(findings, pages)
 
+    descriptions = description_inventory(pages, parse_errors)
     summary = build_summary(findings, by_section, included, excluded)
+    summary["description_counts"] = descriptions["counts"]
     report = render_markdown(summary, findings, by_section, excluded)
 
     ARTIFACTS_DIR.mkdir(exist_ok=True)
     REPORT_MD.write_text(report, encoding="utf-8")
     write_json(REPORT_JSON, {"summary": summary, "findings": findings})
+    write_json(ARTIFACTS_DIR / "description-inventory.json", descriptions)
+    print("Description inventory:", json.dumps(descriptions["counts"], ensure_ascii=False))
     print(f"Wrote {REPORT_MD.relative_to(ROOT)}")
     print(f"Wrote {REPORT_JSON.relative_to(ROOT)}")
     return 0
+
+
+def description_inventory(pages, parse_errors):
+    """Source-only review signals, not a rendered SEO or ranking test."""
+    rows = []
+    groups = defaultdict(list)
+    counts = Counter()
+    for page in pages:
+        raw = page.front_matter.get("description")
+        # Existing simple YAML parser cannot reliably decode block scalars.
+        flags = []
+        if page.excluded:
+            bucket = "excluded"
+        elif raw is None or raw == [] or raw in ("null", "~", ""):
+            bucket = "missing"
+        elif not isinstance(raw, str) or raw.strip() in ("|", ">", "|-", ">-", "|+", ">+"):
+            bucket = "manual_parse_review"
+        else:
+            value = " ".join(raw.split())
+            n = len(value)
+            bucket = ("missing" if n == 0 else "under_80" if n < 80
+                      else "80_to_119" if n < 120 else "120_to_160" if n <= 160
+                      else "over_160")
+            if value:
+                groups[value].append(len(rows))
+                if any(pattern in value for pattern in BOILERPLATE_PATTERNS):
+                    flags.append("possible_boilerplate")
+        length = len(" ".join(raw.split())) if isinstance(raw, str) and bucket not in ("excluded", "manual_parse_review", "missing") else (0 if bucket == "missing" else None)
+        rows.append({"section": page.section, "source_path": page.rel_source,
+                     "permalink": page.permalink, "url": page.canonical_url or None,
+                     "length": length, "bucket": bucket, "flags": flags,
+                     "exclusion_reason": page.exclusion_reason if page.excluded else None})
+        counts[bucket] += 1
+    for indexes in groups.values():
+        if len(indexes) > 1:
+            for i in indexes:
+                rows[i]["flags"].append("exact_duplicate")
+    counts["parse_errors"] = len(parse_errors)
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit = None
+    return {"source_commit": commit, "counts": dict(counts), "rows": rows,
+            "parse_errors": parse_errors,
+            "limits": "Source Markdown only; existing eligibility and simple YAML parser, not rendered HTML. Excluded pages need separate review if flagged by Bing. Length and phrase flags are review cues, not automatic edits."}
 
 
 def add_finding(findings, section, category, severity, source_path, title, message):
