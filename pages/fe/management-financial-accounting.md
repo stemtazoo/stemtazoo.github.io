@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 管理会計と財務会計の違いとは？ディスクロージャとサステナビリティ報告【基本情報技術者試験】
-description: 管理会計・財務会計を利用者と目的で区別し、財務諸表、ディスクロージャ、サステナビリティ情報との違いをFE科目A向けに説明します。
+description: 管理会計は社内の意思決定や予算・原価管理に、財務会計は主に社外への財政状態や経営成績の報告に使われます。貸借対照表・損益計算書・キャッシュフロー計算書の役割と、ディスクロージャやサステナビリティ報告との違いを整理し、目的に合う会計を選ぶ教材で理解を確認できます。
 permalink: /fe/management-financial-accounting/
 tags: [fe, fe-strategy, business-management, accounting]
 fe_section: ストラテジ系
 fe_subsection: 企業活動
 fe_order: 331
 date: 2026-11-05
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-13
 related_articles:
   - /fe/financial-statements-comparison/
   - /fe/balance-sheet/

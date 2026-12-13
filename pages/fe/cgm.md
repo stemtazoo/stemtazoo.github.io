@@ -1,14 +1,14 @@
 ---
 layout: page
 title: CGMとは？利用者が作るメディアとUGCの違い【基本情報技術者試験】
-description: CGMを利用者の投稿で成り立つメディアとして整理し、UGCや企業公式サイトとの違いを発信主体から判断するFE科目Aのポイントを解説します。
+description: CGMは口コミサイトやQ&Aサイトなど、利用者が発信する情報を中心に成り立つメディアです。利用者が作った投稿や動画そのものを指すUGCと区別し、企業公式サイトやIR情報との違いを発信主体から整理します。SNSという形式だけで判断せず、誰が情報を作っているかを見る試験対策にも役立ちます。
 permalink: /fe/cgm/
 tags: [fe, fe-strategy, business-strategy, marketing]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 56
 date: 2026-10-08
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

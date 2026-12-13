@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 先入先出法とは？棚卸資産の払出しと月末在庫評価の計算【基本情報技術者試験】
-description: 先入先出法で古い在庫から払出し、月末に残った棚卸資産の数量と評価額を求める手順を、平均法との違いや試験での判断基準とあわせて解説します。
+description: 先入先出法は、先に仕入れた在庫から払い出すと仮定して原価や棚卸資産の評価額を求める方法です。仕入れごとの数量と単価を使い、月末に残った在庫の評価額を計算する手順を具体例で確認します。平均単価を使う移動平均法との違いや、払出原価と月末在庫評価額の混同にも注意します。
 permalink: /fe/fifo-inventory-valuation/
 tags: [fe, fe-strategy, accounting]
 fe_section: ストラテジ系
 fe_subsection: 企業と法務
 fe_order: 90
 date: 2026-07-17
-last_modified_at: 2026-08-03
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
