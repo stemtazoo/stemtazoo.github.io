@@ -8,7 +8,7 @@ fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 30
 date: 2026-06-27
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
@@ -40,12 +40,15 @@ last_modified_at: 2026-12-12
 
 さらに、**「個数を数える」＋「重み付けして集計する」** とあれば、ファンクションポイント法と判断できます。
 
-| 見積方法 | 何で見積もる？ | 判断の合図 |
-|---|---|---|
-| ファンクションポイント法 | 機能の数と複雑さ | 外部入力、外部出力、内部論理ファイル |
-| プログラムステップ法 | プログラムのステップ数 | ステップ数、行数 |
-| 標準タスク法 | WBSの作業と工数 | 作業分解、WBS、各作業の工数 |
-| 類推見積法 | 過去の類似例 | 類似システム、過去実績 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-1-c0" scope="col" role="columnheader">見積方法</th><th id="fp-table-1-c1" scope="col" role="columnheader">何で見積もる？</th><th id="fp-table-1-c2" scope="col" role="columnheader">判断の合図</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-1-r0" scope="row" role="rowheader" headers="fp-table-1-c0">ファンクションポイント法</th><td role="cell" headers="fp-table-1-r0 fp-table-1-c1"><span class="study-comparison__label" aria-hidden="true">何で見積もる？</span>機能の数と複雑さ</td><td role="cell" headers="fp-table-1-r0 fp-table-1-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>外部入力、外部出力、内部論理ファイル</td></tr>
+<tr role="row"><th id="fp-table-1-r1" scope="row" role="rowheader" headers="fp-table-1-c0">プログラムステップ法</th><td role="cell" headers="fp-table-1-r1 fp-table-1-c1"><span class="study-comparison__label" aria-hidden="true">何で見積もる？</span>プログラムのステップ数</td><td role="cell" headers="fp-table-1-r1 fp-table-1-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>ステップ数、行数</td></tr>
+<tr role="row"><th id="fp-table-1-r2" scope="row" role="rowheader" headers="fp-table-1-c0">標準タスク法</th><td role="cell" headers="fp-table-1-r2 fp-table-1-c1"><span class="study-comparison__label" aria-hidden="true">何で見積もる？</span>WBSの作業と工数</td><td role="cell" headers="fp-table-1-r2 fp-table-1-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>作業分解、WBS、各作業の工数</td></tr>
+<tr role="row"><th id="fp-table-1-r3" scope="row" role="rowheader" headers="fp-table-1-c0">類推見積法</th><td role="cell" headers="fp-table-1-r3 fp-table-1-c1"><span class="study-comparison__label" aria-hidden="true">何で見積もる？</span>過去の類似例</td><td role="cell" headers="fp-table-1-r3 fp-table-1-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>類似システム、過去実績</td></tr>
+</tbody>
+</table>
 
 FE試験では、**外部入出力や内部論理ファイルなどの個数や特性から開発規模を見積もる**なら、ファンクションポイント法です。
 
@@ -88,13 +91,16 @@ FE試験では、**外部入出力や内部論理ファイルなどの個数や�
 
 FE試験では、次の5つの要素が出やすいです。
 
-| 要素 | 意味 | 例 |
-|---|---|---|
-| 外部入力（EI） | 外部から入力を受け、データの更新などを行う機能 | 商品登録、注文更新 |
-| 外部出力（EO） | 集計や計算などを伴う情報を外部へ出力する機能 | 売上集計表 |
-| 外部照会（EQ） | データの更新や新たな計算を伴わず情報を取り出す機能 | 商品情報の検索 |
-| 内部論理ファイル（ILF） | システム内部で管理するデータのまとまり | 顧客マスタ、注文データ |
-| 外部インタフェースファイル（EIF） | 他システムが管理し、自システムが参照するデータ | 他システムのマスタ参照 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-2-c0" scope="col" role="columnheader">要素</th><th id="fp-table-2-c1" scope="col" role="columnheader">意味</th><th id="fp-table-2-c2" scope="col" role="columnheader">例</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-2-r0" scope="row" role="rowheader" headers="fp-table-2-c0">外部入力（EI）</th><td role="cell" headers="fp-table-2-r0 fp-table-2-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>外部から入力を受け、データの更新などを行う機能</td><td role="cell" headers="fp-table-2-r0 fp-table-2-c2"><span class="study-comparison__label" aria-hidden="true">例</span>商品登録、注文更新</td></tr>
+<tr role="row"><th id="fp-table-2-r1" scope="row" role="rowheader" headers="fp-table-2-c0">外部出力（EO）</th><td role="cell" headers="fp-table-2-r1 fp-table-2-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>集計や計算などを伴う情報を外部へ出力する機能</td><td role="cell" headers="fp-table-2-r1 fp-table-2-c2"><span class="study-comparison__label" aria-hidden="true">例</span>売上集計表</td></tr>
+<tr role="row"><th id="fp-table-2-r2" scope="row" role="rowheader" headers="fp-table-2-c0">外部照会（EQ）</th><td role="cell" headers="fp-table-2-r2 fp-table-2-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>データの更新や新たな計算を伴わず情報を取り出す機能</td><td role="cell" headers="fp-table-2-r2 fp-table-2-c2"><span class="study-comparison__label" aria-hidden="true">例</span>商品情報の検索</td></tr>
+<tr role="row"><th id="fp-table-2-r3" scope="row" role="rowheader" headers="fp-table-2-c0">内部論理ファイル（ILF）</th><td role="cell" headers="fp-table-2-r3 fp-table-2-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>システム内部で管理するデータのまとまり</td><td role="cell" headers="fp-table-2-r3 fp-table-2-c2"><span class="study-comparison__label" aria-hidden="true">例</span>顧客マスタ、注文データ</td></tr>
+<tr role="row"><th id="fp-table-2-r4" scope="row" role="rowheader" headers="fp-table-2-c0">外部インタフェースファイル（EIF）</th><td role="cell" headers="fp-table-2-r4 fp-table-2-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>他システムが管理し、自システムが参照するデータ</td><td role="cell" headers="fp-table-2-r4 fp-table-2-c2"><span class="study-comparison__label" aria-hidden="true">例</span>他システムのマスタ参照</td></tr>
+</tbody>
+</table>
 
 ファンクションポイント法では、これらの個数を数え、複雑さに応じた重み付けを行います。
 
@@ -110,15 +116,18 @@ FE試験では、次の5つの要素が出やすいです。
 
 判断するときは、**機能の種類と数に注目しているか** を見ます。
 
-| 問題文の表現 | 選ぶ用語 |
-|---|---|
-| 外部入力や外部出力の数から見積もる | ファンクションポイント法 |
-| 内部論理ファイルや外部照会から見積もる | ファンクションポイント法 |
-| 5種類の機能を数え、重み付けして集計する | ファンクションポイント法 |
-| 機能数と複雑さから見積もる | ファンクションポイント法 |
-| プログラムごとのステップ数を積算する | プログラムステップ法 |
-| WBSを作成し各作業の工数を見積もる | 標準タスク法 |
-| 過去の類似例から見積もる | 類推見積法 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-3-c0" scope="col" role="columnheader">問題文の表現</th><th id="fp-table-3-c1" scope="col" role="columnheader">選ぶ用語</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-3-r0" scope="row" role="rowheader" headers="fp-table-3-c0">外部入力や外部出力の数から見積もる</th><td role="cell" headers="fp-table-3-r0 fp-table-3-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ファンクションポイント法</td></tr>
+<tr role="row"><th id="fp-table-3-r1" scope="row" role="rowheader" headers="fp-table-3-c0">内部論理ファイルや外部照会から見積もる</th><td role="cell" headers="fp-table-3-r1 fp-table-3-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ファンクションポイント法</td></tr>
+<tr role="row"><th id="fp-table-3-r2" scope="row" role="rowheader" headers="fp-table-3-c0">5種類の機能を数え、重み付けして集計する</th><td role="cell" headers="fp-table-3-r2 fp-table-3-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ファンクションポイント法</td></tr>
+<tr role="row"><th id="fp-table-3-r3" scope="row" role="rowheader" headers="fp-table-3-c0">機能数と複雑さから見積もる</th><td role="cell" headers="fp-table-3-r3 fp-table-3-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ファンクションポイント法</td></tr>
+<tr role="row"><th id="fp-table-3-r4" scope="row" role="rowheader" headers="fp-table-3-c0">プログラムごとのステップ数を積算する</th><td role="cell" headers="fp-table-3-r4 fp-table-3-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>プログラムステップ法</td></tr>
+<tr role="row"><th id="fp-table-3-r5" scope="row" role="rowheader" headers="fp-table-3-c0">WBSを作成し各作業の工数を見積もる</th><td role="cell" headers="fp-table-3-r5 fp-table-3-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>標準タスク法</td></tr>
+<tr role="row"><th id="fp-table-3-r6" scope="row" role="rowheader" headers="fp-table-3-c0">過去の類似例から見積もる</th><td role="cell" headers="fp-table-3-r6 fp-table-3-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>類推見積法</td></tr>
+</tbody>
+</table>
 
 例えば、次のような説明はファンクションポイント法です。
 
@@ -156,12 +165,15 @@ FE試験では、次の5つの要素が出やすいです。
 
 見積モデルが複数並ぶ問題では、**何を手掛かりに見積もるか** を見ると切り分けやすくなります。
 
-| 用語 | 見るもの | 試験での判断の合図 |
-|---|---|---|
-| ファンクションポイント法 | 利用者から見える機能の種類・個数・複雑さ | 外部入力、外部出力、外部照会、論理ファイル、重み付け |
-| COCOMO | ソフトウェア規模などから工数・期間を推定 | 規模、工数、開発期間、係数 |
-| Dotyモデル | プログラム規模と工数の関係 | ステップ数、規模、工数 |
-| Putnamモデル | 開発規模・工数・期間などの関係 | 総開発工数、開発期間、規模 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-4-c0" scope="col" role="columnheader">用語</th><th id="fp-table-4-c1" scope="col" role="columnheader">見るもの</th><th id="fp-table-4-c2" scope="col" role="columnheader">試験での判断の合図</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-4-r0" scope="row" role="rowheader" headers="fp-table-4-c0">ファンクションポイント法</th><td role="cell" headers="fp-table-4-r0 fp-table-4-c1"><span class="study-comparison__label" aria-hidden="true">見るもの</span>利用者から見える機能の種類・個数・複雑さ</td><td role="cell" headers="fp-table-4-r0 fp-table-4-c2"><span class="study-comparison__label" aria-hidden="true">試験での判断の合図</span>外部入力、外部出力、外部照会、論理ファイル、重み付け</td></tr>
+<tr role="row"><th id="fp-table-4-r1" scope="row" role="rowheader" headers="fp-table-4-c0">COCOMO</th><td role="cell" headers="fp-table-4-r1 fp-table-4-c1"><span class="study-comparison__label" aria-hidden="true">見るもの</span>ソフトウェア規模などから工数・期間を推定</td><td role="cell" headers="fp-table-4-r1 fp-table-4-c2"><span class="study-comparison__label" aria-hidden="true">試験での判断の合図</span>規模、工数、開発期間、係数</td></tr>
+<tr role="row"><th id="fp-table-4-r2" scope="row" role="rowheader" headers="fp-table-4-c0">Dotyモデル</th><td role="cell" headers="fp-table-4-r2 fp-table-4-c1"><span class="study-comparison__label" aria-hidden="true">見るもの</span>プログラム規模と工数の関係</td><td role="cell" headers="fp-table-4-r2 fp-table-4-c2"><span class="study-comparison__label" aria-hidden="true">試験での判断の合図</span>ステップ数、規模、工数</td></tr>
+<tr role="row"><th id="fp-table-4-r3" scope="row" role="rowheader" headers="fp-table-4-c0">Putnamモデル</th><td role="cell" headers="fp-table-4-r3 fp-table-4-c1"><span class="study-comparison__label" aria-hidden="true">見るもの</span>開発規模・工数・期間などの関係</td><td role="cell" headers="fp-table-4-r3 fp-table-4-c2"><span class="study-comparison__label" aria-hidden="true">試験での判断の合図</span>総開発工数、開発期間、規模</td></tr>
+</tbody>
+</table>
 
 この中で、**外部入力・外部出力・内部論理ファイルなどを数える**のはファンクションポイント法です。
 
@@ -188,13 +200,16 @@ $$
 
 例えば、次の表で複雑さの補正係数が `0.8` の場合を考えます。
 
-| ファンクションタイプ | 個数 | 重み付け係数 |
-|---|---:|---:|
-| 外部入力 | 2 | 4 |
-| 外部出力 | 1 | 5 |
-| 内部論理ファイル | 1 | 10 |
-| 外部インタフェースファイル | 1 | 7 |
-| 外部照会 | 0 | 4 |
+<table class="fe-fp-numeric" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-5-c0" scope="col" role="columnheader">ファンクションタイプ</th><th id="fp-table-5-c1" scope="col" role="columnheader">個数</th><th id="fp-table-5-c2" scope="col" role="columnheader">重み付け係数</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-5-r0" scope="row" role="rowheader" headers="fp-table-5-c0">外部入力</th><td role="cell" headers="fp-table-5-r0 fp-table-5-c1">2</td><td role="cell" headers="fp-table-5-r0 fp-table-5-c2">4</td></tr>
+<tr role="row"><th id="fp-table-5-r1" scope="row" role="rowheader" headers="fp-table-5-c0">外部出力</th><td role="cell" headers="fp-table-5-r1 fp-table-5-c1">1</td><td role="cell" headers="fp-table-5-r1 fp-table-5-c2">5</td></tr>
+<tr role="row"><th id="fp-table-5-r2" scope="row" role="rowheader" headers="fp-table-5-c0">内部論理ファイル</th><td role="cell" headers="fp-table-5-r2 fp-table-5-c1">1</td><td role="cell" headers="fp-table-5-r2 fp-table-5-c2">10</td></tr>
+<tr role="row"><th id="fp-table-5-r3" scope="row" role="rowheader" headers="fp-table-5-c0">外部インタフェースファイル</th><td role="cell" headers="fp-table-5-r3 fp-table-5-c1">1</td><td role="cell" headers="fp-table-5-r3 fp-table-5-c2">7</td></tr>
+<tr role="row"><th id="fp-table-5-r4" scope="row" role="rowheader" headers="fp-table-5-c0">外部照会</th><td role="cell" headers="fp-table-5-r4 fp-table-5-c1">0</td><td role="cell" headers="fp-table-5-r4 fp-table-5-c2">4</td></tr>
+</tbody>
+</table>
 
 最初に、補正前の合計を求めます。
 
@@ -222,12 +237,15 @@ $$
 3. すべて足し合わせる
 4. 補正係数が指定されていれば最後に掛ける
 
-| ひっかけ | 注意点 |
-|---|---|
-| 個数が0の行 | 0を掛けるので結果は0 |
-| 補正係数 | 合計を出したあとに最後に掛ける |
-| 重み付け係数 | 個数に掛ける。足すだけではない |
-| 選択肢 | 補正前の値が選択肢にあることがある |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-6-c0" scope="col" role="columnheader">ひっかけ</th><th id="fp-table-6-c1" scope="col" role="columnheader">注意点</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-6-r0" scope="row" role="rowheader" headers="fp-table-6-c0">個数が0の行</th><td role="cell" headers="fp-table-6-r0 fp-table-6-c1"><span class="study-comparison__label" aria-hidden="true">注意点</span>0を掛けるので結果は0</td></tr>
+<tr role="row"><th id="fp-table-6-r1" scope="row" role="rowheader" headers="fp-table-6-c0">補正係数</th><td role="cell" headers="fp-table-6-r1 fp-table-6-c1"><span class="study-comparison__label" aria-hidden="true">注意点</span>合計を出したあとに最後に掛ける</td></tr>
+<tr role="row"><th id="fp-table-6-r2" scope="row" role="rowheader" headers="fp-table-6-c0">重み付け係数</th><td role="cell" headers="fp-table-6-r2 fp-table-6-c1"><span class="study-comparison__label" aria-hidden="true">注意点</span>個数に掛ける。足すだけではない</td></tr>
+<tr role="row"><th id="fp-table-6-r3" scope="row" role="rowheader" headers="fp-table-6-c0">選択肢</th><td role="cell" headers="fp-table-6-r3 fp-table-6-c1"><span class="study-comparison__label" aria-hidden="true">注意点</span>補正前の値が選択肢にあることがある</td></tr>
+</tbody>
+</table>
 
 補正係数が1未満なら、補正後の値は補正前より小さくなります。
 
@@ -276,14 +294,17 @@ $$
 
 この場合、単に「何行のプログラムになるか」を数えるのではなく、機能の種類ごとに整理します。
 
-| 機能 | ファンクションポイント法での見方 |
-|---|---|
-| 顧客登録画面 | 外部入力 |
-| 注文登録画面 | 外部入力 |
-| 売上集計帳票 | 外部出力 |
-| 顧客マスタ | 内部論理ファイル |
-| 商品マスタ参照 | 外部インタフェースファイル |
-| 注文検索 | 外部照会 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-7-c0" scope="col" role="columnheader">機能</th><th id="fp-table-7-c1" scope="col" role="columnheader">ファンクションポイント法での見方</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-7-r0" scope="row" role="rowheader" headers="fp-table-7-c0">顧客登録画面</th><td role="cell" headers="fp-table-7-r0 fp-table-7-c1"><span class="study-comparison__label" aria-hidden="true">ファンクションポイント法での見方</span>外部入力</td></tr>
+<tr role="row"><th id="fp-table-7-r1" scope="row" role="rowheader" headers="fp-table-7-c0">注文登録画面</th><td role="cell" headers="fp-table-7-r1 fp-table-7-c1"><span class="study-comparison__label" aria-hidden="true">ファンクションポイント法での見方</span>外部入力</td></tr>
+<tr role="row"><th id="fp-table-7-r2" scope="row" role="rowheader" headers="fp-table-7-c0">売上集計帳票</th><td role="cell" headers="fp-table-7-r2 fp-table-7-c1"><span class="study-comparison__label" aria-hidden="true">ファンクションポイント法での見方</span>外部出力</td></tr>
+<tr role="row"><th id="fp-table-7-r3" scope="row" role="rowheader" headers="fp-table-7-c0">顧客マスタ</th><td role="cell" headers="fp-table-7-r3 fp-table-7-c1"><span class="study-comparison__label" aria-hidden="true">ファンクションポイント法での見方</span>内部論理ファイル</td></tr>
+<tr role="row"><th id="fp-table-7-r4" scope="row" role="rowheader" headers="fp-table-7-c0">商品マスタ参照</th><td role="cell" headers="fp-table-7-r4 fp-table-7-c1"><span class="study-comparison__label" aria-hidden="true">ファンクションポイント法での見方</span>外部インタフェースファイル</td></tr>
+<tr role="row"><th id="fp-table-7-r5" scope="row" role="rowheader" headers="fp-table-7-c0">注文検索</th><td role="cell" headers="fp-table-7-r5 fp-table-7-c1"><span class="study-comparison__label" aria-hidden="true">ファンクションポイント法での見方</span>外部照会</td></tr>
+</tbody>
+</table>
 
 問題文で読むときは、次の順で整理すると分かりやすいです。
 
@@ -298,15 +319,18 @@ $$
 
 ファンクションポイント法で混同しやすいのは、プログラムステップ法、標準タスク法、類推見積法に加えて、COCOMOなどの見積モデルです。
 
-| 用語 | 意味 | 判断の合図 |
-|---|---|---|
-| ファンクションポイント法 | 機能数と複雑さから見積もる | 外部入力、外部出力、内部論理ファイル |
-| プログラムステップ法 | プログラムの行数やステップ数から見積もる | ステップ数、行数、LOC |
-| 標準タスク法 | WBSで作業を分解し、作業ごとの工数を見積もる | WBS、作業、標準工数 |
-| 類推見積法 | 過去の類似プロジェクトを参考に見積もる | 過去実績、類似例、差異分析 |
-| COCOMO | ソフトウェア規模などから工数・期間を推定する | 規模、工数、期間、係数 |
-| Dotyモデル | プログラム規模から工数を考える | ステップ数、規模、工数 |
-| Putnamモデル | 開発規模・工数・期間の関係から見積もる | 開発期間、工数、規模 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-8-c0" scope="col" role="columnheader">用語</th><th id="fp-table-8-c1" scope="col" role="columnheader">意味</th><th id="fp-table-8-c2" scope="col" role="columnheader">判断の合図</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-8-r0" scope="row" role="rowheader" headers="fp-table-8-c0">ファンクションポイント法</th><td role="cell" headers="fp-table-8-r0 fp-table-8-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>機能数と複雑さから見積もる</td><td role="cell" headers="fp-table-8-r0 fp-table-8-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>外部入力、外部出力、内部論理ファイル</td></tr>
+<tr role="row"><th id="fp-table-8-r1" scope="row" role="rowheader" headers="fp-table-8-c0">プログラムステップ法</th><td role="cell" headers="fp-table-8-r1 fp-table-8-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>プログラムの行数やステップ数から見積もる</td><td role="cell" headers="fp-table-8-r1 fp-table-8-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>ステップ数、行数、LOC</td></tr>
+<tr role="row"><th id="fp-table-8-r2" scope="row" role="rowheader" headers="fp-table-8-c0">標準タスク法</th><td role="cell" headers="fp-table-8-r2 fp-table-8-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>WBSで作業を分解し、作業ごとの工数を見積もる</td><td role="cell" headers="fp-table-8-r2 fp-table-8-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>WBS、作業、標準工数</td></tr>
+<tr role="row"><th id="fp-table-8-r3" scope="row" role="rowheader" headers="fp-table-8-c0">類推見積法</th><td role="cell" headers="fp-table-8-r3 fp-table-8-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>過去の類似プロジェクトを参考に見積もる</td><td role="cell" headers="fp-table-8-r3 fp-table-8-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>過去実績、類似例、差異分析</td></tr>
+<tr role="row"><th id="fp-table-8-r4" scope="row" role="rowheader" headers="fp-table-8-c0">COCOMO</th><td role="cell" headers="fp-table-8-r4 fp-table-8-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>ソフトウェア規模などから工数・期間を推定する</td><td role="cell" headers="fp-table-8-r4 fp-table-8-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>規模、工数、期間、係数</td></tr>
+<tr role="row"><th id="fp-table-8-r5" scope="row" role="rowheader" headers="fp-table-8-c0">Dotyモデル</th><td role="cell" headers="fp-table-8-r5 fp-table-8-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>プログラム規模から工数を考える</td><td role="cell" headers="fp-table-8-r5 fp-table-8-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>ステップ数、規模、工数</td></tr>
+<tr role="row"><th id="fp-table-8-r6" scope="row" role="rowheader" headers="fp-table-8-c0">Putnamモデル</th><td role="cell" headers="fp-table-8-r6 fp-table-8-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>開発規模・工数・期間の関係から見積もる</td><td role="cell" headers="fp-table-8-r6 fp-table-8-c2"><span class="study-comparison__label" aria-hidden="true">判断の合図</span>開発期間、工数、規模</td></tr>
+</tbody>
+</table>
 
 特に、ファンクションポイント法とプログラムステップ法は混同しやすいです。
 
@@ -324,15 +348,18 @@ $$
 
 ### さらに注意したいひっかけ
 
-| ひっかけ表現 | なぜ注意する？ |
-|---|---|
-| プログラムごとのステップ数を積算する | プログラムステップ法の説明 |
-| WBSを作成して各作業の工数を見積もる | 標準タスク法の説明 |
-| 過去の類似例から見積もる | 類推見積法の説明 |
-| 開発規模から工数や期間を推定する | COCOMOなどの見積モデルの説明 |
-| 開発者の経験だけで見積もる | ファンクションポイント法の中心ではない |
-| 画面数だけで正確に見積もる | 複雑さやファイル、照会なども見る |
-| ソースコード完成後にしか使えない | 機能仕様から見積もれるのが特徴 |
+<table class="study-comparison study-comparison--stack" role="table">
+<thead role="rowgroup"><tr role="row"><th id="fp-table-9-c0" scope="col" role="columnheader">ひっかけ表現</th><th id="fp-table-9-c1" scope="col" role="columnheader">なぜ注意する？</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th id="fp-table-9-r0" scope="row" role="rowheader" headers="fp-table-9-c0">プログラムごとのステップ数を積算する</th><td role="cell" headers="fp-table-9-r0 fp-table-9-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>プログラムステップ法の説明</td></tr>
+<tr role="row"><th id="fp-table-9-r1" scope="row" role="rowheader" headers="fp-table-9-c0">WBSを作成して各作業の工数を見積もる</th><td role="cell" headers="fp-table-9-r1 fp-table-9-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>標準タスク法の説明</td></tr>
+<tr role="row"><th id="fp-table-9-r2" scope="row" role="rowheader" headers="fp-table-9-c0">過去の類似例から見積もる</th><td role="cell" headers="fp-table-9-r2 fp-table-9-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>類推見積法の説明</td></tr>
+<tr role="row"><th id="fp-table-9-r3" scope="row" role="rowheader" headers="fp-table-9-c0">開発規模から工数や期間を推定する</th><td role="cell" headers="fp-table-9-r3 fp-table-9-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>COCOMOなどの見積モデルの説明</td></tr>
+<tr role="row"><th id="fp-table-9-r4" scope="row" role="rowheader" headers="fp-table-9-c0">開発者の経験だけで見積もる</th><td role="cell" headers="fp-table-9-r4 fp-table-9-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>ファンクションポイント法の中心ではない</td></tr>
+<tr role="row"><th id="fp-table-9-r5" scope="row" role="rowheader" headers="fp-table-9-c0">画面数だけで正確に見積もる</th><td role="cell" headers="fp-table-9-r5 fp-table-9-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>複雑さやファイル、照会なども見る</td></tr>
+<tr role="row"><th id="fp-table-9-r6" scope="row" role="rowheader" headers="fp-table-9-c0">ソースコード完成後にしか使えない</th><td role="cell" headers="fp-table-9-r6 fp-table-9-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>機能仕様から見積もれるのが特徴</td></tr>
+</tbody>
+</table>
 
 ファンクションポイント法は、開発言語に依存しにくい見積方法として扱われます。
 
@@ -340,15 +367,24 @@ $$
 
 ## 確認問題（基本情報技術者試験対策）
 
+### 問1：ファンクションポイント値を計算する
+
 あるシステムについて、外部入力が3個で重み4、外部出力が2個で重み5、内部論理ファイルが1個で重み10であった。その他の機能はない。複雑さの補正係数を0.8とすると、補正後のファンクションポイント値はいくらか。
 
-- ア. 25.6
-- イ. 32
-- ウ. 40
-- エ. 50
+<div class="fe-fp-quiz" data-quiz="calculation">
+<fieldset><legend>選択肢を選ぶ</legend>
+<label><input type="radio" name="fe-fp-calculation" value="a"> <span>ア．25.6</span></label>
+<label><input type="radio" name="fe-fp-calculation" value="b"> <span>イ．32</span></label>
+<label><input type="radio" name="fe-fp-calculation" value="c"> <span>ウ．40</span></label>
+<label><input type="radio" name="fe-fp-calculation" value="d"> <span>エ．50</span></label>
+</fieldset>
+<div class="fe-fp-quiz-actions" hidden><button type="button" data-check>答え合わせ</button>
+<button type="button" data-retry>もう一度</button></div>
+<p data-feedback role="status" hidden></p>
+</div>
 
 <details markdown="1">
-<summary>▶ クリックして答えと解説を見る（ここを開く）</summary>
+<summary>正解と解説を見る（タップして開く）</summary>
 
 **正解：ア**
 
@@ -376,25 +412,20 @@ $$
 
 </details>
 
-### 確認問題：見積り手法を選ぶ
+### 問2：見積り手法を選ぶ
 
 開発言語が未定の業務システムについて、登録・集計・照会などの機能とその複雑さを調べ、ソフトウェアの規模を見積もりたい。適切な方法はどれか。
 
-- ア. 標準タスク法
-- イ. 類推見積法
-- ウ. プログラムステップ法
-- エ. ファンクションポイント法
-
-<div class="fe-fp-quiz" id="fe-fp-quiz" hidden>
+<div class="fe-fp-quiz" data-quiz="method">
 <fieldset><legend>選択肢を選ぶ</legend>
-<label><input type="radio" name="fe-fp-answer" value="a"> ア</label>
-<label><input type="radio" name="fe-fp-answer" value="b"> イ</label>
-<label><input type="radio" name="fe-fp-answer" value="c"> ウ</label>
-<label><input type="radio" name="fe-fp-answer" value="d"> エ</label>
+<label><input type="radio" name="fe-fp-method" value="a"> <span>ア．標準タスク法</span></label>
+<label><input type="radio" name="fe-fp-method" value="b"> <span>イ．類推見積法</span></label>
+<label><input type="radio" name="fe-fp-method" value="c"> <span>ウ．プログラムステップ法</span></label>
+<label><input type="radio" name="fe-fp-method" value="d"> <span>エ．ファンクションポイント法</span></label>
 </fieldset>
-<button type="button" data-check>答え合わせ</button>
-<button type="button" data-retry>もう一度</button>
-<p data-feedback role="status"></p>
+<div class="fe-fp-quiz-actions" hidden><button type="button" data-check>答え合わせ</button>
+<button type="button" data-retry>もう一度</button></div>
+<p data-feedback role="status" hidden></p>
 </div>
 
 <details markdown="1">
