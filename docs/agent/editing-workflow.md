@@ -81,6 +81,8 @@ This parser does not evaluate CSS, JavaScript, responsive layout, or all malform
 HTML. Keep the browser verification in the interactive-learning guide, and report
 code inspection, rendered-HTML checks, and browser operation separately.
 
+For new or updated study pages, review the rendered `<title>` including the site-name suffix. The audit reports titles of 70 or more Unicode characters and lists every title-length warning in the Actions log. Treat this as a Bing-oriented review cue, not a universal ranking limit. Check current rendered output and existing `_data/seo_title_overrides.yml` before shortening; preserve the visible H1 and article scope, and use a concise search-only override when appropriate. Do not re-edit already resolved pages solely because a crawler report is stale. Existing warnings remain nonblocking.
+
 Run `python -m unittest discover -s tests -p 'test_rendered_content.py' -v`
 when modifying the detector. Cross-article audit decisions remain in study-site-audit;
 this check lives here because it reads the exact Jekyll build output.

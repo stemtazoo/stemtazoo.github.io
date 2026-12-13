@@ -34,6 +34,21 @@ class HeadingAuditTests(unittest.TestCase):
         html = document('<title>' + 'A' * 71 + '</title>', '<h1>説明</h1>')
         self.assertIn('title_too_long', self.codes(html))
 
+    def test_title_length_boundary_and_site_suffix(self):
+        suffix = ' | 学習ノート'
+        for length in (69, 70, 71):
+            with self.subTest(length=length):
+                h1 = '字' * (length - len(suffix))
+                html = document('<title>' + h1 + suffix + '</title>',
+                                '<h1>' + h1 + '</h1>')
+                self.assertEqual(length >= 70, 'title_too_long' in self.codes(html))
+
+    def test_long_override_still_reported(self):
+        html = document('<title>' + '字' * 70 + '</title>'
+                        '<meta name="stemtazoo-seo-title-override" content="true">',
+                        '<h1>可視タイトル</h1>')
+        self.assertIn('title_too_long', self.codes(html))
+
     def test_intentional_shorter_seo_title_keeps_h1(self):
         html = document('<title>短いSEOタイトル【G検定】</title>'
                         '<meta name="stemtazoo-seo-title-override" content="true">',
