@@ -8,8 +8,10 @@ fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 16
 date: 2026-09-23
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-13
 ---
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-cio-quiz.css' | relative_url }}">
 
 ## まず結論
 
@@ -17,19 +19,16 @@ last_modified_at: 2026-10-25
 
 基本情報技術者試験では、役職名を丸暗記するより、**何を統括する人か**で見分けるのがポイントです。
 
-```text
-経営全体
-→ CEO
-
-財務
-→ CFO
-
-技術・研究開発
-→ CTO
-
-情報・情報システム戦略
-→ CIO
-```
+<figure class="cio-roles" aria-label="最高責任者の担当領域の比較">
+  <div class="cio-role-grid">
+    <div><strong>CIO｜情報・IT戦略</strong><span>経営に情報をどう生かすか</span></div>
+    <div><strong>CEO｜経営全体</strong><span>会社全体をどこへ導くか</span></div>
+    <div><strong>CFO｜財務</strong><span>資金をどう確保・管理するか</span></div>
+    <div><strong>CTO｜技術・研究開発</strong><span>技術をどう伸ばすか</span></div>
+    <div><strong>CISO｜情報セキュリティ</strong><span>情報資産をどう守るか</span></div>
+  </div>
+  <figcaption>担当領域を比較した模式図です。実際の役職の上下関係や権限は企業によって異なります。</figcaption>
+</figure>
 
 CIOなら、まず **I = Information** に注目します。
 
@@ -37,13 +36,16 @@ CIOなら、まず **I = Information** に注目します。
 
 会社の最高責任者を、担当分野ごとに分けて考えてみます。
 
-| 役職 | 英語 | 主な担当 |
-|---|---|---|
-| CEO | Chief Executive Officer | 経営全体 |
-| CFO | Chief Financial Officer | 財務 |
-| CTO | Chief Technology Officer | 技術・研究開発 |
-| CIO | Chief Information Officer | 情報・情報システム |
-| CISO | Chief Information Security Officer | 情報セキュリティ |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="cio-t1117-c0">役職</th><th scope="col" role="columnheader" id="cio-t1117-c1">英語</th><th scope="col" role="columnheader" id="cio-t1117-c2">主な担当</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t1117-r0" headers="cio-t1117-c0">CEO</th><td role="cell" headers="cio-t1117-r0 cio-t1117-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Chief Executive Officer</td><td role="cell" headers="cio-t1117-r0 cio-t1117-c2"><span class="study-comparison__label" aria-hidden="true">主な担当</span>経営全体</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t1117-r1" headers="cio-t1117-c0">CFO</th><td role="cell" headers="cio-t1117-r1 cio-t1117-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Chief Financial Officer</td><td role="cell" headers="cio-t1117-r1 cio-t1117-c2"><span class="study-comparison__label" aria-hidden="true">主な担当</span>財務</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t1117-r2" headers="cio-t1117-c0">CTO</th><td role="cell" headers="cio-t1117-r2 cio-t1117-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Chief Technology Officer</td><td role="cell" headers="cio-t1117-r2 cio-t1117-c2"><span class="study-comparison__label" aria-hidden="true">主な担当</span>技術・研究開発</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t1117-r3" headers="cio-t1117-c0">CIO</th><td role="cell" headers="cio-t1117-r3 cio-t1117-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Chief Information Officer</td><td role="cell" headers="cio-t1117-r3 cio-t1117-c2"><span class="study-comparison__label" aria-hidden="true">主な担当</span>情報・情報システム</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t1117-r4" headers="cio-t1117-c0">CISO</th><td role="cell" headers="cio-t1117-r4 cio-t1117-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Chief Information Security Officer</td><td role="cell" headers="cio-t1117-r4 cio-t1117-c2"><span class="study-comparison__label" aria-hidden="true">主な担当</span>情報セキュリティ</td></tr>
+  </tbody>
+</table>
 
 英語の真ん中の単語を見ると、役割を思い出しやすくなります。
 
@@ -99,24 +101,30 @@ CIOは、情報管理や情報システム戦略などを統括します。
 
 選択肢に出てくる言葉から担当領域を判断します。
 
-| 選択肢のキーワード | 判断 |
-|---|---|
-| 経営戦略、業務執行、経営全体 | CEO |
-| 資金調達、財務報告、財務戦略 | CFO |
-| 技術戦略、研究開発 | CTO |
-| 情報管理、情報システム、情報戦略 | CIO |
-| 情報セキュリティ方針、情報資産の保護、セキュリティリスク | CISO |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="cio-t2002-c0">選択肢のキーワード</th><th scope="col" role="columnheader" id="cio-t2002-c1">判断</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2002-r0" headers="cio-t2002-c0">経営戦略、業務執行、経営全体</th><td role="cell" headers="cio-t2002-r0 cio-t2002-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>CEO</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2002-r1" headers="cio-t2002-c0">資金調達、財務報告、財務戦略</th><td role="cell" headers="cio-t2002-r1 cio-t2002-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>CFO</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2002-r2" headers="cio-t2002-c0">技術戦略、研究開発</th><td role="cell" headers="cio-t2002-r2 cio-t2002-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>CTO</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2002-r3" headers="cio-t2002-c0">情報管理、情報システム、情報戦略</th><td role="cell" headers="cio-t2002-r3 cio-t2002-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>CIO</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2002-r4" headers="cio-t2002-c0">情報セキュリティ方針、情報資産の保護、セキュリティリスク</th><td role="cell" headers="cio-t2002-r4 cio-t2002-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>CISO</td></tr>
+  </tbody>
+</table>
 
 ### CIOとシステム運用・監査の担当者の違い
 
 CIOと現場の責任者は、どちらも情報システムに関わります。ただし、**何のために判断するか**が違います。
 
-| 役割 | 判断の中心 |
-|---|---|
-| **CIO（最高情報責任者）** | **経営戦略に合わせた全社の情報戦略・IT投資の方針** |
-| 情報システム部門の責任者 | システムの開発・運用状況を把握し、具体的な改善を進める |
-| システム監査人 | システムの管理・運用を独立した立場で評価・助言する |
-| 運用管理責任者 | 日常の問合せや障害に対応し、運用を管理する |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="cio-t2250-c0">役割</th><th scope="col" role="columnheader" id="cio-t2250-c1">判断の中心</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2250-r0" headers="cio-t2250-c0"><strong>CIO（最高情報責任者）</strong></th><td role="cell" headers="cio-t2250-r0 cio-t2250-c1"><span class="study-comparison__label" aria-hidden="true">判断の中心</span><strong>経営戦略に合わせた全社の情報戦略・IT投資の方針</strong></td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2250-r1" headers="cio-t2250-c0">情報システム部門の責任者</th><td role="cell" headers="cio-t2250-r1 cio-t2250-c1"><span class="study-comparison__label" aria-hidden="true">判断の中心</span>システムの開発・運用状況を把握し、具体的な改善を進める</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2250-r2" headers="cio-t2250-c0">システム監査人</th><td role="cell" headers="cio-t2250-r2 cio-t2250-c1"><span class="study-comparison__label" aria-hidden="true">判断の中心</span>システムの管理・運用を独立した立場で評価・助言する</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="cio-t2250-r3" headers="cio-t2250-c0">運用管理責任者</th><td role="cell" headers="cio-t2250-r3 cio-t2250-c1"><span class="study-comparison__label" aria-hidden="true">判断の中心</span>日常の問合せや障害に対応し、運用を管理する</td></tr>
+  </tbody>
+</table>
 
 ### 「最適化」という言葉だけで判断しない
 
@@ -144,6 +152,78 @@ CIOが運用状況に関与しないという意味ではありません。**経
 ```
 
 特にCIOを問われたら、**Informationに対応する説明を探す**と素早く切れます。
+
+### 触って覚える：最高責任者の役割
+
+事例を読んで、何を統括する役職かを選びましょう。回答後に理由を確認できます。最後に5問中の正解数が表示されます。
+
+<script defer src="{{ '/assets/js/fe-cio-quiz.js' | relative_url }}"></script>
+
+<div class="fe-learning-demo cio-quiz" data-cio-quiz hidden>
+  <p data-cio-progress>第1問 / 5問</p>
+  <p class="cio-quiz__question" data-cio-question tabindex="-1"></p>
+  <div class="cio-quiz__choices" role="group" aria-label="最高責任者の選択">
+    <button type="button" class="cio-quiz__button" data-cio-choice="CEO">CEO</button>
+    <button type="button" class="cio-quiz__button" data-cio-choice="CFO">CFO</button>
+    <button type="button" class="cio-quiz__button" data-cio-choice="CTO">CTO</button>
+    <button type="button" class="cio-quiz__button" data-cio-choice="CIO">CIO</button>
+    <button type="button" class="cio-quiz__button" data-cio-choice="CISO">CISO</button>
+  </div>
+  <p class="cio-quiz__feedback" data-cio-feedback role="status" aria-atomic="true"></p>
+  <div class="cio-quiz__actions">
+    <button type="button" class="cio-quiz__button cio-quiz__next" data-cio-next disabled>次の問題</button>
+    <button type="button" class="cio-quiz__button" data-cio-reset>最初から</button>
+  </div>
+</div>
+
+<div data-cio-fallback markdown="1">
+
+**事例1：** 全社の業務データを活用するため、経営目標に沿ったIT投資計画を策定する。
+
+<details markdown="1" data-cio-case="CIO">
+<summary>役職と理由を確認する（タップして開く）</summary>
+
+経営戦略と整合する全社の情報・IT投資はCIOの担当領域です。
+
+</details>
+
+**事例2：** 新製品の研究開発方針と技術開発計画を策定する。
+
+<details markdown="1" data-cio-case="CTO">
+<summary>役職と理由を確認する（タップして開く）</summary>
+
+技術戦略と研究開発を統括する役職はCTOです。
+
+</details>
+
+**事例3：** 新工場の建設に必要な資金調達方針を策定する。
+
+<details markdown="1" data-cio-case="CFO">
+<summary>役職と理由を確認する（タップして開く）</summary>
+
+資金調達や財務戦略はCFOの担当領域です。
+
+</details>
+
+**事例4：** 会社全体の経営方針と業務執行を統括する。
+
+<details markdown="1" data-cio-case="CEO">
+<summary>役職と理由を確認する（タップして開く）</summary>
+
+会社全体の経営を統括する役職はCEOです。
+
+</details>
+
+**事例5：** 情報資産を保護するため、全社の情報セキュリティ方針を策定する。
+
+<details markdown="1" data-cio-case="CISO">
+<summary>役職と理由を確認する（タップして開く）</summary>
+
+情報セキュリティを中心に統括する役職はCISOです。
+
+</details>
+
+</div>
 
 ## どんな場面で使う？
 
