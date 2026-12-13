@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 連鎖律（Chain Rule）とは？誤差逆伝播との関係【G検定対策】
-description: "連鎖律を、合成関数の微分を各段階の微分の積としてつなぐルールとして整理します。ニューラルネットワークの誤差逆伝播で出力側から各重みの勾配を求める仕組みとの関係と、勾配降下法との役割の違いをG検定向けに確認します。"
+description: "連鎖律（Chain Rule）は、合成関数の微分を各段階の微分の積として求める数学的なルールです。多層ニューラルネットワークで誤差逆伝播法が出力側から各重みの勾配を効率よく計算する仕組みを整理し、求めた勾配を使ってパラメータを更新する勾配降下法との役割の違いを確認します。"
 permalink: /gk/chain-rule/
 tags: [gk, neural_network]
 gk_section: ディープラーニングの概要/誤差逆伝播法（Backpropagation）
 gk_order: 1
-last_modified_at: 2026-08-21
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

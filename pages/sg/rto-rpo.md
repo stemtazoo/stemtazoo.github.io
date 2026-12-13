@@ -1,10 +1,10 @@
 ---
 layout: page
 title: "RTOとRPOとは？復旧目標の違いを整理【SG試験】"
-description: "RTOは「いつまでに復旧するか」、RPOは「どの時点までデータを戻すか」を示す復旧目標です。SG試験で混同しやすいRTOとRPOの違いを、バックアップとの関係や判断基準とあわせて整理します。"
+description: "RTOは障害発生からいつまでに復旧するかを示す目標復旧時間、RPOはどの時点のデータまで戻すかを示す目標復旧時点です。RTOが4時間、RPOが1時間の場合の具体例から、復旧手順やバックアップとの関係を理解します。業務や機能をどこまで戻すかを示すRLOとの違いも整理します。"
 permalink: /sg/rto-rpo/
 tags: [sg, risk_assessment, it_security_operations, sg-security-management]
-last_modified_at: 2026-09-22
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

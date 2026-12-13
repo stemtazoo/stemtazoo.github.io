@@ -1,12 +1,12 @@
 ---
 layout: page
 title: "NCO・IPA・JPCERT/CC・CSIRTの違い｜対象と活動で比較【SG試験】"
-description: "政府全体の施策、自組織の対応、組織間の調整、IPAによる支援事業を対象と活動で比較します。NISCは改組前の名称としてNCOと区別し、同じ事故でJ-CSIPの共有とJ-CRATの分析支援がどう関わるかを読み分けます。"
+description: "NCO・IPA・JPCERT/CC・CSIRTの違いを、政府全体、自組織、関係組織間という対応範囲と活動内容から整理します。旧称NISCとの関係や、IPAのJ-CSIPによる攻撃情報の共有とJ-CRATによる分析・助言の違いを比較し、インシデント発生時の支援主体を判断する基準を確認します。"
 permalink: /sg/security-org-cheatsheet/
 tags: [sg, sg-security-management, cheatsheet]
 prev: /sg/ipa/
 next: /sg/security-org-practice/
-last_modified_at: 2026-10-21
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
