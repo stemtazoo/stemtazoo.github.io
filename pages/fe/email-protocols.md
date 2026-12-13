@@ -1,14 +1,14 @@
 ---
 layout: page
 title: SMTPとは？POP3・IMAP・MIMEとの違いとメール送受信の仕組み【基本情報技術者試験】
-description: SMTP・POP3・IMAP・MIMEの役割を、メール送受信の流れに沿って整理し、基本情報技術者試験で選択肢を切る判断軸を解説します。
+description: SMTPはメールの送信・転送、POP3は端末への取出し、IMAPはサーバ上でのメール管理に使われます。メール送受信の流れに沿って各プロトコルを比較し、複数端末での既読状態の共有や、日本語・添付ファイルを扱うMIMEの役割を整理します。基本情報技術者試験での判断にも役立ちます。
 permalink: /fe/email-protocols/
 tags: [fe, fe-technology, network, email]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 70
 date: 2026-07-20
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: エンディアンとは？ビッグとリトルのバイト格納順序【基本情報技術者試験】
-description: エンディアンは複数バイトのデータをメモリに置く順序。16進数をバイト単位に分け、ビッグエンディアンとリトルエンディアンを正しく見分ける方法を解説します。
+description: エンディアンとは複数バイトのデータをメモリに格納する順序です。ビッグエンディアンは上位バイト、リトルエンディアンは下位バイトを小さいアドレスに置きます。16進数を2桁ずつ区切る例と配置を切り替える教材で、各桁やビットの順序を反転するわけではないことを確認できます。
 permalink: /fe/endian/
 tags: [fe, fe-technology, basic-theory, computer-architecture]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 255
 date: 2026-10-27
-last_modified_at: 2026-10-29
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論

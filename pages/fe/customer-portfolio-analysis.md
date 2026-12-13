@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 顧客ポートフォリオ分析とは？購買規模と自社取引額から営業優先度を判断する【基本情報技術者試験】
-description: 取引先の購買規模と自社との取引実績を2軸で整理し、未開拓余地・重要顧客・営業優先度を判断する方法をFE科目A向けに解説します。
+description: 顧客ポートフォリオ分析は、顧客の購買規模と自社との取引実績を二つの軸で比較し、営業方針を考える手法です。購買規模が大きく自社取引が少ない顧客の未開拓余地と、既に取引が多い重要顧客の維持を区別します。二軸グラフで右上が常に営業強化の最優先とは限らない理由も整理します。
 permalink: /fe/customer-portfolio-analysis/
 tags: [fe, fe-strategy, business-strategy, marketing]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 165
 date: 2026-09-08
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
