@@ -1,0 +1,55 @@
+name: Mobile existing article audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/plan_mobile_audit.py'
+      - 'tests/test_mobile_audit_plan.py'
+      - 'tests/mobile-audit-batch.json'
+      - '.github/workflows/mobile-existing-audit.yml'
+  workflow_dispatch:
+    inputs:
+      pages_json:
+        description: 'JSON array of 1–10 local study permalinks; empty uses pilot batch'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_mobile_audit_plan.py' -v
+      - name: Plan audit
+        env:
+          PAGES_JSON: ${{ inputs.pages_json }}
+        run: python scripts/plan_mobile_audit.py --pages-json "$PAGES_JSON" --output artifacts/mobile-layout/selection.json
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - run: python -m pip install -r tests/browser/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          p=json.loads(Path('artifacts/mobile-layout/selection.json').read_text())
+          cmd=['python','scripts/check_mobile_layout.py']
+          for url in p['pages']:
+              cmd += ['--page',url]
+          subprocess.run(cmd,check=True)
+          PY
+      - run: python scripts/triage_mobile_layout.py --input artifacts/mobile-layout/report.json --output artifacts/mobile-layout/triage.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-existing-audit
+          path: artifacts/mobile-layout/
+          retention-days: 14
