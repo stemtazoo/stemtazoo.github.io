@@ -8,26 +8,17 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 10
 date: 2026-07-18
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
 
 LAN間接続装置（ネットワーク接続装置）は、**どの層で動作し、何を見て中継するか**で切り分けます。
 
-```text
-信号を再生する
-→ リピータ
-
-MACアドレスで中継する
-→ ブリッジ
-
-IPアドレスで経路を選ぶ
-→ ルータ
-
-異なる通信方式を変換する
-→ ゲートウェイ
-```
+- 信号を再生する → リピータ
+- MACアドレスで中継する → ブリッジ
+- IPアドレスで経路を選ぶ → ルータ
+- 異なる通信方式を変換する → ゲートウェイ
 
 基本情報技術者試験では、次の一文を覚えておくと判断しやすくなります。
 
@@ -41,19 +32,10 @@ IPアドレスで経路を選ぶ
 
 ただし、同じ情報を見ているわけではありません。
 
-```text
-リピータ
-→ 宛先を判断せず信号を再生する
-
-ブリッジ
-→ MACアドレスを見る
-
-ルータ
-→ IPアドレスを見る
-
-ゲートウェイ
-→ 通信方式やデータ形式の違いを見る
-```
+- リピータ → 宛先を判断せず信号を再生する
+- ブリッジ → MACアドレスを見る
+- ルータ → IPアドレスを見る
+- ゲートウェイ → 通信方式やデータ形式の違いを見る
 
 この違いを理解すると、「LAN同士を接続する装置」という似た表現が並んでも、選択肢を切り分けられます。
 
@@ -104,13 +86,9 @@ IPアドレスで経路を選ぶ
 
 通信路を通るうちに弱くなった電気信号や光信号を再生・整形し、より遠くまで届けます。
 
-```text
-弱くなった信号
-↓
-再生・整形
-↓
-次の区間へ送る
-```
+1. 弱くなった信号
+2. 再生・整形
+3. 次の区間へ送る
 
 リピータは、MACアドレスやIPアドレスを見て転送先を判断しません。
 
@@ -120,11 +98,8 @@ IPアドレスで経路を選ぶ
 
 フレームに含まれるMACアドレスを確認し、どちら側のLANへ流すかを判断します。
 
-```text
-宛先MACアドレスを確認
-↓
-必要な側へフレームを転送
-```
+1. 宛先MACアドレスを確認
+2. 必要な側へフレームを転送
 
 現在では、同じ考え方を多数のポートへ広げたL2スイッチが一般的です。
 
@@ -134,23 +109,15 @@ IPアドレスで経路を選ぶ
 
 宛先IPアドレスとルーティングテーブルを確認し、パケットを次にどこへ送るか決めます。
 
-```text
-宛先IPアドレスを確認
-↓
-ルーティングテーブルを参照
-↓
-次の経路へ転送
-```
+1. 宛先IPアドレスを確認
+2. ルーティングテーブルを参照
+3. 次の経路へ転送
 
 ルータは、異なるネットワーク同士を接続します。
 
-```text
-192.168.1.0/24
-        ↓
-      ルータ
-        ↓
-192.168.2.0/24
-```
+1. 192.168.1.0/24
+2. ルータ
+3. 192.168.2.0/24
 
 IPアドレスの変換まで問われる場合は、[NATとは？プライベートIPアドレスをグローバルIPアドレスへ変換する仕組み](/fe/nat/)もあわせて確認すると理解しやすくなります。
 
@@ -160,13 +127,9 @@ IPアドレスの変換まで問われる場合は、[NATとは？プライベ�
 
 試験では、ネットワーク層より上位の層を含めたプロトコル変換を担う装置として整理されます。第1〜3層だけに限定されません。ただし、実際のゲートウェイが必ず7層すべてを変換するわけではなく、処理する層は機能によって異なります。
 
-```text
-異なる通信方式
-↓
-プロトコルやデータ形式を変換
-↓
-相互に通信できるようにする
-```
+1. 異なる通信方式
+2. プロトコルやデータ形式を変換
+3. 相互に通信できるようにする
 
 ただし、実務では「デフォルトゲートウェイ」のように、外部ネットワークへの出口となるルータをゲートウェイと呼ぶこともあります。
 
@@ -176,66 +139,28 @@ IPアドレスの変換まで問われる場合は、[NATとは？プライベ�
 
 ### 4つの装置の比較
 
-<table class="study-comparison study-comparison--stack" role="table" aria-label="4つのLAN間接続装置の比較">
-  <thead role="rowgroup">
-    <tr role="row">
-      <th id="lan-device-compare-c0" scope="col" role="columnheader">装置</th>
-      <th id="lan-device-compare-c1" scope="col" role="columnheader">主な層</th>
-      <th id="lan-device-compare-c2" scope="col" role="columnheader">判断に使うもの・役割</th>
-    </tr>
-  </thead>
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th id="lan-mobile-c0" scope="col" role="columnheader">装置</th><th id="lan-mobile-c1" scope="col" role="columnheader">主な層と判断に使うもの・役割</th></tr></thead>
   <tbody role="rowgroup">
-    <tr role="row">
-      <th id="lan-device-compare-r0" scope="row" role="rowheader" headers="lan-device-compare-c0">リピータ</th>
-      <td role="cell" headers="lan-device-compare-r0 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>物理層</td>
-      <td role="cell" headers="lan-device-compare-r0 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>信号を再生する</td>
-    </tr>
-    <tr role="row">
-      <th id="lan-device-compare-r1" scope="row" role="rowheader" headers="lan-device-compare-c0">ブリッジ</th>
-      <td role="cell" headers="lan-device-compare-r1 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>データリンク層</td>
-      <td role="cell" headers="lan-device-compare-r1 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>MACアドレスで中継する</td>
-    </tr>
-    <tr role="row">
-      <th id="lan-device-compare-r2" scope="row" role="rowheader" headers="lan-device-compare-c0">ルータ</th>
-      <td role="cell" headers="lan-device-compare-r2 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>ネットワーク層</td>
-      <td role="cell" headers="lan-device-compare-r2 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>IPアドレスで経路を選ぶ</td>
-    </tr>
-    <tr role="row">
-      <th id="lan-device-compare-r3" scope="row" role="rowheader" headers="lan-device-compare-c0">ゲートウェイ</th>
-      <td role="cell" headers="lan-device-compare-r3 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>上位層を含む</td>
-      <td role="cell" headers="lan-device-compare-r3 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>プロトコルや形式を変換する</td>
-    </tr>
+    <tr role="row"><th id="lan-mobile-r0" scope="row" role="rowheader" headers="lan-mobile-c0">リピータ</th><td role="cell" headers="lan-mobile-r0 lan-mobile-c1"><span class="study-comparison__label" aria-hidden="true">主な層と判断に使うもの・役割</span><strong>主な層：</strong>物理層<br><strong>役割：</strong>信号を再生する</td></tr>
+    <tr role="row"><th id="lan-mobile-r1" scope="row" role="rowheader" headers="lan-mobile-c0">ブリッジ</th><td role="cell" headers="lan-mobile-r1 lan-mobile-c1"><span class="study-comparison__label" aria-hidden="true">主な層と判断に使うもの・役割</span><strong>主な層：</strong>データリンク層<br><strong>役割：</strong>MACアドレスで中継する</td></tr>
+    <tr role="row"><th id="lan-mobile-r2" scope="row" role="rowheader" headers="lan-mobile-c0">ルータ</th><td role="cell" headers="lan-mobile-r2 lan-mobile-c1"><span class="study-comparison__label" aria-hidden="true">主な層と判断に使うもの・役割</span><strong>主な層：</strong>ネットワーク層<br><strong>役割：</strong>IPアドレスで経路を選ぶ</td></tr>
+    <tr role="row"><th id="lan-mobile-r3" scope="row" role="rowheader" headers="lan-mobile-c0">ゲートウェイ</th><td role="cell" headers="lan-mobile-r3 lan-mobile-c1"><span class="study-comparison__label" aria-hidden="true">主な層と判断に使うもの・役割</span><strong>主な層：</strong>上位層を含む<br><strong>役割：</strong>プロトコルや形式を変換する</td></tr>
   </tbody>
 </table>
 
 ### 選択肢の読み方
 
-```text
-物理層で接続
-→ リピータ
-
-データリンク層で接続
-→ ブリッジ
-
-ネットワーク層で接続
-→ ルータ
-
-ネットワーク層より上位で接続
-→ ゲートウェイ
-```
+- 物理層で接続 → リピータ
+- データリンク層で接続 → ブリッジ
+- ネットワーク層で接続 → ルータ
+- ネットワーク層より上位で接続 → ゲートウェイ
 
 層の名前を忘れた場合は、何を見ているかを考えます。
 
-```text
-信号
-→ 第1層
-
-MACアドレス
-→ 第2層
-
-IPアドレス
-→ 第3層
-```
+- 信号 → 第1層
+- MACアドレス → 第2層
+- IPアドレス → 第3層
 
 ### LAN同士を接続するルータ
 
@@ -243,14 +168,7 @@ IPアドレス
 
 次のように、**異なるネットワーク間をIPアドレスで中継する**という説明があればルータです。
 
-```text
-異なるネットワーク
-＋
-IPアドレス
-＋
-経路選択
-→ ルータ
-```
+- 異なるネットワーク ＋ IPアドレス ＋ 経路選択 → ルータ
 
 ルータはネットワーク層でIPアドレスを使って中継するため、**下位層の伝送媒体やアクセス制御方式が異なるネットワーク同士でも接続できます**。
 
@@ -261,31 +179,15 @@ IPアドレス
 - IPアドレスを識別する
 - 転送経路を決定する
 
-```text
-下位層の方式が異なる
-＋
-IPアドレスで判断する
-＋
-経路を選ぶ
-→ ルータ
-```
+- 下位層の方式が異なる ＋ IPアドレスで判断する ＋ 経路を選ぶ → ルータ
 
 「伝送媒体やアクセス制御方式が異なる」という言葉だけでゲートウェイと判断しないことがポイントです。**IPアドレスで経路を選ぶならルータ**、プロトコルやデータ形式そのものを変換するならゲートウェイです。
 
 試験では、判断材料の**優先順位**まで決めておくと、ひっかけに強くなります。
 
-```text
-「異なる方式を接続する」
-だけで決めない
-
-IPアドレス
-＋
-転送経路を決める
-→ ルータ
-
-プロトコルやデータ形式そのものを変換する
-→ ゲートウェイ
-```
+- 「異なる方式を接続する」 だけで決めない
+- IPアドレス ＋ 転送経路を決める → ルータ
+- プロトコルやデータ形式そのものを変換する → ゲートウェイ
 
 つまり、選択肢に「伝送媒体が異なる」「アクセス制御方式が異なる」と書かれていても、後半に**IPアドレス**や**経路選択**があれば、そちらをより強い判断材料として見ます。
 
@@ -368,38 +270,27 @@ OSIの層そのものは[OSI基本参照モデル](/fe/osi-reference-model/)、�
 
 通信距離が長く、信号が弱くなる場合に使います。
 
-```text
-遠距離伝送
-→ 信号を再生して延長
-```
+- 遠距離伝送 → 信号を再生して延長
 
 ### ブリッジを使う場面
 
 LANを分割し、必要なフレームだけを反対側へ流したい場合に使います。
 
-```text
-MACアドレスで転送を制御
-→ 不要なフレームの流入を減らす
-```
+- MACアドレスで転送を制御 → 不要なフレームの流入を減らす
 
 ### ルータを使う場面
 
 社内LANとインターネット、または異なるIPネットワーク同士を接続する場合に使います。
 
-```text
-異なるIPネットワーク
-→ 経路を選んで中継
-```
+- 異なるIPネットワーク → 経路を選んで中継
 
 ### ゲートウェイを使う場面
 
 通信方式やデータ形式が異なるシステム同士を連携させる場合に使います。
 
-```text
-方式A
-↓ 変換
-方式B
-```
+- 方式A
+- ↓ 変換
+- 方式B
 
 ## よくある誤解・混同
 
@@ -409,15 +300,8 @@ MACアドレスで転送を制御
 
 どちらも中継しますが、使うアドレスと対象範囲が異なります。
 
-```text
-ブリッジ
-→ MACアドレス
-→ 第2層
-
-ルータ
-→ IPアドレス
-→ 第3層
-```
+- ブリッジ → MACアドレス → 第2層
+- ルータ → IPアドレス → 第3層
 
 ### ルータとゲートウェイは必ず別の装置
 
@@ -425,13 +309,8 @@ MACアドレスで転送を制御
 
 ただし、試験で装置の機能を比較する場合は、次のように切り分けます。
 
-```text
-経路を選択する
-→ ルータ
-
-異なる方式を変換する
-→ ゲートウェイ
-```
+- 経路を選択する → ルータ
+- 異なる方式を変換する → ゲートウェイ
 
 ### ブリッジとL2スイッチは全く別物
 
@@ -439,13 +318,8 @@ L2スイッチは、多数のポートを持つブリッジに近い装置です
 
 どちらもMACアドレスを学習し、必要なポートへフレームを転送します。
 
-```text
-ブリッジ
-→ 少数のLANを中継
-
-L2スイッチ
-→ 多数の端末やLANを効率よく中継
-```
+- ブリッジ → 少数のLANを中継
+- L2スイッチ → 多数の端末やLANを効率よく中継
 
 ### リピータは通信相手を選ぶ
 
@@ -457,13 +331,8 @@ L2スイッチ
 
 L3スイッチは、ネットワーク層の機能を持ち、IPアドレスを使って経路を選べます。
 
-```text
-L2スイッチ
-→ MACアドレス
-
-L3スイッチ
-→ IPアドレス
-```
+- L2スイッチ → MACアドレス
+- L3スイッチ → IPアドレス
 
 名前に「スイッチ」とあっても、L2かL3かを確認します。
 
