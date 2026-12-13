@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 85
 date: 2026-08-02
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
@@ -33,19 +33,10 @@ LRUは、Least Recently Usedの略です。
 
 基本情報技術者試験では、次の対応で切り分けます。
 
-```text
-最後に参照されてから最も長い
-→ LRU
-
-参照回数が最も少ない
-→ LFU
-
-最初に読み込まれた
-→ FIFO
-
-最近使われていない
-→ NRU
-```
+- 最後に参照されてから最も長い → **LRU**
+- 参照回数が最も少ない → **LFU**
+- 最初に読み込まれた → **FIFO**
+- 最近使われていない → **NRU**
 
 覚える一文はこれです。
 
@@ -61,13 +52,8 @@ LRUは、Least Recently Usedの略です。
 
 このとき、
 
-```text
-最近使った資料
-→ また使う可能性が高いので残す
-
-長い間使っていない資料
-→ すぐには使わない可能性が高いので片付ける
-```
+- **最近使った資料**：また使う可能性が高いので残す。
+- **長い間使っていない資料**：すぐには使わない可能性が高いので片付ける。
 
 と考えます。
 
@@ -81,13 +67,8 @@ LRUは、「最近使われたものは、また近いうちに使われやす�
 
 LRUは、置換候補の中から、**最後に参照された時刻が最も古いもの**を選びます。
 
-```text
-最後の参照が新しい
-→ 残す
-
-最後の参照が古い
-→ 置換候補
-```
+- 最後の参照が新しい → 残す
+- 最後の参照が古い → 置換候補
 
 ここで重要なのは、読み込まれた時刻ではなく、**最後に使われた時刻**を見ることです。
 
@@ -101,13 +82,8 @@ LRUは、置換候補の中から、**最後に参照された時刻が最も古
 
 このとき、どのブロックを置き換えるかを決める方式を、キャッシュ置換方式といいます。
 
-```text
-キャッシュに空きがある
-→ そのまま格納
-
-キャッシュに空きがない
-→ 置換対象を選ぶ
-```
+- キャッシュに空きがある → そのまま格納
+- キャッシュに空きがない → 置換対象を選ぶ
 
 仮想記憶でページ参照列を1件ずつ追う計算問題は、[LRUページ置換の手順](/fe/lru-page-replacement/) で詳しく説明しています。**LRUとFIFO・LFU・NRUの比較や、キャッシュ置換の考え方はこのページ**で確認できます。
 
@@ -115,13 +91,8 @@ LRUは、置換候補の中から、**最後に参照された時刻が最も古
 
 LRUは、キャッシュメモリだけでなく、仮想記憶のページ置換でも使われる考え方です。
 
-```text
-キャッシュメモリ
-→ ブロックを置き換える
-
-仮想記憶
-→ ページを置き換える
-```
+- キャッシュメモリ → ブロックを置き換える
+- 仮想記憶 → ページを置き換える
 
 対象は異なりますが、「最も長く使われていないものを追い出す」という判断は同じです。
 
@@ -131,13 +102,8 @@ LRUは、時間的局所性を利用しています。
 
 時間的局所性とは、**最近使ったデータは、近いうちに再び使われる可能性が高い**という性質です。
 
-```text
-最近使った
-→ また使う可能性が高い
-
-長く使っていない
-→ 当面使わない可能性が高い
-```
+- 最近使った → また使う可能性が高い
+- 長く使っていない → 当面使わない可能性が高い
 
 LRUは、この性質を前提に置換対象を決めます。
 
@@ -145,12 +111,17 @@ LRUは、この性質を前提に置換対象を決めます。
 
 ## 科目Aでどう出る？
 
-| 方式 | 置換の判断に使うもの |
-|---|---|
-| LRU | **最後に参照した時刻**が最も古い |
-| FIFO | **読み込んだ順番**が最も古い |
-| LFU | **参照回数**が最も少ない |
-| NRU | **最近参照したかどうか** |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="置換方式と判断基準">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-lru-method-c0">方式</th><th role="columnheader" scope="col" id="fe-lru-method-c1">置換の判断に使うもの</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row" id="fe-lru-method-r0" headers="fe-lru-method-c0">LRU</th><td role="cell" headers="fe-lru-method-r0 fe-lru-method-c1"><span class="study-comparison__label" aria-hidden="true">置換の判断に使うもの</span><strong>最後に参照した時刻</strong>が最も古い</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="fe-lru-method-r1" headers="fe-lru-method-c0">FIFO</th><td role="cell" headers="fe-lru-method-r1 fe-lru-method-c1"><span class="study-comparison__label" aria-hidden="true">置換の判断に使うもの</span><strong>読み込んだ順番</strong>が最も古い</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="fe-lru-method-r2" headers="fe-lru-method-c0">LFU</th><td role="cell" headers="fe-lru-method-r2 fe-lru-method-c1"><span class="study-comparison__label" aria-hidden="true">置換の判断に使うもの</span><strong>参照回数</strong>が最も少ない</td></tr>
+    <tr role="row"><th role="rowheader" scope="row" id="fe-lru-method-r3" headers="fe-lru-method-c0">NRU</th><td role="cell" headers="fe-lru-method-r3 fe-lru-method-c1"><span class="study-comparison__label" aria-hidden="true">置換の判断に使うもの</span><strong>最近参照したかどうか</strong></td></tr>
+  </tbody>
+</table>
 
 
 
@@ -325,14 +296,8 @@ FIFOは、First In First Outの略です。
 
 例えば、A、B、Cの順に読み込まれ、その後Aが何度も参照されたとします。
 
-```text
-FIFO
-→ 最初に入ったAを置き換える
-
-LRU
-→ 最近使われたAは残す
-→ BまたはCのうち、最後の参照が古い方を置き換える
-```
+- **FIFO**：最初に入ったAを置き換える。
+- **LRU**：最近使われたAは残す。BまたはCのうち、最後の参照が古い方を置き換える。
 
 ### LFUとの違い
 
@@ -476,13 +441,8 @@ Webブラウザ、データベース、アプリケーションなどでも、�
 
 似ていますが、試験ではNRUと切り分けます。
 
-```text
-最近使われていないかを分類
-→ NRU
-
-最終参照時刻を比較して最も古いものを選ぶ
-→ LRU
-```
+- 最近使われていないかを分類 → **NRU**
+- 最終参照時刻を比較して最も古いものを選ぶ → **LRU**
 
 ### 最初に入ったものは必ず最初に出る
 
