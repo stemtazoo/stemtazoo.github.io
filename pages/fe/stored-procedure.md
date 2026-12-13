@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 30
 date: 2026-07-30
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-13
 ---
 
 ## まず結論
@@ -79,25 +79,53 @@ Procedure = 手続き
 
 ### 通信回数を減らせる理由
 
-複数のSQLを1文ずつ送る場合は、そのたびにクライアントとサーバ間で通信が発生します。
+複数のSQLを1文ずつ送る場合は、そのたびにクライアントとDBサーバ間で要求と応答が発生します。保存済みの手続きを1回呼び出す方式なら、サーバ内で複数のSQLを実行して結果をまとめて返せるため、通信回数や通信量の削減が期待できます。
 
-```text
-SQL1を送信
-SQL2を送信
-SQL3を送信
-```
+### 触って覚える：通信回数を比較しよう
 
-ストアドプロシージャを使うと、複数の処理をまとめて呼び出せます。
+ここではSQLを1文ずつ送り、各処理の応答を待つ方式と、同じ処理を一括で呼び出す方式を比較します。要求回数はクライアントからサーバへの呼出し回数、SQL処理数はDBMS内で実行するSQL文の数です。
 
-```text
-ストアドプロシージャを1回呼び出す
-  ↓
-DBMS内でSQL1・SQL2・SQL3を実行
-```
+**見るポイント：** 「一括呼出し」を選んで、要求回数とSQL処理数のどちらが変わるか確かめましょう。
 
-したがって、通信回数を減らし、ネットワーク負荷を軽減できる場合があります。
+<link rel="stylesheet" href="{{ '/assets/css/fe-stored-procedure-demo.css' | relative_url }}">
 
-ただし、ストアドプロシージャを使えば必ず高速になるとは限りません。処理内容、DBMS、呼出し回数、データ量などによって効果は変わります。
+<div class="fe-proc-demo" data-fe-proc-demo>
+  <div data-proc-controls hidden>
+    <fieldset>
+      <legend>呼出し方式</legend>
+      <label><input type="radio" name="fe-proc-mode" value="individual" checked> 個別SQL</label>
+      <label><input type="radio" name="fe-proc-mode" value="procedure"> 一括呼出し</label>
+    </fieldset>
+    <label class="fe-proc-demo__count">SQL処理数
+      <select data-proc-count>
+        <option value="1">1件</option>
+        <option value="2">2件</option>
+        <option value="3" selected>3件</option>
+        <option value="4">4件</option>
+        <option value="5">5件</option>
+      </select>
+    </label>
+    <button type="button" data-proc-reset>最初の条件に戻す</button>
+  </div>
+  <div class="fe-proc-demo__summary" role="status" aria-live="polite" aria-atomic="true">
+    <div><span>クライアントからの要求</span><strong data-proc-requests>3回</strong></div>
+    <div><span>DBMS内のSQL処理</span><strong data-proc-sql>3件</strong></div>
+    <p data-proc-message>個別SQLでは3回の要求・応答が必要です。</p>
+  </div>
+  <div class="fe-proc-demo__diagram">
+    <div class="fe-proc-demo__heads"><strong>クライアント</strong><strong>DBサーバ</strong></div>
+    <ol data-proc-flow aria-label="要求と応答の流れ">
+      <li><span>SQL 1 →</span><span>SQL 1 実行</span><span>← 結果</span></li>
+      <li><span>SQL 2 →</span><span>SQL 2 実行</span><span>← 結果</span></li>
+      <li><span>SQL 3 →</span><span>SQL 3 実行</span><span>← 結果</span></li>
+    </ol>
+  </div>
+  <noscript><p>操作できない場合：3件のSQLを個別に送ると要求は3回、一括呼出しでは1回です。DBMS内のSQL処理数はどちらも3件です。</p></noscript>
+</div>
+
+<script src="{{ '/assets/js/fe-stored-procedure-demo.js' | relative_url }}" defer></script>
+
+このモデルでは要求と応答の組を1往復と数えます。通信バイト数やディスクアクセス回数を測定しているわけではありません。SQLをまとめても、DBMS内で必要な処理が自動的になくなるわけではありません。また、実際の通信量や処理時間は、返却データ量、DBMS、実装によって変わります。
 
 ### トランザクションとの関係
 
@@ -136,7 +164,7 @@ SQLや処理手順をDBMSへ保存
 → ストアドプロシージャ
 ```
 
-今回のように「大量のSQL文が発生し、クライアントとサーバ間の通信負荷が問題」という条件なら、DBMS側に処理をまとめて呼び出せるストアドプロシージャが判断候補になります。
+「大量のSQL文が発生し、クライアントとサーバ間の通信負荷が問題」という条件なら、DBMS側に処理をまとめて呼び出せるストアドプロシージャが判断候補になります。
 
 次に、「何の負荷を減らしたいのか」を見ます。
 
@@ -150,6 +178,19 @@ SQLや処理手順をDBMSへ保存
 サーバ内の並行処理
 → マルチスレッド
 ```
+
+### 通信の削減とDB内部の負荷を区別する
+
+ストアドプロシージャの利点を問われたら、**どこで何が減るのか**を確認します。
+
+<ul>
+  <li><strong>クライアントとサーバ間の通信：</strong>複数の要求をまとめられるので削減が期待できる。</li>
+  <li><strong>DBファイルへのアクセス量：</strong>同じSQL処理が必要なら、呼出し方法だけで減るとは限らない。</li>
+  <li><strong>サーバのメモリ使用量：</strong>処理内容や実行計画に依存し、削減は保証されない。</li>
+  <li><strong>DBファイルの格納領域：</strong>手続きを保存しても、データ自体が自動的に圧縮されるわけではない。</li>
+</ul>
+
+試験では、通信負荷の軽減と、サーバ内部の資源使用量の削減を区別しましょう。
 
 ### 選択肢を切る順番
 
