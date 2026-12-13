@@ -1,12 +1,12 @@
 ---
 layout: page
 title: CNNとTransformerの違い｜畳み込みとAttentionで切り分け【G検定】
-description: "CNNは局所領域へ同じフィルタを適用し、TransformerはAttentionで入力要素間の関係を扱います。画像と文章のどちらにも応用できること、両者の組合せもあることを押さえ、出題形式だけでモデルを決めない判断軸を整理します。"
+description: "CNNは同じフィルタを各位置に適用する畳み込みで局所特徴を抽出し、TransformerはAttentionで入力要素間の関係を扱います。画像をパッチに分けるViTの例から、Transformerが文章専用ではないことを確認し、出題形式ではなく仕組みと入力の扱いでモデルを見分けます。"
 permalink: /gk/cnn-vs-transformer/
 tags: [gk, cnn, transformer, cheatsheet]
 gk_section: ディープラーニングの応用例/画像認識/ネオコグニトロンとLeNet
 gk_order: 9
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

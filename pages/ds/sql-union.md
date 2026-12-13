@@ -1,7 +1,7 @@
 ---
 layout: page
 title: SQLのUNIONとUNION ALLの違いとは？重複・速度・使い分けを整理【DS検定】
-description: "SQLのUNIONは複数のSELECT結果を結合するときに重複行を除き、UNION ALLは重複もそのまま残します。重複・件数・処理コスト・使い分けの違いをDS検定向けに整理します。"
+description: "SQLのUNIONは複数のSELECT結果をまとめて重複行を除き、UNION ALLは重複を残します。二つの一覧を結合する具体例で結果の件数が変わる理由を確認し、列数とデータ型の条件や重複除去に伴う処理コスト、結果の並び順が保証されない点から使い分けを整理します。"
 permalink: /ds/sql-union/
 categories: [data-engineering]
 tags: [ds, data-processing, sql]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/sql-join/
 next: /ds/sql-where/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-14
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

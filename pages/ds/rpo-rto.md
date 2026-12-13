@@ -1,7 +1,7 @@
 ---
 layout: page
 title: RPOとRTOの違いとは？データ損失と復旧時間で整理【DS検定】
-description: "RPOは『どこまでデータを失ってよいか』、RTOは『どれだけ業務を止めてよいか』を表す障害復旧の指標です。バックアップ・レプリケーション・BCPとの関係や、DS検定で迷いやすい判断基準を整理します。"
+description: "RPOは許容するデータ損失の時間的範囲、RTOは業務の復旧までの目標時間を示す指標です。ネット銀行と社内分析レポートの例から、バックアップやレプリケーションの設計を業務の重要度に合わせて考えます。BCPや可用性設計で過剰な構成を選ばないための判断基準も整理します。"
 permalink: /ds/rpo-rto/
 categories: [business]
 tags: [ds, design]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: environment-setup
 prev: /ds/risk-management/
 next: /ds/access-control-list/
-last_modified_at: 2026-09-13
+last_modified_at: 2026-12-14
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
