@@ -14,6 +14,8 @@ on:
       - '_config.yml'
       - 'Gemfile*'
       - 'scripts/select_mobile_layout.py'
+      - 'scripts/compare_mobile_findings.py'
+      - 'tests/test_mobile_layout_comparison.py'
       - 'tests/test_mobile_layout_selection.py'
       - 'tests/browser/requirements.txt'
       - 'scripts/check_mobile_layout.py'
