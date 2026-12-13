@@ -176,12 +176,37 @@ IPアドレスの変換まで問われる場合は、[NATとは？プライベ�
 
 ### 4つの装置の比較
 
-| 装置 | 主な層 | 判断に使うもの・役割 |
-|---|---|---|
-| リピータ | 物理層 | 信号を再生する |
-| ブリッジ | データリンク層 | MACアドレスで中継する |
-| ルータ | ネットワーク層 | IPアドレスで経路を選ぶ |
-| ゲートウェイ | 上位層を含む | プロトコルや形式を変換する |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="4つのLAN間接続装置の比較">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="lan-device-compare-c0" scope="col" role="columnheader">装置</th>
+      <th id="lan-device-compare-c1" scope="col" role="columnheader">主な層</th>
+      <th id="lan-device-compare-c2" scope="col" role="columnheader">判断に使うもの・役割</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="lan-device-compare-r0" scope="row" role="rowheader" headers="lan-device-compare-c0">リピータ</th>
+      <td role="cell" headers="lan-device-compare-r0 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>物理層</td>
+      <td role="cell" headers="lan-device-compare-r0 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>信号を再生する</td>
+    </tr>
+    <tr role="row">
+      <th id="lan-device-compare-r1" scope="row" role="rowheader" headers="lan-device-compare-c0">ブリッジ</th>
+      <td role="cell" headers="lan-device-compare-r1 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>データリンク層</td>
+      <td role="cell" headers="lan-device-compare-r1 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>MACアドレスで中継する</td>
+    </tr>
+    <tr role="row">
+      <th id="lan-device-compare-r2" scope="row" role="rowheader" headers="lan-device-compare-c0">ルータ</th>
+      <td role="cell" headers="lan-device-compare-r2 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>ネットワーク層</td>
+      <td role="cell" headers="lan-device-compare-r2 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>IPアドレスで経路を選ぶ</td>
+    </tr>
+    <tr role="row">
+      <th id="lan-device-compare-r3" scope="row" role="rowheader" headers="lan-device-compare-c0">ゲートウェイ</th>
+      <td role="cell" headers="lan-device-compare-r3 lan-device-compare-c1"><span class="study-comparison__label" aria-hidden="true">主な層</span>上位層を含む</td>
+      <td role="cell" headers="lan-device-compare-r3 lan-device-compare-c2"><span class="study-comparison__label" aria-hidden="true">判断に使うもの・役割</span>プロトコルや形式を変換する</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 選択肢の読み方
 
