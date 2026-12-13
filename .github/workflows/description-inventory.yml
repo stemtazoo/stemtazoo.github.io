@@ -1,0 +1,23 @@
+name: Description inventory
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Test description inventory
+        run: python -m unittest discover -s tests -p 'test_description_inventory.py' -v
+      - name: Audit source descriptions
+        run: python scripts/audit_agent_content.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: description-inventory
+          path: artifacts/description-inventory.json
+          if-no-files-found: error
+          retention-days: 14
