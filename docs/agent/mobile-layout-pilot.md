@@ -26,3 +26,11 @@ Next: review artifacts, compare before/after historical repairs with known
 controls and record false positives/negatives; then propose changed-article
 selection, bounded fix/recheck loop and orchestrator routing. No sitewide scan
 or autonomous publication in this phase.
+
+## Phase 3: conservative triage pilot
+
+Historical evaluation run [49083435278](https://github.com/stemtazoo/stemtazoo.github.io/actions/runs/49083435278): 30 measurements, eight prespecified expectations met. At 320px RISC comparison 452→0px, queue trace 220→0px, intentional prose scroll 512→512px. This is not general classifier accuracy.
+
+Run scripts/triage_mobile_layout.py with --input report.json and --output triage.json. PASS means no findings in measured scope, FIX_REQUIRED means measured viewport overflow needs investigation, EXPECTED_SCROLL requires explicit existing prose-table class and contained mobile scrolling, REVIEW_REQUIRED means source/learning-purpose review. Never infer intent from table shape alone. Incomplete evidence is an error. No source edits by the classifier.
+
+Next: inspect fresh triage output and select one non-overlapping article with verified source, make a focused candidate change using canonical patterns, compare pre/post five widths and preserve content/headers. No autonomous merge, broad CSS edits or unbounded retries. Stop after two unsuccessful repair iterations; report remaining issue. Real-device and accessibility checks remain separate.
