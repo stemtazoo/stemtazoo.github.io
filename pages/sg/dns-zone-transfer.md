@@ -1,11 +1,11 @@
 ---
 layout: page
 title: DNSゾーン転送とは？許可先を制限する理由をやさしく解説【SG試験】
-description: "DNSゾーン転送を、プライマリDNSからセカンダリDNSへゾーン情報を同期する仕組みとして整理し、許可先制限が必要な理由や、SOA・TTL・ラウンドロビンとの役割差を確認します。"
+description: "DNSゾーン転送はプライマリDNSからセカンダリDNSへゾーン情報を同期する仕組みです。転送先を必要なサーバに限定することで情報の不正取得を防ぐ理由を確認します。SOAのシリアル番号による更新管理、TTLによるキャッシュ時間の管理、ラウンドロビンによる負荷分散との違いも整理します。"
 permalink: /sg/dns-zone-transfer/
 tags: [sg, sg-security-measures, network, dns]
 date: 2026-06-14
-last_modified_at: 2026-07-04
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論

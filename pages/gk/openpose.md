@@ -1,12 +1,12 @@
 ﻿---
 layout: page
 title: OpenPoseとは？（姿勢推定アルゴリズム）【G検定対策】
-description: "OpenPoseについて、複数人の関節を推定するボトムアップ方式とPart Affinity Fields（PAF）の役割を整理します。トップダウン方式や物体検出との違いも比較し、G検定で姿勢推定手法を見分ける判断軸を確認します。"
+description: "OpenPoseは画像や動画から人の関節位置を推定し、骨格としてつなぐ姿勢推定アルゴリズムです。関節候補を先に検出してPAFで人物ごとに対応付けるボトムアップ方式を整理し、人を先に検出するトップダウン方式や、矩形で対象を囲む物体検出との違いを判断します。"
 permalink: /gk/openpose/
 tags: [gk, cnn]
 gk_section: ディープラーニングの応用例/画像認識/姿勢推定タスク
 gk_order: 1
-last_modified_at: 2026-07-18
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
