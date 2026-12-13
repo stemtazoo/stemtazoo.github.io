@@ -17,3 +17,19 @@
 .fe-fp-quiz label{display:flex;align-items:center;gap:6px;min-height:44px}
 .fe-fp-item p{margin:8px 0 0}
 @media(max-width:640px){.fe-fp-map,.fe-fp-grid{grid-template-columns:minmax(0,1fr)}}
+
+.fe-fp-numeric{display:table;width:100%;max-width:100%;min-width:0;table-layout:fixed;white-space:normal;overflow-x:visible}
+.fe-fp-numeric th,.fe-fp-numeric td{white-space:normal;min-width:0;overflow-wrap:break-word;line-break:strict;word-break:normal;padding:8px;vertical-align:top}
+.fe-fp-numeric thead th:first-child{width:48%}
+.fe-fp-numeric thead th:nth-child(2){width:20%}
+.fe-fp-numeric tbody th{text-align:left;font-weight:normal}
+.fe-fp-numeric tbody td{text-align:center;font-variant-numeric:tabular-nums}
+.fe-fp-quiz fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;margin:0}
+.fe-fp-quiz label{box-sizing:border-box;border:1px solid #94a3b8;border-radius:6px;padding:8px 10px;cursor:pointer;gap:10px}
+.fe-fp-quiz label span{min-width:0;line-break:strict;overflow-wrap:break-word}
+.fe-fp-quiz input[type=radio]{flex:none;margin:0}
+.fe-fp-quiz-actions:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
+.fe-fp-quiz [data-feedback]{margin:12px 0 0;font-weight:600}
+.fe-fp-quiz [data-feedback][data-state=correct]{border-left:4px solid #0d9488;padding-left:10px}
+.fe-fp-quiz [data-feedback][data-state=incorrect]{border-left:4px solid #b45309;padding-left:10px}
+@media(max-width:640px){.fe-fp-numeric th,.fe-fp-numeric td{padding:6px 4px}}
