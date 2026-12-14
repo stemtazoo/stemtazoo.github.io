@@ -17,3 +17,9 @@
 .study-choice-quiz__nav{margin-top:.9rem;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:520px){.study-choice-quiz{padding:.7rem}.study-choice-quiz__choices,.study-choice-quiz__nav{grid-template-columns:1fr}}
 @media(prefers-color-scheme:dark){.study-choice-quiz__scenario{background:#293d47;color:#f3f6f7}.study-choice-quiz button{background:#263943;color:#f4f6f7}.study-choice-quiz button[aria-pressed="true"]{background:#15567d;color:#fff}.study-choice-quiz__feedback[data-result="correct"]{background:#203e2a;color:#d9f6df;border-color:#7dbb8c}.study-choice-quiz__feedback[data-result="incorrect"]{background:#492b29;color:#ffe3de;border-color:#d58c80}.study-choice-quiz button:focus-visible{outline-color:#ffbd66}}
+
+/* Scene selection is optional; longer action choices remain easy to scan. */
+.study-choice-quiz__scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-bottom:.8rem}
+.study-choice-quiz--scene .study-choice-quiz__choices{grid-template-columns:1fr}
+.study-choice-quiz--scene .study-choice-quiz__choices button{text-align:left}
+@media(max-width:520px){.study-choice-quiz__scenes{grid-template-columns:1fr}}
