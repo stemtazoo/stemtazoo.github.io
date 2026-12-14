@@ -1,8 +1,12 @@
 [
   "/fe/lru/",
   "/fe/uml-activity-diagram/",
-  "/fe/twos-complement/",
-  "/ds/variance-standard-deviation/",
-  "/sg/nco/",
-  "/gk/atrous-convolution/"
+  "/fe/adjacency-matrix/",
+  "/gk/roc-auc/",
+  "/ds/left-join-where/",
+  "/sg/dummy-activity/",
+  "/fe/binary-tree-traversal/",
+  "/gk/confusion-matrix/",
+  "/ds/sql-ddl-dml/",
+  "/sg/access-rights-management/"
 ]
