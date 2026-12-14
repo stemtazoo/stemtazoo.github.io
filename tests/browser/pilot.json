@@ -399,5 +399,14 @@
       "selector": "#fe-review-method-quiz .study-choice-quiz__fallback",
       "text": "JavaScriptなしでも復習できます"
     }
+  },
+  "facilitator": {
+    "source": "pages/fe/facilitator.md",
+    "root": "#fe-facilitator-demo",
+    "url": "/fe/facilitator/",
+    "static": {
+      "selector": "#fe-facilitator-demo .study-choice-quiz__fallback",
+      "text": "会議での支援の例"
+    }
   }
 }
