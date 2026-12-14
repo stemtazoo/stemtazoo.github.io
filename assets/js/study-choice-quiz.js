@@ -13,6 +13,7 @@
     var reset=root.querySelector('[data-reset]');
     var buttons=Array.from(root.querySelectorAll('[data-answer]'));
     var dynamic=root.dataset.choiceMode==='per-question';
+    var scored=root.dataset.scored==='true';
     var options=root.querySelector('[data-choice-options]');
     var sceneButtons=Array.from(root.querySelectorAll('[data-scene]'));
     var source=document.getElementById(root.id+'-data');
@@ -31,9 +32,19 @@
     if(!dynamic&&(labels.size!==buttons.length||buttons.some(function(b){return !b.dataset.answer||!labels.get(b.dataset.answer); })))return;
     if(sceneButtons.length&&(sceneButtons.length!==cases.length||new Set(sceneButtons.map(function(b){return b.dataset.scene;})).size!==cases.length||
        sceneButtons.some(function(b){return !/^(0|[1-9][0-9]*)$/.test(b.dataset.scene)||Number(b.dataset.scene)>=cases.length;})))return;
-    var index=0;
+    // Scored sessions are forward-only; never let scene jumps bypass scoring.
+    if(scored&&sceneButtons.length)return;
+    var index=0, score=0, answered=false;
+    function updateCounter(){
+      counter.textContent='問題 '+(index+1)+' / '+cases.length+(scored?'　正解数：'+score:'');
+    }
     function clear(){
-      buttons.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      answered=false;
+      buttons.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        if(scored){b.removeAttribute('aria-disabled');b.removeAttribute('data-result');b.textContent=labels.get(b.dataset.answer);}
+      });
+      if(scored)next.hidden=true;
       feedback.textContent='';
       feedback.removeAttribute('data-result');
       feedback.hidden=true;
@@ -54,19 +65,32 @@
       }
       sceneButtons.forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.scene)===index));});
       scenario.textContent=cases[index].text;
-      counter.textContent='問題 '+(index+1)+' / '+cases.length;
-      prev.disabled=index===0;
+      updateCounter();
+      prev.disabled=scored||index===0;
+      if(scored)prev.hidden=true;
       next.textContent=index===cases.length-1?'最初の問題に戻る':'次の問題';
       clear();
     }
     function choose(b,reasonText){
+        if(scored&&answered)return;
         var correct=b.dataset.answer===cases[index].answer;
+        if(scored){
+          answered=true;
+          if(correct)score++;
+          buttons.forEach(function(item){
+            item.setAttribute('aria-disabled','true');
+            if(item.dataset.answer===cases[index].answer){item.dataset.result='correct';item.textContent=labels.get(item.dataset.answer)+'（正解）';}
+            else if(item===b){item.dataset.result='incorrect';item.textContent=labels.get(item.dataset.answer)+'（選択・不正解）';}
+          });
+          updateCounter();
+          next.hidden=index===cases.length-1;
+        }
         buttons.forEach(function(item){item.setAttribute('aria-pressed',String(item===b));});
         feedback.textContent='';
         var title=document.createElement('strong');
         title.textContent=correct?'正解です！':'不正解。正解は「'+labels.get(cases[index].answer)+'」です';
         var reason=document.createElement('span');
-        reason.textContent=reasonText||cases[index].reason;
+        reason.textContent=(reasonText||cases[index].reason)+(scored&&index===cases.length-1?' 結果：'+score+' / '+cases.length+'問正解。':'');
         feedback.appendChild(title);
         feedback.appendChild(reason);
         feedback.dataset.result=correct?'correct':'incorrect';
@@ -78,9 +102,17 @@
     sceneButtons.forEach(function(b){
       b.addEventListener('click',function(){index=Number(b.dataset.scene);render();});
     });
-    prev.addEventListener('click',function(){if(index>0){index--;render();}});
-    next.addEventListener('click',function(){index=(index+1)%cases.length;render();});
-    reset.addEventListener('click',clear);
+    prev.addEventListener('click',function(){if(!scored&&index>0){index--;render();}});
+    next.addEventListener('click',function(){
+      if(scored){
+        if(!answered||index===cases.length-1)return;
+        index++;render();scenario.focus();
+      }else{index=(index+1)%cases.length;render();}
+    });
+    reset.addEventListener('click',function(){
+      if(scored){index=0;score=0;render();scenario.focus();}
+      else clear();
+    });
     render();
     interactive.hidden=false;
     fallback.hidden=true;
