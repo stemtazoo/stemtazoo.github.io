@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 命令レジスタとプログラムカウンタの違い｜命令フェッチの流れ【基本情報技術者試験】
-description: CPUの命令フェッチを、プログラムカウンタ・命令レジスタ・命令デコーダの流れで整理します。「次の命令のアドレス」と「取り出した命令そのもの」を区別し、FE科目Aで選択肢を切る判断基準を解説します。
+description: "プログラムカウンタ（PC）は次に実行する命令のアドレスを、命令レジスタ（IR）は主記憶から取り出した命令そのものを保持します。命令フェッチから命令デコーダによる解読までの流れを図で確認し、科目Aの穴埋め問題でアドレスと命令を見分ける判断基準を整理します。"
 permalink: /fe/instruction-register-program-counter/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 52
 date: 2026-10-05
-last_modified_at: 2026-10-05
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
