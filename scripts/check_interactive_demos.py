@@ -2094,7 +2094,58 @@ def facilitator_choice_quiz(page, expect):
     page.emulate_media(color_scheme='light')
 
 
-CHECKS = {'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
+def lan_scored_choice_quiz(page, expect):
+    selector = '#fe-lan-device-quiz'
+    root = page.locator(selector)
+    counter = root.locator('[data-counter]')
+    question = root.locator('[data-scenario]')
+    feedback = root.locator('[data-feedback]')
+    options = root.locator('[data-answer]')
+    next_button = root.locator('[data-next]')
+    reset = root.locator('[data-reset]')
+    expect(root.locator('.study-choice-quiz__fallback')).to_be_hidden()
+    expect(root.locator('[data-prev]')).to_be_hidden()
+    answers = [0, 1, 2, 3, 0]
+    labels = ['リピータ', 'ブリッジ', 'ルータ', 'ゲートウェイ']
+    for wrong_first in (True, False):
+        score = 0
+        for i, answer in enumerate(answers):
+            expect(counter).to_have_text(f'問題 {i+1} / 5　正解数：{score}')
+            expect(feedback).to_be_hidden()
+            expect(next_button).to_be_hidden()
+            expect(options).to_have_text(labels)
+            assert options.evaluate_all('es => es.every(e => !e.hasAttribute("aria-disabled") && !e.hasAttribute("data-result"))')
+            chosen = 1 if i == 0 and wrong_first else answer
+            options.nth(chosen).press('Enter')
+            score += int(chosen == answer)
+            expect(counter).to_have_text(f'問題 {i+1} / 5　正解数：{score}')
+            expect(feedback).to_have_attribute('data-result', 'correct' if chosen == answer else 'incorrect')
+            expect(options.nth(answer)).to_have_attribute('data-result', 'correct')
+            expect(options.nth(answer)).to_contain_text('（正解）')
+            assert options.evaluate_all('es => es.every(e => e.getAttribute("aria-disabled")==="true")')
+            # aria-disabled retains focus; handler must independently reject repeated input.
+            options.nth(answer).evaluate('el => el.click()')
+            expect(counter).to_have_text(f'問題 {i+1} / 5　正解数：{score}')
+            expect(feedback).to_have_attribute('data-result', 'correct' if chosen == answer else 'incorrect')
+            contained(page, selector)
+            if i < 4:
+                next_button.press('Enter')
+                expect(question).to_be_focused()
+            else:
+                expect(next_button).to_be_hidden()
+                expect(feedback).to_contain_text(f'{score} / 5問正解')
+        reset.press('Enter')
+        expect(question).to_be_focused()
+    expect(counter).to_have_text('問題 1 / 5　正解数：0')
+    page.emulate_media(color_scheme='dark')
+    options.nth(1).press('Enter')
+    expect(feedback).to_have_attribute('data-result', 'incorrect')
+    contained(page, selector)
+    reset.click()
+    page.emulate_media(color_scheme='light')
+
+
+CHECKS = {'router-bridge-repeater-gateway': lan_scored_choice_quiz, 'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
           'database-index': database_index,
           'atrous-convolution': atrous_position,
           'variance-standard-deviation': sigma_probability_regions,

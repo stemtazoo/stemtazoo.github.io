@@ -23,3 +23,13 @@
 .study-choice-quiz--scene .study-choice-quiz__choices{grid-template-columns:1fr}
 .study-choice-quiz--scene .study-choice-quiz__choices button{text-align:left}
 @media(max-width:520px){.study-choice-quiz__scenes{grid-template-columns:1fr}}
+
+/* Optional scored sessions retain legible, explicitly marked locked answers. */
+.study-choice-quiz--scored .study-choice-quiz__choices{grid-template-columns:1fr}
+.study-choice-quiz--scored .study-choice-quiz__choices button{text-align:left}
+.study-choice-quiz--scored .study-choice-quiz__nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.study-choice-quiz button[aria-disabled="true"]{cursor:default}
+.study-choice-quiz button[data-result="correct"]{background:#e8f5ec;color:#18552e;border-color:#47865a}
+.study-choice-quiz button[data-result="incorrect"]{background:#fff0ed;color:#852e24;border-color:#b76254}
+@media(max-width:520px){.study-choice-quiz--scored .study-choice-quiz__nav{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){.study-choice-quiz button[data-result="correct"]{background:#203e2a;color:#d9f6df;border-color:#7dbb8c}.study-choice-quiz button[data-result="incorrect"]{background:#492b29;color:#ffe3de;border-color:#d58c80}}
