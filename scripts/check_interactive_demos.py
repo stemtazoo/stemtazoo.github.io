@@ -2051,7 +2051,50 @@ def inspection_failure_cases(browser, url, expect, records):
         print(f"{record['status'].upper()}: inspection / {mode}", flush=True)
 
 
-CHECKS = {'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
+def facilitator_choice_quiz(page, expect):
+    selector = '#fe-facilitator-demo'
+    root = page.locator(selector)
+    progress = root.locator('[data-counter]')
+    feedback = root.locator('[data-feedback]')
+    options = root.locator('[data-answer]')
+    cases = [
+        (0, 1, 'ある参加者だけ', 'まだ話していない人', '独断で結論'),
+        (1, 0, '仕様の話合い', '会議の目的と論点', '好みだけ'),
+        (2, 1, '現場担当と開発担当', '対立する理由', '特定の立場'),
+    ]
+    expect(root.locator('.study-choice-quiz__fallback')).to_be_hidden()
+    for index, answer, prompt, label, wrong_reason in cases:
+        scene = root.locator(f'[data-scene="{index}"]')
+        scene.press('Enter')
+        expect(scene).to_have_attribute('aria-pressed', 'true')
+        expect(progress).to_have_text(f'問題 {index+1} / 3')
+        expect(root.locator('[data-scenario]')).to_contain_text(prompt)
+        expect(feedback).to_be_hidden()
+        expect(options).to_have_count(3)
+        expect(options.nth(answer)).to_contain_text(label)
+        options.nth(1 if answer == 0 else 0).click()
+        expect(feedback).to_have_attribute('data-result', 'incorrect')
+        expect(feedback).to_contain_text(wrong_reason)
+        options.nth(answer).press('Enter')
+        expect(feedback).to_have_attribute('data-result', 'correct')
+        root.locator('[data-reset]').click()
+        expect(feedback).to_be_hidden()
+        expect(root.locator('[data-answer][aria-pressed="true"]')).to_have_count(0)
+        contained(page, selector)
+    root.locator('[data-next]').click()
+    expect(progress).to_have_text('問題 1 / 3')
+    root.locator('[data-next]').click()
+    root.locator('[data-prev]').click()
+    expect(progress).to_have_text('問題 1 / 3')
+    expect(root.locator('[data-prev]')).to_be_disabled()
+    page.emulate_media(color_scheme='dark')
+    options.nth(1).click()
+    expect(feedback).to_have_attribute('data-result', 'correct')
+    contained(page, selector)
+    page.emulate_media(color_scheme='light')
+
+
+CHECKS = {'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
           'database-index': database_index,
           'atrous-convolution': atrous_position,
           'variance-standard-deviation': sigma_probability_regions,
