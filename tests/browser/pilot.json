@@ -417,5 +417,14 @@
       "selector": "#fe-lan-device-quiz .study-choice-quiz__fallback",
       "text": "判断の理由を見る"
     }
+  },
+  "command-and-control": {
+    "source": "pages/fe/command-and-control.md",
+    "root": "#cc-quiz-ui",
+    "url": "/fe/command-and-control/",
+    "static": {
+      "selector": "#cc-quiz-fallback",
+      "text": "ファイアウォールで許可された通信"
+    }
   }
 }
