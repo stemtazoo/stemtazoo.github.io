@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 10
 date: 2026-07-18
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
@@ -194,71 +194,59 @@ IPアドレスの変換まで問われる場合は、[NATとは？プライベ�
 
 説明に合う装置を選び、判断の理由を確認しましょう。
 
-<div id="fe-lan-device-quiz" style="border:1px solid currentColor;border-radius:8px;padding:12px;margin:1rem 0;">
-  <div data-quiz-ui hidden>
-    <p data-progress></p>
-    <p data-question tabindex="-1" style="font-weight:bold;"></p>
-    <div data-options style="display:grid;gap:8px;"></div>
-    <p data-feedback role="status" aria-live="polite" style="margin:12px 0;overflow-wrap:anywhere;"></p>
-    <button type="button" data-next hidden style="min-height:44px;max-width:100%;white-space:normal;">次の問題</button>
-    <button type="button" data-reset style="min-height:44px;max-width:100%;white-space:normal;">最初からやり直す</button>
+{% include study_choice_quiz_assets.html %}
+
+<div id="fe-lan-device-quiz" class="study-choice-quiz study-choice-quiz--scored" data-study-choice-quiz data-scored="true">
+  <div class="study-choice-quiz__interactive" hidden>
+    <p class="study-choice-quiz__counter" data-counter>問題 1 / 5</p>
+    <p class="study-choice-quiz__scenario" data-scenario tabindex="-1"></p>
+    <div class="study-choice-quiz__choices" role="group" aria-label="装置を選ぶ">
+      <button type="button" data-answer="0" aria-pressed="false">リピータ</button>
+      <button type="button" data-answer="1" aria-pressed="false">ブリッジ</button>
+      <button type="button" data-answer="2" aria-pressed="false">ルータ</button>
+      <button type="button" data-answer="3" aria-pressed="false">ゲートウェイ</button>
+    </div>
+    <div class="study-choice-quiz__feedback" data-feedback role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <div class="study-choice-quiz__nav">
+      <button type="button" data-prev hidden>前の問題</button>
+      <button type="button" data-next hidden>次の問題</button>
+      <button type="button" data-reset>最初からやり直す</button>
+    </div>
   </div>
-  <div data-fallback>
+  <div class="study-choice-quiz__fallback">
     <p>信号の減衰による伝送距離の制約を緩和する装置はどれでしょうか？</p>
     <details><summary>判断の理由を見る</summary><p>リピータです。物理層で信号を再生・整形し、次の区間へ伝えます。</p></details>
   </div>
 </div>
-<script>
-(function () {
-  const root = document.getElementById('fe-lan-device-quiz');
-  if (!root) return;
-  const get = name => root.querySelector('[data-' + name + ']');
-  const names = ['リピータ', 'ブリッジ', 'ルータ', 'ゲートウェイ'];
-  const questions = [
-    ['同種の伝送区間をつなぎ、信号を再生して伝送距離を延ばす装置は？', 0, '物理層で信号を再生・整形します。宛先アドレスで判断しません。'],
-    ['宛先MACアドレスを基に、LANセグメント間でフレームを転送する装置は？', 1, 'データリンク層でMACアドレスを使います。IPアドレスではありません。'],
-    ['宛先IPアドレスを基に、異なるIPネットワークへの経路を選ぶ装置は？', 2, 'ネットワーク層でIPアドレスと経路表を使います。'],
-    ['異なるプロトコルやデータ形式を変換し、相互通信を可能にする機能は？', 3, 'プロトコル変換を担うゲートウェイは第1〜3層だけに限定されません。'],
-    ['OSIの第1層だけで動作し、MACアドレスもIPアドレスも参照しない代表的な装置は？', 0, 'リピータの判断材料は宛先ではなく、扱う対象が信号そのものであることです。']
-  ];
-  let index = 0, score = 0, answered = false;
-  function render(focus) {
-    answered = false;
-    get('progress').textContent = (index + 1) + ' / ' + questions.length + '問　正解数：' + score;
-    get('question').textContent = questions[index][0];
-    get('feedback').textContent = '';
-    get('options').textContent = '';
-    get('next').hidden = true;
-    names.forEach((name, i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = name;
-      button.style.cssText = 'min-height:44px;width:100%;white-space:normal;padding:8px;overflow-wrap:anywhere;text-align:left;';
-      button.addEventListener('click', () => {
-        if (answered) return;
-        answered = true;
-        const q = questions[index];
-        const correct = i === q[1];
-        if (correct) score++;
-        Array.from(get('options').children).forEach((b, j) => {
-          b.setAttribute('aria-disabled', 'true');
-          if (j === q[1]) b.textContent += '（正解）';
-          else if (j === i) b.textContent += '（選択・不正解）';
-        });
-        get('progress').textContent = (index + 1) + ' / ' + questions.length + '問　正解数：' + score;
-        get('feedback').textContent = (correct ? '正解！ ' : '不正解。正解は' + names[q[1]] + 'です。 ') + q[2] + (index === questions.length - 1 ? ' 結果：' + score + ' / ' + questions.length + '問正解。' : '');
-        get('next').hidden = index === questions.length - 1;
-      });
-      get('options').appendChild(button);
-    });
-    if (focus) get('question').focus();
+
+<script type="application/json" id="fe-lan-device-quiz-data">
+[
+  {
+    "text": "同種の伝送区間をつなぎ、信号を再生して伝送距離を延ばす装置は？",
+    "answer": "0",
+    "reason": "物理層で信号を再生・整形します。宛先アドレスで判断しません。"
+  },
+  {
+    "text": "宛先MACアドレスを基に、LANセグメント間でフレームを転送する装置は？",
+    "answer": "1",
+    "reason": "データリンク層でMACアドレスを使います。IPアドレスではありません。"
+  },
+  {
+    "text": "宛先IPアドレスを基に、異なるIPネットワークへの経路を選ぶ装置は？",
+    "answer": "2",
+    "reason": "ネットワーク層でIPアドレスと経路表を使います。"
+  },
+  {
+    "text": "異なるプロトコルやデータ形式を変換し、相互通信を可能にする機能は？",
+    "answer": "3",
+    "reason": "プロトコル変換を担うゲートウェイは第1〜3層だけに限定されません。"
+  },
+  {
+    "text": "OSIの第1層だけで動作し、MACアドレスもIPアドレスも参照しない代表的な装置は？",
+    "answer": "0",
+    "reason": "リピータの判断材料は宛先ではなく、扱う対象が信号そのものであることです。"
   }
-  get('next').addEventListener('click', () => { if (answered && index + 1 < questions.length) { index++; render(true); } });
-  get('reset').addEventListener('click', () => { index = 0; score = 0; render(true); });
-  render(false);
-  get('quiz-ui').hidden = false;
-  get('fallback').hidden = true;
-})();
+]
 </script>
 
 OSIの層そのものは[OSI基本参照モデル](/fe/osi-reference-model/)、アドレスの使い分けは[IPアドレスとMACアドレスの違い](/fe/ip-mac-address-routing/)で確認できます。
