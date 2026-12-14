@@ -1818,36 +1818,41 @@ def atrous_position(page, expect):
 
 
 def cio_quiz(page, expect):
-    selector = '[data-cio-quiz]'
+    selector = '#fe-cio-quiz'
     root = page.locator(selector)
-    progress = root.locator('[data-cio-progress]')
-    question = root.locator('[data-cio-question]')
-    feedback = root.locator('[data-cio-feedback]')
-    choices = root.locator('[data-cio-choice]')
-    next_button = root.locator('[data-cio-next]')
-    reset = root.locator('[data-cio-reset]')
+    progress = root.locator('[data-counter]')
+    question = root.locator('[data-scenario]')
+    feedback = root.locator('[data-feedback]')
+    choices = root.locator('[data-answer]')
+    next_button = root.locator('[data-next]')
+    reset = root.locator('[data-reset]')
     expect(page.locator('[data-cio-fallback]')).to_be_hidden()
+    expect(root.locator('[data-prev]')).to_be_hidden()
     cases = [('IT投資計画', 'CIO'), ('研究開発方針', 'CTO'),
              ('資金調達方針', 'CFO'), ('経営方針', 'CEO'), ('情報セキュリティ方針', 'CISO')]
     for wrong_first, expected_score in [(True, 4), (False, 5)]:
+        score = 0
         for i, (phrase, answer) in enumerate(cases):
-            expect(progress).to_have_text(f'第{i+1}問 / 5問')
+            expect(progress).to_have_text(f'問題 {i+1} / 5　正解数：{score}')
             expect(question).to_contain_text(phrase)
             expect(feedback).to_have_text('')
-            expect(next_button).to_be_disabled()
+            expect(next_button).to_be_hidden()
             expect(choices).to_have_count(5)
-            assert choices.evaluate_all('es => es.every(e => !e.disabled && !e.hasAttribute("data-result"))')
+            assert choices.evaluate_all('es => es.every(e => !e.hasAttribute("aria-disabled") && !e.hasAttribute("data-result"))')
             chosen = 'CEO' if wrong_first and i == 0 else answer
-            button = root.locator(f'[data-cio-choice="{chosen}"]')
+            button = root.locator(f'[data-answer="{chosen}"]')
             if i == 0:
                 button.press('Enter')
             else:
                 button.click()
-            expect(root.locator(f'[data-cio-choice="{answer}"]')).to_have_attribute('data-result', 'correct')
-            expect(feedback).to_contain_text('不正解。' if chosen != answer else '正解！')
+            score += int(chosen == answer)
+            expect(root.locator(f'[data-answer="{answer}"]')).to_have_attribute('data-result', 'correct')
+            expect(feedback).to_contain_text('不正解。' if chosen != answer else '正解です！')
             if chosen != answer:
                 expect(button).to_have_attribute('data-result', 'incorrect')
-            assert choices.evaluate_all('es => es.every(e => e.disabled)')
+            assert choices.evaluate_all('es => es.every(e => e.getAttribute("aria-disabled")==="true")')
+            root.locator(f'[data-answer="{answer}"]').evaluate('el => el.click()')
+            expect(progress).to_have_text(f'問題 {i+1} / 5　正解数：{score}')
             contained(page, selector)
             if i < 4:
                 expect(next_button).to_be_focused()
@@ -1858,7 +1863,7 @@ def cio_quiz(page, expect):
                 expect(reset).to_be_focused()
                 expect(feedback).to_contain_text(f'{expected_score} / 5問正解')
         reset.press('Enter')
-        expect(progress).to_have_text('第1問 / 5問')
+        expect(progress).to_have_text('問題 1 / 5　正解数：0')
     contained(page, selector)
 
 
@@ -2299,6 +2304,17 @@ def run(args):
                         expect(page.locator(fallback['selector'])).to_contain_text(fallback['text'])
                     if slug == 'software-review-inspection':
                         inspection_static_fallback(page, expect)
+                    if slug == 'cio':
+                        details = page.locator('[data-cio-fallback] details')
+                        expect(details).to_have_count(5)
+                        for i, answer in enumerate(('CIO', 'CTO', 'CFO', 'CEO', 'CISO')):
+                            detail = details.nth(i)
+                            assert detail.get_attribute('open') is None
+                            detail.locator('summary').press('Enter')
+                            expect(detail).to_have_attribute('open', '')
+                            expect(detail).to_contain_text(answer)
+                            detail.locator('summary').press('Enter')
+                            assert detail.get_attribute('open') is None
                     if slug == 'command-and-control':
                         details = page.locator('#cc-quiz-fallback details')
                         expect(details).to_have_count(2)
