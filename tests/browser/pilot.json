@@ -390,5 +390,14 @@
       "selector": "[data-fe-dbidx] noscript p",
       "text": "5行目へ直接アクセスすると1行"
     }
+  },
+  "software-review-inspection": {
+    "source": "pages/fe/software-review-inspection.md",
+    "root": "#fe-review-method-quiz",
+    "url": "/fe/software-review-inspection/",
+    "static": {
+      "selector": "#fe-review-method-quiz .study-choice-quiz__fallback",
+      "text": "JavaScriptなしでも復習できます"
+    }
   }
 }

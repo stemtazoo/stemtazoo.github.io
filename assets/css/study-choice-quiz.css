@@ -1,0 +1,19 @@
+/* Opt-in standalone choice quizzes. No global layout or demo-helper changes. */
+.study-choice-quiz{box-sizing:border-box;max-width:740px;margin:1.2rem auto;padding:1rem;border:1px solid #93a9b7;border-radius:12px;min-width:0}
+.study-choice-quiz [hidden]{display:none!important}
+.study-choice-quiz__counter{font-size:.9rem;margin:0 0 .6rem;color:inherit}
+.study-choice-quiz__scenario{padding:.85rem 1rem;border-radius:9px;background:#edf3f6;color:#203846;overflow-wrap:anywhere}
+.study-choice-quiz__scenario p{margin:.45rem 0 0}
+.study-choice-quiz__prompt{font-weight:700;margin:.9rem 0 .55rem}
+.study-choice-quiz__choices,.study-choice-quiz__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.study-choice-quiz button{box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;padding:.65rem .75rem;font:inherit;text-align:center;white-space:normal;border:1px solid #698495;border-radius:8px;background:#fff;color:#243a49;cursor:pointer;overflow-wrap:anywhere}
+.study-choice-quiz button[aria-pressed="true"]{background:#15567d;color:#fff;border-color:#15567d;font-weight:700}
+.study-choice-quiz button:focus-visible{outline:3px solid #b65d00;outline-offset:2px}
+.study-choice-quiz button:disabled{opacity:.48;cursor:not-allowed}
+.study-choice-quiz__feedback{padding:.8rem 1rem;margin-top:.75rem;border:1px solid #8ba7b5;border-radius:8px;overflow-wrap:anywhere}
+.study-choice-quiz__feedback[data-result="correct"]{background:#e8f5ec;color:#18552e;border-color:#47865a}
+.study-choice-quiz__feedback[data-result="incorrect"]{background:#fff0ed;color:#852e24;border-color:#b76254}
+.study-choice-quiz__feedback strong{display:block;margin-bottom:.3rem}
+.study-choice-quiz__nav{margin-top:.9rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.study-choice-quiz{padding:.7rem}.study-choice-quiz__choices,.study-choice-quiz__nav{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){.study-choice-quiz__scenario{background:#293d47;color:#f3f6f7}.study-choice-quiz button{background:#263943;color:#f4f6f7}.study-choice-quiz button[aria-pressed="true"]{background:#15567d;color:#fff}.study-choice-quiz__feedback[data-result="correct"]{background:#203e2a;color:#d9f6df;border-color:#7dbb8c}.study-choice-quiz__feedback[data-result="incorrect"]{background:#492b29;color:#ffe3de;border-color:#d58c80}.study-choice-quiz button:focus-visible{outline-color:#ffbd66}}
