@@ -170,7 +170,7 @@ RAID1より容量を効率よく使いやすい一方で、パリティの計算
   <ul class="first-step-demo__disks" data-board aria-label="ディスクごとの内容"></ul>
   <p role="status" data-result></p>
 </div>
-<noscript><p>ディスク1台が故障すると、RAID0では失われたデータを復元できません。RAID1では同じデータの複製、RAID5では残りのデータとパリティから復元できます。</p></noscript>
+<noscript><p>ディスク1台が故障すると、RAID0では失われたデータを復元できません。RAID1では同じデータの複製、RAID5では残りのデータとパリティから復元できます。1TBのディスク8台では、RAID0は8TB、2重ミラーのRAID1は4TB、RAID5は7TBのデータを保存できます。</p></noscript>
 
 ディスクの配置はデータの1組分です。RAID1は2台に同じ内容を保存する例、RAID5は3台のうち1台にこの組のパリティがある例です。RAID5では、組によってパリティの位置が変わります。
 
@@ -236,7 +236,6 @@ $$
   <ul class="first-step-demo__cards" data-board aria-label="容量の内訳"></ul>
   <p data-note></p>
 </div>
-<noscript><p>1TBのディスク8台では、RAID0は8TB、2重ミラーのRAID1は4TB、RAID5は7TBのデータを保存できます。</p></noscript>
 
 <script defer src="{{ '/assets/js/raid-capacity-demo.js' | relative_url }}"></script>
 

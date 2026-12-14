@@ -1132,6 +1132,59 @@ def raid_first_step(page, expect):
     expect(root.locator('.is-failed')).to_have_count(0)
 
 
+    # The capacity lesson is independent of the disk failure lesson above.
+    selector = '[data-raid-capacity]'
+    capacity = page.locator(selector)
+    expect(capacity).to_be_visible()
+    result = capacity.locator('[data-result]')
+    count = capacity.locator('[data-count]')
+    cards = capacity.locator('[data-board] li')
+    decrease = capacity.locator('[data-action="decrease"]')
+    increase = capacity.locator('[data-action="increase"]')
+    def mode(value):
+        capacity.locator(f'input[name="raid-capacity-mode"][value="{value}"]').check()
+    def size(value):
+        capacity.locator(f'input[name="raid-capacity-size"][value="{value}"]').check()
+    def state(n, total, usable, efficiency, data_cards):
+        expect(count).to_have_text(f'{n}台')
+        expect(result).to_have_text(f'総容量：{total}TB ／ 実効容量：{usable}TB ／ 容量効率：{efficiency}%')
+        expect(cards).to_have_count(n)
+        expect(capacity.locator('[data-board] .is-included')).to_have_count(data_cards)
+        contained(page, selector)
+
+    state(8, 8, 4, 50, 4)
+    expect(cards.nth(1)).to_contain_text('複製')
+    mode(0)
+    state(8, 8, 8, 100, 8)
+    mode(5)
+    state(8, 8, 7, 87.5, 7)
+    expect(cards.last).to_contain_text('パリティ相当')
+    for _ in range(5):
+        decrease.click()
+    state(3, 3, 2, 66.7, 2)
+    expect(decrease).to_be_disabled()
+    mode(1)
+    state(4, 4, 2, 50, 2)
+    increase.press('Enter')
+    state(6, 6, 3, 50, 3)
+    size(4)
+    state(6, 24, 12, 50, 3)
+    expect(capacity.locator('[data-calculation]')).to_contain_text('6 × 4 ÷ 2 = 12TB')
+    decrease.click()
+    decrease.click()
+    state(2, 8, 4, 50, 1)
+    expect(decrease).to_be_disabled()
+    for _ in range(5):
+        increase.click()
+    state(12, 48, 24, 50, 6)
+    expect(increase).to_be_disabled()
+    capacity.locator('[data-action="reset"]').click()
+    state(8, 8, 4, 50, 4)
+    expect(capacity.locator('input[name="raid-capacity-mode"][value="1"]')).to_be_checked()
+    expect(capacity.locator('input[name="raid-capacity-size"][value="1"]')).to_be_checked()
+    expect(root.locator('.is-failed')).to_have_count(0)
+
+
 def join_first_step(page, expect):
     root = page.locator('[data-first-step="join"]')
     sql = root.locator('.first-step-demo__sql')
