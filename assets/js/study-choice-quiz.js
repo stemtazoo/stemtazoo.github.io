@@ -1,6 +1,24 @@
 /* Standalone single-choice quiz: content belongs to the article. */
 (function(){
   'use strict';
+  // Explicit opt-in for articles whose closed static disclosures own the question data.
+  function disclosureCases(fallback,count){
+    var details=Array.from(fallback.children).filter(function(el){return el.tagName==='DETAILS';});
+    if(!Number.isInteger(count)||count<1||details.length!==count)return null;
+    return details.map(function(detail){
+      var list=detail.previousElementSibling;
+      var question=list&&list.previousElementSibling;
+      var summary=detail.querySelector('summary');
+      if(!summary||!question||question.tagName!=='P'||list.tagName!=='UL'||detail.hasAttribute('open'))return null;
+      var reason=Array.from(detail.childNodes).filter(function(node){return node!==summary;}).map(function(node){return node.textContent;}).join('').trim();
+      var match=reason.match(/^正解[：:]([アイ])/);
+      var items=Array.from(list.children);
+      if(!match||items.length!==2||items.some(function(item){return item.tagName!=='LI';}))return null;
+      var choices=items.map(function(item,i){return {id:String(i),label:item.textContent.trim(),reason:reason};});
+      if(!choices[0].label.startsWith('ア：')||!choices[1].label.startsWith('イ：'))return null;
+      return {text:question.textContent.trim(),answer:match[1]==='ア'?'0':'1',reason:reason,choices:choices};
+    });
+  }
   function init(root){
     if(root.dataset.ready==='true')return;
     var interactive=root.querySelector('.study-choice-quiz__interactive');
@@ -12,14 +30,16 @@
     var next=root.querySelector('[data-next]');
     var reset=root.querySelector('[data-reset]');
     var buttons=Array.from(root.querySelectorAll('[data-answer]'));
-    var dynamic=root.dataset.choiceMode==='per-question';
+    var disclosure=root.dataset.choiceMode==='disclosure';
+    var dynamic=disclosure||root.dataset.choiceMode==='per-question';
     var scored=root.dataset.scored==='true';
+    var focusNext=scored&&root.dataset.focusNext==='true';
     var options=root.querySelector('[data-choice-options]');
     var sceneButtons=Array.from(root.querySelectorAll('[data-scene]'));
     var source=document.getElementById(root.id+'-data');
-    if(!interactive||!fallback||!scenario||!counter||!feedback||!prev||!next||!reset||(!dynamic&&buttons.length<2)||(dynamic&&!options)||!source)return;
+    if(!interactive||!fallback||!scenario||!counter||!feedback||!prev||!next||!reset||(!dynamic&&buttons.length<2)||(dynamic&&!options)||(!disclosure&&!source))return;
     var cases;
-    try{cases=JSON.parse(source.textContent);}catch(error){return;}
+    try{cases=disclosure?disclosureCases(fallback,Number(root.dataset.questionCount)):JSON.parse(source.textContent);}catch(error){return;}
     var labels=new Map(buttons.map(function(b){return [b.dataset.answer,b.textContent.trim()];}));
     if(!Array.isArray(cases)||!cases.length||!cases.every(function(c){
       if(!c||typeof c.text!=='string'||!c.text.trim()||typeof c.reason!=='string'||!c.reason.trim())return false;
@@ -95,6 +115,7 @@
         feedback.appendChild(reason);
         feedback.dataset.result=correct?'correct':'incorrect';
         feedback.hidden=false;
+        if(focusNext)(index===cases.length-1?reset:next).focus();
     }
     if(!dynamic)buttons.forEach(function(b){
       b.addEventListener('click',function(){choose(b);});

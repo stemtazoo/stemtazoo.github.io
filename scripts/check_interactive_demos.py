@@ -2145,7 +2145,54 @@ def lan_scored_choice_quiz(page, expect):
     page.emulate_media(color_scheme='light')
 
 
-CHECKS = {'router-bridge-repeater-gateway': lan_scored_choice_quiz, 'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
+def cc_scored_choice_quiz(page, expect):
+    selector = '#cc-quiz-ui'
+    root = page.locator(selector)
+    counter = root.locator('[data-counter]')
+    question = root.locator('[data-scenario]')
+    feedback = root.locator('[data-feedback]')
+    choices = root.locator('[data-answer]')
+    next_button = root.locator('[data-next]')
+    reset = root.locator('[data-reset]')
+    expect(root.locator('.study-choice-quiz__fallback')).to_be_hidden()
+    for wrong_first in (True, False):
+        score = 0
+        for i, answer, phrase, reason in ((0, 1, '許可された通信', '安全性の保証ではありません'),
+                                          (1, 0, '不審な通信を検知', '検知機能ではありません')):
+            expect(counter).to_have_text(f'問題 {i+1} / 2　正解数：{score}')
+            expect(question).to_contain_text(phrase)
+            expect(choices).to_have_count(2)
+            expect(feedback).to_be_hidden()
+            expect(next_button).to_be_hidden()
+            assert choices.evaluate_all('es => es.every(e => !e.hasAttribute("aria-disabled") && !e.hasAttribute("data-result"))')
+            chosen = 0 if i == 0 and wrong_first else answer
+            choices.nth(chosen).press('Enter')
+            score += int(chosen == answer)
+            expect(feedback).to_have_attribute('data-result', 'correct' if chosen == answer else 'incorrect')
+            expect(feedback).to_contain_text(reason)
+            expect(choices.nth(answer)).to_have_attribute('data-result', 'correct')
+            assert choices.evaluate_all('es => es.every(e => e.getAttribute("aria-disabled")==="true")')
+            choices.nth(answer).evaluate('el => el.click()')
+            expect(counter).to_have_text(f'問題 {i+1} / 2　正解数：{score}')
+            contained(page, selector)
+            if i == 0:
+                expect(next_button).to_be_focused()
+                next_button.press('Enter')
+                expect(question).to_be_focused()
+            else:
+                expect(next_button).to_be_hidden()
+                expect(reset).to_be_focused()
+                expect(feedback).to_contain_text(f'{score} / 2問正解')
+        reset.press('Enter')
+        expect(question).to_be_focused()
+    page.emulate_media(color_scheme='dark')
+    choices.nth(1).press('Enter')
+    expect(feedback).to_have_attribute('data-result', 'correct')
+    contained(page, selector)
+    page.emulate_media(color_scheme='light')
+
+
+CHECKS = {'command-and-control': cc_scored_choice_quiz, 'router-bridge-repeater-gateway': lan_scored_choice_quiz, 'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
           'database-index': database_index,
           'atrous-convolution': atrous_position,
           'variance-standard-deviation': sigma_probability_regions,
@@ -2252,6 +2299,17 @@ def run(args):
                         expect(page.locator(fallback['selector'])).to_contain_text(fallback['text'])
                     if slug == 'software-review-inspection':
                         inspection_static_fallback(page, expect)
+                    if slug == 'command-and-control':
+                        details = page.locator('#cc-quiz-fallback details')
+                        expect(details).to_have_count(2)
+                        for i in range(2):
+                            detail = details.nth(i)
+                            assert detail.get_attribute('open') is None
+                            detail.locator('summary').press('Enter')
+                            expect(detail).to_have_attribute('open', '')
+                            expect(detail).to_contain_text('正解：' + ('イ' if i == 0 else 'ア'))
+                            detail.locator('summary').press('Enter')
+                            assert detail.get_attribute('open') is None
                     records.append({'page': slug, 'width': 390, 'mode': 'javascript-disabled', 'status': 'passed'})
                 except Exception:
                     records.append({'page': slug, 'mode': 'javascript-disabled', 'status': 'failed', 'error': traceback.format_exc()})
