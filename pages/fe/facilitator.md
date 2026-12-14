@@ -8,7 +8,7 @@ fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 390
 date: 2026-11-04
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-14
 related_articles:
   - /fe/stakeholder-analysis/
   - /fe/project-management-subject-groups/
@@ -85,20 +85,28 @@ related_articles:
 
 **見るポイント：**「自分が答えを出す」のか「参加者が話し合えるようにする」のかを区別します。
 
-<div class="fe-facilitator-demo" id="fe-facilitator-demo">
-  <div class="fe-facilitator-demo__interactive" hidden>
-    <p class="fe-facilitator-demo__label">① 会議の状況を選ぶ</p>
-    <div class="fe-facilitator-demo__scenes" role="group" aria-label="会議の状況">
+{% include study_choice_quiz_assets.html %}
+
+<div id="fe-facilitator-demo" class="study-choice-quiz study-choice-quiz--scene" data-study-choice-quiz data-choice-mode="per-question">
+  <div class="study-choice-quiz__interactive" hidden>
+    <p class="study-choice-quiz__counter" data-counter>問題 1 / 3</p>
+    <p class="study-choice-quiz__prompt">① 会議の状況を選ぶ</p>
+    <div class="study-choice-quiz__scenes" role="group" aria-label="会議の状況">
       <button type="button" data-scene="0" aria-pressed="true">発言が偏る</button>
       <button type="button" data-scene="1" aria-pressed="false">議論が脱線</button>
       <button type="button" data-scene="2" aria-pressed="false">意見が対立</button>
     </div>
-    <p class="fe-facilitator-demo__scenario" data-scenario></p>
-    <p class="fe-facilitator-demo__label">② 適切と思う行動を選ぶ</p>
-    <div class="fe-facilitator-demo__choices" role="group" aria-label="ファシリテータの対応"></div>
-    <div class="fe-facilitator-demo__feedback" data-feedback role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <p class="study-choice-quiz__scenario" data-scenario></p>
+    <p class="study-choice-quiz__prompt">② 適切と思う行動を選ぶ</p>
+    <div class="study-choice-quiz__choices" data-choice-options role="group" aria-label="ファシリテータの対応"></div>
+    <div class="study-choice-quiz__feedback" data-feedback role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <div class="study-choice-quiz__nav">
+      <button type="button" data-prev>前の問題</button>
+      <button type="button" data-next>次の問題</button>
+      <button type="button" data-reset>この問題をやり直す</button>
+    </div>
   </div>
-  <div class="fe-facilitator-demo__fallback">
+  <div class="study-choice-quiz__fallback">
     <p>会議での支援の例は次のとおりです。JavaScriptが有効な場合、ここに場面を切り替えて判断できる教材が表示されます。</p>
     <table>
       <thead><tr><th>会議の状況</th><th>進行支援の例</th></tr></thead>
@@ -111,93 +119,75 @@ related_articles:
   </div>
 </div>
 
-<style>
-.fe-facilitator-demo{max-width:760px;margin:1.25rem auto;padding:1rem;border:1px solid #91a6b4;border-radius:12px}
-.fe-facilitator-demo__interactive[hidden],.fe-facilitator-demo__feedback[hidden],.fe-facilitator-demo__fallback[hidden]{display:none}
-.fe-facilitator-demo__label{font-weight:700;margin:.35rem 0}
-.fe-facilitator-demo__scenes,.fe-facilitator-demo__choices{display:grid;gap:.5rem}
-.fe-facilitator-demo__scenes{grid-template-columns:repeat(3,minmax(0,1fr))}
-.fe-facilitator-demo button{width:100%;min-height:44px;padding:.55rem .65rem;border:1px solid #617b8c;border-radius:8px;background:#fff;color:#183344;font:inherit;text-align:left;cursor:pointer}
-.fe-facilitator-demo button[aria-pressed="true"]{background:#185477;color:#fff;border-color:#185477;font-weight:700}
-.fe-facilitator-demo button:focus-visible{outline:3px solid #db9029;outline-offset:3px}
-.fe-facilitator-demo__scenario{padding:.85rem;background:#eef4f8;border-radius:8px;color:#233744}
-.fe-facilitator-demo__feedback{margin-top:.8rem;padding:.8rem;border:1px solid #7c9ead;border-radius:8px;background:#f1f7fa;color:#173544}
-.fe-facilitator-demo__feedback strong{display:block;margin-bottom:.35rem}
-@media(max-width:520px){.fe-facilitator-demo__scenes{grid-template-columns:1fr}.fe-facilitator-demo{padding:.75rem}}
-@media(prefers-color-scheme:dark){.fe-facilitator-demo button{background:#263945;color:#f1f5f7}.fe-facilitator-demo button[aria-pressed="true"]{background:#36799f;color:#fff}.fe-facilitator-demo__scenario,.fe-facilitator-demo__feedback{background:#263c48;color:#f0f5f7}}
-</style>
-
-<script>
-(function(){
-  function init(){
-    var root=document.getElementById('fe-facilitator-demo');
-    if(!root||root.dataset.initialized==='true')return;
-    var interactive=root.querySelector('.fe-facilitator-demo__interactive');
-    var fallback=root.querySelector('.fe-facilitator-demo__fallback');
-    var options=root.querySelector('.fe-facilitator-demo__choices');
-    var feedback=root.querySelector('[data-feedback]');
-    var scenario=root.querySelector('[data-scenario]');
-    if(!interactive||!fallback||!options||!feedback||!scenario)return;
-    var scenes=[
-      {scene:'ある参加者だけが長く話し、ほかの人の意見が出ていません。',
-       choices:[
-         ['その人の意見を結論として採用する',false,'進行役が独断で結論を決めると、ほかの参加者の考えが反映されません。'],
-         ['まだ話していない人にも考えを尋ねる',true,'発言の偏りを調整し、参加者が考えを出せるようにしています。'],
-         ['専門的な正解を説明して議論を打ち切る',false,'専門知識の提示だけでは、参加者の議論を支えることになりません。']
-       ]},
-      {scene:'仕様の話合いなのに、関係の薄い話題へそれています。',
-       choices:[
-         ['会議の目的と論点を確認し、話を整理する',true,'目的を再確認して、参加者が何について話すかを共有できます。'],
-         ['自分が希望する仕様をその場で採用する',false,'仕様の採否を進行役の好みだけで決めてはいけません。'],
-         ['脱線を放置して時間切れまで待つ',false,'進行の整理や働きかけを行っていません。']
-       ]},
-      {scene:'現場担当と開発担当の意見が対立し、決定に進めません。',
-       choices:[
-         ['立場の強い人の意見へ誘導する',false,'特定の立場への誘導は、中立的な議論の支援とは異なります。'],
-         ['対立する理由と判断基準を参加者に確認する',true,'論点を整理し、双方が納得できる判断へ進むのを支援しています。'],
-         ['進行役だけで優先順位を決定する',false,'決定権を持たない進行役が結論を決めることと、合意形成の支援は別です。']
-       ]}
-    ];
-    var current=0;
-    function render(){
-      var data=scenes[current];
-      scenario.textContent=data.scene;
-      options.textContent='';
-      feedback.hidden=true;
-      feedback.textContent='';
-      Array.prototype.forEach.call(root.querySelectorAll('[data-scene]'),function(button){
-        button.setAttribute('aria-pressed',String(Number(button.dataset.scene)===current));
-      });
-      data.choices.forEach(function(choice,i){
-        var button=document.createElement('button');
-        button.type='button';
-        button.textContent=String(i+1)+'．'+choice[0];
-        button.setAttribute('aria-pressed','false');
-        button.addEventListener('click',function(){
-          Array.prototype.forEach.call(options.querySelectorAll('button'),function(other){other.setAttribute('aria-pressed',String(other===button));});
-          feedback.textContent='';
-          var heading=document.createElement('strong');
-          heading.textContent=choice[1]?'適切な行動です':'もう一度考えてみましょう';
-          var detail=document.createElement('span');
-          detail.textContent=choice[2];
-          feedback.appendChild(heading);
-          feedback.appendChild(detail);
-          feedback.hidden=false;
-        });
-        options.appendChild(button);
-      });
-    }
-    Array.prototype.forEach.call(root.querySelectorAll('[data-scene]'),function(button){
-      button.addEventListener('click',function(){current=Number(button.dataset.scene);render();});
-    });
-    render();
-    interactive.hidden=false;
-    fallback.hidden=true;
-    root.dataset.initialized='true';
+<script type="application/json" id="fe-facilitator-demo-data">
+[
+  {
+    "text": "ある参加者だけが長く話し、ほかの人の意見が出ていません。",
+    "answer": "1",
+    "reason": "発言の偏りを調整し、参加者が考えを出せるようにしています。",
+    "choices": [
+      {
+        "id": "0",
+        "label": "1．その人の意見を結論として採用する",
+        "reason": "進行役が独断で結論を決めると、ほかの参加者の考えが反映されません。"
+      },
+      {
+        "id": "1",
+        "label": "2．まだ話していない人にも考えを尋ねる",
+        "reason": "発言の偏りを調整し、参加者が考えを出せるようにしています。"
+      },
+      {
+        "id": "2",
+        "label": "3．専門的な正解を説明して議論を打ち切る",
+        "reason": "専門知識の提示だけでは、参加者の議論を支えることになりません。"
+      }
+    ]
+  },
+  {
+    "text": "仕様の話合いなのに、関係の薄い話題へそれています。",
+    "answer": "0",
+    "reason": "目的を再確認して、参加者が何について話すかを共有できます。",
+    "choices": [
+      {
+        "id": "0",
+        "label": "1．会議の目的と論点を確認し、話を整理する",
+        "reason": "目的を再確認して、参加者が何について話すかを共有できます。"
+      },
+      {
+        "id": "1",
+        "label": "2．自分が希望する仕様をその場で採用する",
+        "reason": "仕様の採否を進行役の好みだけで決めてはいけません。"
+      },
+      {
+        "id": "2",
+        "label": "3．脱線を放置して時間切れまで待つ",
+        "reason": "進行の整理や働きかけを行っていません。"
+      }
+    ]
+  },
+  {
+    "text": "現場担当と開発担当の意見が対立し、決定に進めません。",
+    "answer": "1",
+    "reason": "論点を整理し、双方が納得できる判断へ進むのを支援しています。",
+    "choices": [
+      {
+        "id": "0",
+        "label": "1．立場の強い人の意見へ誘導する",
+        "reason": "特定の立場への誘導は、中立的な議論の支援とは異なります。"
+      },
+      {
+        "id": "1",
+        "label": "2．対立する理由と判断基準を参加者に確認する",
+        "reason": "論点を整理し、双方が納得できる判断へ進むのを支援しています。"
+      },
+      {
+        "id": "2",
+        "label": "3．進行役だけで優先順位を決定する",
+        "reason": "決定権を持たない進行役が結論を決めることと、合意形成の支援は別です。"
+      }
+    ]
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
-  else init();
-}());
+]
 </script>
 
 この教材は、複雑な会議を単純化した学習用の例です。実際には、ファシリテータが議長や専門家の役割を兼ねることもあり、会議の目的や決定権限に応じて進行方法を調整します。
