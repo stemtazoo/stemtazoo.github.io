@@ -1987,6 +1987,69 @@ def inspection_choice_quizzes(page, expect):
     assert role.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     page.emulate_media(color_scheme='light')
 
+ 
+def inspection_static_fallback(page, expect, method_static=True):
+    method = page.locator('#fe-review-method-quiz')
+    role = page.locator('#fe-inspection-role-quiz')
+    if method_static:
+        expect(method.locator('.study-choice-quiz__interactive')).to_be_hidden()
+        expect(method.locator('.study-choice-quiz__fallback')).to_be_visible()
+    expect(role.locator('.study-choice-quiz__interactive')).to_be_hidden()
+    expect(role.locator('.study-choice-quiz__fallback')).to_be_visible()
+    disclosure = role.locator('.study-choice-quiz__fallback details')
+    expect(disclosure).to_have_count(1)
+    assert disclosure.get_attribute('open') is None
+    summary = disclosure.locator('summary')
+    summary.focus()
+    summary.press('Enter')
+    expect(disclosure).to_have_attribute('open', '')
+    expect(disclosure).to_contain_text('正解：イ')
+    summary.press('Enter')
+    assert disclosure.get_attribute('open') is None
+
+
+def inspection_failure_cases(browser, url, expect, records):
+    # Local rendered HTML only. Fault injection never changes deployed files.
+    for mode in ('asset-blocked', 'invalid-role-data'):
+        record = {'page': 'software-review-inspection', 'width': 390,
+                  'mode': mode, 'status': 'failed'}
+        records.append(record)
+        context = browser.new_context(viewport={'width': 390, 'height': 900}, service_workers='block')
+        def route_local(route):
+            parsed = urlsplit(route.request.url)
+            if parsed.hostname != '127.0.0.1':
+                route.abort()
+            elif mode == 'asset-blocked' and parsed.path.endswith('/study-choice-quiz.js'):
+                route.abort()
+            elif mode == 'invalid-role-data' and route.request.resource_type == 'document':
+                response = route.fetch()
+                html = response.text()
+                import re
+                html, count = re.subn(r'(<script[^>]*id="fe-inspection-role-quiz-data"[^>]*>).*?(</script>)',
+                                      lambda m: m.group(1) + '{invalid JSON' + m.group(2), html,
+                                      flags=re.S)
+                assert count == 1, 'fault injection target missing'
+                route.fulfill(response=response, body=html)
+            else:
+                route.continue_()
+        context.route('**/*', route_local)
+        page = context.new_page()
+        try:
+            response = page.goto(url, wait_until='load')
+            assert response and response.status == 200
+            inspection_static_fallback(page, expect, method_static=(mode == 'asset-blocked'))
+            if mode == 'invalid-role-data':
+                method = page.locator('#fe-review-method-quiz')
+                expect(method.locator('.study-choice-quiz__interactive')).to_be_visible()
+                method.locator('[data-answer="walkthrough"]').click()
+                expect(method.locator('[data-feedback]')).to_have_attribute('data-result', 'correct')
+            record['status'] = 'passed'
+        except Exception:
+            record['error'] = traceback.format_exc()
+        finally:
+            context.close()
+        print(f"{record['status'].upper()}: inspection / {mode}", flush=True)
+
 
 CHECKS = {'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
           'database-index': database_index,
@@ -2093,11 +2156,15 @@ def run(args):
                     expect(page.locator(fallback['selector'])).not_to_be_empty()
                     if 'text' in fallback:
                         expect(page.locator(fallback['selector'])).to_contain_text(fallback['text'])
+                    if slug == 'software-review-inspection':
+                        inspection_static_fallback(page, expect)
                     records.append({'page': slug, 'width': 390, 'mode': 'javascript-disabled', 'status': 'passed'})
                 except Exception:
                     records.append({'page': slug, 'mode': 'javascript-disabled', 'status': 'failed', 'error': traceback.format_exc()})
                 finally:
                     context.close()
+                if slug == 'software-review-inspection':
+                    inspection_failure_cases(browser, f'http://127.0.0.1:{server.server_port}{url}', expect, records)
             browser.close()
     finally:
         server.shutdown()
