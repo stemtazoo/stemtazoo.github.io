@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 42
 date: 2026-09-16
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-15
 ---
 
 ## まず結論
@@ -176,6 +176,70 @@ RAID1より容量を効率よく使いやすい一方で、パリティの計算
 
 <script defer src="{{ '/assets/js/first-step-demos.js' | relative_url }}"></script>
 
+### RAID0・RAID1・RAID5の実効容量を計算する
+
+実効容量とは、重複データや復元用情報を除いて、利用者のデータを保存できる容量です。
+
+同容量のディスクを $n$ 台、1台当たりのフォーマット後の容量を $C$ TBとします。管理領域などの追加消費は考えず、RAID1は2台ずつのミラーを組み合わせる試験用の容量モデルとします。
+
+| RAID | 実効容量 |
+|---|---|
+| RAID0（2台以上） | $nC$ |
+| RAID1（偶数台） | $nC/2$ |
+| RAID5（3台以上） | $(n-1)C$ |
+
+RAID1は同じデータを2重に保存するため、容量効率は50%です。RAID5はパリティが全ディスクに分散されますが、容量の合計ではディスク1台分を消費します。
+
+### RAID1で必要なディスク台数を逆算する
+
+例えば、1台2TBのディスクを使い、RAID1で6TBのデータを保存する場合を考えます。
+
+1. データ用に6TB ÷ 2TB = 3台分が必要。
+2. 同じデータの複製にも3台分が必要。
+3. 合計6台のディスクが必要。
+
+$$
+\frac{6}{2}\times 2=6\text{台}
+$$
+
+必要容量が1台分の整数倍でない場合は、必要なミラーの組数を切り上げてから2倍します。例えば5TBを2TBのディスクで保存するなら、3組（6台）が必要です。
+
+全ディスクに同一データを複製する多重ミラーでは、この2重ミラーの計算式とは異なります。
+
+### 触って覚える：RAIDの容量計算
+
+同じ台数・容量でRAID方式を切り替えると、実効容量はどう変わるでしょうか。操作して、データ用容量と冗長化に使う容量を比べてみましょう。
+
+<div class="first-step-demo" data-raid-capacity hidden>
+  <fieldset>
+    <legend>RAID方式</legend>
+    <label><input type="radio" name="raid-capacity-mode" value="0"> RAID0</label>
+    <label><input type="radio" name="raid-capacity-mode" value="1" checked> RAID1</label>
+    <label><input type="radio" name="raid-capacity-mode" value="5"> RAID5</label>
+  </fieldset>
+  <fieldset>
+    <legend>1台の容量</legend>
+    <label><input type="radio" name="raid-capacity-size" value="1" checked> 1TB</label>
+    <label><input type="radio" name="raid-capacity-size" value="2"> 2TB</label>
+    <label><input type="radio" name="raid-capacity-size" value="4"> 4TB</label>
+  </fieldset>
+  <p>ディスク台数：<strong data-count>8台</strong></p>
+  <div class="first-step-demo__actions">
+    <button type="button" data-action="decrease">台数を減らす</button>
+    <button type="button" data-action="increase">台数を増やす</button>
+    <button type="button" data-action="reset">初期状態に戻す</button>
+  </div>
+  <p data-constraint></p>
+  <p role="status" data-result></p>
+  <p data-calculation></p>
+  <p>容量の内訳（ディスク1台分ずつの換算表示）</p>
+  <ul class="first-step-demo__cards" data-board aria-label="容量の内訳"></ul>
+  <p data-note></p>
+</div>
+<noscript><p>1TBのディスク8台では、RAID0は8TB、2重ミラーのRAID1は4TB、RAID5は7TBのデータを保存できます。</p></noscript>
+
+<script defer src="{{ '/assets/js/raid-capacity-demo.js' | relative_url }}"></script>
+
 ## 科目Aでどう出る？
 
 科目Aでは、RAIDレベルの特徴を説明文から判断する問題が出ます。
@@ -329,6 +393,52 @@ RAIDはレベルによってデータ配置・冗長性・性能特性が異な�
 
 FE試験では実装仕様まで追わず、**RAID0＝ストライピング、RAID1＝ミラーリング、RAID5＝分散パリティ**という切り分けを優先します。
 
+## 確認問題
+
+### 問題1：必要なディスク台数
+
+1台のフォーマット後の容量が2TBのディスクを用い、2重ミラーのRAID1で10TBのデータを保存する。管理領域の追加消費を考えない場合、最低何台必要か。
+
+- ア：5台
+- イ：6台
+- ウ：8台
+- エ：10台
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：エ（10台）**
+
+データ用に5台分、複製用にも5台分が必要です。
+
+$$
+\frac{10}{2}\times 2=10\text{台}
+$$
+
+アは複製分を考慮していません。イ・ウも実効容量がそれぞれ6TB・8TBとなり、10TBに届きません。
+
+</details>
+
+### 問題2：RAID方式と実効容量
+
+1台2TBのディスク6台を使用するとき、RAID0、2重ミラーのRAID1、RAID5の実効容量の組合せとして正しいものはどれか。管理領域の追加消費は考えない。
+
+- ア：12TB、6TB、10TB
+- イ：12TB、12TB、10TB
+- ウ：6TB、12TB、10TB
+- エ：12TB、6TB、8TB
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：ア**
+
+RAID0は全容量の12TB、RAID1は半分の6TB、RAID5はディスク1台分を除いた10TBです。
+
+イ・ウはRAID1の複製容量を考慮していません。エはRAID5で2台分を差し引いており、RAID6の容量計算と混同しています。
+
+</details>
+
 ## まとめ（試験直前用）
 
 - RAIDは複数ディスクを組み合わせる技術
@@ -336,6 +446,7 @@ FE試験では実装仕様まで追わず、**RAID0＝ストライピング、RA
 - RAID1はミラーリングで同じデータを複製
 - RAID5はデータとパリティを分散
 - 「ミラーリング」と出たらRAID1をまず考える
+- 容量計算は、RAID0は全容量、2重ミラーのRAID1は半分、RAID5は1台分を引く
 - RAIDとバックアップは別の仕組み
 
 ```text
