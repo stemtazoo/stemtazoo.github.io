@@ -408,5 +408,14 @@
       "selector": "#fe-facilitator-demo .study-choice-quiz__fallback",
       "text": "会議での支援の例"
     }
+  },
+  "router-bridge-repeater-gateway": {
+    "source": "pages/fe/router-bridge-repeater-gateway.md",
+    "root": "#fe-lan-device-quiz",
+    "url": "/fe/router-bridge-repeater-gateway/",
+    "static": {
+      "selector": "#fe-lan-device-quiz .study-choice-quiz__fallback",
+      "text": "判断の理由を見る"
+    }
   }
 }
