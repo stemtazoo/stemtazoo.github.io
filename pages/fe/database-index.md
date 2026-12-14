@@ -31,7 +31,10 @@ related_articles:
 このページでは、**インデックスそのものの目的と副作用**を中心に扱います。実際に応答性能が低下したとき、SQL・I/O・バッファ・フラグメンテーションのどこを調べるかは、[データベース性能低下の原因と調査方法](/fe/database-performance-troubleshooting/) で整理しています。
 
 <figure style="margin:16px 0 20px;">
-  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/database-index.png" width="1734" height="907" alt="社員番号107を探す簡略モデルで、索引なしでは社員表を先頭から5行確認し、索引ありでは索引が示す5行目の1行を確認する比較図。索引内部の探索は含まない。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/database-index-mobile.png" width="1086" height="1448">
+    <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/database-index.png" width="1734" height="907" alt="社員番号107を探す簡略モデルで、索引なしでは社員表を先頭から5行確認し、索引ありでは索引が示す5行目の1行を確認する比較図。索引内部の探索は含まない。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+  </picture>
 </figure>
 
 ## 直感的な説明
