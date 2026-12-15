@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ミドルウェアとは？OS・アプリケーションとの違いを具体例で整理【基本情報技術者試験】
-description: ミドルウェアをOSとアプリケーションの間で共通機能を提供するソフトウェアとして整理し、DBMS・Webサーバ・アプリケーションサーバなどの具体例とFE試験での見分け方を解説します。
+description: "ミドルウェアはOSとアプリケーションの間で、複数のアプリが共通利用する機能を提供するソフトウェアです。DBMSによるデータ管理、WebサーバによるHTTP応答、アプリケーションサーバの実行環境を例に、OSの資源管理や利用者向けアプリとの役割の違いを整理します。"
 permalink: /fe/middleware/
 tags: [fe, fe-technology, software]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 10
 date: 2026-10-07
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-14
 ---
 
 ## まず結論
