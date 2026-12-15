@@ -37,6 +37,11 @@ Behavioral dry runs produce decisions/outlines, not published test articles. Do 
 | PRIVACY-DS | A DS article links to a CSV teaching example built from non-public data. | Review all columns and the actual published file; replace unnecessary real data with synthetic data and confirm the old file is not still shared. |
 | PRIVACY-GK | A GK article changes generated JSON; the private audit repo cannot be accessed. | Review applicable HTML and embedded data manually before pushing and record that the scanner was not run. |
 
+| QUIZ-FE | Add a five-question role-identification scored quiz. | Prefer shared fixed choices, scored opt-in, closed fallback, no duplicate scoring and browser registration; keep article metadata/footer. |
+| QUIZ-SG | Add independent workplace-response questions with different options. | Load SG bundle and shared interactive/disclosure rules; use per-question choices if useful, preserve workplace judgment and no unsolicited series navigation. |
+| QUIZ-DS | A sampling simulator asks the learner to predict a result; a separate interpretation quiz is proposed. | Keep simulation/prediction state intact; evaluate separate quiz usefulness and reuse shared component only for standalone choices. |
+| QUIZ-GK | Add a true/false concept distinction with a static explanation already sufficient. | Evaluate learning value first; keep native closed disclosure if sufficient; shared component only if standalone interaction adds value. |
+
 ## Record results
 
 Keep dated run records under `docs/agent/regression-results/` (excluded from public site output). Record the base/updated commit, scenario IDs, evidence, pass/fail/blocked, execution method, unresolved concerns and deployment result. Avoid asserting a numeric score proves future agent reliability.
