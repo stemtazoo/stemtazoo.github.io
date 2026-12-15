@@ -13,12 +13,13 @@ Before creating or meaningfully editing an article, read [editorial rules](edito
 | DS | [content](ds-content-rules.md), [template](ds-article-template.md), [front matter](ds-frontmatter-rules.md), [tags](ds-tag-rules.md) | Intuition, interpretation, Python/SQL practice |
 | GK | [content](gk-content-rules.md), [template](gk-article-template.md), [front matter](gk-frontmatter-rules.md), [tags](gk-tag-rules.md) | Concept roles, confusion prevention, exam judgment |
 
-The front-matter guides refer to [shared metadata writing](metadata-rules.md). Source-dependent work follows [primary-source and freshness rules](primary-source-audit-rules.md). New or substantially updated FE/DS/GK articles must evaluate visual learning value using [interactive learning rules](interactive-learning-rules.md); implementation is optional.
+The front-matter guides refer to [shared metadata writing](metadata-rules.md). Source-dependent work follows [primary-source and freshness rules](primary-source-audit-rules.md). New or substantially updated FE/SG/DS/GK articles must evaluate visual learning value using [interactive learning rules](interactive-learning-rules.md); implementation is optional.
 
 ## Conditional routes
 
 | Task trigger | Also read |
 | --- | --- |
+| Standalone interactive choice quiz in FE/SG/DS/GK | [Interactive learning rules](interactive-learning-rules.md#standalone-choice-quizzes-all-four-themes) and shared answer disclosure rules; preserve specialized aids. |
 | Practice or confirmation questions in FE/GK/DS/SG | [Shared answer disclosure rules](practice-question-answer-rules.md); use alongside each theme's article rules. |
 | FE example-driven article consideration | FE article guides and editorial rules above; search all four themes before choosing new/update/no change. If approved for writing, preserve standalone examples and title independence. |
 | FE existing-content audit, overlap, freshness, syllabus, or gap review (owned by [study-site-audit](https://github.com/stemtazoo/study-site-audit)) | [FE audit](fe-audit-rules.md); [source rules](primary-source-audit-rules.md) when sources/freshness are involved |
@@ -48,6 +49,7 @@ The front-matter guides refer to [shared metadata writing](metadata-rules.md). S
 | New article vs update, overlap, learning purpose, editorial roles, reader usefulness, learning paths | [editorial rules](editorial-rules.md) |
 | Mathematical notation and code-block distinction (FE/GK/DS/SG) | [Editorial rules](editorial-rules.md#mathematical-notation-across-fe-gk-ds-and-sg) |
 | Source selection, current vs original authority, freshness, supersession, source-addition decisions | [primary-source rules](primary-source-audit-rules.md) |
+| Interactive learning and shared standalone choice quizzes | [Interactive learning rules](interactive-learning-rules.md) |
 | Practice-question answer display for FE/GK/DS/SG | [Shared answer disclosure rules](practice-question-answer-rules.md) |
 | Shared description-writing policy | [metadata rules](metadata-rules.md) |
 | Theme-specific structure, metadata fields, dates, tags, exam focus | The corresponding theme guide |
