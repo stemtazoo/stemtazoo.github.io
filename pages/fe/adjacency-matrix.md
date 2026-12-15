@@ -80,6 +80,41 @@ A12 = A21
 
 <link rel="stylesheet" href="{{ '/assets/css/fe-visualizer.css' | relative_url }}">
 
+<style>
+/* Keep the matrix and graph side by side only when the demo itself has room.
+   Preserve a single 5-column semantic table at every viewport width. */
+[data-fe-adj-demo] .fe-adj-demo__stage {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+[data-fe-adj-demo] .fe-adj-demo__stage > div { min-width: 0; }
+.fe-learning-demo[data-fe-adj-demo] table.fe-adj-demo__matrix {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-x: visible;
+}
+.fe-learning-demo[data-fe-adj-demo] .fe-adj-demo__matrix th,
+.fe-learning-demo[data-fe-adj-demo] .fe-adj-demo__matrix td {
+  box-sizing: border-box;
+  padding: 2px;
+  white-space: normal;
+}
+[data-fe-adj-demo] .fe-adj-demo__matrix button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+}
+[data-fe-adj-demo] .fe-adj-demo__matrix button:focus-visible {
+  outline: 2px solid #0b6fae;
+  outline-offset: -2px;
+}
+</style>
+
 <div class="fe-learning-demo" data-fe-adj-demo>
   <p class="fe-learning-demo__title">触って確認：行列の0/1とグラフの辺を対応させる</p>
   <p class="fe-learning-demo__lead">行列の0/1を押すと、対応するグラフの辺が消えたり現れたりします。</p>
