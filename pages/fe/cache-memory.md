@@ -1,14 +1,14 @@
 ---
 layout: page
 title: キャッシュメモリとは？ライトスルー・ライトバックの違い【基本情報技術者試験】
-description: キャッシュメモリをCPUと主記憶の速度差を埋める仕組みとして整理し、キャッシュヒット・ミス時のデータの流れ、TLB・MMUとの違い、SRAMとDRAM、ライトスルーとライトバックの判断軸を解説します。
+description: キャッシュメモリは、CPUがよく使うデータや命令を保持して主記憶へのアクセスを減らす高速なメモリです。ヒットとミスで異なるデータの流れや局所性を確認し、主記憶にも同時に書くライトスルーと後で反映するライトバックを比較します。主記憶の容量不足を補う仕組みとの違いも整理します。
 permalink: /fe/cache-memory/
 tags: [fe, fe-technology, computer-architecture, memory]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 120
 date: 2026-08-02
-last_modified_at: 2026-10-27
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

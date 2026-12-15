@@ -1,14 +1,14 @@
 ---
 layout: page
 title: モジュール結合度とは？6段階を弱い順に整理【基本情報技術者試験】
-description: モジュール結合度を、データ結合・スタンプ結合・制御結合・外部結合・共通結合・内容結合の6段階で整理し、結合度が弱いほど独立性と保守性が高いという判断軸をFE科目A向けに解説します。
+description: モジュール結合度はモジュール間の依存の強さを表し、弱いほど独立性が高くなります。データ結合から内容結合までの6段階を比較し、Pythonのコード例を使って、必要な値・レコード全体・制御情報のどれを引数として渡すかによる結合の違いを整理します。
 permalink: /fe/module-coupling/
 tags: [fe, fe-technology, software-engineering, programming]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 120
 date: 2026-08-14
-last_modified_at: 2026-10-11
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

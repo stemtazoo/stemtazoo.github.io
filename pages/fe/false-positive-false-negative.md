@@ -1,14 +1,14 @@
 ---
 layout: page
 title: フォールスポジティブとフォールスネガティブとは？誤検知と見逃しを整理【基本情報技術者試験】
-description: フォールスポジティブとフォールスネガティブについて、実際の状態と判定結果の2軸から、誤検知と見逃しを基本情報技術者試験向けに整理します。
+description: フォールスポジティブは正常なものを異常と判定する誤検知、フォールスネガティブは異常を正常と判定する見逃しです。マルウェア検知の具体例と実際の状態・判定結果の4パターンを使い、PositiveとNegativeの意味や、検知を厳しくした場合のトレードオフを整理します。
 permalink: /fe/false-positive-false-negative/
 tags: [fe, fe-technology, security, malware]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 41
 date: 2026-09-15
-last_modified_at: 2026-09-15
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

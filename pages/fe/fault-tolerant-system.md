@@ -1,14 +1,14 @@
 ---
 layout: page
 title: フォールトトレラントとは？フェールソフト・フェールセーフとの違い【基本情報技術者試験】
-description: フォールトトレラントシステムを、一部が故障しても必要な機能を維持する仕組みとして整理します。フェールソフト、フェールセーフ、フールプルーフ、バックアップサイト、デュアルシステムとの違いを、基本情報技術者試験の判断軸で解説します。
+description: フォールトトレラントは、一部の機器が故障しても必要な機能を維持する設計思想です。冗長化や待機系への切替えを例に、機能を縮小して継続するフェールソフト、安全側へ移行するフェールセーフとの違いを確認します。バックアップによる復旧と障害中のサービス継続も区別します。
 permalink: /fe/fault-tolerant-system/
 tags: [fe, fe-technology, system-architecture, reliability]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 40
 date: 2026-07-17
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

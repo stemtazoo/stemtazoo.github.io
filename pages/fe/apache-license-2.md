@@ -1,14 +1,14 @@
 ---
 layout: page
 title: Apache License 2.0とは？特許条項と再配布条件を解説【基本情報技術者試験】
-description: Apache License 2.0を、自由度の高いOSSライセンスとして整理し、特許ライセンス、変更表示、NOTICE、再配布条件を科目Aで切り分ける視点を解説します。
+description: Apache License 2.0は、利用・改変・販売を広く認め、特許の許諾と再配布条件を明記したOSSライセンスです。ライセンス文の提供、変更したファイルの表示、元のNOTICEに含まれる帰属表示の扱いを確認し、MIT・BSD・GPLとの違いを整理します。
 permalink: /fe/apache-license-2/
 tags: [fe, fe-strategy, law, open-source]
 fe_section: ストラテジ系
 fe_subsection: 企業と法務
 fe_order: 40
 date: 2026-07-13
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

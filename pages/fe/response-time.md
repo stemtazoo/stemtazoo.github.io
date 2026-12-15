@@ -1,14 +1,14 @@
 ---
 layout: page
 title: レスポンスタイムとは？ターンアラウンドタイムとの違いを時間軸で理解【基本情報技術者試験】
-description: オンライン処理の入力完了から出力開始までのレスポンスタイムと、入力開始から出力完了までのターンアラウンドタイムを、4区間の操作教材で比較します。
+description: オンライン処理のレスポンスタイムは一般に入力完了から出力開始までの時間です。入力開始から全出力完了までを測るターンアラウンドタイムとの違いを、入力・待ち・処理・出力の4区間を変更できる操作教材で比較します。計算問題で待ち時間を含める判断も確認できます。
 permalink: /fe/response-time/
 tags: [fe, fe-technology, computer-system, performance]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 125
 date: 2026-11-04
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-16
 related_articles:
   - /fe/throughput/
   - /fe/turnaround-time/
