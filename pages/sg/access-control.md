@@ -6,11 +6,20 @@ permalink: /sg/access-control/
 prev: /sg/authorization/
 next: /sg/access-control-model/
 tags: [sg, sg-security-measures, access_control, it_security_operations]
-last_modified_at: 2026-06-30
+last_modified_at: 2026-12-15
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/access-control.png
+  width: 1200
+  height: 630
+  alt: "アクセス管理の例。一般社員に参照権限のみを与え、参照は許可し、削除は拒否する。"
 ---
 
 ## まず結論
 アクセス管理とは、利用者ごとに必要な範囲だけ権限を与える仕組みであり、SG試験では「権限が適切か（与えすぎていないか）」を判断させる問題が多いです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/access-control.png" width="1200" height="630" alt="アクセス管理の例。一般社員に参照権限のみを与え、参照は許可し、削除は拒否する。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
