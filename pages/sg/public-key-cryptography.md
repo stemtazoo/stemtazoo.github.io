@@ -6,7 +6,12 @@ permalink: /sg/public-key-cryptography/
 prev: /sg/symmetric-key-cryptography/
 next: /sg/rsa/
 tags: [sg, crypto_auth, sg-security-overview, network]
-last_modified_at: 2026-07-02
+last_modified_at: 2026-12-16
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/public-key-cryptography.png
+  width: 1200
+  height: 630
+  alt: "送信者が受信者の公開鍵で文書を暗号化し、受信者が自分の秘密鍵で復号する流れ。"
 ---
 
 ## まず結論
@@ -19,6 +24,10 @@ SG試験では、文書の内容を秘匿して送受信する場面で、次の
 - 復号鍵（秘密鍵） → 秘密にしなければならない
 
 つまり、**秘密にするのは復号鍵**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/public-key-cryptography.png" width="1200" height="630" alt="送信者が受信者の公開鍵で文書を暗号化し、受信者が自分の秘密鍵で復号する流れ。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
