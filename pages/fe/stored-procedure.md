@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 30
 date: 2026-07-30
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-15
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/stored-procedure.png
+  width: 1671
+  height: 941
+  alt: "在庫更新・注文登録・売上記録を個別SQLで送ると要求と応答は3往復、DBMS内に保存した手続きを一括で呼び出すと1往復となる比較図。DBMS内のSQL処理数はどちらも3件。"
 ---
 
 ## まず結論
@@ -25,6 +30,11 @@ last_modified_at: 2026-12-13
 </div>
 
 複数のSQLをクライアントから1回ずつ送る代わりに、DBMS内へ保存した処理を呼び出すため、クライアントとサーバ間の通信回数を減らせます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/stored-procedure.png" width="1671" height="941" alt="在庫更新・注文登録・売上記録を個別SQLで送ると要求と応答は3往復、DBMS内に保存した手続きを一括で呼び出すと1往復となる比較図。DBMS内のSQL処理数はどちらも3件。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+  <figcaption style="font-size:0.88em;line-height:1.5;">SQLを1文ずつ送り、応答を待つ場合と、一括で呼び出す場合の比較（要求・応答の組を1往復とする簡略例）。</figcaption>
+</figure>
 
 ## 直感的な説明
 
