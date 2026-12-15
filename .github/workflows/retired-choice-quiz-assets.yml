@@ -1,0 +1,36 @@
+name: Retired choice quiz asset references
+on:
+  pull_request:
+    paths:
+      - 'pages/**'
+      - 'assets/**'
+      - '_includes/**'
+      - '_layouts/**'
+      - '_config.yml'
+      - '.github/workflows/retired-choice-quiz-assets.yml'
+permissions:
+  contents: read
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check retired script references in tracked runtime source
+        shell: bash
+        run: |
+          set -eu
+          pattern='fe-cio-quiz\.js|fe-cc-security-quiz\.js'
+          # Search all tracked text, except historical docs and this guard itself.
+          # Any other occurrence needs review before retiring these assets.
+          status=0
+          git grep -nI -E "$pattern" -- . ':!docs/**' ':!project_rules/**' ':!.github/workflows/retired-choice-quiz-assets.yml' || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "Retired asset reference found; inspect before merge."
+            exit 1
+          elif [ "$status" -ne 1 ]; then
+            exit "$status"
+          fi
+          echo "No literal retired script filenames in scoped tracked text."
+          echo "Computed references, external consumers and runtime behavior require separate review."
