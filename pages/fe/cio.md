@@ -8,7 +8,7 @@ fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 16
 date: 2026-09-23
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-15
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/fe-cio-quiz.css' | relative_url }}">
@@ -157,30 +157,31 @@ CIOが運用状況に関与しないという意味ではありません。**経
 
 事例を読んで、何を統括する役職かを選びましょう。回答後に理由を確認できます。最後に5問中の正解数が表示されます。
 
-<script defer src="{{ '/assets/js/fe-cio-quiz.js' | relative_url }}"></script>
+{% include study_choice_quiz_assets.html %}
 
-<div class="fe-learning-demo cio-quiz" data-cio-quiz hidden>
-  <p data-cio-progress>第1問 / 5問</p>
-  <p class="cio-quiz__question" data-cio-question tabindex="-1"></p>
-  <div class="cio-quiz__choices" role="group" aria-label="最高責任者の選択">
-    <button type="button" class="cio-quiz__button" data-cio-choice="CEO">CEO</button>
-    <button type="button" class="cio-quiz__button" data-cio-choice="CFO">CFO</button>
-    <button type="button" class="cio-quiz__button" data-cio-choice="CTO">CTO</button>
-    <button type="button" class="cio-quiz__button" data-cio-choice="CIO">CIO</button>
-    <button type="button" class="cio-quiz__button" data-cio-choice="CISO">CISO</button>
+<div id="fe-cio-quiz" class="study-choice-quiz study-choice-quiz--scored" data-study-choice-quiz data-choice-mode="fixed-disclosure" data-scored="true" data-focus-next="true" data-question-count="5">
+  <div class="study-choice-quiz__interactive" hidden>
+    <p class="study-choice-quiz__counter" data-counter>問題 1 / 5</p>
+    <p class="study-choice-quiz__scenario" data-scenario tabindex="-1"></p>
+    <div class="study-choice-quiz__choices" role="group" aria-label="最高責任者の選択">
+      <button type="button" data-answer="CEO" aria-pressed="false">CEO</button>
+      <button type="button" data-answer="CFO" aria-pressed="false">CFO</button>
+      <button type="button" data-answer="CTO" aria-pressed="false">CTO</button>
+      <button type="button" data-answer="CIO" aria-pressed="false">CIO</button>
+      <button type="button" data-answer="CISO" aria-pressed="false">CISO</button>
+    </div>
+    <div class="study-choice-quiz__feedback" data-feedback role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <div class="study-choice-quiz__nav">
+      <button type="button" data-prev hidden>前の問題</button>
+      <button type="button" data-next hidden>次の問題</button>
+      <button type="button" data-reset>最初からやり直す</button>
+    </div>
   </div>
-  <p class="cio-quiz__feedback" data-cio-feedback role="status" aria-atomic="true"></p>
-  <div class="cio-quiz__actions">
-    <button type="button" class="cio-quiz__button cio-quiz__next" data-cio-next disabled>次の問題</button>
-    <button type="button" class="cio-quiz__button" data-cio-reset>最初から</button>
-  </div>
-</div>
-
-<div data-cio-fallback markdown="1">
+  <div data-cio-fallback class="study-choice-quiz__fallback" markdown="1">
 
 **事例1：** 全社の業務データを活用するため、経営目標に沿ったIT投資計画を策定する。
 
-<details markdown="1" data-cio-case="CIO">
+<details markdown="1" data-quiz-answer="CIO">
 <summary>役職と理由を確認する（タップして開く）</summary>
 
 経営戦略と整合する全社の情報・IT投資はCIOの担当領域です。
@@ -189,7 +190,7 @@ CIOが運用状況に関与しないという意味ではありません。**経
 
 **事例2：** 新製品の研究開発方針と技術開発計画を策定する。
 
-<details markdown="1" data-cio-case="CTO">
+<details markdown="1" data-quiz-answer="CTO">
 <summary>役職と理由を確認する（タップして開く）</summary>
 
 技術戦略と研究開発を統括する役職はCTOです。
@@ -198,7 +199,7 @@ CIOが運用状況に関与しないという意味ではありません。**経
 
 **事例3：** 新工場の建設に必要な資金調達方針を策定する。
 
-<details markdown="1" data-cio-case="CFO">
+<details markdown="1" data-quiz-answer="CFO">
 <summary>役職と理由を確認する（タップして開く）</summary>
 
 資金調達や財務戦略はCFOの担当領域です。
@@ -207,7 +208,7 @@ CIOが運用状況に関与しないという意味ではありません。**経
 
 **事例4：** 会社全体の経営方針と業務執行を統括する。
 
-<details markdown="1" data-cio-case="CEO">
+<details markdown="1" data-quiz-answer="CEO">
 <summary>役職と理由を確認する（タップして開く）</summary>
 
 会社全体の経営を統括する役職はCEOです。
@@ -216,13 +217,14 @@ CIOが運用状況に関与しないという意味ではありません。**経
 
 **事例5：** 情報資産を保護するため、全社の情報セキュリティ方針を策定する。
 
-<details markdown="1" data-cio-case="CISO">
+<details markdown="1" data-quiz-answer="CISO">
 <summary>役職と理由を確認する（タップして開く）</summary>
 
 情報セキュリティを中心に統括する役職はCISOです。
 
 </details>
 
+</div>
 </div>
 
 ## どんな場面で使う？

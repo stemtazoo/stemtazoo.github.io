@@ -366,7 +366,7 @@
   },
   "cio": {
     "source": "pages/fe/cio.md",
-    "root": "[data-cio-quiz]",
+    "root": "#fe-cio-quiz",
     "url": "/fe/cio/",
     "static": {
       "selector": "[data-cio-fallback]",

@@ -19,6 +19,18 @@
       return {text:question.textContent.trim(),answer:match[1]==='ア'?'0':'1',reason:reason,choices:choices};
     });
   }
+  // Fixed choices may share the closed fallback as their only question source.
+  function fixedDisclosureCases(fallback,count){
+    var details=Array.from(fallback.children).filter(function(el){return el.tagName==='DETAILS';});
+    if(!Number.isInteger(count)||count<1||details.length!==count)return null;
+    return details.map(function(detail){
+      var question=detail.previousElementSibling;
+      var summary=detail.querySelector('summary');
+      if(!summary||!question||question.tagName!=='P'||detail.hasAttribute('open'))return null;
+      var reason=Array.from(detail.childNodes).filter(function(node){return node!==summary;}).map(function(node){return node.textContent;}).join('').trim();
+      return {text:question.textContent.replace(/^事例\d+：\s*/,'').trim(),answer:detail.dataset.quizAnswer,reason:reason};
+    });
+  }
   function init(root){
     if(root.dataset.ready==='true')return;
     var interactive=root.querySelector('.study-choice-quiz__interactive');
@@ -31,15 +43,16 @@
     var reset=root.querySelector('[data-reset]');
     var buttons=Array.from(root.querySelectorAll('[data-answer]'));
     var disclosure=root.dataset.choiceMode==='disclosure';
+    var fixedDisclosure=root.dataset.choiceMode==='fixed-disclosure';
     var dynamic=disclosure||root.dataset.choiceMode==='per-question';
     var scored=root.dataset.scored==='true';
     var focusNext=scored&&root.dataset.focusNext==='true';
     var options=root.querySelector('[data-choice-options]');
     var sceneButtons=Array.from(root.querySelectorAll('[data-scene]'));
     var source=document.getElementById(root.id+'-data');
-    if(!interactive||!fallback||!scenario||!counter||!feedback||!prev||!next||!reset||(!dynamic&&buttons.length<2)||(dynamic&&!options)||(!disclosure&&!source))return;
+    if(!interactive||!fallback||!scenario||!counter||!feedback||!prev||!next||!reset||(!dynamic&&buttons.length<2)||(dynamic&&!options)||(!disclosure&&!fixedDisclosure&&!source))return;
     var cases;
-    try{cases=disclosure?disclosureCases(fallback,Number(root.dataset.questionCount)):JSON.parse(source.textContent);}catch(error){return;}
+    try{cases=disclosure?disclosureCases(fallback,Number(root.dataset.questionCount)):fixedDisclosure?fixedDisclosureCases(fallback,Number(root.dataset.questionCount)):JSON.parse(source.textContent);}catch(error){return;}
     var labels=new Map(buttons.map(function(b){return [b.dataset.answer,b.textContent.trim()];}));
     if(!Array.isArray(cases)||!cases.length||!cases.every(function(c){
       if(!c||typeof c.text!=='string'||!c.text.trim()||typeof c.reason!=='string'||!c.reason.trim())return false;
