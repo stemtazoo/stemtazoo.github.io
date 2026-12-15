@@ -6,7 +6,12 @@ permalink: /gk/elman-network/
 tags: [gk, rnn]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 11
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-15
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/elman-network.png
+  width: 1200
+  height: 630
+  alt: "Elman Networkでは入力とContextの前回の隠れ状態から隠れ層を計算し、その状態を次時刻のContextへコピーする。出力層からは帰還しない。"
 ---
 
 ## まず結論
@@ -14,6 +19,10 @@ last_modified_at: 2026-10-19
 **Elman Network**は、前時刻の隠れ層の活性をContext Unitへコピーし、現在の入力と一緒に次の隠れ状態を計算する初期RNNです。
 
 ここでは、**隠れ状態が時刻ごとにどう引き継がれるか**を追います。出力側を戻すJordanとの見分け方は、[JordanとElmanの比較](/gk/jordan-vs-elman/)で横並びに確認できます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/elman-network.png" width="1200" height="630" alt="Elman Networkでは入力とContextの前回の隠れ状態から隠れ層を計算し、その状態を次時刻のContextへコピーする。出力層からは帰還しない。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
