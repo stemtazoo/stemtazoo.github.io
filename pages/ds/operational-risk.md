@@ -3,13 +3,18 @@ layout: page
 title: オペレーショナルリスクとは？レピュテーションリスクとの違いを整理【DS検定】
 description: "オペレーショナルリスクとは、人・業務プロセス・システム・外部要因の問題によって業務が正常に行えなくなるリスクです。レピュテーションリスクとの違いをDS検定向けに整理します。"
 permalink: /ds/operational-risk/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/operational-risk.png
+  width: 1200
+  height: 630
+  alt: "システム障害で業務が止まるオペレーショナルリスクと、企業の評判が悪化するレピュテーションリスクの違いを示す図。同じ事件から両方が生じることもある。"
 categories: [business]
 tags: [ds, design]
 ds_area: value-creation
 ds_section: governance-risk
 prev: /ds/internal-control/
 next: /ds/report-line-risk-management/
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-15
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,10 @@ last_modified_at: 2026-08-16
 **オペレーショナルリスクとは、人・業務プロセス・システムなどの問題によって業務が正常に行えなくなるリスク**です。
 
 DS検定では、**「業務がうまく動かないリスク」か「企業の評判が下がるリスク」か**を切り分けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/operational-risk.png" width="1200" height="630" alt="システム障害で業務が止まるオペレーショナルリスクと、企業の評判が悪化するレピュテーションリスクの違いを示す図。同じ事件から両方が生じることもある。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
