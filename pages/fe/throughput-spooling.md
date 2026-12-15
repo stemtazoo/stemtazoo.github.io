@@ -1,14 +1,14 @@
 ---
 layout: page
 title: スループットとは？単位時間あたりの処理量とスプーリングの関係【基本情報技術者試験】
-description: スループットを「単位時間あたりに処理できる仕事量」として整理し、科目Aでスプーリング、マルチタスク、割込み、ディスクキャッシュ、ターンアラウンドタイムを切り分ける判断軸を解説します。
+description: スループットは単位時間当たりの処理量で、スプーリングは低速な入出力装置へのデータを補助記憶装置に一時保存してCPUの待ちを減らす仕組みです。ジョブの実行と印刷の具体例から、到着量と処理能力を同じ時間単位で比較し、どの工程で待ちが増えるかを判断します。
 permalink: /fe/throughput-spooling/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 40
 date: 2026-07-09
-last_modified_at: 2026-09-22
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

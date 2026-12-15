@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ER図の多重度とは？1対1・1対多・多対多の読み方【基本情報技術者試験】
-description: ER図の「1」「多」を、片方のエンティティを1件に固定して相手が何件対応するかで判断する方法を整理します。関係を一本ずつ読み、直接結ばれていない要素を勝手に結び付けない科目Aの判断軸も解説します。
+description: ER図の多重度は、一方のエンティティを1件に固定したときに相手が何件対応するかを表します。社員と社員証、部署と社員、学生と科目の例で1対1・1対多・多対多を比較します。関係線を一本ずつ両方向から読み、直接結ばれていない関係を勝手に断定しない判断手順を学べます。
 permalink: /fe/er-diagram-cardinality/
 tags: [fe, fe-technology, database, er-diagram]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 163
 date: 2026-08-02
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

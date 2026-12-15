@@ -1,14 +1,14 @@
 ---
 layout: page
 title: SSIDとは？BSSID・MACアドレスとの違い【基本情報技術者試験】
-description: SSIDを無線LANのネットワーク識別子として整理し、BSSIDやMACアドレスとの違い、最大32オクテットという特徴をFE科目A向けに分かりやすく解説します。
+description: SSIDはWi-Fiの接続先を示すネットワーク名で、BSSIDは基本サービスセットを識別する48ビットの値です。複数のアクセスポイントで同じSSIDを使う例から両者の役割を理解し、最大32オクテットと32文字の違いや、MACアドレス・ホスト識別子との混同を防ぎます。
 permalink: /fe/ssid-bssid/
 tags: [fe, fe-technology, network, wireless-lan]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 63
 date: 2026-09-08
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論
