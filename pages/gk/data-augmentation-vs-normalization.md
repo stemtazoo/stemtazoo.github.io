@@ -6,7 +6,12 @@ permalink: /gk/data-augmentation-vs-normalization/
 tags: [gk, cnn, neural_network]
 gk_section: ディープラーニングの応用例/画像認識/データ拡張
 gk_order: 6
-last_modified_at: 2026-08-21
+last_modified_at: 2026-12-16
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/data-augmentation-vs-normalization.png
+  width: 1200
+  height: 630
+  alt: "データ拡張では元の画像を回転させてバリエーションを増やし、入力の正規化では画素値の範囲を0〜255から0〜1へ変換する。"
 ---
 
 ## まず結論
@@ -17,6 +22,10 @@ last_modified_at: 2026-08-21
 - **正規化**：値のスケールや、ネットワーク内部の統計量を整える
 
 G検定では、**回転・反転・切り抜き → データ拡張**、**0〜1へ変換 → 入力の正規化**、**ミニバッチの統計量 → Batch Normalization** と切り分けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/data-augmentation-vs-normalization.png" width="1200" height="630" alt="データ拡張では元の画像を回転させてバリエーションを増やし、入力の正規化では画素値の範囲を0〜255から0〜1へ変換する。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
