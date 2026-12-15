@@ -69,11 +69,16 @@ Aの左部分木はB・D・E・G、右部分木はC・Fです。Dは左の子G�
 
 ### 三つの走査順序
 
-| 方法 | 各部分木での処理順 | この木の記録順序 |
-|---|---|---|
-| 先行順（preorder） | 根 → 左部分木 → 右部分木 | A → B → D → G → E → C → F |
-| 中間順（inorder） | 左部分木 → 根 → 右部分木 | G → D → B → E → A → C → F |
-| 後行順（postorder） | 左部分木 → 右部分木 → 根 | G → D → E → B → F → C → A |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="三つの走査順序">
+  <thead role="rowgroup">
+    <tr role="row"><th id="fe-tree-order-1-c0" scope="col" role="columnheader">方法</th><th id="fe-tree-order-1-c1" scope="col" role="columnheader">各部分木での処理順</th><th id="fe-tree-order-1-c2" scope="col" role="columnheader">この木の記録順序</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-tree-order-1-r0" scope="row" role="rowheader" headers="fe-tree-order-1-c0">先行順（preorder）</th><td role="cell" headers="fe-tree-order-1-r0 fe-tree-order-1-c1"><span class="study-comparison__label" aria-hidden="true">各部分木での処理順</span>根 → 左部分木 → 右部分木</td><td role="cell" headers="fe-tree-order-1-r0 fe-tree-order-1-c2"><span class="study-comparison__label" aria-hidden="true">この木の記録順序</span>A → B → D → G → E → C → F</td></tr>
+    <tr role="row"><th id="fe-tree-order-1-r1" scope="row" role="rowheader" headers="fe-tree-order-1-c0">中間順（inorder）</th><td role="cell" headers="fe-tree-order-1-r1 fe-tree-order-1-c1"><span class="study-comparison__label" aria-hidden="true">各部分木での処理順</span>左部分木 → 根 → 右部分木</td><td role="cell" headers="fe-tree-order-1-r1 fe-tree-order-1-c2"><span class="study-comparison__label" aria-hidden="true">この木の記録順序</span>G → D → B → E → A → C → F</td></tr>
+    <tr role="row"><th id="fe-tree-order-1-r2" scope="row" role="rowheader" headers="fe-tree-order-1-c0">後行順（postorder）</th><td role="cell" headers="fe-tree-order-1-r2 fe-tree-order-1-c1"><span class="study-comparison__label" aria-hidden="true">各部分木での処理順</span>左部分木 → 右部分木 → 根</td><td role="cell" headers="fe-tree-order-1-r2 fe-tree-order-1-c2"><span class="study-comparison__label" aria-hidden="true">この木の記録順序</span>G → D → E → B → F → C → A</td></tr>
+  </tbody>
+</table>
 
 先行順は前順・行きがけ順、中間順は通りがけ順、後行順は後順・帰りがけ順とも呼ばれます。名称に迷ったら、問題文の処理順を確認します。
 
@@ -156,12 +161,17 @@ Aの左部分木はB・D・E・G、右部分木はC・Fです。Dは左の子G�
 
 中間順なら、Aの左部分木をすべて記録してからAを書き、その後に右部分木を記録します。
 
-| 対象 | 中間順での考え方 | 得られる並び |
-|---|---|---|
-| Dを根とする部分木 | 左のG → D → 右は空 | G・D |
-| Bを根とする部分木 | 左のD部分木 → B → 右のE | G・D・B・E |
-| Cを根とする部分木 | 左は空 → C → 右のF | C・F |
-| 木全体 | 左のB部分木 → A → 右のC部分木 | G・D・B・E・A・C・F |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="中間順を部分木に分ける">
+  <thead role="rowgroup">
+    <tr role="row"><th id="fe-tree-order-2-c0" scope="col" role="columnheader">対象</th><th id="fe-tree-order-2-c1" scope="col" role="columnheader">中間順での考え方</th><th id="fe-tree-order-2-c2" scope="col" role="columnheader">得られる並び</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-tree-order-2-r0" scope="row" role="rowheader" headers="fe-tree-order-2-c0">Dを根とする部分木</th><td role="cell" headers="fe-tree-order-2-r0 fe-tree-order-2-c1"><span class="study-comparison__label" aria-hidden="true">中間順での考え方</span>左のG → D → 右は空</td><td role="cell" headers="fe-tree-order-2-r0 fe-tree-order-2-c2"><span class="study-comparison__label" aria-hidden="true">得られる並び</span>G・D</td></tr>
+    <tr role="row"><th id="fe-tree-order-2-r1" scope="row" role="rowheader" headers="fe-tree-order-2-c0">Bを根とする部分木</th><td role="cell" headers="fe-tree-order-2-r1 fe-tree-order-2-c1"><span class="study-comparison__label" aria-hidden="true">中間順での考え方</span>左のD部分木 → B → 右のE</td><td role="cell" headers="fe-tree-order-2-r1 fe-tree-order-2-c2"><span class="study-comparison__label" aria-hidden="true">得られる並び</span>G・D・B・E</td></tr>
+    <tr role="row"><th id="fe-tree-order-2-r2" scope="row" role="rowheader" headers="fe-tree-order-2-c0">Cを根とする部分木</th><td role="cell" headers="fe-tree-order-2-r2 fe-tree-order-2-c1"><span class="study-comparison__label" aria-hidden="true">中間順での考え方</span>左は空 → C → 右のF</td><td role="cell" headers="fe-tree-order-2-r2 fe-tree-order-2-c2"><span class="study-comparison__label" aria-hidden="true">得られる並び</span>C・F</td></tr>
+    <tr role="row"><th id="fe-tree-order-2-r3" scope="row" role="rowheader" headers="fe-tree-order-2-c0">木全体</th><td role="cell" headers="fe-tree-order-2-r3 fe-tree-order-2-c1"><span class="study-comparison__label" aria-hidden="true">中間順での考え方</span>左のB部分木 → A → 右のC部分木</td><td role="cell" headers="fe-tree-order-2-r3 fe-tree-order-2-c2"><span class="study-comparison__label" aria-hidden="true">得られる並び</span>G・D・B・E・A・C・F</td></tr>
+  </tbody>
+</table>
 
 **見るポイント：「左を処理する」は、Bだけを書いて終わることではありません。Bの下にあるD・G・Eも同じ規則で処理します。**
 
@@ -171,11 +181,16 @@ Aの左部分木はB・D・E・G、右部分木はC・Fです。Dは左の子G�
 
 全体を三つのまとまりに分けると、順序を確認しやすくなります。
 
-| 方法 | 左部分木の記録 | 根 | 右部分木の記録 | 全体の組立て |
-|---|---|---|---|---|
-| 先行順 | B・D・G・E | A | C・F | A ＋ B・D・G・E ＋ C・F |
-| 中間順 | G・D・B・E | A | C・F | G・D・B・E ＋ A ＋ C・F |
-| 後行順 | G・D・E・B | A | F・C | G・D・E・B ＋ F・C ＋ A |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="根の位置と全体の組立て">
+  <thead role="rowgroup">
+    <tr role="row"><th id="fe-tree-order-3-c0" scope="col" role="columnheader">方法</th><th id="fe-tree-order-3-c1" scope="col" role="columnheader">左部分木の記録</th><th id="fe-tree-order-3-c2" scope="col" role="columnheader">根</th><th id="fe-tree-order-3-c3" scope="col" role="columnheader">右部分木の記録</th><th id="fe-tree-order-3-c4" scope="col" role="columnheader">全体の組立て</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-tree-order-3-r0" scope="row" role="rowheader" headers="fe-tree-order-3-c0">先行順</th><td role="cell" headers="fe-tree-order-3-r0 fe-tree-order-3-c1"><span class="study-comparison__label" aria-hidden="true">左部分木の記録</span>B・D・G・E</td><td role="cell" headers="fe-tree-order-3-r0 fe-tree-order-3-c2"><span class="study-comparison__label" aria-hidden="true">根</span>A</td><td role="cell" headers="fe-tree-order-3-r0 fe-tree-order-3-c3"><span class="study-comparison__label" aria-hidden="true">右部分木の記録</span>C・F</td><td role="cell" headers="fe-tree-order-3-r0 fe-tree-order-3-c4"><span class="study-comparison__label" aria-hidden="true">全体の組立て</span>A ＋ B・D・G・E ＋ C・F</td></tr>
+    <tr role="row"><th id="fe-tree-order-3-r1" scope="row" role="rowheader" headers="fe-tree-order-3-c0">中間順</th><td role="cell" headers="fe-tree-order-3-r1 fe-tree-order-3-c1"><span class="study-comparison__label" aria-hidden="true">左部分木の記録</span>G・D・B・E</td><td role="cell" headers="fe-tree-order-3-r1 fe-tree-order-3-c2"><span class="study-comparison__label" aria-hidden="true">根</span>A</td><td role="cell" headers="fe-tree-order-3-r1 fe-tree-order-3-c3"><span class="study-comparison__label" aria-hidden="true">右部分木の記録</span>C・F</td><td role="cell" headers="fe-tree-order-3-r1 fe-tree-order-3-c4"><span class="study-comparison__label" aria-hidden="true">全体の組立て</span>G・D・B・E ＋ A ＋ C・F</td></tr>
+    <tr role="row"><th id="fe-tree-order-3-r2" scope="row" role="rowheader" headers="fe-tree-order-3-c0">後行順</th><td role="cell" headers="fe-tree-order-3-r2 fe-tree-order-3-c1"><span class="study-comparison__label" aria-hidden="true">左部分木の記録</span>G・D・E・B</td><td role="cell" headers="fe-tree-order-3-r2 fe-tree-order-3-c2"><span class="study-comparison__label" aria-hidden="true">根</span>A</td><td role="cell" headers="fe-tree-order-3-r2 fe-tree-order-3-c3"><span class="study-comparison__label" aria-hidden="true">右部分木の記録</span>F・C</td><td role="cell" headers="fe-tree-order-3-r2 fe-tree-order-3-c4"><span class="study-comparison__label" aria-hidden="true">全体の組立て</span>G・D・E・B ＋ F・C ＋ A</td></tr>
+  </tbody>
+</table>
 
 この表の「＋」は、並びを順につなぐ意味です。**各部分木の中の記録順も、その走査方法に合わせて変わる**ことに注意します。先行順の並びのAだけを末尾へ移しても、後行順にはなりません。
 
