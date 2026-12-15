@@ -1,0 +1,29 @@
+name: Choice quiz usage advisory
+on:
+  pull_request:
+    paths:
+      - 'pages/**'
+      - 'scripts/check_choice_quiz_usage.py'
+      - 'tests/test_choice_quiz_usage.py'
+      - '.github/workflows/choice-quiz-advisory.yml'
+      - 'docs/agent/interactive-learning-rules.md'
+permissions:
+  contents: read
+jobs:
+  advisory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_choice_quiz_usage.py' -v
+      - name: Report review signals
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -o pipefail
+          python scripts/check_choice_quiz_usage.py --base "$BASE" --head "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
