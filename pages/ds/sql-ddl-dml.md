@@ -86,11 +86,16 @@ SQLは役割によっていくつかに分類され、その代表がDDLとDML�
 
 DDLは、**データベースやテーブルの構造を定義するSQL**です。
 
-| SQL | 主な役割 |
-|---|---|
-| `CREATE` | テーブルやデータベースを作成する |
-| `ALTER` | テーブル構造を変更する |
-| `DROP` | テーブルやデータベースを削除する |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="DDLの主なSQLと役割">
+  <thead role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-1-c0" scope="col" role="columnheader">SQL</th><th id="ds-ddl-summary-1-c1" scope="col" role="columnheader">主な役割</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-1-r0" scope="row" role="rowheader" headers="ds-ddl-summary-1-c0"><code>CREATE</code></th><td role="cell" headers="ds-ddl-summary-1-r0 ds-ddl-summary-1-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>テーブルやデータベースを作成する</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-1-r1" scope="row" role="rowheader" headers="ds-ddl-summary-1-c0"><code>ALTER</code></th><td role="cell" headers="ds-ddl-summary-1-r1 ds-ddl-summary-1-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>テーブル構造を変更する</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-1-r2" scope="row" role="rowheader" headers="ds-ddl-summary-1-c0"><code>DROP</code></th><td role="cell" headers="ds-ddl-summary-1-r2 ds-ddl-summary-1-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>テーブルやデータベースを削除する</td></tr>
+  </tbody>
+</table>
 
 例として、社員テーブルを作るSQLを見てみます。
 
@@ -107,12 +112,17 @@ CREATE TABLE employees (
 
 DMLは、**テーブルに格納されたデータを操作するSQL**です。
 
-| SQL | 主な役割 |
-|---|---|
-| `SELECT` | データを検索・取得する |
-| `INSERT` | データを追加する |
-| `UPDATE` | データを更新する |
-| `DELETE` | データを削除する |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="DMLの主なSQLと役割">
+  <thead role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-2-c0" scope="col" role="columnheader">SQL</th><th id="ds-ddl-summary-2-c1" scope="col" role="columnheader">主な役割</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-2-r0" scope="row" role="rowheader" headers="ds-ddl-summary-2-c0"><code>SELECT</code></th><td role="cell" headers="ds-ddl-summary-2-r0 ds-ddl-summary-2-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>データを検索・取得する</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-2-r1" scope="row" role="rowheader" headers="ds-ddl-summary-2-c0"><code>INSERT</code></th><td role="cell" headers="ds-ddl-summary-2-r1 ds-ddl-summary-2-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>データを追加する</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-2-r2" scope="row" role="rowheader" headers="ds-ddl-summary-2-c0"><code>UPDATE</code></th><td role="cell" headers="ds-ddl-summary-2-r2 ds-ddl-summary-2-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>データを更新する</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-2-r3" scope="row" role="rowheader" headers="ds-ddl-summary-2-c0"><code>DELETE</code></th><td role="cell" headers="ds-ddl-summary-2-r3 ds-ddl-summary-2-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>データを削除する</td></tr>
+  </tbody>
+</table>
 
 例として、社員テーブルからデータを取得するSQLを見てみます。
 
@@ -125,15 +135,20 @@ FROM employees;
 
 ### 一覧で比較
 
-| 操作 | SQL | 分類 |
-|---|---|---|
-| テーブルを作る | `CREATE` | DDL |
-| 列を追加する | `ALTER` | DDL |
-| テーブルを削除する | `DROP` | DDL |
-| データを検索する | `SELECT` | DML |
-| データを追加する | `INSERT` | DML |
-| データを書き換える | `UPDATE` | DML |
-| データを削除する | `DELETE` | DML |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="SQLの操作と分類の一覧">
+  <thead role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-3-c0" scope="col" role="columnheader">操作</th><th id="ds-ddl-summary-3-c1" scope="col" role="columnheader">SQL</th><th id="ds-ddl-summary-3-c2" scope="col" role="columnheader">分類</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-3-r0" scope="row" role="rowheader" headers="ds-ddl-summary-3-c0">テーブルを作る</th><td role="cell" headers="ds-ddl-summary-3-r0 ds-ddl-summary-3-c1"><span class="study-comparison__label" aria-hidden="true">SQL</span><code>CREATE</code></td><td role="cell" headers="ds-ddl-summary-3-r0 ds-ddl-summary-3-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DDL</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-3-r1" scope="row" role="rowheader" headers="ds-ddl-summary-3-c0">列を追加する</th><td role="cell" headers="ds-ddl-summary-3-r1 ds-ddl-summary-3-c1"><span class="study-comparison__label" aria-hidden="true">SQL</span><code>ALTER</code></td><td role="cell" headers="ds-ddl-summary-3-r1 ds-ddl-summary-3-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DDL</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-3-r2" scope="row" role="rowheader" headers="ds-ddl-summary-3-c0">テーブルを削除する</th><td role="cell" headers="ds-ddl-summary-3-r2 ds-ddl-summary-3-c1"><span class="study-comparison__label" aria-hidden="true">SQL</span><code>DROP</code></td><td role="cell" headers="ds-ddl-summary-3-r2 ds-ddl-summary-3-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DDL</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-3-r3" scope="row" role="rowheader" headers="ds-ddl-summary-3-c0">データを検索する</th><td role="cell" headers="ds-ddl-summary-3-r3 ds-ddl-summary-3-c1"><span class="study-comparison__label" aria-hidden="true">SQL</span><code>SELECT</code></td><td role="cell" headers="ds-ddl-summary-3-r3 ds-ddl-summary-3-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DML</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-3-r4" scope="row" role="rowheader" headers="ds-ddl-summary-3-c0">データを追加する</th><td role="cell" headers="ds-ddl-summary-3-r4 ds-ddl-summary-3-c1"><span class="study-comparison__label" aria-hidden="true">SQL</span><code>INSERT</code></td><td role="cell" headers="ds-ddl-summary-3-r4 ds-ddl-summary-3-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DML</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-3-r5" scope="row" role="rowheader" headers="ds-ddl-summary-3-c0">データを書き換える</th><td role="cell" headers="ds-ddl-summary-3-r5 ds-ddl-summary-3-c1"><span class="study-comparison__label" aria-hidden="true">SQL</span><code>UPDATE</code></td><td role="cell" headers="ds-ddl-summary-3-r5 ds-ddl-summary-3-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DML</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-3-r6" scope="row" role="rowheader" headers="ds-ddl-summary-3-c0">データを削除する</th><td role="cell" headers="ds-ddl-summary-3-r6 ds-ddl-summary-3-c1"><span class="study-comparison__label" aria-hidden="true">SQL</span><code>DELETE</code></td><td role="cell" headers="ds-ddl-summary-3-r6 ds-ddl-summary-3-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DML</td></tr>
+  </tbody>
+</table>
 
 ---
 
@@ -237,10 +252,15 @@ GROUP BY customer_id;
 
 どちらも「削除」ですが、削除する対象が違います。
 
-| SQL | 削除するもの | 分類 |
-|---|---|---|
-| `DELETE` | テーブル内の行 | DML |
-| `DROP` | テーブルそのもの | DDL |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="DELETEとDROPの削除対象">
+  <thead role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-4-c0" scope="col" role="columnheader">SQL</th><th id="ds-ddl-summary-4-c1" scope="col" role="columnheader">削除するもの</th><th id="ds-ddl-summary-4-c2" scope="col" role="columnheader">分類</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="ds-ddl-summary-4-r0" scope="row" role="rowheader" headers="ds-ddl-summary-4-c0"><code>DELETE</code></th><td role="cell" headers="ds-ddl-summary-4-r0 ds-ddl-summary-4-c1"><span class="study-comparison__label" aria-hidden="true">削除するもの</span>テーブル内の行</td><td role="cell" headers="ds-ddl-summary-4-r0 ds-ddl-summary-4-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DML</td></tr>
+    <tr role="row"><th id="ds-ddl-summary-4-r1" scope="row" role="rowheader" headers="ds-ddl-summary-4-c0"><code>DROP</code></th><td role="cell" headers="ds-ddl-summary-4-r1 ds-ddl-summary-4-c1"><span class="study-comparison__label" aria-hidden="true">削除するもの</span>テーブルそのもの</td><td role="cell" headers="ds-ddl-summary-4-r1 ds-ddl-summary-4-c2"><span class="study-comparison__label" aria-hidden="true">分類</span>DDL</td></tr>
+  </tbody>
+</table>
 
 迷ったら、**中身を消すのか、入れ物ごと消すのか**を確認します。
 
