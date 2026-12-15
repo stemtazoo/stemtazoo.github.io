@@ -1,6 +1,6 @@
 # Shared choice quiz pilot — 2026-12-13 JST
 
-Status: proposal, initial source inspection only. Owner: site maintenance. Audit owns cross-article inventory and migration evidence. No new global requirement or production assets yet. Canonical learning rules remain [interactive learning](interactive-learning-rules.md) and [answer disclosure](practice-question-answer-rules.md).
+Status: initial implementation and six FE quiz migrations merged; operational guidance is in [interactive learning rules](interactive-learning-rules.md#standalone-choice-quizzes-all-four-themes). Owner: site maintenance. Audit owns cross-article inventory and migration evidence. Remaining independent acceptance, inventory coverage and legacy asset cleanup are tracked separately. Canonical learning rules remain [interactive learning](interactive-learning-rules.md) and [answer disclosure](practice-question-answer-rules.md).
 
 ## Motivation and observed baseline
 
@@ -31,3 +31,7 @@ Cover FE, SG, DS and GK. Classify each actual widget, not merely pages containin
 6. After evidence, update the canonical interactive-learning guide (all four themes) and instruction regression; add advisory detection for newly introduced incompatible standalone quiz markup before considering enforcement. Do not prohibit specialized teaching aids.
 
 Parallel-work check: open site PR #1325 changes mobile-layout workflow, selection script, tests and mobile-layout pilot doc, not this proposal. EC-OGP-01 remains active; no OGP/eyecatch changes proposed. Recheck before implementation. No article changes, screenshot publication, schedule changes or deployment in this planning PR. Complete corpus inventory, code implementation, browser tests and user acceptance of shared component are pending.
+
+## 2026-12-15 follow-up
+
+Site PRs #1334, #1337, #1340, #1343, #1345 merged; audit #143 run 49453830304 verified six opt-in roots on five FE pages and two remaining ordering candidates (RFI/RFP procurement and three-tier processing). Ordering is deliberately outside standalone choice scope. 102 audit tests passed; latest pinned scan is 02511812314115689b9ec93571c7261e45c957da, not an exhaustive semantic census. All four themes use the same authoring policy. No SG/DS/GK consumer has been verified by this scan; do not invent examples to fill quotas. Real-device/screen-reader checks, legacy asset reference audit, and independent instruction regression remain open. Advisory check implementation is proposed in the follow-up PR, not a mandatory migration gate.

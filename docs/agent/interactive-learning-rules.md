@@ -1,10 +1,11 @@
 # Interactive Learning Rules
 
-This file defines shared rules for interactive learning aids used in FE, GK, and DS study articles.
+This file defines shared rules for interactive learning aids used in FE, SG, GK, and DS study articles.
 
 Use this rule together with the content rules for each section:
 
 - FE: `docs/agent/fe-content-rules.md`
+- SG: `docs/agent/sg-content-rules.md`
 - GK: `docs/agent/gk-content-rules.md`
 - DS: `docs/agent/ds-content-rules.md`
 
@@ -337,6 +338,26 @@ Do not add an interactive aid when:
 - the mobile experience would be poor;
 - the explanation of the interaction would become longer than the concept itself;
 - the implementation would duplicate an existing visualizer without adding learning value.
+
+## Standalone choice quizzes (all four themes)
+
+When a new or substantially revised learning aid asks the learner to choose exactly one answer, independently of a simulation state, use the opt-in shared choice quiz by default. Do not add a quiz merely to satisfy this rule. A native closed confirmation-question disclosure is still a valid lighter solution; follow [answer disclosure](practice-question-answer-rules.md). Embedded prediction, ordering, multiple selection, numeric calculation, graph manipulation and simulation controls are not standalone choice quizzes. Preserve their learning-specific interactions and existing StudyDemoUI consumers. If the shared component cannot express a needed standalone behavior, explain the limitation and review a reusable extension rather than copying a page-local engine.
+
+### Implementation contract
+
+- Include `{% include study_choice_quiz_assets.html %}` once per consuming page. Use a unique nonempty ID, class `study-choice-quiz` and `data-study-choice-quiz` on each root. Keep the interactive child initially hidden (`study-choice-quiz__interactive`); keep `study-choice-quiz__fallback` visible until valid initialization. Never expose the answer of an unanswered question in the visible fallback: use native closed details/summary for questions.
+- Inside the interactive child provide `data-counter`, `data-scenario`, `data-feedback` (role=status, aria-live=polite, aria-atomic=true), and semantic type=button controls `data-prev`, `data-next`, `data-reset`. Use the corresponding shared classes (__counter, __scenario, __feedback, __choices, __nav). See the existing consumers below rather than copying inline CSS/JS.
+- Fixed choices: omit data-choice-mode; buttons have unique nonempty data-answer values. Use a script of type application/json with ID equal to the root ID plus `-data`, containing an array of objects with text, answer (string matching a button), and reason. Reference: FE software-review-inspection.
+- Per-question choices: data-choice-mode="per-question"; supply a data-choice-options container and the same JSON array, with each question also containing choices (objects with unique string id, label, reason). Answer matches one id. Optional direct scene buttons use sequential data-scene indices; reference: FE facilitator.
+- Markdown-owned data: data-choice-mode="disclosure" reads exactly two options per question, a paragraph followed by a list with ア：/イ： labels and a closed details whose explanation starts with 正解：ア or 正解：イ. data-choice-mode="fixed-disclosure" reads the preceding paragraph and closed details with data-quiz-answer matching a fixed button. In both modes use data-question-count and preserve the direct sibling structure after Jekyll rendering. References: FE command-and-control and CIO. Prefer these modes where an existing compatible fallback is the single source of truth; do not rewrite incompatible content solely to fit the parser.
+- Optional data-scored="true" preserves forward-only scoring, one accepted answer per question and full restart. Add study-choice-quiz--scored; provide tabindex="-1" on the scenario for navigation focus, hide prev and initially hide next, and label reset 最初からやり直す. Do not combine scoring with direct scene jumps. Optional data-focus-next="true" moves focus to next/reset after answering; do not assume this is required in every quiz. Reference: FE router-bridge-repeater-gateway. Ordinary mode permits re-selection and retry; final next returns to the beginning.
+- Keep question content and explanations in the article, not the shared engine. Preserve choice ordering, answer keys and reasoning, including distractor-specific reasons where meaningful. JSON content must be valid and must not contain raw script-closing text; never inject question strings as HTML. Validate the built page; no global loader, third-party dependency or tracking.
+
+### Acceptance and advisory check
+
+Use shared styles for wrapping, 44px controls, explicit textual correct/incorrect feedback and focus. Check 320/390/1280px, light/dark, keyboard, next/back or scored progression, reset, final question, locked duplicate input if scored, independent instances, and JavaScript-disabled/failed-initialization fallback. Register a deterministic browser scenario for new shared consumers when practical and report uncovered behavior. Keep the existing answer disclosure checks. The shared implementation has passed FE pilot browser scenarios; actual device and screen-reader review and other-theme adoption remain separate.
+
+The advisory checker `python scripts/check_choice_quiz_usage.py --base <base> --head <head>` reports newly introduced standalone-quiz-like markers or changed shared roots requiring review. A warning is a prompt to inspect scope, not a failure or proof of an incompatible quiz. Record the decision in the PR; no automatic conversion or blanket enforcement. Source heuristics cannot prove full coverage or successful initialization. The cross-article inventory and migration evidence remain in study-site-audit.
 
 ## Maintenance And Consistency
 
