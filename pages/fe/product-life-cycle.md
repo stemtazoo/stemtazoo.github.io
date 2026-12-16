@@ -173,12 +173,32 @@ last_modified_at: 2026-12-16
 
 ### 判断語で切る
 
-| 問題文の手掛かり | 段階 |
-|---|---|
-| 新規需要の開拓、認知向上 | 導入期 |
-| 市場拡大、売上急増、販売チャネル拡大 | 成長期 |
-| 競争激化、差別化、市場細分化、コストダウン | 成熟期 |
-| 需要減少、撤退、代替市場 | 衰退期 |
+<table class="study-comparison study-comparison--stack" id="product-life-cycle-clues" role="table" aria-label="プロダクトライフサイクルの段階と判断語">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="product-life-cycle-clues-stage">段階</th>
+      <th scope="col" role="columnheader" id="product-life-cycle-clues-clue">問題文の手掛かり</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="product-life-cycle-clues-row-1">導入期</th>
+      <td role="cell" headers="product-life-cycle-clues-row-1 product-life-cycle-clues-clue"><span class="study-comparison__label" aria-hidden="true">問題文の手掛かり</span>新規需要の開拓、認知向上</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="product-life-cycle-clues-row-2">成長期</th>
+      <td role="cell" headers="product-life-cycle-clues-row-2 product-life-cycle-clues-clue"><span class="study-comparison__label" aria-hidden="true">問題文の手掛かり</span>市場拡大、売上急増、販売チャネル拡大</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="product-life-cycle-clues-row-3">成熟期</th>
+      <td role="cell" headers="product-life-cycle-clues-row-3 product-life-cycle-clues-clue"><span class="study-comparison__label" aria-hidden="true">問題文の手掛かり</span>競争激化、差別化、市場細分化、コストダウン</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="product-life-cycle-clues-row-4">衰退期</th>
+      <td role="cell" headers="product-life-cycle-clues-row-4 product-life-cycle-clues-clue"><span class="study-comparison__label" aria-hidden="true">問題文の手掛かり</span>需要減少、撤退、代替市場</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 「新規参入」と「導入期」を混同しない
 
