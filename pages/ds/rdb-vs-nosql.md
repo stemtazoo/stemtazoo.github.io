@@ -3,13 +3,18 @@ layout: page
 title: RDBとNoSQLの選び方：注文・ログの要件から比較【DS検定】
 description: "RDBとNoSQLを、注文確定・ログ検索・顧客プロフィールの要件から比較します。更新の整合性、検索パターン、拡張性、運用負荷を確認し、データ量や形式だけで決めない選択と併用を説明します。"
 permalink: /ds/rdb-vs-nosql/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/rdb-vs-nosql.png
+  width: 1200
+  height: 630
+  alt: "RDBは関連する表で注文・在庫の更新を扱い、NoSQLのキーバリュー型はセッション管理に使う例を示す比較図。データ量だけでなく要件で選ぶ。"
 categories: [data-engineering]
 tags: [ds, database]
 ds_area: dataengineering
 ds_section: database
 prev: /ds/primary-key/
 next: /ds/referential-integrity/
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-16
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">
@@ -22,6 +27,11 @@ last_modified_at: 2026-10-19
 **RDBかNoSQLかは、データ量や形式だけでなく、必要な更新・検索・整合性・運用から比較します。** このページは要件から選ぶための教材です。
 
 保存モデルの基本は、[NoSQLの四つのデータモデル](/ds/nosql-datastore/)で確認できます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/rdb-vs-nosql.png" width="1200" height="630" alt="RDBは関連する表で注文・在庫の更新を扱い、NoSQLのキーバリュー型はセッション管理に使う例を示す比較図。データ量だけでなく要件で選ぶ。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+  <figcaption style="font-size:0.88em;line-height:1.5;">図の用途は選択例であり、製品や構成によって適した要件は異なります。</figcaption>
+</figure>
 
 ## 直感的な説明
 
