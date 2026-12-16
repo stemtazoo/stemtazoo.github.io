@@ -6,7 +6,7 @@ permalink: /gk/actor-critic/
 tags: [gk, reinforcement_learning, neural_network]
 gk_section: 機械学習の概要/代表的な手法/強化学習/方策勾配・Actor-Critic
 gk_order: 2
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論
@@ -21,7 +21,7 @@ last_modified_at: 2026-09-26
 REINFORCEがエピソード収益をそのまま使う基本形なのに対し、Actor-CriticではCriticの価値推定を使ってActorの更新を助けます。
 
 ## 定義・仕組み
-- **Actor**：方策 π(a|s) を更新
+- **Actor**：方策 $\pi(a\mid s)$ を更新
 - **Critic**：状態価値 V(s) や行動価値 Q(s,a) などを推定
 
 学習の流れは概ね次の通りです。

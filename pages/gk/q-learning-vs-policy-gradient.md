@@ -6,7 +6,7 @@ permalink: /gk/q-learning-vs-policy-gradient/
 tags: [gk, reinforcement_learning, neural_network]
 gk_section: 機械学習の概要/代表的な手法/強化学習
 gk_order: 11
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-16
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/q-learning-vs-policy-gradient.png"
   width: 1200
@@ -39,7 +39,7 @@ G検定では、**何を直接更新しているか**を見ると切り分けや
 - 価値ベース手法
 
 ### 方策勾配法
-- 方策 **π(a|s)** を直接最適化
+- 方策 $\pi(a\mid s)$ を直接最適化
 - 期待収益が大きくなる方向へ方策パラメータを更新
 - 確率的方策や連続行動も扱いやすい
 
