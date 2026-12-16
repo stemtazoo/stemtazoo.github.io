@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 220
 date: 2026-07-10
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-16
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/variable-partition-memory-allocation.png
+  width: 1200
+  height: 630
+  alt: "可変区画方式でA・B・Cをロードした状態からBを解放すると、Cを挟んで空き領域が2か所になる図。"
 related_articles:
   - /fe/memory-management-methods/
   - /fe/memory-fragmentation/
@@ -20,6 +25,10 @@ related_articles:
 可変区画方式とは、**プログラムやモジュールの大きさに合わせて、主記憶上の領域を割り当てる方式**です。
 
 基本情報技術者試験では、可変区画方式の問題は、難しい計算というより **主記憶の状態を順番に追う問題** と考えると解きやすいです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/variable-partition-memory-allocation.png" width="1200" height="630" alt="可変区画方式でA・B・Cをロードした状態からBを解放すると、Cを挟んで空き領域が2か所になる図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 特に、次の3点を分けて考えます。
 
