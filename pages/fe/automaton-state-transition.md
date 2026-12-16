@@ -1,14 +1,14 @@
 ---
 layout: page
 title: オートマトンと状態遷移図の読み方｜入力/出力を1文字ずつ追う方法【基本情報技術者試験】
-description: オートマトンの状態遷移図を初めて見る人向けに、初期状態、状態、矢印、自己ループ、入力/出力の読み方を整理します。基本情報技術者試験で入力列から出力列を求める手順を、表を使って1文字ずつ追えるように解説します。
+description: オートマトンの状態遷移図は、初期状態から入力を1文字ずつ読み、対応する矢印をたどって出力と次の状態を決めます。入力/出力のラベルや自己ループを表で追う手順を確認し、二重丸の受理状態と遷移時の出力を混同しない読み方を身につけます。
 permalink: /fe/automaton-state-transition/
 tags: [fe, fe-technology, computer-science, automaton]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 10
 date: 2026-09-22
-last_modified_at: 2026-10-27
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ARPとは？IPアドレスからMACアドレスを調べる仕組み【基本情報技術者試験】
-description: ARPを「相手のIPアドレスから対応するMACアドレスを調べる仕組み」として整理し、DHCP・ICMP・NATとの違い、ARP要求とARP応答の流れ、FE試験での切り分け方を初心者向けに解説します。
+description: ARPはIPv4ネットワークで、同じリンク上の機器のIPアドレスから対応するMACアドレスを調べる仕組みです。ARP要求・応答とキャッシュの流れを確認し、別ネットワークへの通信では次のルータのMACアドレスが必要になる点や、RARP・DNS・DHCPとの違いを整理します。
 permalink: /fe/arp/
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 62
 date: 2026-08-10
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

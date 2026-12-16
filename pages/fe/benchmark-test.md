@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ベンチマークテストとは？負荷テスト・稼働率との違い【基本情報技術者試験】
-description: ベンチマークテストをSPECint・SPECfp・TPC-C・TPC-H・TPC-DSなどの測定対象で見分け、旧SPEC名称と現行SPEC CPU 2026の違いや負荷テストとの区別をFE科目A向けに解説します。
+description: ベンチマークテストは、共通の測定用プログラムを使い、システムの処理性能を数値化して比較する方法です。整数演算のSPECint、浮動小数点演算のSPECfp、取引処理のTPC-Cなどの測定対象を整理し、想定負荷に耐えられるかを調べる負荷テストや稼働率との違いを確認します。
 permalink: /fe/benchmark-test/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 80
 date: 2026-07-01
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

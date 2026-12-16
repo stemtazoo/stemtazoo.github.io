@@ -1,14 +1,14 @@
 ---
 layout: page
 title: コストプラス法とは？原価に利益を上乗せして価格を決める方法【基本情報技術者試験】
-description: コストプラス法を「原価を基準に希望利益を上乗せして販売価格を決める方法」として整理し、市場価格追随型や需要志向型との違いをFE科目A向けの判断基準で解説します。
+description: コストプラス法は、製品やサービスの原価に希望利益を上乗せして販売価格を決める方法です。原価8000円と利益2000円の価格計算例から、販売目標価格から許容原価を逆算する目標原価計算との違いを確認し、競争志向・需要志向の価格設定とも比較します。
 permalink: /fe/cost-plus-pricing/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 625
 date: 2026-08-20
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論
