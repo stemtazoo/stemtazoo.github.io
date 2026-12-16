@@ -159,12 +159,17 @@ A12 = A21
 
 頂点がn個あるグラフでは、隣接行列はn行n列になります。
 
-| 項目 | 意味 |
-|---|---|
-| 行 | 出発側または確認元の頂点 |
-| 列 | 到着側または確認先の頂点 |
-| 1 | 辺がある |
-| 0 | 辺がない |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="隣接行列の項目と意味">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="fe-adj-definition-c0">項目</th><th scope="col" role="columnheader" id="fe-adj-definition-c1">意味</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="fe-adj-definition-r0" headers="fe-adj-definition-c0">行</th><td role="cell" headers="fe-adj-definition-r0 fe-adj-definition-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>出発側または確認元の頂点</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="fe-adj-definition-r1" headers="fe-adj-definition-c0">列</th><td role="cell" headers="fe-adj-definition-r1 fe-adj-definition-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>到着側または確認先の頂点</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="fe-adj-definition-r2" headers="fe-adj-definition-c0">1</th><td role="cell" headers="fe-adj-definition-r2 fe-adj-definition-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>辺がある</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="fe-adj-definition-r3" headers="fe-adj-definition-c0">0</th><td role="cell" headers="fe-adj-definition-r3 fe-adj-definition-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>辺がない</td></tr>
+  </tbody>
+</table>
 
 例えば、次の行列を考えます。
 
@@ -335,10 +340,15 @@ V3：V1、V4
 V4：V2、V3
 ```
 
-| 表現 | 特徴 |
-|---|---|
-| 隣接行列 | 接続の有無をすぐ確認しやすい |
-| 隣接リスト | 辺が少ないグラフで記憶効率がよい |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="隣接行列と隣接リストの特徴">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="fe-adj-representation-c0">表現</th><th scope="col" role="columnheader" id="fe-adj-representation-c1">特徴</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="fe-adj-representation-r0" headers="fe-adj-representation-c0">隣接行列</th><td role="cell" headers="fe-adj-representation-r0 fe-adj-representation-c1"><span class="study-comparison__label" aria-hidden="true">特徴</span>接続の有無をすぐ確認しやすい</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="fe-adj-representation-r1" headers="fe-adj-representation-c0">隣接リスト</th><td role="cell" headers="fe-adj-representation-r1 fe-adj-representation-c1"><span class="study-comparison__label" aria-hidden="true">特徴</span>辺が少ないグラフで記憶効率がよい</td></tr>
+  </tbody>
+</table>
 
 FE試験では、まず両者の表現方法の違いを理解しておけば十分です。
 
