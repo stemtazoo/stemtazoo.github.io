@@ -103,12 +103,33 @@ FN → 見逃し
 
 混同行列の数値を使うと、**何を正しく判定できたか**を異なる角度から確認できます。
 
-| 指標 | 何を表す？ | この表での計算 |
-| --- | --- | --- |
-| [Accuracy（正解率）]({{ '/gk/accuracy/' | relative_url }}) | 全体のうち正しく判定した割合 | (TP + TN) ÷ 全件数 |
-| [Precision（適合率）]({{ '/gk/precision/' | relative_url }}) | 陽性と予測した中で、本当に陽性だった割合 | TP ÷ (TP + FP) |
-| [Recall（再現率）]({{ '/gk/recall/' | relative_url }}) | 実際に陽性の中で、見逃さず検出した割合 | TP ÷ (TP + FN) |
-| [F1-score]({{ '/gk/f1-score/' | relative_url }}) | PrecisionとRecallをまとめた値（調和平均） | 2TP ÷ (2TP + FP + FN) |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="混同行列から求める評価指標と計算式">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="gk-confusion-matrix-metrics-c0">指標</th><th role="columnheader" scope="col" id="gk-confusion-matrix-metrics-c1">何を表す？</th><th role="columnheader" scope="col" id="gk-confusion-matrix-metrics-c2">この表での計算</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-confusion-matrix-metrics-r0" headers="gk-confusion-matrix-metrics-c0"><a href="{{ '/gk/accuracy/' | relative_url }}">Accuracy（正解率）</a></th>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r0 gk-confusion-matrix-metrics-c1"><span class="study-comparison__label" aria-hidden="true">何を表す？</span>全体のうち正しく判定した割合</td>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r0 gk-confusion-matrix-metrics-c2"><span class="study-comparison__label" aria-hidden="true">この表での計算</span>(TP + TN) ÷ 全件数</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-confusion-matrix-metrics-r1" headers="gk-confusion-matrix-metrics-c0"><a href="{{ '/gk/precision/' | relative_url }}">Precision（適合率）</a></th>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r1 gk-confusion-matrix-metrics-c1"><span class="study-comparison__label" aria-hidden="true">何を表す？</span>陽性と予測した中で、本当に陽性だった割合</td>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r1 gk-confusion-matrix-metrics-c2"><span class="study-comparison__label" aria-hidden="true">この表での計算</span>TP ÷ (TP + FP)</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-confusion-matrix-metrics-r2" headers="gk-confusion-matrix-metrics-c0"><a href="{{ '/gk/recall/' | relative_url }}">Recall（再現率）</a></th>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r2 gk-confusion-matrix-metrics-c1"><span class="study-comparison__label" aria-hidden="true">何を表す？</span>実際に陽性の中で、見逃さず検出した割合</td>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r2 gk-confusion-matrix-metrics-c2"><span class="study-comparison__label" aria-hidden="true">この表での計算</span>TP ÷ (TP + FN)</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-confusion-matrix-metrics-r3" headers="gk-confusion-matrix-metrics-c0"><a href="{{ '/gk/f1-score/' | relative_url }}">F1-score</a></th>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r3 gk-confusion-matrix-metrics-c1"><span class="study-comparison__label" aria-hidden="true">何を表す？</span>PrecisionとRecallをまとめた値（調和平均）</td>
+      <td role="cell" headers="gk-confusion-matrix-metrics-r3 gk-confusion-matrix-metrics-c2"><span class="study-comparison__label" aria-hidden="true">この表での計算</span>2TP ÷ (2TP + FP + FN)</td>
+    </tr>
+  </tbody>
+</table>
 
 ※以下の操作では、ほかの数値を固定して1つの値を変えます。これは**指標の計算の仕組みを理解するための実験**であり、同じデータに対して分類モデルの予測だけを変えた比較ではありません。
 
