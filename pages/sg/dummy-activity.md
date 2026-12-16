@@ -71,13 +71,18 @@ PERT図やアローダイアグラムでは、この依存関係を正しく表�
 
 SG試験向けには、次のように押さえると分かりやすいです。
 
-| 項目 | 内容 |
-|---|---|
-| 役割 | 作業の依存関係を表す |
-| 実体 | 実際の作業ではない |
-| 所要日数 | 通常は0 |
-| 表し方 | 点線の矢印などで表すことが多い |
-| 注意点 | 全体日数に加えない |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="ダミー作業の特徴">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-dummy-activity-definition-c0">項目</th><th scope="col" role="columnheader" id="sg-dummy-activity-definition-c1">内容</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="sg-dummy-activity-definition-r0" headers="sg-dummy-activity-definition-c0">役割</th><td role="cell" headers="sg-dummy-activity-definition-r0 sg-dummy-activity-definition-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>作業の依存関係を表す</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="sg-dummy-activity-definition-r1" headers="sg-dummy-activity-definition-c0">実体</th><td role="cell" headers="sg-dummy-activity-definition-r1 sg-dummy-activity-definition-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>実際の作業ではない</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="sg-dummy-activity-definition-r2" headers="sg-dummy-activity-definition-c0">所要日数</th><td role="cell" headers="sg-dummy-activity-definition-r2 sg-dummy-activity-definition-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>通常は0</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="sg-dummy-activity-definition-r3" headers="sg-dummy-activity-definition-c0">表し方</th><td role="cell" headers="sg-dummy-activity-definition-r3 sg-dummy-activity-definition-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>点線の矢印などで表すことが多い</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="sg-dummy-activity-definition-r4" headers="sg-dummy-activity-definition-c0">注意点</th><td role="cell" headers="sg-dummy-activity-definition-r4 sg-dummy-activity-definition-c1"><span class="study-comparison__label" aria-hidden="true">内容</span>全体日数に加えない</td></tr>
+  </tbody>
+</table>
 
 ダミー作業で特に重要なのは、**所要日数を加算しないこと**です。
 
