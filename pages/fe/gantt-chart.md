@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ガントチャートとは？予定・実績を時間軸で管理する方法【基本情報技術者試験】
-description: ガントチャートを、作業項目を縦軸、時間を横軸に取り、開始・終了の予定や実績を横棒で表す工程管理図表として整理します。マイルストーン、アローダイアグラム、EVMとの違いもFE科目A向けに解説します。
+description: ガントチャートは、作業項目を縦軸、時間を横軸に取り、各工程の開始・終了と期間を横棒で表す図です。予定と実績のずれや並行作業の重なりを読み取る例を使い、節目を示すマイルストーン、依存関係を分析するアローダイアグラム、進捗とコストを管理するEVMと比較します。
 permalink: /fe/gantt-chart/
 tags: [fe, fe-management, project-management, gantt-chart]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 21
 date: 2026-09-19
-last_modified_at: 2026-09-19
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

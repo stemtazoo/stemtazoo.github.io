@@ -1,14 +1,14 @@
 ---
 layout: page
 title: バーンダウンチャートとは？バーンアップとの違いと進捗の読み方【基本情報技術者試験】
-description: バーンダウンチャートの縦軸は残作業量、横軸は時間。バーンアップとの違い、予定線と実績線の読み方、残課題件数や延べ工数との混同をFE科目A向けに整理します。
+description: バーンダウンチャートは、横軸に時間、縦軸に残作業量を取り、作業がどれだけ減ったかを示すグラフです。予定線より実績線が上にあるときの進捗の読み方を図と数値例で確認し、完了作業量を示すバーンアップや、残課題の件数、累計の投入工数との違いを整理します。
 permalink: /fe/burndown-chart/
 tags: [fe, fe-management, project-management, agile]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 30
 date: 2026-10-16
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

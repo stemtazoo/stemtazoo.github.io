@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ランレングス符号化とは？連続データを圧縮する仕組み【基本情報技術者試験】
-description: ランレングス符号化（RLE）を、同じ値が連続する区間を「値と連続回数」で表して圧縮する方式として整理し、ハフマン符号・文字コード・誤り検出用の符号との違いをFE科目A向けに解説します。
+description: ランレングス符号化（RLE）は、同じ値が連続する区間を値と連続回数の組で表す可逆圧縮方式です。文字列の圧縮・復元例を使い、同じ値でも離れていればまとめられない理由や、頻繁に値が切り替わるとデータ量が増える場合を確認し、出現頻度を使うハフマン符号との違いを整理します。
 permalink: /fe/run-length-encoding/
 tags: [fe, fe-technology, basic-theory, compression]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 37
 date: 2026-09-27
-last_modified_at: 2026-09-27
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

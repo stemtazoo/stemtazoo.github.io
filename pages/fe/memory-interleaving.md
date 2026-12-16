@@ -1,14 +1,14 @@
 ---
 layout: page
 title: メモリインターリーブとは？主記憶へのアクセスを高速化する仕組み【基本情報技術者試験】
-description: メモリインターリーブを、主記憶を複数のバンクに分けて連続アドレスへのアクセスを並行化する仕組みとして整理し、キャッシュメモリやライトバック、ライトスルーとの違いをFE試験向けに解説します。
+description: メモリインターリーブは主記憶を複数のバンクに分け、連続アドレスへのアクセスを重ねて転送を高速化する技術です。4バンクへのアドレス割当て例から仕組みを理解し、1回のアクセス時間を短くすることとは異なる点や、キャッシュ、DMA、書込み方式との違いを整理します。
 permalink: /fe/memory-interleaving/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 30
 date: 2026-07-12
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

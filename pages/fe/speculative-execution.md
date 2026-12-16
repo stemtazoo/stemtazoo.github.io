@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 投機実行とは？分岐予測・アウトオブオーダー実行との違い【基本情報技術者試験】
-description: 投機実行を「分岐結果が確定する前に予測した先の命令を先行実行する仕組み」として整理し、分岐予測との関係、予測成功・失敗時の流れ、アウトオブオーダー実行・SMT・マルチコアとの見分け方をFE試験向けに解説します。
+description: CPUの投機実行は、分岐などの結果が確定する前に予測した経路の命令を先に実行する仕組みです。予測が当たった場合と外れて処理をやり直す場合の流れを図で確認し、行き先を予想する分岐予測、命令の順序を変えるアウトオブオーダー実行、SMTやマルチコアとの違いを整理します。
 permalink: /fe/speculative-execution/
 tags: [fe, fe-technology, computer-architecture, cpu]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 82
 date: 2026-10-01
-last_modified_at: 2026-10-01
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

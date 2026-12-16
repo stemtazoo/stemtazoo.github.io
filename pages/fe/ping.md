@@ -1,14 +1,14 @@
 ---
 layout: page
 title: pingとは？ICMPでネットワークの疎通を確認する仕組み【基本情報技術者試験】
-description: pingを「相手まで通信できるかを確認するコマンド」として整理し、ICMPのEcho Request・Echo Replyの流れ、DHCP・DNS・SNMPとの違い、失敗時の注意点をFE試験向けに解説します。
+description: pingはICMPのEcho RequestとEcho Replyを利用し、IPネットワーク上の相手から応答が返るかを確認するコマンドです。応答がない場合でも機器の停止とは限らない理由を押さえ、設定を取得するDHCP・BOOTP、機器を監視するSNMP、管理情報のMIBと区別します。
 permalink: /fe/ping/
 tags: [fe, fe-technology, network, protocol]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 82
 date: 2026-09-02
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論
