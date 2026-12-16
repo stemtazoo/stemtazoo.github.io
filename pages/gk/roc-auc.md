@@ -53,20 +53,28 @@ ROC曲線は、この**拾いやすさと誤検知のトレードオフを、し
 
 ROC曲線の軸は次のとおりです。
 
-| 指標 | 式 | 意味 |
-| --- | --- | --- |
-| TPR | TP / (TP + FN) | 実際の陽性をどれだけ拾えたか。Recallと同じ |
-| FPR | FP / (FP + TN) | 実際の陰性をどれだけ誤って陽性にしたか |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="ROC曲線の軸と評価指標">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="gk-roc-axis-metrics-c0">指標</th><th role="columnheader" scope="col" id="gk-roc-axis-metrics-c1">式</th><th role="columnheader" scope="col" id="gk-roc-axis-metrics-c2">意味</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-roc-axis-metrics-r0" headers="gk-roc-axis-metrics-c0">TPR</th>
+      <td role="cell" headers="gk-roc-axis-metrics-r0 gk-roc-axis-metrics-c1"><span class="study-comparison__label" aria-hidden="true">式</span>TP / (TP + FN)</td>
+      <td role="cell" headers="gk-roc-axis-metrics-r0 gk-roc-axis-metrics-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>実際の陽性をどれだけ拾えたか。Recallと同じ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-roc-axis-metrics-r1" headers="gk-roc-axis-metrics-c0">FPR</th>
+      <td role="cell" headers="gk-roc-axis-metrics-r1 gk-roc-axis-metrics-c1"><span class="study-comparison__label" aria-hidden="true">式</span>FP / (FP + TN)</td>
+      <td role="cell" headers="gk-roc-axis-metrics-r1 gk-roc-axis-metrics-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>実際の陰性をどれだけ誤って陽性にしたか</td>
+    </tr>
+  </tbody>
+</table>
 
 AUC（Area Under the Curve）はROC曲線の下の面積です。
 
-```text
-AUC = 1.0 に近い
-→ 陽性と陰性をうまく順位付けできている
-
-AUC = 0.5 付近
-→ ランダムな順位付けに近い
-```
+- **AUC = 1.0 に近い**：陽性と陰性をうまく順位付けできている
+- **AUC = 0.5 付近**：ランダムな順位付けに近い
 
 AUCは、**1つの固定しきい値でのAccuracyやPrecisionではなく、スコアの順位付け性能をしきい値全体で要約する指標**と考えると分かりやすいです。
 
