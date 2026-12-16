@@ -49,12 +49,17 @@ SG試験では、次の一文で押さえます。
 
 アクセス権限管理では、利用者や役割に応じて、情報資産に対する操作範囲を決めます。
 
-| 管理対象 | 例 |
-|---|---|
-| 利用者 | 社員、管理者、外部委託先 |
-| アクセス先 | 業務システム、ファイル、データベース |
-| 操作範囲 | 閲覧、登録、更新、削除、承認 |
-| 利用期間 | 在籍中、担当期間中、契約期間中 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="アクセス権限の管理対象と例">
+  <thead role="rowgroup">
+    <tr role="row"><th id="sg-access-rights-1-c0" scope="col" role="columnheader">管理対象</th><th id="sg-access-rights-1-c1" scope="col" role="columnheader">例</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="sg-access-rights-1-r0" scope="row" role="rowheader" headers="sg-access-rights-1-c0">利用者</th><td role="cell" headers="sg-access-rights-1-r0 sg-access-rights-1-c1"><span class="study-comparison__label" aria-hidden="true">例</span>社員、管理者、外部委託先</td></tr>
+    <tr role="row"><th id="sg-access-rights-1-r1" scope="row" role="rowheader" headers="sg-access-rights-1-c0">アクセス先</th><td role="cell" headers="sg-access-rights-1-r1 sg-access-rights-1-c1"><span class="study-comparison__label" aria-hidden="true">例</span>業務システム、ファイル、データベース</td></tr>
+    <tr role="row"><th id="sg-access-rights-1-r2" scope="row" role="rowheader" headers="sg-access-rights-1-c0">操作範囲</th><td role="cell" headers="sg-access-rights-1-r2 sg-access-rights-1-c1"><span class="study-comparison__label" aria-hidden="true">例</span>閲覧、登録、更新、削除、承認</td></tr>
+    <tr role="row"><th id="sg-access-rights-1-r3" scope="row" role="rowheader" headers="sg-access-rights-1-c0">利用期間</th><td role="cell" headers="sg-access-rights-1-r3 sg-access-rights-1-c1"><span class="study-comparison__label" aria-hidden="true">例</span>在籍中、担当期間中、契約期間中</td></tr>
+  </tbody>
+</table>
 
 ### 付与
 
@@ -102,10 +107,15 @@ SG試験では、細かな法令名よりも、次の流れで判断すると分
 
 同じ「アクセス権」という言葉でも、FEとSGでは中心となる切り口が異なります。
 
-| 記事 | 中心となる切り口 |
-|---|---|
-| FE：ファイルアクセス権 | 読取り・書込み・実行をビットや8進数で表す技術的な設定 |
-| SG：アクセス権限管理 | 誰に権限を与え、いつ変更・削除し、どう棚卸しするかという運用管理 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="FEとSGの記事の役割分担">
+  <thead role="rowgroup">
+    <tr role="row"><th id="sg-access-rights-2-c0" scope="col" role="columnheader">記事</th><th id="sg-access-rights-2-c1" scope="col" role="columnheader">中心となる切り口</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="sg-access-rights-2-r0" scope="row" role="rowheader" headers="sg-access-rights-2-c0">FE：ファイルアクセス権</th><td role="cell" headers="sg-access-rights-2-r0 sg-access-rights-2-c1"><span class="study-comparison__label" aria-hidden="true">中心となる切り口</span>読取り・書込み・実行をビットや8進数で表す技術的な設定</td></tr>
+    <tr role="row"><th id="sg-access-rights-2-r1" scope="row" role="rowheader" headers="sg-access-rights-2-c0">SG：アクセス権限管理</th><td role="cell" headers="sg-access-rights-2-r1 sg-access-rights-2-c1"><span class="study-comparison__label" aria-hidden="true">中心となる切り口</span>誰に権限を与え、いつ変更・削除し、どう棚卸しするかという運用管理</td></tr>
+  </tbody>
+</table>
 
 ビットと8進数によるファイル権限の読み方は、[ファイルアクセス権とは？読取り・書込み・実行権と8進数表現【基本情報技術者試験】]({{ '/fe/file-permissions-octal/' | relative_url }})で確認できます。
 
