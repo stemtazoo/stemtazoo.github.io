@@ -6,12 +6,21 @@ permalink: /sg/symmetric-key-cryptography/
 prev: /sg/frr-far/
 next: /sg/public-key-cryptography/
 tags: [sg, crypto_auth, sg-security-overview, network]
-last_modified_at: 2026-05-06
+last_modified_at: 2026-12-16
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/symmetric-key-cryptography.png
+  width: 1200
+  height: 630
+  alt: "送信者が共通鍵でデータを暗号化し、受信者が同じ共通鍵で復号する仕組み。"
 ---
 
 ## まず結論
 共通鍵暗号方式とは、**暗号化と復号に同じ鍵（共通鍵）を使う暗号方式**です。  
 SG試験では「**処理速度と鍵管理のトレードオフ**」を判断させる問題でよく問われます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/symmetric-key-cryptography.png" width="1200" height="630" alt="送信者が共通鍵でデータを暗号化し、受信者が同じ共通鍵で復号する仕組み。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
