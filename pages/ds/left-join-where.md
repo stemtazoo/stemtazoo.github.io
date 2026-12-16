@@ -83,11 +83,16 @@ WHERE P.status = 'active';
 3. `WHERE P.status = 'active'` で結合後の行を絞る
 4. `P.status` がNULLの行は残らない
 
-| `P.status` | WHERE条件の結果 |
-|---|---|
-| `active` | 残る |
-| `inactive` | 消える |
-| `NULL` | 消える |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="WHERE条件とP.statusの関係">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ds-left-join-review-1-c0"><code>P.status</code></th><th scope="col" role="columnheader" id="ds-left-join-review-1-c1">WHERE条件の結果</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="ds-left-join-review-1-r0" headers="ds-left-join-review-1-c0"><code>active</code></th><td role="cell" headers="ds-left-join-review-1-r0 ds-left-join-review-1-c1"><span class="study-comparison__label" aria-hidden="true">WHERE条件の結果</span>残る</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-left-join-review-1-r1" headers="ds-left-join-review-1-c0"><code>inactive</code></th><td role="cell" headers="ds-left-join-review-1-r1 ds-left-join-review-1-c1"><span class="study-comparison__label" aria-hidden="true">WHERE条件の結果</span>消える</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-left-join-review-1-r2" headers="ds-left-join-review-1-c0"><code>NULL</code></th><td role="cell" headers="ds-left-join-review-1-r2 ds-left-join-review-1-c1"><span class="study-comparison__label" aria-hidden="true">WHERE条件の結果</span>消える</td></tr>
+  </tbody>
+</table>
 
 ### ONへ条件を書く場合
 
@@ -168,10 +173,15 @@ LEFT JOIN直後は残りますが、その後のWHEREで消えることがあり
 
 違います。
 
-| 構文 | 判断ポイント |
-|---|---|
-| `ON` | 結合する相手を制限する |
-| `WHERE` | 結合後の行そのものを除外する |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="ONとWHEREの判断ポイント">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="ds-left-join-review-2-c0">構文</th><th scope="col" role="columnheader" id="ds-left-join-review-2-c1">判断ポイント</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="ds-left-join-review-2-r0" headers="ds-left-join-review-2-c0"><code>ON</code></th><td role="cell" headers="ds-left-join-review-2-r0 ds-left-join-review-2-c1"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>結合する相手を制限する</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-left-join-review-2-r1" headers="ds-left-join-review-2-c0"><code>WHERE</code></th><td role="cell" headers="ds-left-join-review-2-r1 ds-left-join-review-2-c1"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>結合後の行そのものを除外する</td></tr>
+  </tbody>
+</table>
 
 ### ❌ `NULL = 'active'` はfalseとして扱えばよい
 
