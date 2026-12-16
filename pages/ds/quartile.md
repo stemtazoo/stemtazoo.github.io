@@ -3,13 +3,18 @@ layout: page
 title: 四分位とは？値が複数の取り方になる理由まで整理【DS検定】
 description: "四分位とは、データを小さい順に並べたときに「下から25％・50％・75％の位置」を表す値です。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。初学者が迷いやすい判断ポイントも確認します。"
 permalink: /ds/quartile/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/quartile.png
+  width: 1200
+  height: 630
+  alt: "データを小さい順に並べたとき、Q1・Q2・Q3が下から25％・50％・75％の位置に対応し、Q1とQ3の間が中央50％のデータとなることを示す図。横幅はデータの順位の割合を表す。"
 categories: [data-science]
 tags: [ds, statistics]
 ds_area: datascience
 ds_section: statistics
 prev: /ds/population-sample-unbiased-variance/
 next: /ds/random-sampling-methods/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-16
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,11 @@ last_modified_at: 2026-12-11
 四分位とは、データを小さい順に並べたときに「下から25％・50％・75％の位置」を表す値です。  
 DS検定では、「ばらつきをどう捉えるか」「中央値との違いを理解しているか」が問われます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/quartile.png" width="1200" height="630" alt="データを小さい順に並べたとき、Q1・Q2・Q3が下から25％・50％・75％の位置に対応し、Q1とQ3の間が中央50％のデータとなることを示す図。横幅はデータの順位の割合を表す。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+  <figcaption style="font-size:0.88em;line-height:1.5;">横幅はデータの順位の割合を示し、値の間隔を示すものではありません。</figcaption>
+</figure>
 
 ## 直感的な説明
 
