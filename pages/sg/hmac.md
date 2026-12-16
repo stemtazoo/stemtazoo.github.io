@@ -1,10 +1,10 @@
 ---
 layout: page
 title: HMACとは？ハッシュと共通鍵でメッセージを認証する仕組み【SG試験】
-description: "HMACは、ハッシュ関数と共通鍵を組み合わせてメッセージの改ざん検知と送信者確認を行う仕組みです。SG試験・情報セキュリティマネジメント試験で混同しやすいハッシュ、MAC、デジタル署名、暗号化との違いを整理します。"
+description: "HMACはハッシュ関数と共通鍵を組み合わせたメッセージ認証コードで、改ざんの検知と共有鍵を持つ相手からの認証に使います。送受信側で認証値を計算して比較する流れから、鍵を使わないハッシュとの違いを確認し、暗号化やデジタル署名による否認防止と区別します。"
 permalink: /sg/hmac/
 tags: [sg, sg-security-overview, cryptography, authentication, integrity, hash]
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

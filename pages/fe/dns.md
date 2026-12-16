@@ -1,14 +1,14 @@
 ---
 layout: page
 title: DNSとは？ドメイン名とIPアドレスを対応付ける名前解決の仕組み【基本情報技術者試験】
-description: DNSを「ドメイン名やホスト名とIPアドレスを対応付ける名前解決の仕組み」として整理し、DHCP、NAT、RPCとの違いとFE試験で選択肢を切る判断基準を解説します。
+description: DNSはドメイン名やホスト名に対応するIPアドレスなどの情報を調べる名前解決の仕組みです。ブラウザがDNSサーバに問い合わせて通信先のIPアドレスを取得する流れを確認し、IPアドレスを割り当てるDHCP、変換するNAT、遠隔手続きを呼ぶRPCとの役割の違いを整理します。
 permalink: /fe/dns/
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 50
 date: 2026-06-26
-last_modified_at: 2026-09-22
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

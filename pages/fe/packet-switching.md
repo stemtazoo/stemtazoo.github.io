@@ -1,14 +1,14 @@
 ---
 layout: page
 title: パケット交換方式とは？回線交換・ATM・フレームリレーとの違い【基本情報技術者試験】
-description: パケット交換方式を、データを小さな単位に分割して宛先などの制御情報を付け、共有ネットワークで転送する方式として整理し、回線交換・ATM・フレームリレーとの違いをFE科目A向けに解説します。
+description: パケット交換方式は、データを小さな単位に分割し、宛先などの制御情報を付けて共有ネットワークで転送する方法です。経路を占有する回線交換、53バイト固定長セルを使うATM、網内処理を簡略化するフレームリレーと比較し、網内で必ず再送するわけではない点も確認します。
 permalink: /fe/packet-switching/
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 44
 date: 2026-09-27
-last_modified_at: 2026-09-27
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論
