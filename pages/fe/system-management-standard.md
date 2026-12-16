@@ -1,14 +1,14 @@
 ---
 layout: page
 title: システム管理基準とは？IT管理全体を支える実践規範【基本情報技術者試験】
-description: システム管理基準を、IT戦略・投資・リスクと企画から運用までを管理する組織側の基準として整理します。システム監査基準、ウイルス・不正アクセス対策基準、ソフトウェア管理ガイドラインとの違いをFE科目A向けに比較します。
+description: システム管理基準は、組織が情報システムを適切に管理するための考え方と管理事項を示す基準です。2023年改訂版のITガバナンスとITマネジメントの役割を販売管理システムの例で整理し、監査人の行動を扱うシステム監査基準や個別のセキュリティ対策基準と区別します。
 permalink: /fe/system-management-standard/
 tags: [fe, fe-management, system-audit, governance]
 fe_section: マネジメント系
 fe_subsection: システム監査
 fe_order: 405
 date: 2026-10-24
-last_modified_at: 2026-10-24
+last_modified_at: 2026-12-16
 related_articles:
   - /fe/system-audit/
   - /fe/it-governance/

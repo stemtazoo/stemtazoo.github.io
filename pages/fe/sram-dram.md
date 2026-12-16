@@ -1,14 +1,14 @@
 ---
 layout: page
 title: SRAMとDRAMの違いとは？SDRAM・RDRAMも整理【基本情報技術者試験】
-description: SRAMとDRAMの違いを、フリップフロップ・コンデンサ・リフレッシュ・用途で整理し、SDRAM・RDRAMやEEPROM・フラッシュメモリとの切り分けまでFE科目A向けに解説します。
+description: SRAMはフリップフロップで記憶しリフレッシュが不要、DRAMはコンデンサの電荷で記憶し定期的なリフレッシュが必要です。記憶方式から速度・価格・容量とキャッシュや主記憶の用途を比較し、SDRAMとRDRAMがDRAM系であることや、不揮発性メモリとの違いを確認します。
 permalink: /fe/sram-dram/
 tags: [fe, fe-technology, memory, computer-architecture]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 230
 date: 2026-08-14
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

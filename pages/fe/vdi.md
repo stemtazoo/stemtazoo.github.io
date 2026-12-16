@@ -1,14 +1,14 @@
 ---
 layout: page
 title: VDIとは？仮想デスクトップをサーバ上で利用する仕組み【基本情報技術者試験】
-description: VDIを、利用者ごとの仮想デスクトップ環境をサーバ側に用意し、端末からネットワーク経由で操作する仕組みとして整理し、VPN・Web会議・文書管理との違いや、端末にデータを残しにくい特徴をFE科目A向けに解説します。
+description: VDIは、サーバ上に仮想デスクトップ環境を用意し、利用者が端末からネットワーク経由で操作する仕組みです。操作情報と画面情報の流れを確認し、VPNが提供するネットワーク接続との違いを整理します。端末に業務データを残しにくい理由と、情報漏えい対策が別途必要な点も学べます。
 permalink: /fe/vdi/
 tags: [fe, fe-technology, computer-system, security]
 fe_section: テクノロジ系
 fe_subsection: システム構成要素
 fe_order: 110
 date: 2026-08-14
-last_modified_at: 2026-08-14
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論

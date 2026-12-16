@@ -1,14 +1,14 @@
 ---
 layout: page
 title: コード体系の種類｜シーケンス・デシマル・ニモニック・ブロック【FE】
-description: コード体系の種類を、連番で付けるシーケンスコード、10進階層で分類するデシマルコード、意味を連想できるニモニックコード、範囲で分けるブロックコードとして整理し、FE試験の選択肢を切る視点を解説します。
+description: コード体系は商品や部品などを一定の規則で短いコードに置き換える方法です。連番、10進階層、桁別の意味、対象を連想できる表意コード、番号範囲による区分コードを具体例で比較します。Pythonのブロックコード例や、将来の桁数・入力誤り対策などの設計上の注意も確認できます。
 permalink: /fe/code-system-types/
 tags: [fe, fe-technology, basic-theory]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 35
 date: 2026-07-05
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-16
 ---
 
 ## まず結論
