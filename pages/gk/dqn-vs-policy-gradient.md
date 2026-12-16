@@ -6,7 +6,7 @@ permalink: /gk/dqn-vs-policy-gradient/
 tags: [gk, reinforcement_learning, cheatsheet]
 gk_section: ディープラーニングの応用例/深層強化学習/DQN・改良手法
 gk_order: 7
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-16
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/dqn-vs-policy-gradient.png"
   width: 1200
@@ -19,7 +19,7 @@ image:
 DQNとPolicy Gradientの最大の違いは、**何を直接学ぶか**です。
 
 - **DQN**：行動価値 Q(s,a) を学ぶ
-- **Policy Gradient**：方策 π(a|s) を直接最適化する
+- **Policy Gradient**：方策 $\pi(a\mid s)$ を直接最適化する
 
 G検定では、まず
 
