@@ -113,12 +113,32 @@ SQLの実行状況やインデックス、メモリ使用量などを確認し�
 
 次のように切り分けると判断しやすくなります。
 
-| 問題文の中心 | 主な役割 |
-|---|---|
-| DBの設計・保守・監視・復旧 | DBA |
-| アプリケーションを作る | 開発者 |
-| 納品物を受け入れる | 発注・運用側 |
-| 要員・資源を配分し全体を管理する | プロジェクトマネージャ |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="科目Aで問われる作業と担当者">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="fe-dba-role-task" scope="col" role="columnheader">問題文の中心</th>
+      <th id="fe-dba-role-owner" scope="col" role="columnheader">主な役割</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="fe-dba-role-r1" scope="row" role="rowheader" headers="fe-dba-role-task">DBの設計・保守・監視・復旧</th>
+      <td role="cell" headers="fe-dba-role-r1 fe-dba-role-owner"><span class="study-comparison__label" aria-hidden="true">主な役割</span>DBA</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dba-role-r2" scope="row" role="rowheader" headers="fe-dba-role-task">アプリケーションを作る</th>
+      <td role="cell" headers="fe-dba-role-r2 fe-dba-role-owner"><span class="study-comparison__label" aria-hidden="true">主な役割</span>開発者</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dba-role-r3" scope="row" role="rowheader" headers="fe-dba-role-task">納品物を受け入れる</th>
+      <td role="cell" headers="fe-dba-role-r3 fe-dba-role-owner"><span class="study-comparison__label" aria-hidden="true">主な役割</span>発注・運用側</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-dba-role-r4" scope="row" role="rowheader" headers="fe-dba-role-task">要員・資源を配分し全体を管理する</th>
+      <td role="cell" headers="fe-dba-role-r4 fe-dba-role-owner"><span class="study-comparison__label" aria-hidden="true">主な役割</span>プロジェクトマネージャ</td>
+    </tr>
+  </tbody>
+</table>
 
 試験直前は、次の形で整理できます。
 
