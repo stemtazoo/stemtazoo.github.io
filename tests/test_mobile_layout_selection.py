@@ -21,6 +21,13 @@ class SelectionTests(unittest.TestCase):
         self.assertGreater(len(p["deferred_pages"]),0)
     def test_metadata_only(self):
         self.assertEqual(select(["pages/fe/x.md"],lambda _:"---\npermalink: '/fe/x/'\n---\n")["pages"],["/fe/x/"])
+    def test_detector_regression_sample(self):
+        for path in ("scripts/check_mobile_layout.py", "scripts/triage_mobile_layout.py"):
+            plan = select([path], lambda _: None)
+            self.assertTrue(plan["shared_sample"])
+            self.assertEqual(len(plan["pages"]),7)
+            self.assertTrue({"/fe/lru/", "/ds/left-join-where/", "/ds/sql-ddl-dml/", "/gk/confusion-matrix/"} <= set(plan["pages"]))
+            self.assertFalse(plan["deferred_pages"])
     def test_manual(self):
         self.assertEqual(select([],lambda _:None)["pages"],[])
         self.assertEqual(len(select([],lambda _:None,True)["pages"]),5)

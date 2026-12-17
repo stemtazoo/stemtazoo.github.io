@@ -42,6 +42,21 @@ MEASURE = r"""() => {
     }
     return null;
   };
+  // Record self-scroll separately from an ancestor. Keep legacy containment
+  // semantics until the evidence is evaluated; a bounded box is not proof
+  // of intentional or operable scrolling.
+  const scrollBox = e => {
+    if (!e) return null;
+    const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    return {tag:e.tagName.toLowerCase(), id:e.id,
+      className:e.getAttribute('class'), overflowX:s.overflowX,
+      clientWidth:e.clientWidth, scrollWidth:e.scrollWidth,
+      scrollPixels:Math.max(0,e.scrollWidth-e.clientWidth),
+      left:r.left, right:r.right,
+      inViewport:r.width>0 && r.left>=-1 && r.right<=viewport+1,
+      scrollableX:['auto','scroll'].includes(s.overflowX)
+        && e.clientWidth>0 && e.scrollWidth>e.clientWidth+1};
+  };
   const width = document.documentElement.scrollWidth;
   if(width > viewport+1) add('page-overflow',document.documentElement,{pixels:width-viewport});
   const root=document.querySelector('.post-content, .page-content, article, main') || document.body;
@@ -51,7 +66,7 @@ MEASURE = r"""() => {
     if((r.left < -1 || r.right > viewport+1) && !parent)
       add('element-outside-viewport',e,{left:r.left,right:r.right});
     if(['TABLE','PRE'].includes(e.tagName) && (parent || e.scrollWidth>e.clientWidth+1))
-      add('scroll-review',e,{contained:!!parent});
+      add('scroll-review',e,{contained:!!parent, scrollEvidence:{self:scrollBox(e), ancestor:scrollBox(parent)}});
     if(['TD','TH','BUTTON'].includes(e.tagName) && e.clientWidth>0 &&
        e.scrollWidth>e.clientWidth+1 && !parent &&
        ['hidden','clip'].includes(getComputedStyle(e).overflowX))
@@ -88,7 +103,30 @@ def fixture_checks(browser):
         page.set_content('<style>body{margin:0}th{min-width:700px}</style><main><table class="study-comparison"><thead><tr><th id="visible-header">Visible header</th></tr></thead></table></main>')
         visible = page.evaluate(MEASURE)["findings"]
         assert any(x["id"] == "visible-header" and x["kind"] == "element-outside-viewport" for x in visible), visible
-        return {"status": "passed", "cases": 5}
+        # Distinguish a self-scrolling box from hidden overflow and a
+        # scrollable ancestor. Probe actual movement in the isolated fixture,
+        # not in article pages (which may have scroll event handlers).
+        page.set_content('<style>body{margin:0}pre{width:200px;white-space:pre;overflow-x:auto}</style><main><pre id="self">' + 'x'*100 + '</pre></main>')
+        self_find = next(x for x in page.evaluate(MEASURE)["findings"] if x["id"] == "self" and x["kind"] == "scroll-review")
+        box = self_find["scrollEvidence"]["self"]
+        assert box["scrollableX"] and box["inViewport"] and box["scrollPixels"] > 0, self_find
+        assert not self_find["contained"] and self_find["scrollEvidence"]["ancestor"] is None, self_find
+        assert page.locator("#self").evaluate("e => { e.scrollLeft = e.scrollWidth; return e.scrollLeft > 0; }"), self_find
+        page.set_content('<style>body{margin:0}pre{width:200px;white-space:pre;overflow-x:hidden}</style><main><pre id="hidden">' + 'x'*100 + '</pre></main>')
+        hidden_find = next(x for x in page.evaluate(MEASURE)["findings"] if x["id"] == "hidden" and x["kind"] == "scroll-review")
+        assert hidden_find["scrollEvidence"]["self"]["scrollPixels"] > 0 and not hidden_find["scrollEvidence"]["self"]["scrollableX"], hidden_find
+        page.set_content('<style>body{margin:0}.scroll{width:200px;overflow-x:auto}table{width:700px}</style><main><div id="wrapper" class="scroll"><table id="nested"><tr><td>1</td></tr></table></div></main>')
+        nested_find = next(x for x in page.evaluate(MEASURE)["findings"] if x["id"] == "nested" and x["kind"] == "scroll-review")
+        ancestor = nested_find["scrollEvidence"]["ancestor"]
+        assert nested_find["contained"] and ancestor["id"] == "wrapper" and ancestor["scrollableX"] and ancestor["inViewport"], nested_find
+        assert not nested_find["scrollEvidence"]["self"]["scrollableX"], nested_find
+        assert page.locator("#wrapper").evaluate("e => { e.scrollLeft = e.scrollWidth; return e.scrollLeft > 0; }"), nested_find
+        page.set_content('<style>body{margin:0}.scroll{width:400px;overflow-x:auto}table{width:700px}</style><main><div class="scroll"><table id="wide"><tr><td>1</td></tr></table></div></main>')
+        wide = page.evaluate(MEASURE)["findings"]
+        wide_find = next(x for x in wide if x["id"] == "wide" and x["kind"] == "scroll-review")
+        assert not wide_find["scrollEvidence"]["ancestor"]["inViewport"], wide_find
+        assert any(x["kind"] == "page-overflow" for x in wide), wide
+        return {"status": "passed", "cases": 9}
     finally:
         page.close()
 

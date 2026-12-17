@@ -8,6 +8,7 @@ from pathlib import Path
 from check_mobile_layout import PAGES
 
 LIMIT = 10
+SCROLL_EVIDENCE_PAGES = ("/fe/lru/", "/ds/left-join-where/", "/ds/sql-ddl-dml/", "/gk/confusion-matrix/")
 STUDY = re.compile(r"^pages/(fe|gk|ds|sg)/.+\.md$", re.I)
 URL = re.compile(r"^/(fe|gk|ds|sg)/[a-zA-Z0-9_/-]*/$")
 SHARED = ("assets/", "_includes/", "_layouts/", "_sass/", "_data/")
@@ -32,6 +33,10 @@ def select(changed, read, manual=False):
             pages.append(match[1])
     if shared:
         pages = list(dict.fromkeys(pages + list(PAGES)))
+    # Detector changes exercise known numeric table/code cases as well as
+    # the existing four-theme sample, within the same limit.
+    if {"scripts/check_mobile_layout.py", "scripts/triage_mobile_layout.py"} & set(changed):
+        pages = list(dict.fromkeys(pages + list(SCROLL_EVIDENCE_PAGES)))
     return {"pages":pages[:LIMIT],"deferred_pages":pages[LIMIT:],
             "unresolved_sources":unresolved,"excluded_sources":excluded,
             "shared_sample":shared,"limit":LIMIT}
