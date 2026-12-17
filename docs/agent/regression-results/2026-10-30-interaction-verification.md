@@ -16,7 +16,7 @@ Each result below is **Pass for instruction compatibility only**. The scenario's
 | FE-2 | Keep standalone trace inputs, index conventions, concrete Subject B use, classification, footer and FE-only related links. Representative next/reset/last-step checks can verify a trace without changing those article requirements or adding prev/next. |
 | FE-3 | Copyright remains a Subject A distinction unless a concrete Subject B solving skill exists. An operation-check rule does not require an interaction or a Subject B section. |
 | FE-4 | Necessity analysis remains a proposal-only task; do not implement an article or demo just to satisfy verification. |
-| FE-5 | Audit routing still points to study-site-audit. Classify a redirect helper before normal-article checks; the added rule does not authorize audit repairs. The DS legacy variance helper provides a concrete example of this distinct page role. |
+| FE-5 | Audit routing still points to the private audit workspace. Classify a redirect helper before normal-article checks; the added rule does not authorize audit repairs. The DS legacy variance helper provides a concrete example of this distinct page role. |
 | SG-1 | A definition/source correction preserves SG structure and navigation authorization. If no aid changes, no interaction report is needed; an adapted SG aid uses SG article rules. |
 | SG-2 | Explicit series work still permits choosing verified individual-article neighbors and updating the map. Interaction verification grants no additional navigation scope. |
 | SG-3 | A summary-only request still produces body guidance without unsolicited prev/next. No quiz or interactive block is forced. |

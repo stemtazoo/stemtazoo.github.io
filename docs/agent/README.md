@@ -22,7 +22,7 @@ The front-matter guides refer to [shared metadata writing](metadata-rules.md). S
 | Standalone interactive choice quiz in FE/SG/DS/GK | [Interactive learning rules](interactive-learning-rules.md#standalone-choice-quizzes-all-four-themes) and shared answer disclosure rules; preserve specialized aids. |
 | Practice or confirmation questions in FE/GK/DS/SG | [Shared answer disclosure rules](practice-question-answer-rules.md); use alongside each theme's article rules. |
 | FE example-driven article consideration | FE article guides and editorial rules above; search all four themes before choosing new/update/no change. If approved for writing, preserve standalone examples and title independence. |
-| FE existing-content audit, overlap, freshness, syllabus, or gap review (owned by [study-site-audit](https://github.com/stemtazoo/study-site-audit)) | [FE audit](fe-audit-rules.md); [source rules](primary-source-audit-rules.md) when sources/freshness are involved |
+| FE existing-content audit, overlap, freshness, syllabus, or gap review (owned by the private audit workspace) | [FE audit](fe-audit-rules.md); [source rules](primary-source-audit-rules.md) when sources/freshness are involved |
 | Read-only full FE audit | [full-audit prompt](fe-full-audit-prompt.md) together with the FE audit route; do not repair articles during the report task |
 | SG series/summary creation or learning-sequence/navigation changes | [series summaries](sg-series-summary-rules.md), [SG navigation](sg-navigation-rules.md) (canonical authorization boundary) |
 | SG early judgment/role blocks | [SG improvement guide](../../project_rules/sg_article_ai_search_improvement.md); do not add blocks mechanically |
@@ -30,7 +30,7 @@ The front-matter guides refer to [shared metadata writing](metadata-rules.md). S
 | GK portal, hierarchy, classification visibility, or index includes | [GK index](gk-index-rules.md); its actual source is `pages/gk/Index.md` |
 | GK Instagram carousel | [carousel rules](gk-carousel-rules.md) plus GK content; use the linked generation repository only for execution details |
 | Laws, standards, RFCs, current software behavior, original papers, or source audits | [primary-source audit](primary-source-audit-rules.md); retain theme writing requirements |
-| Shared layouts/includes, CSS/JS, fallback OGP/metadata, URL/navigation or bulk changes, or known protected pages | Before the PR, check the [active cross-work constraints](https://github.com/stemtazoo/study-site-audit/blob/main/projects/stemtazoo/active-change-guards.md) and record impact, mitigation, or unresolved coordination using the [audit handoff procedure](https://github.com/stemtazoo/study-site-audit/blob/main/docs/workflow/audit-roles.md#別作業への影響を確認する). Keep all applicable site guides below. |
+| Shared layouts/includes, CSS/JS, fallback OGP/metadata, URL/navigation or bulk changes, or known protected pages | Before the PR, check the active cross-work constraints (available to authorized maintainers) and record impact, mitigation, or unresolved coordination using the audit handoff procedure (available to authorized maintainers). Keep all applicable site guides below. |
 | New or updated articles and their images, attachments, or metadata | [Pre-publication privacy and secrets check](editing-workflow.md#pre-publication-privacy-and-secrets-check); use before pushing to the public repository. |
 | Layouts/includes/indexes/shared navigation/CSS | [Pages compatibility](github-pages-compat.md), [theme consistency](theme-consistency.md), [editing/verification](editing-workflow.md), and affected theme route |
 | Responsive article comparison tables | [Theme consistency](theme-consistency.md#responsive-article-comparison-tables), [editing workflow](editing-workflow.md) |
@@ -61,4 +61,6 @@ Other files may link to or briefly summarize a rule. Do not maintain another com
 
 ## Audit ownership
 
-Cross-article audit procedures, historical reports, and decision ledgers live in [study-site-audit](https://github.com/stemtazoo/study-site-audit). Local FE audit guide files are routing stubs only. Source-selection rules, editorial new-article decisions, article templates, build checks, and validation coupled to site migrations remain here. See [migration inventory](https://github.com/stemtazoo/study-site-audit/blob/main/projects/stemtazoo/migration-2026-10-19.md).
+Cross-article audit procedures, historical reports, and decision ledgers live in the private audit workspace. Local FE audit guide files are routing stubs only. Source-selection rules, editorial new-article decisions, article templates, build checks, and validation coupled to site migrations remain here. The migration inventory remains with its owner.
+
+For private owner routing, missing access, and safe public PR metadata, see the [public/private boundary](public-private-boundary.md).

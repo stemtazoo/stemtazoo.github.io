@@ -12,7 +12,7 @@ Before pushing new or updated articles or their assets to this public repository
 
 - Review body text, code, logs, links, front matter, images/OGP and attachments as applicable. Prefer fictional examples over real personal, customer or internal data. Preserve necessary, legitimate public attribution. Never include live credentials, restricted sharing links, or non-public personal or internal data merely to illustrate a topic.
 - Check the actual shared image or document, not just its rendered crop. For screenshots, check account and browser chrome and notifications; for PDFs, datasets and rendered HTML, check relevant hidden or embedded data. If an applicable source cannot be inspected, do not mark this check cleared.
-- Use the [audit procedure and changed-article scanner](https://github.com/stemtazoo/study-site-audit/blob/main/docs/workflow/article-publication-privacy.md) where accessible. Candidate detection supplements manual review and does not cover every file type. If the private audit repo is unavailable, check the changed material manually and note that the scanner was not run.
+- Use the audit procedure and changed-article scanner (available to authorized maintainers) where accessible. Candidate detection supplements manual review and does not cover every file type. If the private audit repo is unavailable, check the changed material manually and note that the scanner was not run.
 - Document only scope, outcome, and unresolved items. Do not copy private values, restricted URLs or original screenshots into a PR or logs. Keep unresolved sensitive changes out of the public branch; if disclosure already happened, notify the owner without reproducing the sensitive material.
 
 ## Editing Strategy
@@ -84,7 +84,7 @@ code inspection, rendered-HTML checks, and browser operation separately.
 For new or updated study pages, review the rendered `<title>` including the site-name suffix. The audit reports titles of 70 or more Unicode characters and lists every title-length warning in the Actions log. Treat this as a Bing-oriented review cue, not a universal ranking limit. Check current rendered output and existing `_data/seo_title_overrides.yml` before shortening; preserve the visible H1 and article scope, and use a concise search-only override when appropriate. Do not re-edit already resolved pages solely because a crawler report is stale. Existing warnings remain nonblocking.
 
 Run `python -m unittest discover -s tests -p 'test_rendered_content.py' -v`
-when modifying the detector. Cross-article audit decisions remain in study-site-audit;
+when modifying the detector. Cross-article audit decisions remain in the private audit workspace;
 this check lives here because it reads the exact Jekyll build output.
 
 ## Rendered URL integrity audit
@@ -117,7 +117,7 @@ global permalink settings merely to repair individual collisions.
 When changing the detector, run
 `python -m unittest discover -s tests -p 'test_rendered_urls.py' -v`.
 Record commit, Actions run, scope, counts, failures and remaining limits;
-keep project-specific audit history in study-site-audit. A zero finding count
+keep project-specific audit history in the private audit workspace. A zero finding count
 only applies to the implemented checks, not all site or SEO defects.
 
 ## Communication Preferences

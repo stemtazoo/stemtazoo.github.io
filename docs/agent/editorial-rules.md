@@ -46,7 +46,7 @@ Do not use raw \[ ... \] as display delimiters in ordinary Markdown: kramdown ma
 - For conditional probability and absolute values use appropriate TeX commands such as \mid and \lvert ... \rvert instead of raw Markdown pipes; follow the [Pages compatibility guide](github-pages-compat.md#math-expressions-containing-vertical-bars) for non-MathJax exceptions. Do not insert raw pipes that break Markdown tables.
 - Split long equations into meaningful short steps where needed; do not shrink type just to squeeze a formula onto a phone. Check that formulas do not cause page-wide horizontal overflow.
 - Verify the changed source, built HTML, and actual rendered desktop and mobile page (around 340px article width), including fractions, signs, superscripts, units and wrapping. Report separately if any check is unavailable. A successful build does not prove MathJax rendered.
-- For existing articles, prioritize visibly broken formulas first, then math-only code blocks with clear readability gains. Review candidates individually; leave actual code and useful plain text intact. Cross-theme audit records belong in study-site-audit; do not bulk-rewrite articles solely because this rule was introduced.
+- For existing articles, prioritize visibly broken formulas first, then math-only code blocks with clear readability gains. Review candidates individually; leave actual code and useful plain text intact. Cross-theme audit records belong in the private audit workspace; do not bulk-rewrite articles solely because this rule was introduced.
 
 
 ### Verified mathematical rendering patterns
@@ -64,11 +64,11 @@ Use these FE pilot examples as references for presentation, not proof that every
 - [Finite fractions and radix](https://stemtazoo.github.io/fe/finite-fraction-radix/): use subscripts for numeral bases and fractions for place values; preserve digit-conversion diagrams and apply denominator tests to reduced fractions.
 - [Economic order quantity](https://stemtazoo.github.io/fe/economic-order-quantity/): use nested square roots and fractions for formulas and show derivation steps; verify mobile width and retain model assumptions.
 
-These patterns were observed in Android Chrome screenshots on 2026-11-28. Unshown regions, desktop, and interactive operation require separate verification. Keep audit evidence in study-site-audit.
+These patterns were observed in Android Chrome screenshots on 2026-11-28. Unshown regions, desktop, and interactive operation require separate verification. Keep audit evidence in the private audit workspace.
 
 ## New Article Decision Workflow
 
-Consult relevant decisions in [study-site-audit](https://github.com/stemtazoo/study-site-audit) before creating a page. Check the recorded source commit and article hashes; old decisions supplement, rather than replace, the current four-theme search and learning-purpose comparison. If the audit repository is unavailable or no decision exists, continue these checks in the site repository. Record the compared pages, their distinct learning purposes, and the new/update/no-change reason.
+Consult relevant decisions in the private audit workspace before creating a page. Check the recorded source commit and article hashes; old decisions supplement, rather than replace, the current four-theme search and learning-purpose comparison. If the audit repository is unavailable or no decision exists, continue these checks in the site repository. Record the compared pages, their distinct learning purposes, and the new/update/no-change reason.
 
 Before creating a new article, agents must check for similar existing content under:
 

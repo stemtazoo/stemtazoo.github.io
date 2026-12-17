@@ -21,4 +21,4 @@ Method: same-session dry walkthrough of the full instruction-regression matrix, 
 
 Evidence inspected: AGENTS.md; docs/agent/README.md; editorial-rules.md; instruction-regression.md; FE/SG/DS/GK content-rule routing; SG navigation authorization; editing-workflow.md; the migrated FE audit/full-audit procedures. The added rule is a ledger lookup plus explicit fallback; it does not change the underlying writing or navigation policies.
 
-Mechanical checks: instruction reference checker and its four regression tests pass. Dedicated FE/DS audit tests and report parity run in study-site-audit. Pages/Actions result is checked on the PR separately; a local commit is not a deployment. Remaining limit: fresh-session behavioral evaluation of actual future authoring tasks.
+Mechanical checks: instruction reference checker and its four regression tests pass. Dedicated FE/DS audit tests and report parity run in the private audit workspace. Pages/Actions result is checked on the PR separately; a local commit is not a deployment. Remaining limit: fresh-session behavioral evaluation of actual future authoring tasks.
