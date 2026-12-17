@@ -10,7 +10,7 @@ Run `python scripts/check_mobile_layout.py` after building _site and installing
 the existing browser requirements and Chromium. Repeat `--page /fe/.../` to
 measure additional known permalinks. Default five pages span FE/GK/DS/SG; widths
 320, 390, 640, 641, 1280. Mobile layout pilot Actions produces report.json and
-initial viewport screenshots. Three synthetic fixtures exercise contained table
+initial viewport screenshots. Synthetic fixtures exercise contained table
 scroll, real viewport overflow, small controls and clipped text.
 
 Findings are candidates, not automatic repairs: preserve semantic tables and
@@ -44,3 +44,28 @@ Run [49089648126](https://github.com/stemtazoo/stemtazoo.github.io/actions/runs/
 PR trigger includes four study directories and shared layout/assets. Select explicit front-matter permalinks, not filenames. Up to 10 unique pages per run; shared changes add five representative pages if capacity remains. Selection JSON records deferred pages, unresolved sources and deleted/unavailable sources. Metadata-only changes are included conservatively. Manual dispatch retains five-page sample. Empty selection is not browser coverage. Findings remain advisory; execution errors fail. Review selection and triage artifacts before merge; separately run deferred pages if relevant using existing --page option. Shared sample is not full-site coverage. Local ad-free initial-state geometry only. AI reviews learning purpose, makes focused authorized PR corrections, and rechecks; user merges. Do not claim pre-PR execution when only PR CI is available.
 
 Phase 3 evidence: run 49092861686 succeeded; 25 measurements, FIX_REQUIRED 1→0, REVIEW_REQUIRED 15→16, PASS 9→9. Aggregate evidence does not establish article-level visual quality. Individual screenshot review remains open.
+
+
+## Scroll evidence pilot (report-only)
+
+A scroll-review finding now includes `scrollEvidence.self` and the nearest
+scrollable `ancestor` (or null). Record computed overflow-x, client/scroll
+width, scroll pixels, horizontal bounds, inViewport and scrollableX. These
+quantities describe geometry and CSS, not learning intent or operability.
+The existing `contained` flag still means a scrollable ancestor was found;
+self-scrolling pre/table elements can therefore have contained=false. Do not
+interpret this as proof of clipping or automatically reclassify them.
+
+Four extra synthetic checks distinguish self-scroll, hidden overflow,
+bounded ancestor scroll and an ancestor extending outside the viewport.
+Actual scrollLeft movement is checked only in local isolated fixtures; the
+article measurement remains read-only and initial-state. Hard findings and
+triage decisions are unchanged. Older reports lack this evidence; do not
+backfill it from class names or counts.
+
+Detector/triage changes use the existing four-theme sample plus LRU, LEFT
+JOIN/WHERE, DDL/DML and confusion matrix (seven unique pages when no other
+article changes; the existing ten-page limit still applies). Check coverage,
+compare individual findings and investigate scroll evidence before proposing
+classification changes. The fixture results are not accessibility or actual
+article-scroll certification.
