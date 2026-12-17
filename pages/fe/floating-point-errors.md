@@ -26,14 +26,43 @@ image:
 
 基本情報技術者試験では、次の6つを発生条件で切り分けます。
 
-| 用語 | 典型的な発生条件 | 試験で見る言葉 |
-|---|---|---|
-| 桁落ち | 近い値同士の減算 | ほぼ等しい、有効桁数が減る |
-| 桁あふれ | 表現可能な範囲を超える | 最大値を超える、オーバーフロー |
-| 丸め誤差 | 表現できない下位桁を丸める | 四捨五入、切捨て、切上げ |
-| 情報落ち | 大きさが大きく異なる数の加減算 | 小さい数の下位桁が反映されない |
-| 打切り誤差 | 無限に続く計算などを途中で終了 | 途中で打ち切る、有限項で近似 |
-| アンダーフロー | 絶対値が小さすぎて表現範囲を下回る | 小さすぎる、最小値を下回る |
+<table id="fe-fpe-types" class="study-comparison study-comparison--stack" role="table" aria-label="浮動小数点数の計算誤差と発生条件">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-fpe-types-c0">用語</th><th role="columnheader" scope="col" id="fe-fpe-types-c1">典型的な発生条件</th><th role="columnheader" scope="col" id="fe-fpe-types-c2">試験で見る言葉</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-types-r0" headers="fe-fpe-types-c0">桁落ち</th>
+      <td role="cell" headers="fe-fpe-types-r0 fe-fpe-types-c1"><span class="study-comparison__label" aria-hidden="true">典型的な発生条件</span>近い値同士の減算</td>
+      <td role="cell" headers="fe-fpe-types-r0 fe-fpe-types-c2"><span class="study-comparison__label" aria-hidden="true">試験で見る言葉</span>ほぼ等しい、有効桁数が減る</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-types-r1" headers="fe-fpe-types-c0">桁あふれ</th>
+      <td role="cell" headers="fe-fpe-types-r1 fe-fpe-types-c1"><span class="study-comparison__label" aria-hidden="true">典型的な発生条件</span>表現可能な範囲を超える</td>
+      <td role="cell" headers="fe-fpe-types-r1 fe-fpe-types-c2"><span class="study-comparison__label" aria-hidden="true">試験で見る言葉</span>最大値を超える、オーバーフロー</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-types-r2" headers="fe-fpe-types-c0">丸め誤差</th>
+      <td role="cell" headers="fe-fpe-types-r2 fe-fpe-types-c1"><span class="study-comparison__label" aria-hidden="true">典型的な発生条件</span>表現できない下位桁を丸める</td>
+      <td role="cell" headers="fe-fpe-types-r2 fe-fpe-types-c2"><span class="study-comparison__label" aria-hidden="true">試験で見る言葉</span>四捨五入、切捨て、切上げ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-types-r3" headers="fe-fpe-types-c0">情報落ち</th>
+      <td role="cell" headers="fe-fpe-types-r3 fe-fpe-types-c1"><span class="study-comparison__label" aria-hidden="true">典型的な発生条件</span>大きさが大きく異なる数の加減算</td>
+      <td role="cell" headers="fe-fpe-types-r3 fe-fpe-types-c2"><span class="study-comparison__label" aria-hidden="true">試験で見る言葉</span>小さい数の下位桁が反映されない</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-types-r4" headers="fe-fpe-types-c0">打切り誤差</th>
+      <td role="cell" headers="fe-fpe-types-r4 fe-fpe-types-c1"><span class="study-comparison__label" aria-hidden="true">典型的な発生条件</span>無限に続く計算などを途中で終了</td>
+      <td role="cell" headers="fe-fpe-types-r4 fe-fpe-types-c2"><span class="study-comparison__label" aria-hidden="true">試験で見る言葉</span>途中で打ち切る、有限項で近似</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-types-r5" headers="fe-fpe-types-c0">アンダーフロー</th>
+      <td role="cell" headers="fe-fpe-types-r5 fe-fpe-types-c1"><span class="study-comparison__label" aria-hidden="true">典型的な発生条件</span>絶対値が小さすぎて表現範囲を下回る</td>
+      <td role="cell" headers="fe-fpe-types-r5 fe-fpe-types-c2"><span class="study-comparison__label" aria-hidden="true">試験で見る言葉</span>小さすぎる、最小値を下回る</td>
+    </tr>
+  </tbody>
+</table>
 
 このページでは、**桁落ち・桁あふれ・丸め誤差・情報落ちの見分け方**を中心に扱います。浮動小数点表示そのものの基本は[浮動小数点表示](/fe/floating-point-representation/)、ビット形式は[浮動小数点形式](/fe/floating-point-format/)を参照してください。
 
@@ -297,10 +326,23 @@ $$
 
 ここでは有効数字が4桁で、最も近い表現可能な値へ丸める例を考えます。
 
-| 現象 | 正確な計算 | 有限桁で起こること |
-|---|---|---|
-| 情報落ち | $12300+4=12304$ | 4桁精度では $1.230\times10^4$ となり、足した4が消える |
-| 桁落ち | $1.2345-1.2344=0.0001$ | 入力にわずかな誤差があると、共通する上位桁が消え、残った差に対して誤差の割合が大きくなる |
+<table id="fe-fpe-decimal" class="study-comparison study-comparison--stack" role="table" aria-label="10進数で比べる情報落ちと桁落ち">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-fpe-decimal-c0">現象</th><th role="columnheader" scope="col" id="fe-fpe-decimal-c1">正確な計算</th><th role="columnheader" scope="col" id="fe-fpe-decimal-c2">有限桁で起こること</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-decimal-r0" headers="fe-fpe-decimal-c0">情報落ち</th>
+      <td role="cell" headers="fe-fpe-decimal-r0 fe-fpe-decimal-c1"><span class="study-comparison__label" aria-hidden="true">正確な計算</span>$12300+4=12304$</td>
+      <td role="cell" headers="fe-fpe-decimal-r0 fe-fpe-decimal-c2"><span class="study-comparison__label" aria-hidden="true">有限桁で起こること</span>4桁精度では $1.230\times10^4$ となり、足した4が消える</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-decimal-r1" headers="fe-fpe-decimal-c0">桁落ち</th>
+      <td role="cell" headers="fe-fpe-decimal-r1 fe-fpe-decimal-c1"><span class="study-comparison__label" aria-hidden="true">正確な計算</span>$1.2345-1.2344=0.0001$</td>
+      <td role="cell" headers="fe-fpe-decimal-r1 fe-fpe-decimal-c2"><span class="study-comparison__label" aria-hidden="true">有限桁で起こること</span>入力にわずかな誤差があると、共通する上位桁が消え、残った差に対して誤差の割合が大きくなる</td>
+    </tr>
+  </tbody>
+</table>
 
 **桁落ちは「結果が小さいから誤り」ではありません。** 近い値の減算で元の値にあった誤差が目立ち、結果の信頼できる有効桁が減ることが問題です。入力が完全に正確なら、減算結果も正確な場合があります。
 
@@ -319,14 +361,37 @@ $$
 
 ### 選択肢を切る比較表
 
-| 説明 | 判断 |
-|---|---|
-| ほぼ等しい値の減算で有効桁数が減る | 桁落ち |
-| 計算結果が最大値を超える | 桁あふれ |
-| 最下位桁より小さい部分を四捨五入・切上げ・切捨てする | 丸め誤差 |
-| 小さい値の下位桁が結果に残らない | 情報落ち |
-| 無限に続く計算を途中で終了する | 打切り誤差 |
-| 小さすぎて表現可能範囲を下回る | アンダーフロー |
+<table id="fe-fpe-judgment" class="study-comparison study-comparison--stack" role="table" aria-label="試験問題の説明と判断">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-fpe-judgment-c0">説明</th><th role="columnheader" scope="col" id="fe-fpe-judgment-c1">判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-judgment-r0" headers="fe-fpe-judgment-c0">ほぼ等しい値の減算で有効桁数が減る</th>
+      <td role="cell" headers="fe-fpe-judgment-r0 fe-fpe-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>桁落ち</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-judgment-r1" headers="fe-fpe-judgment-c0">計算結果が最大値を超える</th>
+      <td role="cell" headers="fe-fpe-judgment-r1 fe-fpe-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>桁あふれ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-judgment-r2" headers="fe-fpe-judgment-c0">最下位桁より小さい部分を四捨五入・切上げ・切捨てする</th>
+      <td role="cell" headers="fe-fpe-judgment-r2 fe-fpe-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>丸め誤差</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-judgment-r3" headers="fe-fpe-judgment-c0">小さい値の下位桁が結果に残らない</th>
+      <td role="cell" headers="fe-fpe-judgment-r3 fe-fpe-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>情報落ち</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-judgment-r4" headers="fe-fpe-judgment-c0">無限に続く計算を途中で終了する</th>
+      <td role="cell" headers="fe-fpe-judgment-r4 fe-fpe-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>打切り誤差</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-judgment-r5" headers="fe-fpe-judgment-c0">小さすぎて表現可能範囲を下回る</th>
+      <td role="cell" headers="fe-fpe-judgment-r5 fe-fpe-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>アンダーフロー</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 科目Bでどう使う？
 
@@ -389,11 +454,28 @@ $$
 
 この二つは、どちらも有効な情報が失われるため混同しやすい用語です。
 
-| 比較 | 桁落ち | 情報落ち |
-|---|---|---|
-| 数の大きさ | ほぼ等しい | 大きく異なる |
-| 典型的な演算 | 減算 | 加算・減算 |
-| 起きること | 上位桁が打ち消され、有効桁数が減る | 小さい数の下位桁が反映されない |
+<table id="fe-fpe-compare" class="study-comparison study-comparison--pair" role="table" aria-label="桁落ちと情報落ちの比較">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-fpe-compare-c0">比較</th><th role="columnheader" scope="col" id="fe-fpe-compare-c1">桁落ち</th><th role="columnheader" scope="col" id="fe-fpe-compare-c2">情報落ち</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-compare-r0" headers="fe-fpe-compare-c0">数の大きさ</th>
+      <td role="cell" headers="fe-fpe-compare-r0 fe-fpe-compare-c1"><span class="study-comparison__label" aria-hidden="true">桁落ち</span>ほぼ等しい</td>
+      <td role="cell" headers="fe-fpe-compare-r0 fe-fpe-compare-c2"><span class="study-comparison__label" aria-hidden="true">情報落ち</span>大きく異なる</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-compare-r1" headers="fe-fpe-compare-c0">典型的な演算</th>
+      <td role="cell" headers="fe-fpe-compare-r1 fe-fpe-compare-c1"><span class="study-comparison__label" aria-hidden="true">桁落ち</span>減算</td>
+      <td role="cell" headers="fe-fpe-compare-r1 fe-fpe-compare-c2"><span class="study-comparison__label" aria-hidden="true">情報落ち</span>加算・減算</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-fpe-compare-r2" headers="fe-fpe-compare-c0">起きること</th>
+      <td role="cell" headers="fe-fpe-compare-r2 fe-fpe-compare-c1"><span class="study-comparison__label" aria-hidden="true">桁落ち</span>上位桁が打ち消され、有効桁数が減る</td>
+      <td role="cell" headers="fe-fpe-compare-r2 fe-fpe-compare-c2"><span class="study-comparison__label" aria-hidden="true">情報落ち</span>小さい数の下位桁が反映されない</td>
+    </tr>
+  </tbody>
+</table>
 
 
 ### 桁落ちと丸め誤差
