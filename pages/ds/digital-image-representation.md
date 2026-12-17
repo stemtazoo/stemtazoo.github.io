@@ -3,13 +3,18 @@ layout: page
 title: 画像のデジタル表現とは？（標本化と量子化の基本）【DS検定】
 description: "画像のデジタル表現とは、画像を「標本化（サンプリング）」と「量子化」によって数値データとして表す仕組みです。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。"
 permalink: /ds/digital-image-representation/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/digital-image-representation.png
+  width: 1200
+  height: 630
+  alt: "標本化は円の画像を画素の格子に分け、量子化は明るさを数値で段階化する。8ビットのグレースケールでは0（黒）から255（白）まで256段階で、128は中間の灰色。"
 categories: [business]
 tags: [ds, unstructured-data, design]
 ds_area: datascience
 ds_section: unstructured-data
 prev: /ds/design-of-experiments/
 next: /ds/digital-twin/
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-17
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -24,6 +29,10 @@ last_modified_at: 2026-08-16
 - **量子化** → 各ピクセルの明るさや色を数値の段階で表す
 
 DS検定では、この2つの役割を逆にしないことが重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/digital-image-representation.png" width="1200" height="630" alt="標本化は円の画像を画素の格子に分け、量子化は明るさを数値で段階化する。8ビットのグレースケールでは0（黒）から255（白）まで256段階で、128は中間の灰色。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
