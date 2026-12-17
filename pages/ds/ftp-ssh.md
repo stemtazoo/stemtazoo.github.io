@@ -3,17 +3,26 @@ layout: page
 title: FTP・SSH・SFTP・FTPSの違いとは？用途と暗号化を比較【DS検定】
 description: "FTPは暗号化されない標準的なファイル転送、SSHは暗号化された遠隔操作、SFTPはSSH上のファイル転送、FTPSはFTPをTLSで保護する方式です。用途・暗号化・土台となるプロトコルを比較し、SFTPとFTPS、SSHとSCPを混同しない判断軸を整理します。"
 permalink: /ds/ftp-ssh/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/ftp-ssh.png
+  width: 1200
+  height: 630
+  alt: "標準FTPは暗号化なしのファイル転送、SSHは暗号化された遠隔操作。安全なファイル転送のFTPSはFTPとTLS、SFTPはSSHを利用する比較図。"
 categories: [data-engineering]
 tags: [ds, data-collection, data-processing]
 ds_area: dataengineering
 ds_section: data-collection
 prev: /ds/docker/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-17
 ---
 
 ## まず結論
 
 FTP、SSH、SFTP、FTPSは、**用途と暗号化の仕組み**で切り分けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/ftp-ssh.png" width="1200" height="630" alt="標準FTPは暗号化なしのファイル転送、SSHは暗号化された遠隔操作。安全なファイル転送のFTPSはFTPとTLS、SFTPはSSHを利用する比較図。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 | 用語 | 主な用途 | 暗号化 | 土台となる仕組み |
 |---|---|---|---|
