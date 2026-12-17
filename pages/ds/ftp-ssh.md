@@ -24,13 +24,43 @@ FTP、SSH、SFTP、FTPSは、**用途と暗号化の仕組み**で切り分け�
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/ftp-ssh.png" width="1200" height="630" alt="標準FTPは暗号化なしのファイル転送、SSHは暗号化された遠隔操作。安全なファイル転送のFTPSはFTPとTLS、SFTPはSSHを利用する比較図。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
 </figure>
 
-| 用語 | 主な用途 | 暗号化 | 土台となる仕組み |
-|---|---|---|---|
-| FTP | ファイル転送 | 標準FTPはなし | FTP |
-| SSH | 安全なログイン・遠隔操作 | あり | SSH |
-| SFTP | 安全なファイル転送 | あり | SSH |
-| FTPS | 安全なファイル転送 | あり | FTP + TLS |
-| SCP | SSHを使ったファイルコピー | あり | SSH |
+<table id="ds-ftp-ssh-protocols" class="study-comparison study-comparison--stack" role="table" aria-label="ファイル転送・遠隔操作プロトコルの比較">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="ds-ftp-ssh-protocols-c0">用語</th><th role="columnheader" scope="col" id="ds-ftp-ssh-protocols-c1">主な用途</th><th role="columnheader" scope="col" id="ds-ftp-ssh-protocols-c2">暗号化</th><th role="columnheader" scope="col" id="ds-ftp-ssh-protocols-c3">土台となる仕組み</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-protocols-r0" headers="ds-ftp-ssh-protocols-c0">FTP</th>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r0 ds-ftp-ssh-protocols-c1"><span class="study-comparison__label" aria-hidden="true">主な用途</span>ファイル転送</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r0 ds-ftp-ssh-protocols-c2"><span class="study-comparison__label" aria-hidden="true">暗号化</span>標準FTPはなし</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r0 ds-ftp-ssh-protocols-c3"><span class="study-comparison__label" aria-hidden="true">土台となる仕組み</span>FTP</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-protocols-r1" headers="ds-ftp-ssh-protocols-c0">SSH</th>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r1 ds-ftp-ssh-protocols-c1"><span class="study-comparison__label" aria-hidden="true">主な用途</span>安全なログイン・遠隔操作</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r1 ds-ftp-ssh-protocols-c2"><span class="study-comparison__label" aria-hidden="true">暗号化</span>あり</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r1 ds-ftp-ssh-protocols-c3"><span class="study-comparison__label" aria-hidden="true">土台となる仕組み</span>SSH</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-protocols-r2" headers="ds-ftp-ssh-protocols-c0">SFTP</th>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r2 ds-ftp-ssh-protocols-c1"><span class="study-comparison__label" aria-hidden="true">主な用途</span>安全なファイル転送</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r2 ds-ftp-ssh-protocols-c2"><span class="study-comparison__label" aria-hidden="true">暗号化</span>あり</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r2 ds-ftp-ssh-protocols-c3"><span class="study-comparison__label" aria-hidden="true">土台となる仕組み</span>SSH</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-protocols-r3" headers="ds-ftp-ssh-protocols-c0">FTPS</th>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r3 ds-ftp-ssh-protocols-c1"><span class="study-comparison__label" aria-hidden="true">主な用途</span>安全なファイル転送</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r3 ds-ftp-ssh-protocols-c2"><span class="study-comparison__label" aria-hidden="true">暗号化</span>あり</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r3 ds-ftp-ssh-protocols-c3"><span class="study-comparison__label" aria-hidden="true">土台となる仕組み</span>FTP + TLS</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-protocols-r4" headers="ds-ftp-ssh-protocols-c0">SCP</th>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r4 ds-ftp-ssh-protocols-c1"><span class="study-comparison__label" aria-hidden="true">主な用途</span>SSHを使ったファイルコピー</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r4 ds-ftp-ssh-protocols-c2"><span class="study-comparison__label" aria-hidden="true">暗号化</span>あり</td>
+      <td role="cell" headers="ds-ftp-ssh-protocols-r4 ds-ftp-ssh-protocols-c3"><span class="study-comparison__label" aria-hidden="true">土台となる仕組み</span>SSH</td>
+    </tr>
+  </tbody>
+</table>
 
 DS検定では、**「ファイルを送るのか」「サーバを操作するのか」「何で暗号化するのか」**を確認します。
 
@@ -84,11 +114,31 @@ HTTPをTLSで保護するとHTTPSになるのと同じように、既存のFTP�
 
 SCPは、SSHを使ってファイルをコピーする仕組みです。SFTPと同じくSSH系ですが、基本的にはファイルコピーを簡潔に行う用途で使われます。
 
-| 比較対象 | SFTP | FTPS | SCP |
-|---|---|---|---|
-| 基盤 | SSH | FTP + TLS | SSH |
-| 主な役割 | ファイル転送・管理 | FTP互換の安全な転送 | ファイルコピー |
-| 標準FTPと同じ仕組みか | いいえ | はい、TLSで拡張 | いいえ |
+<table id="ds-ftp-ssh-secure-transfer" class="study-comparison study-comparison--stack" role="table" aria-label="SFTP・FTPS・SCPの比較">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="ds-ftp-ssh-secure-transfer-c0">比較対象</th><th role="columnheader" scope="col" id="ds-ftp-ssh-secure-transfer-c1">SFTP</th><th role="columnheader" scope="col" id="ds-ftp-ssh-secure-transfer-c2">FTPS</th><th role="columnheader" scope="col" id="ds-ftp-ssh-secure-transfer-c3">SCP</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-secure-transfer-r0" headers="ds-ftp-ssh-secure-transfer-c0">基盤</th>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r0 ds-ftp-ssh-secure-transfer-c1"><span class="study-comparison__label" aria-hidden="true">SFTP</span>SSH</td>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r0 ds-ftp-ssh-secure-transfer-c2"><span class="study-comparison__label" aria-hidden="true">FTPS</span>FTP + TLS</td>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r0 ds-ftp-ssh-secure-transfer-c3"><span class="study-comparison__label" aria-hidden="true">SCP</span>SSH</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-secure-transfer-r1" headers="ds-ftp-ssh-secure-transfer-c0">主な役割</th>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r1 ds-ftp-ssh-secure-transfer-c1"><span class="study-comparison__label" aria-hidden="true">SFTP</span>ファイル転送・管理</td>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r1 ds-ftp-ssh-secure-transfer-c2"><span class="study-comparison__label" aria-hidden="true">FTPS</span>FTP互換の安全な転送</td>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r1 ds-ftp-ssh-secure-transfer-c3"><span class="study-comparison__label" aria-hidden="true">SCP</span>ファイルコピー</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-secure-transfer-r2" headers="ds-ftp-ssh-secure-transfer-c0">標準FTPと同じ仕組みか</th>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r2 ds-ftp-ssh-secure-transfer-c1"><span class="study-comparison__label" aria-hidden="true">SFTP</span>いいえ</td>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r2 ds-ftp-ssh-secure-transfer-c2"><span class="study-comparison__label" aria-hidden="true">FTPS</span>はい、TLSで拡張</td>
+      <td role="cell" headers="ds-ftp-ssh-secure-transfer-r2 ds-ftp-ssh-secure-transfer-c3"><span class="study-comparison__label" aria-hidden="true">SCP</span>いいえ</td>
+    </tr>
+  </tbody>
+</table>
 
 ## どんな場面で使う？
 
@@ -137,13 +187,33 @@ SSH接続が利用でき、単純なコピーが中心ならSCPも候補です�
 
 ### 判断軸の再確認
 
-| 問題文の表現 | 判断 |
-|---|---|
-| 暗号化されない標準的なファイル転送 | FTP |
-| 安全なサーバログイン・遠隔操作 | SSH |
-| SSHを使ったファイル転送 | SFTP |
-| FTPをTLSで保護 | FTPS |
-| SSHを使った単純なコピー | SCP |
+<table id="ds-ftp-ssh-judgment" class="study-comparison study-comparison--stack" role="table" aria-label="試験問題の表現と判断">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="ds-ftp-ssh-judgment-c0">問題文の表現</th><th role="columnheader" scope="col" id="ds-ftp-ssh-judgment-c1">判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-judgment-r0" headers="ds-ftp-ssh-judgment-c0">暗号化されない標準的なファイル転送</th>
+      <td role="cell" headers="ds-ftp-ssh-judgment-r0 ds-ftp-ssh-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>FTP</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-judgment-r1" headers="ds-ftp-ssh-judgment-c0">安全なサーバログイン・遠隔操作</th>
+      <td role="cell" headers="ds-ftp-ssh-judgment-r1 ds-ftp-ssh-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>SSH</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-judgment-r2" headers="ds-ftp-ssh-judgment-c0">SSHを使ったファイル転送</th>
+      <td role="cell" headers="ds-ftp-ssh-judgment-r2 ds-ftp-ssh-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>SFTP</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-judgment-r3" headers="ds-ftp-ssh-judgment-c0">FTPをTLSで保護</th>
+      <td role="cell" headers="ds-ftp-ssh-judgment-r3 ds-ftp-ssh-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>FTPS</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-ftp-ssh-judgment-r4" headers="ds-ftp-ssh-judgment-c0">SSHを使った単純なコピー</th>
+      <td role="cell" headers="ds-ftp-ssh-judgment-r4 ds-ftp-ssh-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>SCP</td>
+    </tr>
+  </tbody>
+</table>
 
 ## まとめ（試験直前用）
 
