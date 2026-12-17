@@ -4,12 +4,21 @@ title: 逓減課金方式とは？使うほど単価が下がる料金体系【S
 description: 逓減課金方式は、利用量や契約量が増えるほど単位当たりの料金が下がる料金体系です。固定料金、従量課金、段階課金との違いを押さえ、グラフや表から単価の変化を読み取り、SG試験で料金方式を判断するポイントを整理します。科目Aの用語理解と科目Bのケース判断で迷いやすい表現も確認します。
 permalink: /sg/decreasing-rate-billing/
 tags: [sg, sg-strategy, business_management, system_strategy]
-last_modified_at: 2026-05-08
+last_modified_at: 2026-12-17
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/decreasing-rate-billing.png
+  width: 1200
+  height: 630
+  alt: "逓減課金方式のグラフ。100回まで100円、100回超500回まで70円、500回超50円と追加分の単価が下がり、合計料金は増えるが傾きが小さくなる。"
 ---
 
 ## まず結論
 - **逓減課金方式**とは、システムやサービスの**累積使用量が増えるほど、利用単位当たりの料金が安くなる課金方式**です。
 - SG試験では、料金表やグラフを見て、**「使うほど単価が下がる仕組みか」**を判断できるかが問われることがあります。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/decreasing-rate-billing.png" width="1200" height="630" alt="逓減課金方式のグラフ。100回まで100円、100回超500回まで70円、500回超50円と追加分の単価が下がり、合計料金は増えるが傾きが小さくなる。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 逓減課金方式は、まとめ買いに近い考え方です。
