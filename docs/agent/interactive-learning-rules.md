@@ -357,7 +357,7 @@ When a new or substantially revised learning aid asks the learner to choose exac
 
 Use shared styles for wrapping, 44px controls, explicit textual correct/incorrect feedback and focus. Check 320/390/1280px, light/dark, keyboard, next/back or scored progression, reset, final question, locked duplicate input if scored, independent instances, and JavaScript-disabled/failed-initialization fallback. Register a deterministic browser scenario for new shared consumers when practical and report uncovered behavior. Keep the existing answer disclosure checks. The shared implementation has passed FE pilot browser scenarios; actual device and screen-reader review and other-theme adoption remain separate.
 
-The advisory checker `python scripts/check_choice_quiz_usage.py --base <base> --head <head>` reports newly introduced standalone-quiz-like markers or changed shared roots requiring review. A warning is a prompt to inspect scope, not a failure or proof of an incompatible quiz. Record the decision in the PR; no automatic conversion or blanket enforcement. Source heuristics cannot prove full coverage or successful initialization. The cross-article inventory and migration evidence remain in study-site-audit.
+The advisory checker `python scripts/check_choice_quiz_usage.py --base <base> --head <head>` reports newly introduced standalone-quiz-like markers or changed shared roots requiring review. A warning is a prompt to inspect scope, not a failure or proof of an incompatible quiz. Record the decision in the PR; no automatic conversion or blanket enforcement. Source heuristics cannot prove full coverage or successful initialization. The cross-article inventory and migration evidence remain in the private audit workspace.
 
 ## Maintenance And Consistency
 

@@ -34,7 +34,7 @@
 | `scripts/` | データ生成、メタデータ補完、監査、移行、IndexNow 送信など |
 | `.github/workflows/` | Pages 公開、データ生成、監査、移行などの GitHub Actions |
 | `docs/agent/` / `project_rules/` | 編集・運用ルールと補助方針 |
-| `docs/audits/` | DS移行処理と一緒に更新する検証出力。独立した監査記録は [study-site-audit](https://github.com/stemtazoo/study-site-audit) へ移管 |
+| `docs/audits/` | DS移行処理と一緒に更新する検証出力。独立した監査記録は非公開の監査担当資料へ移管 |
 | `artifacts/` | AI 向けコンテンツ監査などの出力（公開対象外） |
 | `_site/` | Jekyll と後処理による公開用生成物 |
 
@@ -180,4 +180,4 @@ SG記事で判断軸や関連記事との役割分担を強化する場合は、
 
 ## 横断監査
 
-記事全体の重複監査・監査履歴・独立したFE/DS監査の実行は [study-site-audit](https://github.com/stemtazoo/study-site-audit) で管理します。ブログ側のFE候補抽出・DS平坦Markdown専用Actionsは移管済みです。監査側の **Study site candidate audit** を手動起動し、`main`・コミットSHA・`refs/pull/番号/head` を対象に指定できます。ブログのPRごとの自動起動は行いません。Pagesビルドと記事作成ルール・移行処理内の検証はこのリポジトリに残ります。
+記事全体の重複監査・監査履歴・独立したFE/DS監査の実行は非公開の監査担当資料で管理します。ブログ側のFE候補抽出・DS平坦Markdown専用Actionsは移管済みです。監査側の **Study site candidate audit** を手動起動し、`main`・コミットSHA・`refs/pull/番号/head` を対象に指定できます。ブログのPRごとの自動起動は行いません。Pagesビルドと記事作成ルール・移行処理内の検証はこのリポジトリに残ります。

@@ -1,5 +1,5 @@
 # FE全件監査の移管先
 
-手順の正本は [study-site-audit：fe-full-audit-prompt.md](https://github.com/stemtazoo/study-site-audit/blob/main/projects/stemtazoo/guides/fe-full-audit-prompt.md) に移動しました。監査の開始・再開は[監査リポジトリ](https://github.com/stemtazoo/study-site-audit)で行います。
+監査の正本と再開地点は非公開の監査担当が管理します。権限がある場合は担当の記録を確認し、確認できなければ未確認の範囲を明示します。
 
 記事を編集する際は、このサイトのAGENTS.mdと分野別の記事作成ルールを引き続き読みます。外部の監査リポジトリが取得できなくても、新規記事の4分野検索と学習目的の比較は省略しません。
