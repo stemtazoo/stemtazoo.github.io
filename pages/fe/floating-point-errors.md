@@ -8,12 +8,21 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 62
 date: 2026-07-11
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-17
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/floating-point-errors.png
+  width: 1733
+  height: 907
+  alt: "桁落ちは近い値の減算で上位桁が打ち消され、情報落ちは有効数字4桁で12300に4を足しても小さい値が反映されないことを比較した図。"
 ---
 
 ## まず結論
 
 **桁落ちは、値がほぼ等しい数同士を減算したときに、上位の有効数字が打ち消し合い、結果の有効桁数が少なくなる現象**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/floating-point-errors.png" width="1733" height="907" alt="桁落ちは近い値の減算で上位桁が打ち消され、情報落ちは有効数字4桁で12300に4を足しても小さい値が反映されないことを比較した図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 基本情報技術者試験では、次の6つを発生条件で切り分けます。
 
