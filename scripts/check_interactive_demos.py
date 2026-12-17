@@ -1948,6 +1948,48 @@ def stored_procedure(page, expect):
     check(3, False)
 
 
+def hexadecimal_fraction(page, expect):
+    selector = '[data-fe-hex-fraction]'
+    root = page.locator(selector)
+    def field(name):
+        return root.locator('[data-hex-' + name + ']')
+    def step(index, delta):
+        return root.locator(f'button[data-hex-index="{index}"][data-hex-step="{delta}"]')
+    expect(field('value')).to_have_text('2B.6C')
+    expect(field('common')).to_have_text('11116/256')
+    expect(field('reduced')).to_have_text('2779/64')
+    expect(field('decimal')).to_have_text('43.421875')
+    step(3, 1).press('Enter')
+    expect(field('value')).to_have_text('2B.6D')
+    expect(field('common')).to_have_text('11117/256')
+    expect(field('reduced')).to_have_text('11117/256')
+    expect(field('decimal')).to_have_text('43.42578125')
+    expect(field('change')).to_contain_text('1/256')
+    step(2, 1).click()
+    expect(field('value')).to_have_text('2B.7D')
+    expect(field('common')).to_have_text('11133/256')
+    expect(field('change')).to_contain_text('1/16')
+    field('reset').click()
+    expect(field('value')).to_have_text('2B.6C')
+    for _ in range(3):
+        step(3, 1).click()
+    expect(field('value')).to_have_text('2B.6F')
+    expect(step(3, 1)).to_be_disabled()
+    field('reset').click()
+    for i, count in enumerate((2, 11, 6, 12)):
+        for _ in range(count):
+            step(i, -1).click()
+        expect(step(i, -1)).to_be_disabled()
+    expect(field('value')).to_have_text('00.00')
+    expect(field('reduced')).to_have_text('0')
+    expect(field('decimal')).to_have_text('0')
+    field('reset').click()
+    expect(field('reduced')).to_have_text('2779/64')
+    contained(page, selector)
+    assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    assert root.locator('button').evaluate_all('buttons => buttons.every(b => b.getBoundingClientRect().height >= 44)')
+
+
 def database_index(page, expect):
     selector = '[data-fe-dbidx]'
     root = page.locator(selector)
@@ -2252,6 +2294,7 @@ def cc_scored_choice_quiz(page, expect):
 
 CHECKS = {'command-and-control': cc_scored_choice_quiz, 'router-bridge-repeater-gateway': lan_scored_choice_quiz, 'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
           'database-index': database_index,
+          'hexadecimal-fraction': hexadecimal_fraction,
           'atrous-convolution': atrous_position,
           'variance-standard-deviation': sigma_probability_regions,
           'pooling': pooling_comparison,

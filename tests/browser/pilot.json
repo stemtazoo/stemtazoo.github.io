@@ -426,5 +426,14 @@
       "selector": "#cc-quiz-fallback",
       "text": "ファイアウォールで許可された通信"
     }
+  },
+  "hexadecimal-fraction": {
+    "source": "pages/fe/hexadecimal-fraction.md",
+    "root": "[data-fe-hex-fraction]",
+    "url": "/fe/hexadecimal-fraction/",
+    "static": {
+      "selector": "[data-fe-hex-fraction] [data-hex-reduced]",
+      "text": "2779/64"
+    }
   }
 }
