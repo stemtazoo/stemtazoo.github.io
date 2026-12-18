@@ -6,7 +6,12 @@ permalink: /gk/credit-assignment-problem/
 tags: [gk, neural_network]
 gk_section: ディープラーニングの概要/誤差逆伝播法（Backpropagation）
 gk_order: 3
-last_modified_at: 2026-08-21
+last_modified_at: 2026-12-18
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/credit-assignment-problem.png
+  width: 1200
+  height: 630
+  alt: "信用割当問題では、ニューラルネットワークの損失への寄与を各重みに、強化学習の遅延報酬への寄与を過去の行動に割り当てる。"
 ---
 
 ## まず結論
@@ -19,6 +24,10 @@ G検定では、大きく次の2つの文脈を分けると理解しやすくな
 |---|---|
 | ニューラルネットワーク | 各層・各パラメータ |
 | 強化学習 | 過去の行動・状態 |
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/credit-assignment-problem.png" width="1200" height="630" alt="信用割当問題では、ニューラルネットワークの損失への寄与を各重みに、強化学習の遅延報酬への寄与を過去の行動に割り当てる。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
