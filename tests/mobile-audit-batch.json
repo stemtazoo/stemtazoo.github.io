@@ -1,12 +1,12 @@
 [
-  "/fe/lru/",
-  "/fe/uml-activity-diagram/",
-  "/fe/adjacency-matrix/",
+  "/fe/binary-tree-traversal/",
   "/gk/roc-auc/",
   "/ds/left-join-where/",
   "/sg/dummy-activity/",
-  "/fe/binary-tree-traversal/",
-  "/gk/confusion-matrix/",
-  "/ds/sql-ddl-dml/",
-  "/sg/access-rights-management/"
+  "/fe/black-box-vs-white-box-testing/",
+  "/gk/gradient-descent/",
+  "/ds/hierarchical-clustering/",
+  "/sg/arp-vs-dhcp/",
+  "/fe/context-switch/",
+  "/gk/activation-functions/"
 ]
