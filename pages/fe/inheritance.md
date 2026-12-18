@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: アルゴリズムとプログラミング
 fe_order: 60
 date: 2026-08-24
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-18
 ---
 
 ## まず結論
@@ -26,6 +26,8 @@ last_modified_at: 2026-10-25
 ↓
 変更箇所を局所化しやすい
 ```
+
+既存のクラスを継承し、必要な差分だけを追加・変更して再利用する方式は、**開かれた再利用（ホワイトボックス型再利用）**と呼ばれます。
 
 特に、**「上位クラスの性質を引き継ぐ」「サブクラスで利用できる」「共通部分をまとめる」**という表現があれば、継承を疑います。
 
@@ -92,9 +94,52 @@ Dog
 
 | 用語 | 意味 |
 |---|---|
-| 上位クラス | 共通する性質や処理を定義するクラス |
-| 下位クラス | 上位クラスの性質や処理を引き継ぐクラス |
+| 上位クラス（基底クラス・スーパークラス） | 共通する性質や処理を定義するクラス |
+| 下位クラス（派生クラス・サブクラス） | 上位クラスの性質や処理を引き継ぐクラス |
 | 継承 | 上位クラスの機能を下位クラスが受け継ぐ仕組み |
+
+### 差分プログラミングとは？
+
+既存のクラスの共通機能を引き継ぎ、必要な部分だけを追加・変更する方法を**差分プログラミング**と呼びます。
+
+例えば、先ほどの `Vehicle` の例では、`Car` と `Truck` の両方が `move()` と `stop()` を引き継ぎます。`Car` では給油、`Truck` では積荷の処理という差分だけを追加すればよく、共通処理を書き直す必要がありません。必要に応じて、引き継いだメソッドをオーバーライドすることもできます。
+
+### ホワイトボックス型再利用とブラックボックス型再利用
+
+オブジェクト指向では、継承で実装を引き継ぐ方法と、別のオブジェクトを公開インタフェース経由で使う方法を区別します。
+
+<table class="study-comparison study-comparison--pair" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="inheritance-reuse-criterion" scope="col" role="columnheader">比較項目</th>
+      <th id="inheritance-reuse-white" scope="col" role="columnheader">ホワイトボックス型</th>
+      <th id="inheritance-reuse-black" scope="col" role="columnheader">ブラックボックス型</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="inheritance-reuse-method" scope="row" role="rowheader">再利用方法</th>
+      <td headers="inheritance-reuse-method inheritance-reuse-white" role="cell"><span class="study-comparison__label" aria-hidden="true">ホワイトボックス型</span>継承して既存の実装を引き継ぐ</td>
+      <td headers="inheritance-reuse-method inheritance-reuse-black" role="cell"><span class="study-comparison__label" aria-hidden="true">ブラックボックス型</span>公開インタフェースを通じて別の部品を使う</td>
+    </tr>
+    <tr role="row">
+      <th id="inheritance-reuse-example" scope="row" role="rowheader">具体例</th>
+      <td headers="inheritance-reuse-example inheritance-reuse-white" role="cell"><span class="study-comparison__label" aria-hidden="true">ホワイトボックス型</span>親クラスの機能に差分を追加する</td>
+      <td headers="inheritance-reuse-example inheritance-reuse-black" role="cell"><span class="study-comparison__label" aria-hidden="true">ブラックボックス型</span>別の部品へ処理を依頼する（委譲）</td>
+    </tr>
+    <tr role="row">
+      <th id="inheritance-reuse-dependency" scope="row" role="rowheader">依存関係</th>
+      <td headers="inheritance-reuse-dependency inheritance-reuse-white" role="cell"><span class="study-comparison__label" aria-hidden="true">ホワイトボックス型</span>親の内部実装の変更にも影響を受けやすい</td>
+      <td headers="inheritance-reuse-dependency inheritance-reuse-black" role="cell"><span class="study-comparison__label" aria-hidden="true">ブラックボックス型</span>内部実装への依存を抑えやすい</td>
+    </tr>
+  </tbody>
+</table>
+
+ホワイトボックス型では、基底クラスの実装を利用するため、内部の仕組みを考慮してサブクラスを設計する場合があります。ただし、内部データに自由にアクセスできるという意味ではありません。アクセス制限は言語や設計によって異なります。
+
+ブラックボックス型（閉じた再利用）の代表例は、別のオブジェクトを組み合わせて処理を任せる方法です。例えば、自動車クラスがエンジンの公開された始動操作を呼び出す場合、エンジンの内部処理まで知る必要はありません。詳しい呼出しの流れは[委譲（デリゲーション）](/fe/delegation/)で確認できます。
+
+継承と合成の依存関係の違いは、デザインパターンの共著者 Erich Gamma の[インタビュー（Composition versus inheritance）](https://www.artima.com/articles/design-principles-from-design-patterns)でも説明されています。
 
 ### 継承すると何がうれしい？
 
@@ -167,6 +212,29 @@ Car / Truck / Bus が共通機能を引き継ぐ
 ここでいう「局所化」とは、**変更しなければならない場所をできるだけ限定すること**です。
 
 「上位クラスを変更するためには、その上にあるすべてのクラスも変更しなければならない」という意味ではありません。
+
+一方、**修正する場所が一か所でも、動作への影響が一か所に限られるとは限りません。** 例えば `Vehicle.move()` の動作を変更すると、その処理を引き継いでいる `Car` や `Truck` の動作も変わり得ます。オーバーライドの有無や呼出し関係、利用している属性などを確認します。
+
+### 迷ったときの確認問題
+
+設備監視システムで、センサーに共通する記録処理を `Sensor` クラスに定義し、`TemperatureSensor` クラスで継承して温度判定の処理を追加した。この設計について、適切な説明はどれか。
+
+- ア：共通の記録処理を変更しても、温度センサーの動作を確認する必要はない。
+- イ：継承を使えば、記録データへの不正なアクセスを必ず防止できる。
+- ウ：温度判定の処理を追加することで、共通の記録処理を再実装する手間を減らせる。
+- エ：温度センサーのクラスを基にして、さらに別の種類の温度センサーを定義することはできない。
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：ウ**
+
+- ア：誤り。共通の記録処理を引き継いでいるため、基底クラスの変更がサブクラスの動作にも影響する場合があります。
+- イ：誤り。継承は機能の引継ぎであり、データの保護を保証する仕組みではありません。
+- ウ：正しい。共通部分を利用しながら必要な処理を追加する差分プログラミングの利点です。
+- エ：誤り。継承が許される設計・言語であれば、サブクラスを新たな基底クラスとして再利用することもできます。
+
+</details>
 
 ## どんな場面で使う？
 
@@ -324,7 +392,8 @@ Dog と Cat で動作が変わる
 
 - 継承は、上位クラスの性質や処理を下位クラスが引き継ぐ仕組み
 - 共通部分を上位クラスへまとめることで、重複を減らせる
-- 共通部分の変更箇所を局所化しやすい
+- ホワイトボックス型再利用では、継承して必要な差分を実装する（ブラックボックス型は公開インタフェースを通じて利用）
+- 共通部分の変更箇所を局所化しやすいが、基底クラスの変更の影響は確認する
 - カプセル化は「内部を隠す」、継承は「引き継ぐ」
 - ポリモーフィズムは「同じ呼び出しで動作が変わる」
 - 「親の性質を引き継ぐ」「共通部分をまとめる」「変更箇所を局所化」が継承の判断ワード
