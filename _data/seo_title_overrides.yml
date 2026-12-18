@@ -51,3 +51,9 @@
 "/fe/hadoop-spark/": "HadoopとSparkの違い｜HDFS・MapReduce・Kafka・Storm【基本情報】"
 "/gk/ai-security-attacks-cheatsheet/": "AIセキュリティ攻撃まとめ｜Poisoning・Evasion・Prompt Injection・窃取【G検定】"
 "/sg/http-basic-digest-auth/": "HTTPのBasic認証とDigest認証の違い｜Authorizationヘッダ【SG試験】"
+
+# Bing title-length candidates, 2026-12-18; production HTML verified.
+"/fe/security-certification-schemes/": "ISMS・JISEC・プライバシーマーク・JCMVPの違い｜評価対象で比較【基本情報】"
+"/fe/mobile-network-services/": "モバイル通信の用語比較｜5G・LTE・SIM/eSIM・MVNO・キャリアアグリゲーション・LPWA【基本情報】"
+"/gk/random-crop-vs-translation/": "Random CropとRandom Translationの違い｜画像の切り出しと平行移動【G検定】"
+"/fe/dbms-join-algorithms/": "DBMSの結合方式｜ソートマージ結合・ハッシュ結合・ネステッドループ結合【基本情報】"
