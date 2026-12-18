@@ -3,13 +3,18 @@ layout: page
 title: カテゴリ変数とは？数値データとの違いを整理【DS検定】
 description: "カテゴリ変数とは、数値ではなく「分類（カテゴリー）」を表すデータです。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。初学者が迷いやすい判断ポイントも確認します。"
 permalink: /ds/categorical-variable/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/categorical-variable.png
+  width: 1200
+  height: 630
+  alt: "カテゴリ変数は設備番号1・2のように分類を表し、数値変数は停止時間10分・20分のように量を表す比較図。"
 categories: [business]
 tags: [ds, data-preparation, design]
 ds_area: datascience
 ds_section: data-preparation
 prev: /ds/cap-theorem/
 next: /ds/cognitive-bias/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-18
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,10 @@ last_modified_at: 2026-12-11
 カテゴリ変数とは、数値ではなく「分類（カテゴリー）」を表すデータです。
 
 DS検定では、**見た目が数字でもカテゴリを表している場合がある**ことと、機械学習で使うときにはエンコーディングが必要になる点を切り分けて理解することが重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/categorical-variable.png" width="1200" height="630" alt="カテゴリ変数は設備番号1・2のように分類を表し、数値変数は停止時間10分・20分のように量を表す比較図。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
