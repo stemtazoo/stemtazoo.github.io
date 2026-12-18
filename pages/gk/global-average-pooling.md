@@ -6,7 +6,12 @@ permalink: /gk/global-average-pooling/
 tags: [gk, neural_network, cnn, pooling]
 gk_section: ディープラーニングの要素技術/ネットワークの構成要素
 gk_order: 4
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-18
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/global-average-pooling.png
+  width: 1200
+  height: 630
+  alt: "Global Average PoolingではチャネルA・Bそれぞれの特徴マップ全体を平均し、チャネルごとに1つの値を得る。"
 ---
 
 ## まず結論
@@ -18,6 +23,10 @@ last_modified_at: 2026-09-24
 > 1×1×チャネル
 
 のような表現へ縮約します。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/global-average-pooling.png" width="1200" height="630" alt="Global Average PoolingではチャネルA・Bそれぞれの特徴マップ全体を平均し、チャネルごとに1つの値を得る。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
