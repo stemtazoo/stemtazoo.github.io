@@ -4,7 +4,12 @@ title: デジュール標準とデファクトスタンダードの違い【SG�
 description: "デジュール標準はISO・JISなど公的な標準化機関が合意手続を経て定める規格、デファクトスタンダードは製品や方式が市場競争の結果として事実上の標準になったものです。業界団体が策定するフォーラム標準も含め、誰がどの過程で標準化したかを比較します。「普及している＝公的規格」というSG試験の誤答を切り分けます。"
 permalink: /sg/de-jure-de-facto-standard/
 tags: [sg, sg-strategy, business_management, system_strategy]
-last_modified_at: 2026-08-13
+last_modified_at: 2026-12-18
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/de-jure-de-facto-standard.png
+  width: 1200
+  height: 630
+  alt: "デジュール標準は公的な標準化機関が正式に定め、デファクトスタンダードは市場で広く普及した結果として標準になることを示す比較図。"
 ---
 
 ## まず結論
@@ -12,6 +17,10 @@ last_modified_at: 2026-08-13
 デジュール標準は**公的な標準化機関などが正式に定めた標準**、デファクトスタンダードは**市場で広く使われて事実上の標準になったもの**です。
 
 SG試験では、細かい規格番号を覚えるよりも、**「誰が決めた標準か」**と**「どのように広まった標準か」**を判断できることが大切です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/de-jure-de-facto-standard.png" width="1200" height="630" alt="デジュール標準は公的な標準化機関が正式に定め、デファクトスタンダードは市場で広く普及した結果として標準になることを示す比較図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 選択肢では、次のように切り分けます。
 
