@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 96
 date: 2026-08-25
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-18
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/required-bits.png
+  width: 1200
+  height: 630
+  alt: "36種類を区別するには5ビットの32種類では不足し、6ビットの64種類なら足りることを示す棒グラフ。"
 ---
 
 ## まず結論
@@ -28,6 +33,10 @@ $$
 $$
 
 なので、必要な最小ビット数は **6ビット** です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/required-bits.png" width="1200" height="630" alt="36種類を区別するには5ビットの32種類では不足し、6ビットの64種類なら足りることを示す棒グラフ。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 このページでは、**種類数から必要な最小ビット数を求める**問題を扱います。反対に、ビット数から表せる個数や増加倍率を求める場合は、[ビットパターン数](/fe/bit-pattern-count/)で確認できます。
 
