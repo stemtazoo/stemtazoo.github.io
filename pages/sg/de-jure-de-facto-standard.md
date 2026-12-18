@@ -4,7 +4,7 @@ title: デジュール標準とデファクトスタンダードの違い【SG�
 description: "デジュール標準はISO・JISなど公的な標準化機関が合意手続を経て定める規格、デファクトスタンダードは製品や方式が市場競争の結果として事実上の標準になったものです。業界団体が策定するフォーラム標準も含め、誰がどの過程で標準化したかを比較します。「普及している＝公的規格」というSG試験の誤答を切り分けます。"
 permalink: /sg/de-jure-de-facto-standard/
 tags: [sg, sg-strategy, business_management, system_strategy]
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/de-jure-de-facto-standard.png
   width: 1200
@@ -24,10 +24,21 @@ SG試験では、細かい規格番号を覚えるよりも、**「誰が決め�
 
 選択肢では、次のように切り分けます。
 
-| 用語 | 判断基準 |
-|---|---|
-| デジュール標準 | 公的機関・標準化機関が正式に定めた標準 |
-| デファクトスタンダード | 市場競争や利用者の多さによって事実上広まった標準 |
+<table class="study-comparison study-comparison--stack" id="sg-standard-criteria" role="table" aria-label="標準の種類と判断基準">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-standard-criteria-col-1">用語</th><th scope="col" role="columnheader" id="sg-standard-criteria-col-2">判断基準</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-standard-criteria-row-1">デジュール標準</th>
+      <td role="cell" headers="sg-standard-criteria-row-1 sg-standard-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">判断基準</span>公的機関・標準化機関が正式に定めた標準</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-standard-criteria-row-2">デファクトスタンダード</th>
+      <td role="cell" headers="sg-standard-criteria-row-2 sg-standard-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">判断基準</span>市場競争や利用者の多さによって事実上広まった標準</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 直感的な説明
 
@@ -90,12 +101,29 @@ SG試験では、次のような選択肢に注意します。
 
 SG試験では、次のように問われることが多いです。
 
-| 迷いやすい表現 | 判断 |
-|---|---|
-| JIS、ISO、IECなどが定める | デジュール標準 |
-| 市場で広く普及し、事実上の標準になった | デファクトスタンダード |
-| 企業が独自に開発し、多くの利用者が採用した | デファクトスタンダード寄り |
-| 公的機関が定めていないが標準として使われる | デファクトスタンダード |
+<table class="study-comparison study-comparison--stack" id="sg-standard-expression" role="table" aria-label="迷いやすい表現と判断">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-standard-expression-col-1">迷いやすい表現</th><th scope="col" role="columnheader" id="sg-standard-expression-col-2">判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-standard-expression-row-1">JIS、ISO、IECなどが定める</th>
+      <td role="cell" headers="sg-standard-expression-row-1 sg-standard-expression-col-2"><span class="study-comparison__label" aria-hidden="true">判断</span>デジュール標準</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-standard-expression-row-2">市場で広く普及し、事実上の標準になった</th>
+      <td role="cell" headers="sg-standard-expression-row-2 sg-standard-expression-col-2"><span class="study-comparison__label" aria-hidden="true">判断</span>デファクトスタンダード</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-standard-expression-row-3">企業が独自に開発し、多くの利用者が採用した</th>
+      <td role="cell" headers="sg-standard-expression-row-3 sg-standard-expression-col-2"><span class="study-comparison__label" aria-hidden="true">判断</span>デファクトスタンダード寄り</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-standard-expression-row-4">公的機関が定めていないが標準として使われる</th>
+      <td role="cell" headers="sg-standard-expression-row-4 sg-standard-expression-col-2"><span class="study-comparison__label" aria-hidden="true">判断</span>デファクトスタンダード</td>
+    </tr>
+  </tbody>
+</table>
 
 選択肢では、**「正式に制定されたのか」**、それとも**「普及した結果として標準扱いされているのか」**を見ます。
 
