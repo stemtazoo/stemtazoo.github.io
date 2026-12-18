@@ -20,10 +20,24 @@ image:
 
 G検定では、大きく次の2つの文脈を分けると理解しやすくなります。
 
-| 文脈 | 何に信用を割り当てる？ |
-|---|---|
-| ニューラルネットワーク | 各層・各パラメータ |
-| 強化学習 | 過去の行動・状態 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="文脈ごとの信用割当先">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="gk-credit-assignment-c0">文脈</th>
+      <th role="columnheader" scope="col" id="gk-credit-assignment-c1">何に信用を割り当てる？</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-credit-assignment-r0" headers="gk-credit-assignment-c0">ニューラルネットワーク</th>
+      <td role="cell" headers="gk-credit-assignment-r0 gk-credit-assignment-c1"><span class="study-comparison__label" aria-hidden="true">何に信用を割り当てる？</span>各層・各パラメータ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-credit-assignment-r1" headers="gk-credit-assignment-c0">強化学習</th>
+      <td role="cell" headers="gk-credit-assignment-r1 gk-credit-assignment-c1"><span class="study-comparison__label" aria-hidden="true">何に信用を割り当てる？</span>過去の行動・状態</td>
+    </tr>
+  </tbody>
+</table>
 
 <figure style="margin:16px 0 20px;">
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/credit-assignment-problem.png" width="1200" height="630" alt="信用割当問題では、ニューラルネットワークの損失への寄与を各重みに、強化学習の遅延報酬への寄与を過去の行動に割り当てる。" style="display:block;width:100%;max-width:100%;height:auto;">
