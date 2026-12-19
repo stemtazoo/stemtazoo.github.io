@@ -109,12 +109,37 @@ Backprop → 勾配を計算
 
 ### 勾配降下法の問題と対策の対応
 
-| 起きていること | 対策の例 | どう効くか |
-| --- | --- | --- |
-| 学習率が大きすぎて、谷を飛び越えて振動する | 学習率を下げる。必要に応じて学習率スケジュールを使う | 更新の歩幅を小さくする。スケジュールでは学習の進み具合に応じて歩幅を変える |
-| 細長い谷で左右に振れ、谷に沿う進み方が遅い | [Momentum](/gk/momentum/)で過去の更新方向を利用する | 逆向きが交互に現れる方向では更新が打ち消されやすく、同じ向きが続く方向へ進みやすい |
-| 開始位置によって浅い谷に落ち着く | 初期値を変えて複数回学習し、得られた損失を比べる | 別の谷を探索できる場合がある |
-| 鞍点付近で勾配が小さく、更新が停滞する | [確率的勾配降下法](/gk/sgd/)などの確率的な更新を使う | サンプルによる勾配のばらつきが、停滞した領域から離れるきっかけになることがある |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="gk-gd-problems-c0" scope="col" role="columnheader">起きていること</th>
+      <th id="gk-gd-problems-c1" scope="col" role="columnheader">対策の例</th>
+      <th id="gk-gd-problems-c2" scope="col" role="columnheader">どう効くか</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="gk-gd-problems-r0" scope="row" role="rowheader" headers="gk-gd-problems-c0">学習率が大きすぎて、谷を飛び越えて振動する</th>
+      <td role="cell" headers="gk-gd-problems-r0 gk-gd-problems-c1"><span class="study-comparison__label" aria-hidden="true">対策の例</span>学習率を下げる。必要に応じて学習率スケジュールを使う</td>
+      <td role="cell" headers="gk-gd-problems-r0 gk-gd-problems-c2"><span class="study-comparison__label" aria-hidden="true">どう効くか</span>更新の歩幅を小さくする。スケジュールでは学習の進み具合に応じて歩幅を変える</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-gd-problems-r1" scope="row" role="rowheader" headers="gk-gd-problems-c0">細長い谷で左右に振れ、谷に沿う進み方が遅い</th>
+      <td role="cell" headers="gk-gd-problems-r1 gk-gd-problems-c1"><span class="study-comparison__label" aria-hidden="true">対策の例</span><a href="/gk/momentum/">Momentum</a>で過去の更新方向を利用する</td>
+      <td role="cell" headers="gk-gd-problems-r1 gk-gd-problems-c2"><span class="study-comparison__label" aria-hidden="true">どう効くか</span>逆向きが交互に現れる方向では更新が打ち消されやすく、同じ向きが続く方向へ進みやすい</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-gd-problems-r2" scope="row" role="rowheader" headers="gk-gd-problems-c0">開始位置によって浅い谷に落ち着く</th>
+      <td role="cell" headers="gk-gd-problems-r2 gk-gd-problems-c1"><span class="study-comparison__label" aria-hidden="true">対策の例</span>初期値を変えて複数回学習し、得られた損失を比べる</td>
+      <td role="cell" headers="gk-gd-problems-r2 gk-gd-problems-c2"><span class="study-comparison__label" aria-hidden="true">どう効くか</span>別の谷を探索できる場合がある</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-gd-problems-r3" scope="row" role="rowheader" headers="gk-gd-problems-c0">鞍点付近で勾配が小さく、更新が停滞する</th>
+      <td role="cell" headers="gk-gd-problems-r3 gk-gd-problems-c1"><span class="study-comparison__label" aria-hidden="true">対策の例</span><a href="/gk/sgd/">確率的勾配降下法</a>などの確率的な更新を使う</td>
+      <td role="cell" headers="gk-gd-problems-r3 gk-gd-problems-c2"><span class="study-comparison__label" aria-hidden="true">どう効くか</span>サンプルによる勾配のばらつきが、停滞した領域から離れるきっかけになることがある</td>
+    </tr>
+  </tbody>
+</table>
 
 初期値を変えたり確率的に更新したりしても、どの試行でも大域最適解が得られるとは限りません。問題文ではまず、**歩幅・更新方向・初期値・停留点のどれが問題か**を判断します。他の更新方法は[最適化手法まとめ](/gk/optimization-cheatsheet/)で確認できます。
 
