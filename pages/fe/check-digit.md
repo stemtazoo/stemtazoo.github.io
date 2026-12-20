@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 80
 date: 2026-08-02
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-20
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/check-digit.png
+  width: 1734
+  height: 907
+  alt: "番号2131の重み付き合計18を11で割った余り7を、元の番号の末尾に検査文字として付加する例。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ last_modified_at: 2026-12-07
 チェックディジットとは、**元の番号から一定の規則で求めた検査用の数字や文字**です。
 
 番号の末尾などへ付加し、入力ミスや転記ミスを検出するために使います。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/check-digit.png" width="1734" height="907" alt="番号2131の重み付き合計18を11で割った余り7を、元の番号の末尾に検査文字として付加する例。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 基本情報技術者試験では、次の流れで計算します。
 
