@@ -6,7 +6,12 @@ permalink: /gk/svd/
 tags: [gk, linear_algebra, machine_learning]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/次元削減
 gk_order: 2
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-20
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/svd.png
+  width: 1200
+  height: 630
+  alt: "長方形行列Aを行側の特徴U、特異値Σ、列側の特徴Vᵀに分解し、大きい特異値で主要な構造を残す模式図。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ SVD（Singular Value Decomposition：特異値分解）とは、**行列を3つ�
 ```text
 A = U Σ Vᵀ
 ```
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/svd.png" width="1200" height="630" alt="長方形行列Aを行側の特徴U、特異値Σ、列側の特徴Vᵀに分解し、大きい特異値で主要な構造を残す模式図。" style="display:block;width:100%;max-width:100%;height:auto;" loading="lazy">
+</figure>
 
 G検定では、次の3点を押さえます。
 
