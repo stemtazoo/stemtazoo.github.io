@@ -196,6 +196,11 @@ last_modified_at: 2026-09-25
     <a class="portal-card__button" href="https://www.jdla.org/certificate/general/" target="_blank" rel="noopener noreferrer">JDLA公式ページ</a>
   </section>
   <section class="portal-card">
+    <h3>G検定の統計情報</h3>
+    <p>JDLA公表の合格率・受験者数の推移と合格者の内訳をグラフで確認できます。</p>
+    <a class="portal-card__button" href="{{ '/gk/statistics/' | relative_url }}">統計情報を見る</a>
+  </section>
+  <section class="portal-card">
     <h3>はじめてのG検定</h3>
     <p>AIの歴史、探索・推論、機械学習の全体像から順番に学びます。</p>
     <a class="portal-card__button" href="/gk/ai-booms-cheatsheet/">学習開始</a>
@@ -308,7 +313,7 @@ last_modified_at: 2026-09-25
   {% for p in gk_all %}
     {% if p.tags and p.tags contains "gk" %}
       {% if p.gk_section == nil or p.gk_section == "" %}
-        {% unless p.url == page.url %}
+        {% unless p.url == page.url or p.url == "/gk/statistics/" %}
           <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a>（{{ p.url }}）</li>
         {% endunless %}
       {% endif %}
