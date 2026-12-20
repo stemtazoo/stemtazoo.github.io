@@ -8,12 +8,21 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 100
 date: 2026-10-03
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-20
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/monte-carlo-method.png
+  width: 1200
+  height: 630
+  alt: "一辺1の正方形に一様な乱数で点を打ち、半径1の4分の1円の内側に入った点の割合を4倍して円周率を近似する図。"
 ---
 
 ## まず結論
 
 **モンテカルロ法**とは、**乱数を使った試行やシミュレーションを多数回繰り返し、その結果から確率・期待値・数値解などを近似する方法**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/monte-carlo-method.png" width="1200" height="630" alt="一辺1の正方形に一様な乱数で点を打ち、半径1の4分の1円の内側に入った点の割合を4倍して円周率を近似する図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 基本情報技術者試験では、次の3点がそろったらモンテカルロ法を疑います。
 
