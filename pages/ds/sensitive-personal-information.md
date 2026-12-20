@@ -3,13 +3,18 @@ layout: page
 title: 要配慮個人情報とは？個人情報との違いと具体例【DS検定】
 description: "要配慮個人情報は、個人情報との違いと具体例を理解するための基本テーマです。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。初学者が迷いやすい判断ポイントも確認します。"
 permalink: /ds/sensitive-personal-information/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/sensitive-personal-information.png
+  width: 1734
+  height: 907
+  alt: "個人情報の中に要配慮個人情報（病歴・信条）が含まれ、その取得には原則として本人の同意が必要であることを示す図。"
 categories: [ai-utilization]
 tags: [ds, ethics]
 ds_area: foundation
 ds_section: action-norms
 prev: /ds/personal-identifier-code/
 next: /ds/third-party-provision/
-last_modified_at: 2026-06-28
+last_modified_at: 2026-12-20
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -27,6 +32,10 @@ last_modified_at: 2026-06-28
 
 です。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/sensitive-personal-information.png" width="1734" height="907" alt="個人情報の中に要配慮個人情報（病歴・信条）が含まれ、その取得には原則として本人の同意が必要であることを示す図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
