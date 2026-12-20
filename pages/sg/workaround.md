@@ -4,12 +4,21 @@ title: ワークアラウンドとは？暫定対策・恒久対策との違い�
 description: ワークアラウンドは、問題そのものを直さず、パッチ適用などの恒久対策までの間にリスクを下げる暫定的な回避策です。パッチ・恒久対策・リスク受容との違い、代表例、SG試験での判断基準を整理します。
 permalink: /sg/workaround/
 tags: [sg, sg-security-management, risk_assessment, incident_management, it_security_operations]
-last_modified_at: 2026-08-30
+last_modified_at: 2026-12-20
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/workaround.png
+  width: 1200
+  height: 630
+  alt: "雨漏りをバケツで受ける暫定対策は屋根の穴が残り、恒久対策は屋根の穴を修理する。情報セキュリティでは機能停止・通信制限とパッチ適用の違いに相当する。"
 ---
 
 ## まず結論
 
 **ワークアラウンドとは、問題そのものを直さず、恒久対策までの間にリスクを下げる暫定的な回避策**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/workaround.png" width="1200" height="630" alt="雨漏りをバケツで受ける暫定対策は屋根の穴が残り、恒久対策は屋根の穴を修理する。情報セキュリティでは機能停止・通信制限とパッチ適用の違いに相当する。" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 SG試験では、次の3つを切り分けます。
 
