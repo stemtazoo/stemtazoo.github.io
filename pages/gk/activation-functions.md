@@ -13,12 +13,37 @@ last_modified_at: 2026-11-01
 
 活性化関数の中心的な役割は、ニューラルネットワークに**非線形性**を与えることです。
 
-| 関数 | 主な使いどころ | 判断キーワード |
-|---|---|---|
-| ReLU | 中間層 | 負は0、正はそのまま |
-| Sigmoid | 二値分類の出力層 | 0〜1 |
-| tanh | 中間層など | -1〜1 |
-| Softmax | 多クラス分類の出力層 | 出力の合計が1 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="gk-activation-use-c0" scope="col" role="columnheader">関数</th>
+      <th id="gk-activation-use-c1" scope="col" role="columnheader">主な使いどころ</th>
+      <th id="gk-activation-use-c2" scope="col" role="columnheader">判断キーワード</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="gk-activation-use-r0" scope="row" role="rowheader" headers="gk-activation-use-c0">ReLU</th>
+      <td role="cell" headers="gk-activation-use-r0 gk-activation-use-c1"><span class="study-comparison__label" aria-hidden="true">主な使いどころ</span>中間層</td>
+      <td role="cell" headers="gk-activation-use-r0 gk-activation-use-c2"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>負は0、正はそのまま</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-activation-use-r1" scope="row" role="rowheader" headers="gk-activation-use-c0">Sigmoid</th>
+      <td role="cell" headers="gk-activation-use-r1 gk-activation-use-c1"><span class="study-comparison__label" aria-hidden="true">主な使いどころ</span>二値分類の出力層</td>
+      <td role="cell" headers="gk-activation-use-r1 gk-activation-use-c2"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>0〜1</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-activation-use-r2" scope="row" role="rowheader" headers="gk-activation-use-c0">tanh</th>
+      <td role="cell" headers="gk-activation-use-r2 gk-activation-use-c1"><span class="study-comparison__label" aria-hidden="true">主な使いどころ</span>中間層など</td>
+      <td role="cell" headers="gk-activation-use-r2 gk-activation-use-c2"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>-1〜1</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-activation-use-r3" scope="row" role="rowheader" headers="gk-activation-use-c0">Softmax</th>
+      <td role="cell" headers="gk-activation-use-r3 gk-activation-use-c1"><span class="study-comparison__label" aria-hidden="true">主な使いどころ</span>多クラス分類の出力層</td>
+      <td role="cell" headers="gk-activation-use-r3 gk-activation-use-c2"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>出力の合計が1</td>
+    </tr>
+  </tbody>
+</table>
 
 G検定では、まず**「なぜ必要か」→ 非線形性**、次に**「どこで使うか」**で切ると整理しやすいです。
 
@@ -114,12 +139,32 @@ ReLU系の違いは、[ReLU / Leaky ReLU / PReLU比較](/gk/relu-family-cheatshe
 
 ## いつ使う？（得意・不得意）
 
-| 問題文の表現 | 疑う関数 |
-|---|---|
-| 中間層・負の入力は0 | ReLU |
-| 二値分類・0〜1 | Sigmoid |
-| -1〜1・0中心 | tanh |
-| 多クラス・合計1 | Softmax |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="gk-activation-exam-c0" scope="col" role="columnheader">問題文の表現</th>
+      <th id="gk-activation-exam-c1" scope="col" role="columnheader">疑う関数</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="gk-activation-exam-r0" scope="row" role="rowheader" headers="gk-activation-exam-c0">中間層・負の入力は0</th>
+      <td role="cell" headers="gk-activation-exam-r0 gk-activation-exam-c1"><span class="study-comparison__label" aria-hidden="true">疑う関数</span>ReLU</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-activation-exam-r1" scope="row" role="rowheader" headers="gk-activation-exam-c0">二値分類・0〜1</th>
+      <td role="cell" headers="gk-activation-exam-r1 gk-activation-exam-c1"><span class="study-comparison__label" aria-hidden="true">疑う関数</span>Sigmoid</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-activation-exam-r2" scope="row" role="rowheader" headers="gk-activation-exam-c0">-1〜1・0中心</th>
+      <td role="cell" headers="gk-activation-exam-r2 gk-activation-exam-c1"><span class="study-comparison__label" aria-hidden="true">疑う関数</span>tanh</td>
+    </tr>
+    <tr role="row">
+      <th id="gk-activation-exam-r3" scope="row" role="rowheader" headers="gk-activation-exam-c0">多クラス・合計1</th>
+      <td role="cell" headers="gk-activation-exam-r3 gk-activation-exam-c1"><span class="study-comparison__label" aria-hidden="true">疑う関数</span>Softmax</td>
+    </tr>
+  </tbody>
+</table>
 
 活性化関数は「名前だけ」で選ぶのではなく、**中間層か出力層か、出力をどう解釈したいか**で判断します。
 
