@@ -31,6 +31,8 @@ last_modified_at: 2026-09-25
   </section>
 </div>
 
+**受験データを確認する：** [DS検定の合格率・受験者数・合格ラインの推移]({{ '/ds/statistics/' | relative_url }}) — 協会が公表した実施回ごとの統計をグラフで比較できます。
+
 <a id="ds-ver6"></a>
 ## 🧭 DS検定 ver.6 の試験範囲
 
@@ -536,7 +538,7 @@ AI利活用はver.6全体にまたがるテーマです。現行の試験4領域
 
 ---
 
-{% assign shown_urls = "" | split: "" %}
+{% assign shown_urls = "/ds/statistics/" | split: "," %}
 
 {%- comment -%}
 ver.6 の分類済み記事は、旧タグに関係なく表示済みとして扱う。
