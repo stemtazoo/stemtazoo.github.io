@@ -28,11 +28,28 @@ A = U Σ Vᵀ
 
 G検定では、次の3点を押さえます。
 
-| 判断対象 | SVDのポイント |
-|---|---|
-| 分解するもの | 正方行列に限らず、長方形の行列も扱える |
-| 成分の重要度 | Σの対角成分である特異値で表す |
-| 主な用途 | 次元削減、低ランク近似、ノイズ除去、推薦、潜在意味解析 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="SVDの3つの判断ポイント">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="gk-svd-points-c0">判断対象</th>
+      <th role="columnheader" scope="col" id="gk-svd-points-c1">SVDのポイント</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-svd-points-r0" headers="gk-svd-points-c0">分解するもの</th>
+      <td role="cell" headers="gk-svd-points-r0 gk-svd-points-c1"><span class="study-comparison__label" aria-hidden="true">SVDのポイント</span>正方行列に限らず、長方形の行列も扱える</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-svd-points-r1" headers="gk-svd-points-c0">成分の重要度</th>
+      <td role="cell" headers="gk-svd-points-r1 gk-svd-points-c1"><span class="study-comparison__label" aria-hidden="true">SVDのポイント</span>Σの対角成分である特異値で表す</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-svd-points-r2" headers="gk-svd-points-c0">主な用途</th>
+      <td role="cell" headers="gk-svd-points-r2 gk-svd-points-c1"><span class="study-comparison__label" aria-hidden="true">SVDのポイント</span>次元削減、低ランク近似、ノイズ除去、推薦、潜在意味解析</td>
+    </tr>
+  </tbody>
+</table>
 
 **「行列をU・Σ・Vᵀに分解する」「特異値の大きい成分を残す」ならSVD**と判断します。
 
