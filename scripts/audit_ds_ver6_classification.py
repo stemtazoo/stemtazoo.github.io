@@ -14,6 +14,7 @@ OUT = ROOT / "docs" / "audits" / "ds-ver6-unclassified.md"
 
 EXCLUDED = {
     "index.md",
+    "statistics.md",  # Exam results dashboard, not a ver.6 skill article.
     "optional-math-algorithm.md",
     "business-skillcheck.md",
     "foundation-skillcheck.md",

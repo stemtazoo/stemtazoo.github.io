@@ -1,0 +1,84 @@
+# 出典: 一般社団法人データサイエンティスト協会「過去の実施結果」
+# 受験者数・合格率・合格ラインは公式の概数。合格者数は公表人数。
+source: https://www.datascientist.or.jp/dscertification/results/
+checked_on: "2026-12-21"
+# 実施回の昇順で追加する。未公表の回は追加しない。
+results:
+  - round: 1
+    period: "2021年9月"
+    examinees: 1400
+    passed: 927
+    rate: 66
+    cutoff: 80
+  - round: 2
+    period: "2022年6月"
+    examinees: 2900
+    passed: 1453
+    rate: 50
+    cutoff: 80
+  - round: 3
+    period: "2022年11月"
+    examinees: 2600
+    passed: 1088
+    rate: 42
+    cutoff: 79
+  - round: 4
+    period: "2023年6月"
+    examinees: 3050
+    passed: 1347
+    rate: 44
+    cutoff: 79
+  - round: 5
+    period: "2023年11月"
+    examinees: 3750
+    passed: 1427
+    rate: 38
+    cutoff: 79
+  - round: 6
+    period: "2024年3月"
+    examinees: 2500
+    passed: 1089
+    rate: 44
+    cutoff: 79
+  - round: 7
+    period: "2024年6月"
+    examinees: 1950
+    passed: 929
+    rate: 48
+    cutoff: 77
+  - round: 8
+    period: "2024年11月"
+    examinees: 3300
+    passed: 1474
+    rate: 45
+    cutoff: 77
+  - round: 9
+    period: "2025年3月"
+    examinees: 2720
+    passed: 1188
+    rate: 44
+    cutoff: 77
+  - round: 10
+    period: "2025年6月"
+    examinees: 2200
+    passed: 956
+    rate: 44
+    cutoff: 77
+  - round: 11
+    period: "2025年11月"
+    examinees: 3560
+    passed: 1529
+    rate: 43
+    cutoff: 77
+  - round: 12
+    period: "2026年3月"
+    examinees: 2400
+    passed: 1001
+    rate: 42
+    cutoff: 77
+  - round: 13
+    period: "2026年6月"
+    examinees: 2220
+    passed: 1083
+    rate: 49
+    cutoff: 76

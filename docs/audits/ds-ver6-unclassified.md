@@ -4,8 +4,8 @@
 
 ## 集計
 
-- `pages/ds/*.md` 総数: **290**
-- 特殊ページ除外: **14**
+- `pages/ds/*.md` 総数: **291**
+- 特殊ページ除外: **15**
 - 転送ページ除外: **11**
 - 通常記事母数: **265**
 - 分類済み: **265**
@@ -33,6 +33,7 @@
 | `skilllevel-2023-assistant-ds-dataengineering.md` | Assistant DSのデータエンジニアリング力【DS検定】 |
 | `skilllevel-2023-assistant-ds-datascience.md` | "④ Assistant Data Scientist（見習い）に求められるデータサイエンス力" |
 | `skilllevel-2023-summary.md` | "スキルレベル定義2023 総まとめ【Assistant Data Scientist（見習い）】" |
+| `statistics.md` | DS検定の合格率・受験者数・合格ラインの推移 |
 | `value-creation-skillcheck.md` | DS検定 ver.6｜価値創造 ★1スキルチェック |
 
 ## 分類母数から除外した転送ページ

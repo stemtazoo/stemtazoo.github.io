@@ -32,6 +32,7 @@ class ClassificationTests(unittest.TestCase):
                 "unclassified.md": "layout: page\ntitle: 未分類の実記事\n---\n説明",
                 "null-without-refresh.md": "layout: null\n---\n転送と断定できないページ",
                 "index.md": "layout: page\n---\n索引",
+                "statistics.md": "layout: page\ntitle: DS検定の合格率\n---\n試験結果",
             }
             for name, text in fixtures.items():
                 (root / name).write_text("---\n" + text + "\n")
@@ -39,10 +40,12 @@ class ClassificationTests(unittest.TestCase):
             with patch.object(audit, "DS_DIR", root), patch.object(audit, "OUT", output):
                 self.assertEqual(audit.main(), 0)
             report = output.read_text()
-            for text in ["総数: **5**", "特殊ページ除外: **1**", "転送ページ除外: **1**", "通常記事母数: **3**", "分類済み: **1**", "未分類: **2**"]:
+            for text in ["総数: **6**", "特殊ページ除外: **2**", "転送ページ除外: **1**", "通常記事母数: **3**", "分類済み: **1**", "未分類: **2**"]:
                 self.assertIn(text, report)
             ordinary = report.split("## 未分類の通常記事")[1].split("## 分類母数から除外した特殊ページ")[0]
             self.assertNotIn("`redirect.md`", ordinary)
+            self.assertNotIn("`statistics.md`", ordinary)
+            self.assertIn("| `statistics.md` | DS検定の合格率 |", report)
             self.assertIn("`unclassified.md`", ordinary)
             self.assertIn("`null-without-refresh.md`", ordinary)
 
