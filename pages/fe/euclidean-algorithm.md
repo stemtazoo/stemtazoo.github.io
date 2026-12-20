@@ -8,7 +8,7 @@ fe_section: 科目B対策
 fe_subsection: アルゴリズム
 fe_order: 140
 date: 2026-08-27
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-20
 ---
 
 ## まず結論
@@ -121,7 +121,7 @@ S = 18
 | 3 | 12 | 6 | L > S | L = 6 |
 | 4 | 6 | 6 | L = S | 終了 |
 
-この場合、比較回数は4回です。
+この場合、大小または等号を一度に判定する形式なら、比較回数は4回です。
 
 最後の `L = S` は値を更新しませんが、**比較そのものは行っている**ため1回に数えます。
 
@@ -150,6 +150,89 @@ L < S なら S だけ更新
 
 探索アルゴリズムでも同じように変数を追うので、[二分探索の記事](/fe/binary-search/)も合わせて読むと、トレースの練習を広げられます。
 
+### 実行順序から初期値を逆算する
+
+初期値が分からず、**どちらの分岐を何回通るか**が指定されている問題では、更新後の値から更新前の値へ戻す方法が有効です。
+
+例えば、正の整数 $a,b$ を最初にそれぞれ $m,n$ に代入し、次の順で進むとします。
+
+1. $m$ が小さいので、$n$ から $m$ を引く。
+2. 今度は $m$ が大きいので、$m$ から $n$ を引く。
+3. 2つの値が等しくなり、終了する。
+
+終了時の2つの値を $k$（正の整数）とします。引き算を元に戻すには、引いた値を足します。更新されなかった変数はそのままです。
+
+| 戻る段階 | $(m,n)$ |
+|---|---|
+| 終了時 | $(k,k)$ |
+| 2回目の更新前（$m$ に $n$ を足す） | $(2k,k)$ |
+| 1回目の更新前（$n$ に $m$ を足す） | $(2k,3k)$ |
+{: .study-trace-table}
+
+したがって初期値の比は $a:b=2:3$ です。
+
+$$
+3a=2b
+$$
+
+**逆算した後は、条件分岐も確かめます。** 例えば $k=4$ なら、$(8,12)$ → $(8,4)$ → $(4,4)$ となり、指定どおりに2回更新して終了します。最大公約数は4です。
+
+文字のまま順方向に追っても求められます。1回目の更新後は $(a,b-a)$、2回目の更新後は $(2a-b,b-a)$ です。最後の等号から次の式が得られます。
+
+$$
+2a-b=b-a
+$$
+
+$$
+3a=2b
+$$
+
+大小関係の判定だけでは値は変わりません。実際に実行された代入文だけを反映して追跡することがポイントです。
+
+### 触って覚える：引き算型の互除法をトレース
+{: #euclidean-trace}
+
+初期値を8と12にして、どちらの値が変わるか予想し、「次の更新」を押してみましょう。次に初期値を入れ替え、分岐の順番が変わるか試してください。
+
+<link rel="stylesheet" href="{{ '/assets/css/fe-visualizer.css' | relative_url }}">
+<div class="fe-learning-demo fe-euclidean-demo" data-fe-euclidean-demo hidden>
+  <div class="fe-euclidean-demo__inputs">
+    <label>初期値 a<input type="number" min="1" max="100" step="1" value="8" inputmode="numeric" data-euclid-a></label>
+    <label>初期値 b<input type="number" min="1" max="100" step="1" value="12" inputmode="numeric" data-euclid-b></label>
+  </div>
+  <p class="fe-learning-demo__hint">1〜100の整数。入力を変えると、その条件の最初の状態に戻ります。</p>
+  <div class="fe-euclidean-demo__values">
+    <div><span>m = <strong data-euclid-m>8</strong></span><meter data-euclid-m-bar min="0" max="12" value="8" aria-label="m の大きさ"></meter></div>
+    <div><span>n = <strong data-euclid-n>12</strong></span><meter data-euclid-n-bar min="0" max="12" value="12" aria-label="n の大きさ"></meter></div>
+  </div>
+  <p data-euclid-count>更新回数：0回</p>
+  <p data-euclid-status role="status" aria-live="polite" aria-atomic="true">初期状態です。</p>
+  <div class="fe-learning-demo__controls">
+    <button class="fe-learning-demo__button" type="button" data-euclid-next>次の更新 →</button>
+    <button class="fe-learning-demo__button" type="button" data-euclid-back disabled>1回戻る</button>
+    <button class="fe-learning-demo__button" type="button" data-euclid-reset>同じ条件で最初から</button>
+    <button class="fe-learning-demo__button" type="button" data-euclid-default>初期例に戻す</button>
+  </div>
+</div>
+<style>
+.fe-euclidean-demo[hidden]{display:none}
+.fe-euclidean-demo__inputs,.fe-euclidean-demo__values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.75rem 0}
+.fe-euclidean-demo__inputs label{display:block;min-width:0}
+.fe-euclidean-demo__inputs input{display:block;width:100%;box-sizing:border-box;min-height:44px;font:inherit;padding:.35rem;margin-top:.25rem}
+.fe-euclidean-demo__values>div{min-width:0;border:1px solid #66849a;border-radius:8px;padding:.5rem;text-align:center}
+.fe-euclidean-demo__values strong{font-size:1.3em}
+.fe-euclidean-demo__values meter{display:block;width:100%;height:1rem;margin:.25rem 0}
+.fe-euclidean-demo__values .is-updated{border:2px solid #0b6fae}
+.fe-euclidean-demo .fe-learning-demo__button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.fe-euclidean-demo [data-euclid-next]:not(:disabled){background:#0b6fae;color:#fff}
+.fe-euclidean-demo .fe-learning-demo__button:disabled{opacity:.55;cursor:default}
+.fe-euclidean-demo button:focus-visible,.fe-euclidean-demo input:focus-visible{outline:3px solid #0b6fae;outline-offset:2px}
+.fe-euclidean-demo [data-euclid-status]{overflow-wrap:anywhere}
+</style>
+<script src="{{ '/assets/js/fe-euclidean-trace.js' | relative_url }}" defer></script>
+
+教材が操作できない場合も、直前の例で値の変化を確認できます。ここで数えるのは**変数の更新回数**であり、条件を判定した回数ではありません。判定が複数のひし形に分かれているフローチャートでは、通過した判定をそれぞれ数えます。
+
 ## どんな場面で使う？
 
 ユークリッドの互除法は、最大公約数を求めたいときに使います。
@@ -176,7 +259,7 @@ L = S
 
 ここでも条件判定を1回行っています。
 
-したがって、終了時の比較も回数に含めます。
+したがって、終了時の比較も回数に含めます。ただし、大小と等号を別々に判定する図では、それぞれの判定を通った回数を数えます。
 
 ### 更新後の値を使わずに次へ進む
 
@@ -216,6 +299,30 @@ S = 18
 
 FEでは、問題文やフローチャートに書かれた処理をそのまま追い、勝手に別の方法へ置き換えないようにします。
 
+## 確認問題
+
+正の整数 $a,b$ を $m,n$ に代入し、引き算型のユークリッドの互除法を実行する。最初に $m$ を1回更新し、次に $n$ を1回更新した直後に $m=n$ となった。初期値の関係はどれか。
+
+- ア：$a=b$
+- イ：$a=2b$
+- ウ：$2a=3b$
+- エ：$3a=2b$
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：ウ**
+
+終了時を $(k,k)$ とすると、2回目の更新前は $(k,2k)$、1回目の更新前は $(3k,2k)$ です。したがって $a:b=3:2$、つまり $2a=3b$ となります。
+
+例えば初期値を9と6にすると、$(9,6)$ → $(3,6)$ → $(3,3)$ となり、条件と一致します。
+
+- ア：最初から等しいため更新なしで終了します。
+- イ：1回目の更新直後に等しくなります。
+- エ：最初に $n$ が更新されるため、指定の順序と異なります。
+
+</details>
+
 ## まとめ（試験直前用）
 
 - ユークリッドの互除法は、2数の最大公約数を求めるアルゴリズム
@@ -225,5 +332,6 @@ FEでは、問題文やフローチャートに書かれた処理をそのまま
 - **更新後の値で次の比較を行う**
 - **終了時の等号判定も比較1回に含める**
 - 科目Bでは、条件分岐と変数更新を1行ずつ追う
+- 実行経路が指定されたら、終了時の値から逆算し、元の分岐条件を確認する
 
 {% include fe_article_footer.html %}
