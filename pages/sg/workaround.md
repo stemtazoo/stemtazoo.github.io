@@ -22,11 +22,28 @@ image:
 
 SG試験では、次の3つを切り分けます。
 
-| 用語・対応 | 役割 | 判断ポイント |
-|---|---|---|
-| ワークアラウンド | 暫定的にリスクを下げる | 根本原因は残る |
-| パッチ・恒久対策 | 問題や脆弱性そのものを修正する | 根本対策 |
-| リスク受容 | リスクを認識した上で受け入れる | 対策を実施しない場合がある |
+<table class="study-comparison study-comparison--stack" id="sg-workaround-criteria" role="table" aria-label="ワークアラウンド・恒久対策・リスク受容の比較">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-workaround-criteria-col-1">用語・対応</th><th scope="col" role="columnheader" id="sg-workaround-criteria-col-2">役割</th><th scope="col" role="columnheader" id="sg-workaround-criteria-col-3">判断ポイント</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-criteria-row-1">ワークアラウンド</th>
+      <td role="cell" headers="sg-workaround-criteria-row-1 sg-workaround-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">役割</span>暫定的にリスクを下げる</td>
+      <td role="cell" headers="sg-workaround-criteria-row-1 sg-workaround-criteria-col-3"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>根本原因は残る</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-criteria-row-2">パッチ・恒久対策</th>
+      <td role="cell" headers="sg-workaround-criteria-row-2 sg-workaround-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">役割</span>問題や脆弱性そのものを修正する</td>
+      <td role="cell" headers="sg-workaround-criteria-row-2 sg-workaround-criteria-col-3"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>根本対策</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-criteria-row-3">リスク受容</th>
+      <td role="cell" headers="sg-workaround-criteria-row-3 sg-workaround-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">役割</span>リスクを認識した上で受け入れる</td>
+      <td role="cell" headers="sg-workaround-criteria-row-3 sg-workaround-criteria-col-3"><span class="study-comparison__label" aria-hidden="true">判断ポイント</span>対策を実施しない場合がある</td>
+    </tr>
+  </tbody>
+</table>
 
 迷ったら、**「根本原因を直したか」「一時的に回避しているか」「リスクを受け入れているか」**を確認します。
 
