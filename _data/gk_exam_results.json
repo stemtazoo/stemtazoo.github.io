@@ -1,0 +1,667 @@
+{
+  "source": "https://www.jdla.org/news/20261124001/",
+  "published_on": "2026-11-24",
+  "checked_on": "2026-12-21",
+  "latest_period": "2026年11月6日〜7日",
+  "cumulative": {
+    "examinees": 252386,
+    "passed": 181842
+  },
+  "rounds": [
+    {
+      "year": 2017,
+      "round": "初回",
+      "format": "",
+      "applicants": 1500,
+      "examinees": 1448,
+      "passed": 823,
+      "rate": "56.84"
+    },
+    {
+      "year": 2018,
+      "round": "第1回",
+      "format": "",
+      "applicants": 2047,
+      "examinees": 1988,
+      "passed": 1136,
+      "rate": "57.14"
+    },
+    {
+      "year": 2018,
+      "round": "第2回",
+      "format": "",
+      "applicants": 2745,
+      "examinees": 2680,
+      "passed": 1740,
+      "rate": "64.93"
+    },
+    {
+      "year": 2019,
+      "round": "第1回",
+      "format": "",
+      "applicants": 3541,
+      "examinees": 3436,
+      "passed": 2500,
+      "rate": "72.76"
+    },
+    {
+      "year": 2019,
+      "round": "第2回",
+      "format": "",
+      "applicants": 5387,
+      "examinees": 5143,
+      "passed": 3672,
+      "rate": "71.40"
+    },
+    {
+      "year": 2019,
+      "round": "第3回",
+      "format": "",
+      "applicants": 6786,
+      "examinees": 6580,
+      "passed": 4652,
+      "rate": "70.70"
+    },
+    {
+      "year": 2020,
+      "round": "第1回",
+      "format": "",
+      "applicants": 6515,
+      "examinees": 6298,
+      "passed": 4198,
+      "rate": "66.66"
+    },
+    {
+      "year": 2020,
+      "round": "第2回",
+      "format": "",
+      "applicants": 13528,
+      "examinees": 12552,
+      "passed": 8656,
+      "rate": "68.96"
+    },
+    {
+      "year": 2020,
+      "round": "第3回",
+      "format": "",
+      "applicants": 7651,
+      "examinees": 7250,
+      "passed": 4318,
+      "rate": "59.56"
+    },
+    {
+      "year": 2021,
+      "round": "第1回",
+      "format": "",
+      "applicants": 6549,
+      "examinees": 6062,
+      "passed": 3866,
+      "rate": "63.77"
+    },
+    {
+      "year": 2021,
+      "round": "第2回",
+      "format": "",
+      "applicants": 8077,
+      "examinees": 7450,
+      "passed": 4582,
+      "rate": "61.50"
+    },
+    {
+      "year": 2021,
+      "round": "第3回",
+      "format": "",
+      "applicants": 7943,
+      "examinees": 7399,
+      "passed": 4769,
+      "rate": "64.45"
+    },
+    {
+      "year": 2022,
+      "round": "第1回",
+      "format": "",
+      "applicants": 7287,
+      "examinees": 6760,
+      "passed": 4198,
+      "rate": "62.10"
+    },
+    {
+      "year": 2022,
+      "round": "第2回",
+      "format": "",
+      "applicants": 6853,
+      "examinees": 6398,
+      "passed": 3917,
+      "rate": "61.22"
+    },
+    {
+      "year": 2022,
+      "round": "第3回",
+      "format": "",
+      "applicants": 8135,
+      "examinees": 7502,
+      "passed": 4964,
+      "rate": "66.17"
+    },
+    {
+      "year": 2023,
+      "round": "第1回",
+      "format": "",
+      "applicants": 7824,
+      "examinees": 7150,
+      "passed": 4705,
+      "rate": "65.80"
+    },
+    {
+      "year": 2023,
+      "round": "第2回",
+      "format": "",
+      "applicants": 3389,
+      "examinees": 3052,
+      "passed": 2075,
+      "rate": "67.99"
+    },
+    {
+      "year": 2023,
+      "round": "第3回",
+      "format": "",
+      "applicants": 4900,
+      "examinees": 4518,
+      "passed": 3106,
+      "rate": "68.75"
+    },
+    {
+      "year": 2023,
+      "round": "第4回",
+      "format": "",
+      "applicants": 3488,
+      "examinees": 3309,
+      "passed": 2390,
+      "rate": "72.23"
+    },
+    {
+      "year": 2023,
+      "round": "第5回",
+      "format": "",
+      "applicants": 5576,
+      "examinees": 5330,
+      "passed": 3662,
+      "rate": "68.71"
+    },
+    {
+      "year": 2024,
+      "round": "第1回",
+      "format": "",
+      "applicants": 3464,
+      "examinees": 3291,
+      "passed": 2398,
+      "rate": "72.87"
+    },
+    {
+      "year": 2024,
+      "round": "第2回",
+      "format": "",
+      "applicants": 5844,
+      "examinees": 5527,
+      "passed": 3760,
+      "rate": "68.03"
+    },
+    {
+      "year": 2024,
+      "round": "第3回",
+      "format": "",
+      "applicants": 3252,
+      "examinees": 3044,
+      "passed": 2236,
+      "rate": "73.46"
+    },
+    {
+      "year": 2024,
+      "round": "第4回",
+      "format": "",
+      "applicants": 4381,
+      "examinees": 4140,
+      "passed": 3080,
+      "rate": "74.40"
+    },
+    {
+      "year": 2024,
+      "round": "第5回",
+      "format": "",
+      "applicants": 5189,
+      "examinees": 4917,
+      "passed": 3689,
+      "rate": "75.03"
+    },
+    {
+      "year": 2024,
+      "round": "第6回",
+      "format": "",
+      "applicants": 7276,
+      "examinees": 6850,
+      "passed": 5027,
+      "rate": "73.39"
+    },
+    {
+      "year": 2025,
+      "round": "第1回",
+      "format": "",
+      "applicants": 4836,
+      "examinees": 4633,
+      "passed": 3414,
+      "rate": "73.69"
+    },
+    {
+      "year": 2025,
+      "round": "第2回",
+      "format": "",
+      "applicants": 6681,
+      "examinees": 6401,
+      "passed": 4776,
+      "rate": "74.61"
+    },
+    {
+      "year": 2025,
+      "round": "第3回",
+      "format": "",
+      "applicants": 4541,
+      "examinees": 4284,
+      "passed": 3501,
+      "rate": "81.72"
+    },
+    {
+      "year": 2025,
+      "round": "第4回",
+      "format": "",
+      "applicants": 7738,
+      "examinees": 7440,
+      "passed": 5833,
+      "rate": "78.40"
+    },
+    {
+      "year": 2025,
+      "round": "第5回",
+      "format": "",
+      "applicants": 8238,
+      "examinees": 7924,
+      "passed": 6051,
+      "rate": "76.36"
+    },
+    {
+      "year": 2025,
+      "round": "会場試験",
+      "format": "",
+      "applicants": 610,
+      "examinees": 553,
+      "passed": 360,
+      "rate": "65.10"
+    },
+    {
+      "year": 2025,
+      "round": "第6回",
+      "format": "",
+      "applicants": 10793,
+      "examinees": 10350,
+      "passed": 8005,
+      "rate": "77.34"
+    },
+    {
+      "year": 2026,
+      "round": "第1回",
+      "format": "",
+      "applicants": 8911,
+      "examinees": 8529,
+      "passed": 6718,
+      "rate": "78.77"
+    },
+    {
+      "year": 2026,
+      "round": "第2回",
+      "format": "オンライン",
+      "applicants": 10866,
+      "examinees": 10483,
+      "passed": 8264,
+      "rate": "78.83"
+    },
+    {
+      "year": 2026,
+      "round": "第2回",
+      "format": "会場",
+      "applicants": 1649,
+      "examinees": 1544,
+      "passed": 1001,
+      "rate": "64.83"
+    },
+    {
+      "year": 2026,
+      "round": "第3回",
+      "format": "オンライン",
+      "applicants": 7140,
+      "examinees": 6824,
+      "passed": 5802,
+      "rate": "85.02"
+    },
+    {
+      "year": 2026,
+      "round": "第3回",
+      "format": "会場",
+      "applicants": 1593,
+      "examinees": 1481,
+      "passed": 1041,
+      "rate": "70.29"
+    },
+    {
+      "year": 2026,
+      "round": "第4回",
+      "format": "",
+      "applicants": 9588,
+      "examinees": 9241,
+      "passed": 7677,
+      "rate": "83.08"
+    },
+    {
+      "year": 2026,
+      "round": "第5回",
+      "format": "オンライン",
+      "applicants": 12883,
+      "examinees": 12368,
+      "passed": 9886,
+      "rate": "79.93"
+    },
+    {
+      "year": 2026,
+      "round": "第5回",
+      "format": "会場",
+      "applicants": 2712,
+      "examinees": 2540,
+      "passed": 1589,
+      "rate": "62.56"
+    },
+    {
+      "year": 2026,
+      "round": "第6回",
+      "format": "オンライン",
+      "applicants": 18448,
+      "examinees": 17717,
+      "passed": 13805,
+      "rate": "77.92"
+    }
+  ],
+  "groups": [
+    {
+      "id": "age",
+      "label": "年代",
+      "rows": [
+        {
+          "label": "10代",
+          "count": 109,
+          "share": "0.79"
+        },
+        {
+          "label": "20代",
+          "count": 4922,
+          "share": "35.65"
+        },
+        {
+          "label": "30代",
+          "count": 3725,
+          "share": "26.98"
+        },
+        {
+          "label": "40代",
+          "count": 2957,
+          "share": "21.42"
+        },
+        {
+          "label": "50代",
+          "count": 1843,
+          "share": "13.35"
+        },
+        {
+          "label": "60代",
+          "count": 231,
+          "share": "1.67"
+        },
+        {
+          "label": "70代以上",
+          "count": 3,
+          "share": "0.02"
+        },
+        {
+          "label": "不明",
+          "count": 15,
+          "share": "0.11"
+        }
+      ]
+    },
+    {
+      "id": "occupation",
+      "label": "職種",
+      "rows": [
+        {
+          "label": "営業・販売",
+          "count": 2105,
+          "share": "15.25"
+        },
+        {
+          "label": "企画・調査・マーケティング",
+          "count": 1087,
+          "share": "7.87"
+        },
+        {
+          "label": "経営・社業全般",
+          "count": 304,
+          "share": "2.20"
+        },
+        {
+          "label": "経営企画",
+          "count": 206,
+          "share": "1.49"
+        },
+        {
+          "label": "研究・開発",
+          "count": 1681,
+          "share": "12.18"
+        },
+        {
+          "label": "情報システム・システム企画",
+          "count": 3258,
+          "share": "23.60"
+        },
+        {
+          "label": "生産・製造",
+          "count": 598,
+          "share": "4.33"
+        },
+        {
+          "label": "総務・経理・人事",
+          "count": 576,
+          "share": "4.17"
+        },
+        {
+          "label": "学生",
+          "count": 526,
+          "share": "3.81"
+        },
+        {
+          "label": "その他",
+          "count": 3262,
+          "share": "23.63"
+        },
+        {
+          "label": "未回答",
+          "count": 202,
+          "share": "1.46"
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "label": "役職",
+      "rows": [
+        {
+          "label": "一般社員・職員",
+          "count": 7884,
+          "share": "57.11"
+        },
+        {
+          "label": "係長、主任クラス",
+          "count": 2086,
+          "share": "15.11"
+        },
+        {
+          "label": "課長クラス",
+          "count": 1654,
+          "share": "11.98"
+        },
+        {
+          "label": "部長・事業部長クラス",
+          "count": 577,
+          "share": "4.18"
+        },
+        {
+          "label": "経営者、役員クラス",
+          "count": 145,
+          "share": "1.05"
+        },
+        {
+          "label": "学生",
+          "count": 526,
+          "share": "3.81"
+        },
+        {
+          "label": "その他",
+          "count": 731,
+          "share": "5.30"
+        },
+        {
+          "label": "未回答",
+          "count": 202,
+          "share": "1.46"
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "label": "業種",
+      "rows": [
+        {
+          "label": "コンピュータ及び周辺機器製造または販売業",
+          "count": 290,
+          "share": "2.10"
+        },
+        {
+          "label": "サービス業",
+          "count": 1183,
+          "share": "8.57"
+        },
+        {
+          "label": "ソフトウェア業",
+          "count": 2246,
+          "share": "16.27"
+        },
+        {
+          "label": "医療・福祉業",
+          "count": 79,
+          "share": "0.57"
+        },
+        {
+          "label": "運輸・通信業",
+          "count": 566,
+          "share": "4.10"
+        },
+        {
+          "label": "卸売・小売業、飲食店",
+          "count": 614,
+          "share": "4.45"
+        },
+        {
+          "label": "官公庁、公益団体",
+          "count": 177,
+          "share": "1.28"
+        },
+        {
+          "label": "教育（学校、研究機関）",
+          "count": 61,
+          "share": "0.44"
+        },
+        {
+          "label": "金融・保険業、不動産業",
+          "count": 1896,
+          "share": "13.73"
+        },
+        {
+          "label": "建設業",
+          "count": 165,
+          "share": "1.20"
+        },
+        {
+          "label": "情報処理・提供サービス業",
+          "count": 3634,
+          "share": "26.32"
+        },
+        {
+          "label": "製造業",
+          "count": 1343,
+          "share": "9.73"
+        },
+        {
+          "label": "調査業、広告業",
+          "count": 404,
+          "share": "2.93"
+        },
+        {
+          "label": "電気・ガス・熱供給・水道業",
+          "count": 147,
+          "share": "1.06"
+        },
+        {
+          "label": "農業、林業、漁業、鉱業",
+          "count": 10,
+          "share": "0.07"
+        },
+        {
+          "label": "大学院生",
+          "count": 93,
+          "share": "0.67"
+        },
+        {
+          "label": "大学生",
+          "count": 308,
+          "share": "2.23"
+        },
+        {
+          "label": "専門学校生",
+          "count": 60,
+          "share": "0.43"
+        },
+        {
+          "label": "高等専門学校生",
+          "count": 21,
+          "share": "0.15"
+        },
+        {
+          "label": "高校生",
+          "count": 2,
+          "share": "0.01"
+        },
+        {
+          "label": "中学生",
+          "count": 2,
+          "share": "0.01"
+        },
+        {
+          "label": "無職、その他",
+          "count": 259,
+          "share": "1.88"
+        },
+        {
+          "label": "不明",
+          "count": 245,
+          "share": "1.77"
+        }
+      ]
+    }
+  ],
+  "historical_source": "https://www.jdla.org/news/20251125001/"
+}
