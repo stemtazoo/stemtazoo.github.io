@@ -3,13 +3,18 @@ layout: page
 title: 対称差集合とは？意味と考え方をやさしく整理【DS検定】
 description: "対称差集合を、集合Aまたは集合Bのどちらか一方だけに含まれ、両方に共通する要素は除く集合として整理します。（A－B）∪（B－A）という表し方、排他的論理和XORとの対応を押さえ、少なくとも一方に含まれる和集合、AだけからBを除く差集合との違いを、2つのデータ一覧の不一致抽出例から判断します。"
 permalink: /ds/symmetric-difference/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/symmetric-difference.png
+  width: 1200
+  height: 630
+  alt: "対称差集合のベン図。集合Pだけに属する青色の部分と集合Qだけに属する青緑色の部分を残し、両方に共通する中央の部分は除外する。"
 categories: [business]
 tags: [ds, set-theory, design]
 ds_area: datascience
 ds_section: set-theory
 prev: /ds/sigmoid-function/
 next: /ds/type1-type2-error/
-last_modified_at: 2026-07-14
+last_modified_at: 2026-12-21
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -21,6 +26,10 @@ last_modified_at: 2026-07-14
 - **対称差集合とは「どちらか一方にだけ含まれる要素の集合」**です。  
 - DS検定では、「和集合から共通部分を除く」という関係を正しく判断できるかが問われます。
 
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/symmetric-difference.png" width="1200" height="630" alt="対称差集合のベン図。集合Pだけに属する青色の部分と集合Qだけに属する青緑色の部分を残し、両方に共通する中央の部分は除外する。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
