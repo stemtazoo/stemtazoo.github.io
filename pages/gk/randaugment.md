@@ -1,4 +1,4 @@
-﻿---
+---
 layout: page
 title: RandAugmentとは？AutoAugmentとの違い【画像データ拡張｜G検定対策】
 description: "RandAugmentAutoAugmentとの違いについて、G検定で問われるAI・機械学習分野の観点から、目的、前提、モデル構造、入力と出力、評価観点のどこが異なるかを比較します。暗記だけでなく、似た概念との混同を避ける見分け方や、選択肢を切るためのポイントも確認します。"
@@ -6,12 +6,21 @@ permalink: /gk/randaugment/
 tags: [gk, cnn, neural_network]
 gk_section: ディープラーニングの応用例/画像認識/データ拡張
 gk_order: 4
-last_modified_at: 2026-07-18
+last_modified_at: 2026-12-21
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/randaugment.png
+  width: 1734
+  height: 907
+  alt: "リンゴの画像をランダムに拡張する例。RandAugmentで指定するパラメータは拡張回数Nと強度Mの2つ。"
 ---
 
 ## まず結論
 - **RandAugment**とは、**事前に用意された強力な拡張操作の集合から、回数と強度だけを指定してランダムに適用する画像データ拡張手法**である。
 - G検定では「**最適化しない・パラメータが少ない**」点が問われる。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/randaugment.png" width="1734" height="907" alt="リンゴの画像をランダムに拡張する例。RandAugmentで指定するパラメータは拡張回数Nと強度Mの2つ。" style="display:block;width:100%;max-width:100%;height:auto;" loading="lazy">
+</figure>
 
 ## 直感的な説明
 RandAugmentは、  
