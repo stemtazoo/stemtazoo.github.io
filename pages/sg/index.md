@@ -15,6 +15,11 @@ last_modified_at: 2026-09-24
     <a class="portal-card__button" href="/sg/information-security-management-exam/">SG試験の概要を見る</a>
   </section>
   <section class="portal-card">
+    <h3>SG試験の統計情報</h3>
+    <p>IPA公表の合格率・受験者数の推移や、年齢・経験年数別の統計をグラフで確認できます。</p>
+    <a class="portal-card__button" href="{{ '/sg/statistics/' | relative_url }}">統計情報を見る</a>
+  </section>
+  <section class="portal-card">
     <h3>基礎から固める</h3>
     <p>情報セキュリティ管理、対策、認証・アクセス制御をまとめて確認します。</p>
     <a class="portal-card__button" href="/sg/security-management-overview/">セキュリティ管理の基礎を見る</a>

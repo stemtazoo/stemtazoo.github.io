@@ -15,6 +15,11 @@ last_modified_at: 2026-09-25
     <a class="portal-card__button" href="#ds-ver6">DS検定 ver.6 の試験範囲を見る</a>
   </section>
   <section class="portal-card">
+    <h3>DS検定の統計情報</h3>
+    <p>協会公表の合格率・受験者数・合格ラインの推移をグラフで確認できます。</p>
+    <a class="portal-card__button" href="{{ '/ds/statistics/' | relative_url }}">統計情報を見る</a>
+  </section>
+  <section class="portal-card">
     <h3>データ活用の入口</h3>
     <p>数字の背景や偏りを考え、判断につなげるデータリテラシーから学びます。</p>
     <a class="portal-card__button" href="/ds/data-literacy/">データリテラシーを学ぶ</a>
@@ -30,8 +35,6 @@ last_modified_at: 2026-09-25
     <a class="portal-card__button" href="{{ '/search/' | relative_url }}">サイト内の記事を検索する</a>
   </section>
 </div>
-
-**受験データを確認する：** [DS検定の合格率・受験者数・合格ラインの推移]({{ '/ds/statistics/' | relative_url }}) — 協会が公表した実施回ごとの統計をグラフで比較できます。
 
 <a id="ds-ver6"></a>
 ## 🧭 DS検定 ver.6 の試験範囲

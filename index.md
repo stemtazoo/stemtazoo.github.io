@@ -41,6 +41,9 @@ permalink: /
         → G検定 学習まとめページへ
       </a>
     </p>
+    <p>
+      <a href="{{ '/gk/statistics/' | relative_url }}">→ G検定の統計情報を見る</a>
+    </p>
   </article>
 
   <article class="home-card">
@@ -58,6 +61,9 @@ permalink: /
       <a href="{{ '/ds/' | relative_url }}">
         → DS検定 リテラシー 学習まとめページへ
       </a>
+    </p>
+    <p>
+      <a href="{{ '/ds/statistics/' | relative_url }}">→ DS検定の統計情報を見る</a>
     </p>
   </article>
 
@@ -77,6 +83,9 @@ permalink: /
         → 基本情報技術者試験 学習まとめページへ
       </a>
     </p>
+    <p>
+      <a href="{{ '/fe/statistics/' | relative_url }}">→ 基本情報技術者試験の統計情報を見る</a>
+    </p>
   </article>
 
   <article class="home-card">
@@ -94,6 +103,9 @@ permalink: /
       <a href="{{ '/sg/' | relative_url }}">
         → 情報セキュリティマネジメント試験 まとめページへ
       </a>
+    </p>
+    <p>
+      <a href="{{ '/sg/statistics/' | relative_url }}">→ 情報セキュリティマネジメント試験の統計情報を見る</a>
     </p>
   </article>
 
