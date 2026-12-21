@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 25
 date: 2026-07-18
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-21
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cpu-registers.png
+  width: 1734
+  height: 907
+  alt: "プログラムカウンタは次の命令のアドレスを、命令レジスタは読み出した命令そのものを保持することを示す比較図。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ last_modified_at: 2026-10-07
 **レジスタは、CPU内部にあり、CPUが処理の途中で必要な情報を一時的に保持する高速な記憶領域**です。
 
 プログラムカウンタや命令レジスタは別々の装置ではなく、どちらも**レジスタの一種**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cpu-registers.png" width="1734" height="907" alt="プログラムカウンタは次の命令のアドレスを、命令レジスタは読み出した命令そのものを保持することを示す比較図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 まず「レジスタ＝CPUの手元にある小さく高速な一時記憶」と捉え、そのうえで**何を保持するか**で種類を切り分けます。
 
