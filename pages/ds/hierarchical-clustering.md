@@ -177,11 +177,32 @@ DS検定では
 
 DS検定ではよく混同させてきます。
 
-| 階層クラスター分析 | k-means |
-|------------------|----------|
-| 段階的に結合 | 最初にクラスタ数を決める |
-| デンドログラムあり | なし |
-| 結合基準が複数 | 平均距離ベース |
+<table class="study-comparison study-comparison--pair" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="ds-hclust-kmeans-c0" scope="col" role="columnheader">比較項目</th>
+      <th id="ds-hclust-kmeans-c1" scope="col" role="columnheader">階層クラスター分析</th>
+      <th id="ds-hclust-kmeans-c2" scope="col" role="columnheader">k-means</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="ds-hclust-kmeans-r0" scope="row" role="rowheader" headers="ds-hclust-kmeans-c0">クラスタの作り方</th>
+      <td role="cell" headers="ds-hclust-kmeans-r0 ds-hclust-kmeans-c1"><span class="study-comparison__label" aria-hidden="true">階層クラスター分析</span>段階的に結合</td>
+      <td role="cell" headers="ds-hclust-kmeans-r0 ds-hclust-kmeans-c2"><span class="study-comparison__label" aria-hidden="true">k-means</span>最初にクラスタ数を決める</td>
+    </tr>
+    <tr role="row">
+      <th id="ds-hclust-kmeans-r1" scope="row" role="rowheader" headers="ds-hclust-kmeans-c0">デンドログラム</th>
+      <td role="cell" headers="ds-hclust-kmeans-r1 ds-hclust-kmeans-c1"><span class="study-comparison__label" aria-hidden="true">階層クラスター分析</span>デンドログラムあり</td>
+      <td role="cell" headers="ds-hclust-kmeans-r1 ds-hclust-kmeans-c2"><span class="study-comparison__label" aria-hidden="true">k-means</span>なし</td>
+    </tr>
+    <tr role="row">
+      <th id="ds-hclust-kmeans-r2" scope="row" role="rowheader" headers="ds-hclust-kmeans-c0">結合・分類の基準</th>
+      <td role="cell" headers="ds-hclust-kmeans-r2 ds-hclust-kmeans-c1"><span class="study-comparison__label" aria-hidden="true">階層クラスター分析</span>結合基準が複数</td>
+      <td role="cell" headers="ds-hclust-kmeans-r2 ds-hclust-kmeans-c2"><span class="study-comparison__label" aria-hidden="true">k-means</span>平均距離ベース</td>
+    </tr>
+  </tbody>
+</table>
 
 👉 「クラスタ数を事前に決める」と書いてあったら  
 階層クラスターではありません。
