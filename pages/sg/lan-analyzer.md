@@ -4,12 +4,21 @@ title: "LANアナライザーとは？ミラーポート運用時の注意点を
 description: "LANアナライザーは、ネットワークを流れるパケットを取得し、通信障害の調査やプロトコル解析に使うツールです。ミラーポートで監視しても通常は通信を中継・遮断しない点と、盗聴に悪用される危険を押さえ、ファイアウォールやIDSとの役割差を判断できます。"
 permalink: /sg/lan-analyzer/
 tags: [sg, sg-technology, network, it_security_operations]
-last_modified_at: 2026-07-27
+last_modified_at: 2026-12-21
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/lan-analyzer.png
+  width: 1734
+  height: 907
+  alt: "LANスイッチを通る青い通常通信はそのまま維持され、ミラーポートから複製された通信だけが緑の矢印でLANアナライザーへ送られ、監視・記録・分析される。盗聴への悪用に注意が必要。"
 ---
 
 ## まず結論
 - LANアナライザーは、**LAN上を流れるパケットを監視・記録・分析するためのツール**です。
 - SG試験では、**「ミラーポートなら通常通信を止めずに観測できる」**ことと、**「盗聴などに悪用されるリスクがあるため管理が必要」**という2点がよく問われます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/lan-analyzer.png" width="1734" height="907" alt="LANスイッチを通る青い通常通信はそのまま維持され、ミラーポートから複製された通信だけが緑の矢印でLANアナライザーへ送られ、監視・記録・分析される。盗聴への悪用に注意が必要。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 LANアナライザーは、ネットワークの「監視カメラ」に近い役割です。
