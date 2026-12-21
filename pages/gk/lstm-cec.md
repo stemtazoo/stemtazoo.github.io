@@ -6,12 +6,21 @@ permalink: /gk/lstm-cec/
 tags: [gk, neural_network, rnn, lstm]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 4
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-21
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/lstm-cec.png
+  width: 1734
+  height: 907
+  alt: "CECのメモリセルに戻る自己再帰結合の矢印で、誤差信号を長期にわたり保ちやすくする仕組みを示す模式図。"
 ---
 
 ## まず結論
 
 **CEC（Constant Error Carousel）**は、1997年のLSTM原典で、**誤差信号を長い時間にわたって保ちやすくするために導入されたメモリ機構**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/lstm-cec.png" width="1734" height="907" alt="CECのメモリセルに戻る自己再帰結合の矢印で、誤差信号を長期にわたり保ちやすくする仕組みを示す模式図。" style="display:block;width:100%;max-width:100%;height:auto;" loading="lazy">
+</figure>
 
 G検定では、
 
