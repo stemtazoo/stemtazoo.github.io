@@ -1,0 +1,79 @@
+.triplet-loss-demo {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(0.65rem, 3vw, 1rem);
+}
+
+.triplet-loss-demo[hidden] {
+  display: none;
+}
+
+.triplet-loss-demo__control {
+  margin: 0.65rem 0;
+}
+
+.triplet-loss-demo__control label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  font-weight: 600;
+}
+
+.triplet-loss-demo__control input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: #526987;
+}
+
+.triplet-loss-demo__control input:focus-visible,
+.triplet-loss-demo__reset:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.triplet-loss-demo__result p {
+  margin: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.triplet-loss-demo__chart {
+  font-size: 0.9em;
+  margin: 1rem 0;
+}
+
+.triplet-loss-demo__track {
+  box-sizing: border-box;
+  background: rgba(120, 145, 165, 0.18);
+  border: 1px solid rgba(120, 145, 165, 0.5);
+  border-radius: 4px;
+  height: 1.25rem;
+  margin: 0.2rem 0 0.7rem;
+  overflow: hidden;
+}
+
+.triplet-loss-demo__track span {
+  display: block;
+  height: 100%;
+  width: 0;
+}
+
+.triplet-loss-demo__positive { background: #24805c; }
+.triplet-loss-demo__negative { background: #be6040; }
+.triplet-loss-demo__target { background: #526987; }
+
+.triplet-loss-demo__scale {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.triplet-loss-demo__reset {
+  min-height: 44px;
+  max-width: 100%;
+}
