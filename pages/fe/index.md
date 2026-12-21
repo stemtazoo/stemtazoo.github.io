@@ -16,6 +16,11 @@ last_modified_at: 2026-12-03
     <a class="portal-card__button" href="#基本情報技術者試験とは">FE試験の概要を見る</a>
   </section>
   <section class="portal-card">
+    <h3>FE試験の統計情報</h3>
+    <p>IPA公表の合格率・受験者数の推移や、年齢・経験年数別の統計をグラフで確認できます。</p>
+    <a class="portal-card__button" href="{{ '/fe/statistics/' | relative_url }}">統計情報を見る</a>
+  </section>
+  <section class="portal-card">
     <h3>科目Aの基礎固め</h3>
     <p>用語を丸暗記するのではなく、テクノロジ・マネジメント・ストラテジの違いを切り分けます。</p>
     <a class="portal-card__button" href="#科目a対策">科目Aの基礎を見る</a>
@@ -31,8 +36,6 @@ last_modified_at: 2026-12-03
     <a class="portal-card__button" href="{{ '/search/' | relative_url }}">サイト内の記事を検索する</a>
   </section>
 </div>
-
-**受験データを確認する：** [基本情報技術者試験の合格率・受験者数の推移]({{ '/fe/statistics/' | relative_url }}) — IPAの年度別・月別・年齢別・経験年数別統計をグラフで比較できます。
 
 ## 基本情報技術者試験とは
 
