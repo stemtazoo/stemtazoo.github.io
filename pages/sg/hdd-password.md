@@ -10,22 +10,53 @@ image:
   alt: "OSログインパスワードはPCのログインを制限し、HDDパスワードはストレージ自体へのアクセスを制限する違いを示す図。"
 tags: [sg, sg-security-measures, access_control, asset_management, data_leakage]
 date: 2026-06-13
-last_modified_at: 2026-07-18
+last_modified_at: 2026-12-22
 ---
 
 ## まず結論
 
-HDDパスワードとは、**PCの内蔵ストレージ自体へのアクセスにパスワードを要求する対策**です。
+HDDパスワード（ハードディスクパスワード）とは、**PCの内蔵ストレージ自体へのアクセスにパスワードを要求する対策**です。
+
+対応するHDDやSSDをロックし、正しいパスワードで解除されるまで読み書きを制限します。OSへのログインとは独立した仕組みなので、PCからストレージが取り外された場合の対策にもなります。
 
 SG試験では、「どの層を守る対策か」で切り分けます。
 
-| 対策 | 主に守るもの | ストレージ抜き取りへの判断 |
-|---|---|---|
-| OSログインパスワード | OSへのログイン | OSを迂回される可能性がある |
-| ファイル権限 | OS上のファイルアクセス | OS上の制御なので主対策ではない |
-| BIOSパスワード | PC本体の起動・設定変更 | HDD単体の保護とは別 |
-| HDDパスワード | ストレージ自体へのアクセス | 抜き取られたストレージにも効きやすい |
-| フルディスク暗号化 | 保存データの内容 | 読み取られても判読しにくくする |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="対策ごとの保護対象と抜き取りへの判断">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="hdd-protection-col-0" scope="col" role="columnheader">対策</th>
+      <th id="hdd-protection-col-1" scope="col" role="columnheader">主に守るもの</th>
+      <th id="hdd-protection-col-2" scope="col" role="columnheader">ストレージ抜き取りへの判断</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="hdd-protection-row-0" scope="row" role="rowheader" headers="hdd-protection-col-0">OSログインパスワード</th>
+      <td role="cell" headers="hdd-protection-row-0 hdd-protection-col-1"><span class="study-comparison__label" aria-hidden="true">主に守るもの</span>OSへのログイン</td>
+      <td role="cell" headers="hdd-protection-row-0 hdd-protection-col-2"><span class="study-comparison__label" aria-hidden="true">ストレージ抜き取りへの判断</span>OSを迂回される可能性がある</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-protection-row-1" scope="row" role="rowheader" headers="hdd-protection-col-0">ファイル権限</th>
+      <td role="cell" headers="hdd-protection-row-1 hdd-protection-col-1"><span class="study-comparison__label" aria-hidden="true">主に守るもの</span>OS上のファイルアクセス</td>
+      <td role="cell" headers="hdd-protection-row-1 hdd-protection-col-2"><span class="study-comparison__label" aria-hidden="true">ストレージ抜き取りへの判断</span>OS上の制御なので主対策ではない</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-protection-row-2" scope="row" role="rowheader" headers="hdd-protection-col-0">BIOSパスワード</th>
+      <td role="cell" headers="hdd-protection-row-2 hdd-protection-col-1"><span class="study-comparison__label" aria-hidden="true">主に守るもの</span>PC本体の起動・設定変更</td>
+      <td role="cell" headers="hdd-protection-row-2 hdd-protection-col-2"><span class="study-comparison__label" aria-hidden="true">ストレージ抜き取りへの判断</span>HDD単体の保護とは別</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-protection-row-3" scope="row" role="rowheader" headers="hdd-protection-col-0">HDDパスワード</th>
+      <td role="cell" headers="hdd-protection-row-3 hdd-protection-col-1"><span class="study-comparison__label" aria-hidden="true">主に守るもの</span>ストレージ自体へのアクセス</td>
+      <td role="cell" headers="hdd-protection-row-3 hdd-protection-col-2"><span class="study-comparison__label" aria-hidden="true">ストレージ抜き取りへの判断</span>対応ドライブがロックされていれば読み書きを制限する</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-protection-row-4" scope="row" role="rowheader" headers="hdd-protection-col-0">フルディスク暗号化</th>
+      <td role="cell" headers="hdd-protection-row-4 hdd-protection-col-1"><span class="study-comparison__label" aria-hidden="true">主に守るもの</span>保存データの内容</td>
+      <td role="cell" headers="hdd-protection-row-4 hdd-protection-col-2"><span class="study-comparison__label" aria-hidden="true">ストレージ抜き取りへの判断</span>読み取られても判読しにくくする</td>
+    </tr>
+  </tbody>
+</table>
 
 問題文に「HDDやSSDを抜き取り、別のPCへ接続する」とあれば、**OSではなくストレージ自体に効く対策か**を確認します。
 
@@ -59,22 +90,82 @@ HDDパスワードと暗号化は似ていますが、役割は同じではあ�
 
 ## 定義・仕組み
 
-HDDパスワードは、HDDやSSDなどの内蔵ストレージへアクセスする前にパスワード入力を求める仕組みとして出題されます。
+HDDパスワードは、対応するストレージのロック機能を利用します。多くの対応機種ではBIOS/UEFI（OSを起動する前に動作するファームウェア）の設定画面から、対象のドライブにパスワードを設定できます。
+
+### HDDパスワードはいつ入力する？
+
+OSが入ったドライブをHDDパスワードで保護している場合、起動時の流れは次のようになります（手動で解除する構成の例）。
+
+<figure style="margin:16px 0 20px;max-width:100%;">
+  <ol style="margin:0;padding-inline-start:2em;">
+    <li style="padding:10px;border:1px solid #8b949e;border-radius:6px;">PCの電源を入れる → BIOS/UEFIが起動</li>
+    <li style="padding:10px;border:2px solid #3273b5;border-radius:6px;margin-top:8px;"><strong>HDDパスワードを確認</strong><ul style="margin:4px 0 0;padding-inline-start:1.2em;"><li>正しい：ドライブのロックを解除し、次へ</li><li>不一致：ドライブはロックされたまま</li></ul></li>
+    <li style="padding:10px;border:1px solid #8b949e;border-radius:6px;margin-top:8px;">OSが起動 → OSのログイン認証へ</li>
+  </ol>
+  <figcaption>起動用ドライブを手動で解除する場合の流れ。BIOSパスワードなどの有無や入力順序は機種・設定によって異なります。</figcaption>
+</figure>
+
+### BIOSパスワードとの違い
+
+BIOS/UEFIの設定画面でHDDパスワードを設定するからといって、BIOSパスワードと同じ機能になるわけではありません。BIOSパスワードはPC本体の起動やファームウェア設定の変更を制限し、HDDパスワードは対象ドライブの読み書きを制限します。
 
 SG試験では、細かい実装方式より、**どこでアクセスを止めるか**を押さえることが重要です。
 
-| 用語 | 効く場所 | 覚え方 |
-|---|---|---|
-| OSログインパスワード | OSへのログイン時 | OSを使う人を確認する |
-| ファイル権限 | OS上でファイルを開く時 | OSが許可・拒否する |
-| BIOSパスワード | PC起動時・設定変更時 | PC本体を守る |
-| HDDパスワード | ストレージへアクセスする時 | ストレージ自体を守る |
-| フルディスク暗号化 | 保存データを読み取る時 | データ内容を守る |
-| セキュアブート | 起動プログラムを読み込む時 | 不正な起動プログラムを防ぐ |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="用語ごとの保護対象と覚え方">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="hdd-layer-col-0" scope="col" role="columnheader">用語</th>
+      <th id="hdd-layer-col-1" scope="col" role="columnheader">効く場所</th>
+      <th id="hdd-layer-col-2" scope="col" role="columnheader">覚え方</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="hdd-layer-row-0" scope="row" role="rowheader" headers="hdd-layer-col-0">OSログインパスワード</th>
+      <td role="cell" headers="hdd-layer-row-0 hdd-layer-col-1"><span class="study-comparison__label" aria-hidden="true">効く場所</span>OSへのログイン時</td>
+      <td role="cell" headers="hdd-layer-row-0 hdd-layer-col-2"><span class="study-comparison__label" aria-hidden="true">覚え方</span>OSを使う人を確認する</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-layer-row-1" scope="row" role="rowheader" headers="hdd-layer-col-0">ファイル権限</th>
+      <td role="cell" headers="hdd-layer-row-1 hdd-layer-col-1"><span class="study-comparison__label" aria-hidden="true">効く場所</span>OS上でファイルを開く時</td>
+      <td role="cell" headers="hdd-layer-row-1 hdd-layer-col-2"><span class="study-comparison__label" aria-hidden="true">覚え方</span>OSが許可・拒否する</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-layer-row-2" scope="row" role="rowheader" headers="hdd-layer-col-0">BIOSパスワード</th>
+      <td role="cell" headers="hdd-layer-row-2 hdd-layer-col-1"><span class="study-comparison__label" aria-hidden="true">効く場所</span>PC起動時・設定変更時</td>
+      <td role="cell" headers="hdd-layer-row-2 hdd-layer-col-2"><span class="study-comparison__label" aria-hidden="true">覚え方</span>PC本体を守る</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-layer-row-3" scope="row" role="rowheader" headers="hdd-layer-col-0">HDDパスワード</th>
+      <td role="cell" headers="hdd-layer-row-3 hdd-layer-col-1"><span class="study-comparison__label" aria-hidden="true">効く場所</span>ストレージへアクセスする時</td>
+      <td role="cell" headers="hdd-layer-row-3 hdd-layer-col-2"><span class="study-comparison__label" aria-hidden="true">覚え方</span>ストレージ自体を守る</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-layer-row-4" scope="row" role="rowheader" headers="hdd-layer-col-0">フルディスク暗号化</th>
+      <td role="cell" headers="hdd-layer-row-4 hdd-layer-col-1"><span class="study-comparison__label" aria-hidden="true">効く場所</span>保存データを読み取る時</td>
+      <td role="cell" headers="hdd-layer-row-4 hdd-layer-col-2"><span class="study-comparison__label" aria-hidden="true">覚え方</span>データ内容を守る</td>
+    </tr>
+    <tr role="row">
+      <th id="hdd-layer-row-5" scope="row" role="rowheader" headers="hdd-layer-col-0">セキュアブート</th>
+      <td role="cell" headers="hdd-layer-row-5 hdd-layer-col-1"><span class="study-comparison__label" aria-hidden="true">効く場所</span>起動プログラムを読み込む時</td>
+      <td role="cell" headers="hdd-layer-row-5 hdd-layer-col-2"><span class="study-comparison__label" aria-hidden="true">覚え方</span>不正な起動プログラムを防ぐ</td>
+    </tr>
+  </tbody>
+</table>
+
+### HDDパスワードを設定・管理するときの注意点
+
+HDDパスワードに対応するかどうかは、PCやHDD・SSDの種類によって異なります。設定項目の名称や確認方法は、使用している機種のメーカー資料を確認します。
+
+特に注意したいのは、**パスワードを忘れると、保存データを利用できなくなるおそれがある**ことです。機種によってはメーカーでも解除できず、ドライブの交換が必要になります。
+
+- 設定前に必要なデータをバックアップする。
+- 組織ではパスワードを安全に保管し、管理責任者と利用権限を決めておく。
+- パスワードを忘れた場合は、組織の管理者やメーカーの正規窓口に相談する。
 
 ### フルディスク暗号化との違い
 
-HDDパスワードは、ストレージへアクセスする段階でパスワードを要求します。
+HDDパスワードは、ストレージへアクセスする段階でパスワードを要求します。パスワードの設定だけで保存データが暗号化されるとは限りません。
 
 フルディスク暗号化は、ストレージ内のデータを暗号化し、媒体を直接読み取られても内容を判読しにくくします。
 
@@ -166,5 +257,14 @@ SG試験では、問題文が「パスワード要求」なのか「データを
 - TPMは暗号鍵や端末状態の保護に関係する
 - 抜き取り問題では、**どの層に効く対策か**で切る
 - 廃棄時は、パスワードではなく消去・破壊を含む管理が必要
+
+## 公式情報・参考リンク
+
+- [Dell：BIOSのシステムパスワード、管理者パスワード、HDDパスワードについて](https://www.dell.com/support/kbdoc/ja-jp/000132226/bios%E3%81%AE%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0-%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89-%E7%AE%A1%E7%90%86%E8%80%85%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89-hdd%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+  - PC本体とドライブの保護対象の違いを確認できます。
+- [Dell：HDD/SSDパスワードを設定してドライブをロックする方法](https://www.dell.com/support/kbdoc/ja-jp/000144307/%E3%83%8F%E3%83%BC%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%81%BE%E3%81%9F%E3%81%AFhdd-ssd-bios%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%97%E3%81%A6%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%92%E3%83%AD%E3%83%83%E3%82%AF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+  - 対応機種や起動時の認証についての製品資料です。
+- [Dynabook：ご使用にあたってのお願いとご注意](https://dynabook.com/assistpc/info/onegai/index_j.htm)
+  - HDDパスワードを忘れた場合の注意事項を確認できます。
 
 {% include sg_article_footer.html %}
