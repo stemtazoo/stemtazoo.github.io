@@ -27,10 +27,27 @@ last_modified_at: 2026-12-22
 
 DS検定では、次の切り分けが重要です。
 
-| 指標 | 見ていること | 試験での判断ポイント |
-|---|---|---|
-| 決定係数（R²） | 回帰モデルの説明力 | 説明変数を増やすと基本的に下がりにくい |
-| 自由度調整済み決定係数 | 変数数を考慮した説明力 | 不要な変数を追加すると下がることがある |
+<table class="study-comparison study-comparison--stack" id="ds-r2-metric" role="table" aria-label="決定係数と自由度調整済み決定係数の判断ポイント">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-r2-metric-col-1">指標</th>
+      <th scope="col" role="columnheader" id="ds-r2-metric-col-2">見ていること</th>
+      <th scope="col" role="columnheader" id="ds-r2-metric-col-3">試験での判断ポイント</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-metric-row-1">決定係数（R²）</th>
+      <td role="cell" headers="ds-r2-metric-row-1 ds-r2-metric-col-2"><span class="study-comparison__label" aria-hidden="true">見ていること</span>回帰モデルの説明力</td>
+      <td role="cell" headers="ds-r2-metric-row-1 ds-r2-metric-col-3"><span class="study-comparison__label" aria-hidden="true">試験での判断ポイント</span>説明変数を増やすと基本的に下がりにくい</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-metric-row-2">自由度調整済み決定係数</th>
+      <td role="cell" headers="ds-r2-metric-row-2 ds-r2-metric-col-2"><span class="study-comparison__label" aria-hidden="true">見ていること</span>変数数を考慮した説明力</td>
+      <td role="cell" headers="ds-r2-metric-row-2 ds-r2-metric-col-3"><span class="study-comparison__label" aria-hidden="true">試験での判断ポイント</span>不要な変数を追加すると下がることがある</td>
+    </tr>
+  </tbody>
+</table>
 
 迷ったら、**説明変数の数が異なる回帰モデルを比べる話なら、自由度調整済み決定係数**を考えます。
 
@@ -80,30 +97,86 @@ DS検定では、次の切り分けが重要です。
 
 説明変数を追加したときの動きは、次のように整理できます。
 
-| 追加した変数 | 自由度調整済み決定係数の動き |
-|---|---|
-| モデルの説明に十分役立つ | 上がることがある |
-| ほとんど役立たない | 下がることがある |
+<table class="study-comparison study-comparison--stack" id="ds-r2-added-variable" role="table" aria-label="追加した説明変数と指標の動き">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-r2-added-variable-col-1">追加した変数</th>
+      <th scope="col" role="columnheader" id="ds-r2-added-variable-col-2">自由度調整済み決定係数の動き</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-added-variable-row-1">モデルの説明に十分役立つ</th>
+      <td role="cell" headers="ds-r2-added-variable-row-1 ds-r2-added-variable-col-2"><span class="study-comparison__label" aria-hidden="true">自由度調整済み決定係数の動き</span>上がることがある</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-added-variable-row-2">ほとんど役立たない</th>
+      <td role="cell" headers="ds-r2-added-variable-row-2 ds-r2-added-variable-col-2"><span class="study-comparison__label" aria-hidden="true">自由度調整済み決定係数の動き</span>下がることがある</td>
+    </tr>
+  </tbody>
+</table>
 
 同じモデルでは、自由度調整済み決定係数は通常、決定係数以下になります。また、モデルの説明力が低い場合は負の値になることもあります。
 
 DS検定では、細かい計算式よりも、次の関係を押さえることが重要です。
 
-| 状況 | 決定係数 | 自由度調整済み決定係数 |
-|---|---|---|
-| 説明変数を追加する | 基本的に下がりにくい | 不要な変数なら下がることがある |
-| モデルの当てはまりを見る | 使える | 使える |
-| 変数数が異なるモデルを比較する | 注意が必要 | より適している |
+<table class="study-comparison study-comparison--pair" id="ds-r2-comparison" role="table" aria-label="状況別の決定係数と自由度調整済み決定係数">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-r2-comparison-col-1">状況</th>
+      <th scope="col" role="columnheader" id="ds-r2-comparison-col-2">決定係数</th>
+      <th scope="col" role="columnheader" id="ds-r2-comparison-col-3">自由度調整済み決定係数</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-comparison-row-1">説明変数を追加する</th>
+      <td role="cell" headers="ds-r2-comparison-row-1 ds-r2-comparison-col-2"><span class="study-comparison__label" aria-hidden="true">決定係数</span>基本的に下がりにくい</td>
+      <td role="cell" headers="ds-r2-comparison-row-1 ds-r2-comparison-col-3"><span class="study-comparison__label" aria-hidden="true">自由度調整済み決定係数</span>不要な変数なら下がることがある</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-comparison-row-2">モデルの当てはまりを見る</th>
+      <td role="cell" headers="ds-r2-comparison-row-2 ds-r2-comparison-col-2"><span class="study-comparison__label" aria-hidden="true">決定係数</span>使える</td>
+      <td role="cell" headers="ds-r2-comparison-row-2 ds-r2-comparison-col-3"><span class="study-comparison__label" aria-hidden="true">自由度調整済み決定係数</span>使える</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-comparison-row-3">変数数が異なるモデルを比較する</th>
+      <td role="cell" headers="ds-r2-comparison-row-3 ds-r2-comparison-col-2"><span class="study-comparison__label" aria-hidden="true">決定係数</span>注意が必要</td>
+      <td role="cell" headers="ds-r2-comparison-row-3 ds-r2-comparison-col-3"><span class="study-comparison__label" aria-hidden="true">自由度調整済み決定係数</span>より適している</td>
+    </tr>
+  </tbody>
+</table>
 
 ### AIC・BICとの違い
 
 自由度調整済み決定係数、AIC、BICは、いずれもモデルの複雑さを意識した比較に使われますが、読み方が違います。
 
-| 指標 | 主な役割 | 良い方向 |
-|---|---|---|
-| 自由度調整済み決定係数 | 回帰モデルの説明力を変数数で調整 | 大きい方がよい |
-| AIC | 当てはまりと複雑さのバランスを評価 | 小さい方がよい |
-| BIC | AICより複雑なモデルへ強めのペナルティを与える | 小さい方がよい |
+<table class="study-comparison study-comparison--stack" id="ds-r2-model-criteria" role="table" aria-label="自由度調整済み決定係数とAIC・BIC">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-r2-model-criteria-col-1">指標</th>
+      <th scope="col" role="columnheader" id="ds-r2-model-criteria-col-2">主な役割</th>
+      <th scope="col" role="columnheader" id="ds-r2-model-criteria-col-3">良い方向</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-model-criteria-row-1">自由度調整済み決定係数</th>
+      <td role="cell" headers="ds-r2-model-criteria-row-1 ds-r2-model-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>回帰モデルの説明力を変数数で調整</td>
+      <td role="cell" headers="ds-r2-model-criteria-row-1 ds-r2-model-criteria-col-3"><span class="study-comparison__label" aria-hidden="true">良い方向</span>大きい方がよい</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-model-criteria-row-2">AIC</th>
+      <td role="cell" headers="ds-r2-model-criteria-row-2 ds-r2-model-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>当てはまりと複雑さのバランスを評価</td>
+      <td role="cell" headers="ds-r2-model-criteria-row-2 ds-r2-model-criteria-col-3"><span class="study-comparison__label" aria-hidden="true">良い方向</span>小さい方がよい</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-model-criteria-row-3">BIC</th>
+      <td role="cell" headers="ds-r2-model-criteria-row-3 ds-r2-model-criteria-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>AICより複雑なモデルへ強めのペナルティを与える</td>
+      <td role="cell" headers="ds-r2-model-criteria-row-3 ds-r2-model-criteria-col-3"><span class="study-comparison__label" aria-hidden="true">良い方向</span>小さい方がよい</td>
+    </tr>
+  </tbody>
+</table>
 
 自由度調整済み決定係数は、原則として**同じ目的変数と同じ標本に当てはめた回帰モデル**を比較するときに使います。目的変数や評価データが異なるモデルの値を、そのまま比較してはいけません。
 
@@ -115,10 +188,24 @@ DS検定では、細かい計算式よりも、次の関係を押さえること
 
 自由度調整済み決定係数は、説明変数の数が異なる回帰モデルを比較するときに使います。
 
-| モデル | 説明変数 |
-|---|---|
-| モデルA | 広告費だけ |
-| モデルB | 広告費、気温、曜日、SNS投稿数など |
+<table class="study-comparison study-comparison--stack" id="ds-r2-model-example" role="table" aria-label="モデルAとモデルBの説明変数">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-r2-model-example-col-1">モデル</th>
+      <th scope="col" role="columnheader" id="ds-r2-model-example-col-2">説明変数</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-model-example-row-1">モデルA</th>
+      <td role="cell" headers="ds-r2-model-example-row-1 ds-r2-model-example-col-2"><span class="study-comparison__label" aria-hidden="true">説明変数</span>広告費だけ</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-r2-model-example-row-2">モデルB</th>
+      <td role="cell" headers="ds-r2-model-example-row-2 ds-r2-model-example-col-2"><span class="study-comparison__label" aria-hidden="true">説明変数</span>広告費、気温、曜日、SNS投稿数など</td>
+    </tr>
+  </tbody>
+</table>
 
 モデルBの決定係数が高くても、不要な変数を追加しただけかもしれません。自由度調整済み決定係数を確認すると、**変数を増やした効果が複雑さに見合うか**を判断しやすくなります。
 
