@@ -3,18 +3,27 @@ layout: page
 title: 自由度調整済み決定係数とは？決定係数との違い【DS検定】
 description: "自由度調整済み決定係数は、回帰モデルの説明力を、説明変数の数に応じて調整した指標です。決定係数が変数追加で下がりにくい理由、不要な変数で値が下がる仕組み、負の値、AIC・BICや予測精度との違いをDS検定向けに整理します。"
 permalink: /ds/r-squared-adjusted-r-squared/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/r-squared-adjusted-r-squared.png
+  width: 1200
+  height: 630
+  alt: "同じ学習データに不要な説明変数を追加した場合、切片を含む最小二乗回帰では決定係数は維持または上昇するが、自由度調整済み決定係数は下がることもある。"
 categories: [data-science]
 tags: [ds, modeling, evaluation]
 ds_area: datascience
 ds_section: modeling
 prev: /ds/evaluation-metrics-comparison/
 next: /ds/average-methods-comparison/
-last_modified_at: 2026-07-14
+last_modified_at: 2026-12-22
 ---
 
 ## まず結論
 
 **自由度調整済み決定係数（Adjusted R²）**とは、回帰モデルの説明力を表す決定係数に対して、**説明変数の数による見かけの改善を差し引いた指標**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/r-squared-adjusted-r-squared.png" width="1200" height="630" alt="同じ学習データに不要な説明変数を追加した場合、切片を含む最小二乗回帰では決定係数は維持または上昇するが、自由度調整済み決定係数は下がることもある。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 DS検定では、次の切り分けが重要です。
 
