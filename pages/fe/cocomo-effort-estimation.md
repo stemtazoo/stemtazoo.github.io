@@ -8,7 +8,12 @@ fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 45
 date: 2026-11-07
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-22
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cocomo-effort-estimation.png
+  width: 1200
+  height: 630
+  alt: "COCOMOの説明用モデルで規模10 KLOC、指数b=1と仮定すると、係数a=2.0で20人月、a=3.0で30人月になる。自社実績で係数を校正できる。"
 related_articles:
   - /fe/function-point-effort/
   - /fe/function-point-method/
@@ -23,6 +28,10 @@ related_articles:
 特に重要なのは、**標準的な係数でも概算は可能だが、自社の開発実績で係数を校正すると、実態に合った見積りに近づけられる**という点です。
 
 このページは、COCOMOの仕組みと見積りの考え方が中心です。機能数から規模（FP）を計算する方法は[ファンクションポイント法](/fe/function-point-method/)、FPを工数に換算する計算は[FPから工数を計算する方法](/fe/function-point-effort/)で説明しています。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cocomo-effort-estimation.png" width="1200" height="630" alt="COCOMOの説明用モデルで規模10 KLOC、指数b=1と仮定すると、係数a=2.0で20人月、a=3.0で30人月になる。自社実績で係数を校正できる。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
@@ -48,12 +57,37 @@ related_articles:
 
 ### 規模・工数・工期・生産性を区別する
 
-| 用語 | 意味 | 例 |
-|---|---|---|
-| 規模 | 作るソフトウェアの大きさ | 10 KLOC（約1万行） |
-| 工数 | 開発に必要な作業の総量 | 30人月 |
-| 工期 | 開始から完了までの期間 | 6か月 |
-| 生産性 | 一定工数で開発できる規模 | 1人月あたりのKLOCなど |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="fe-cocomo-term-c1" scope="col" role="columnheader">用語</th>
+      <th id="fe-cocomo-term-c2" scope="col" role="columnheader">意味</th>
+      <th id="fe-cocomo-term-c3" scope="col" role="columnheader">例</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="fe-cocomo-term-r1" scope="row" role="rowheader" headers="fe-cocomo-term-c1">規模</th>
+      <td role="cell" headers="fe-cocomo-term-r1 fe-cocomo-term-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>作るソフトウェアの大きさ</td>
+      <td role="cell" headers="fe-cocomo-term-r1 fe-cocomo-term-c3"><span class="study-comparison__label" aria-hidden="true">例</span>10 KLOC（約1万行）</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-cocomo-term-r2" scope="row" role="rowheader" headers="fe-cocomo-term-c1">工数</th>
+      <td role="cell" headers="fe-cocomo-term-r2 fe-cocomo-term-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>開発に必要な作業の総量</td>
+      <td role="cell" headers="fe-cocomo-term-r2 fe-cocomo-term-c3"><span class="study-comparison__label" aria-hidden="true">例</span>30人月</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-cocomo-term-r3" scope="row" role="rowheader" headers="fe-cocomo-term-c1">工期</th>
+      <td role="cell" headers="fe-cocomo-term-r3 fe-cocomo-term-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>開始から完了までの期間</td>
+      <td role="cell" headers="fe-cocomo-term-r3 fe-cocomo-term-c3"><span class="study-comparison__label" aria-hidden="true">例</span>6か月</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-cocomo-term-r4" scope="row" role="rowheader" headers="fe-cocomo-term-c1">生産性</th>
+      <td role="cell" headers="fe-cocomo-term-r4 fe-cocomo-term-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>一定工数で開発できる規模</td>
+      <td role="cell" headers="fe-cocomo-term-r4 fe-cocomo-term-c3"><span class="study-comparison__label" aria-hidden="true">例</span>1人月あたりのKLOCなど</td>
+    </tr>
+  </tbody>
+</table>
 
 例えば、30人月という工数は、**30人で必ず1か月で終わる**という意味ではありません。人数を増やすと連絡・教育・調整の負担も増えるため、工数と工期は区別します。
 
@@ -75,11 +109,16 @@ COCOMOには複数のモデルがあり、COCOMO IIでは規模の指数や工�
 
 仕組みを理解するため、上の式で指数 $b=1$ と仮定し、規模を10 KLOCとした単純な例を考えます。
 
-| 仮定した係数a | 見積工数 |
-|---:|---:|
-| 2.0 | 20人月 |
-| 2.5 | 25人月 |
-| 3.0 | 30人月 |
+<table class="fe-cocomo-effort-table">
+  <thead>
+    <tr><th id="fe-cocomo-coefficient" scope="col">仮定した係数a</th><th id="fe-cocomo-effort" scope="col">見積工数</th></tr>
+  </thead>
+  <tbody>
+    <tr><th id="fe-cocomo-effort-r1" scope="row" headers="fe-cocomo-coefficient">2.0</th><td headers="fe-cocomo-effort-r1 fe-cocomo-effort">20人月</td></tr>
+    <tr><th id="fe-cocomo-effort-r2" scope="row" headers="fe-cocomo-coefficient">2.5</th><td headers="fe-cocomo-effort-r2 fe-cocomo-effort">25人月</td></tr>
+    <tr><th id="fe-cocomo-effort-r3" scope="row" headers="fe-cocomo-coefficient">3.0</th><td headers="fe-cocomo-effort-r3 fe-cocomo-effort">30人月</td></tr>
+  </tbody>
+</table>
 
 例えば $a=2.5$ なら、
 
@@ -107,6 +146,10 @@ $$
 </figure>
 
 <style>
+table.fe-cocomo-effort-table{display:table;width:100%;max-width:100%;table-layout:fixed;white-space:normal;overflow-x:visible}
+table.fe-cocomo-effort-table th,table.fe-cocomo-effort-table td{white-space:normal;line-break:strict;word-break:normal;overflow-wrap:break-word;text-align:right;box-sizing:border-box}
+table.fe-cocomo-effort-table tbody th{font-weight:normal}
+@media(max-width:640px){table.fe-cocomo-effort-table th,table.fe-cocomo-effort-table td{padding:8px}}
 .fe-cocomo-diagram{max-width:620px;margin:1.2rem auto;padding:1rem;border:1px solid #b8c5ce;border-radius:12px;background:#f7f9fb;color:#223744}
 .fe-cocomo-diagram figcaption{font-size:1rem;line-height:1.6;margin-bottom:.9rem}
 .fe-cocomo-diagram__steps{display:flex;flex-direction:column;align-items:stretch;gap:0}
