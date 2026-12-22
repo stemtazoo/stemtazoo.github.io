@@ -4,7 +4,12 @@ title: ハッシュ関数の衝突とは？SHA-1の弱点を整理【SG試験】
 description: "ハッシュ関数の衝突を異なるデータが同じハッシュ値になる弱点として整理し、SHA-1の危険性、改ざん検知や電子署名への影響、暗号化との混同を防ぎます。一方向性、同一性確認、署名検証で何が崩れるかをSG試験の選択肢から判断します。"
 permalink: /sg/hash-collision/
 tags: [sg, sg-security-overview, crypto_auth, threat_vulnerability]
-last_modified_at: 2026-07-02
+last_modified_at: 2026-12-22
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/hash-collision.png
+  width: 1732
+  height: 908
+  alt: "異なるデータAとデータBをそれぞれ同じハッシュ関数で処理すると、どちらもハッシュ値Xになる衝突の図。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ SG試験では、**SHA-1などのハッシュ関数の弱点として、改ざ�
 
 そのため、理論上は、別々のデータが同じハッシュ値になる可能性があります。  
 これが「衝突」です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/hash-collision.png" width="1732" height="908" alt="異なるデータAとデータBをそれぞれ同じハッシュ関数で処理すると、どちらもハッシュ値Xになる衝突の図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 衝突は、別々の人が同じ番号札を持ってしまうようなイメージです。
