@@ -46,21 +46,55 @@ SG試験では、**SHA-1などのハッシュ関数の弱点として、改ざ�
 
 SHA-1の安全性低下については、CRYPTRECの[SHA-1の安全性低下について](https://www.cryptrec.go.jp/topics/cryptrec-er-0001-2016.html)でも、衝突発見と電子署名などへの影響が整理されています。
 
-| 観点 | 内容 |
-|---|---|
-| 対象 | ハッシュ関数 |
-| 状態 | 異なる入力から同じハッシュ値が出る |
-| 問題点 | データの同一性確認が難しくなる |
-| 影響 | 改ざん検知、電子署名などの信頼性低下 |
-| 関連用語 | 衝突耐性、SHA-1、SHA-2、メッセージダイジェスト |
+<table class="study-comparison study-comparison--stack" id="sg-hash-collision-overview" role="table" aria-label="ハッシュ関数の衝突の概要">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-hash-collision-overview-col-1">観点</th><th scope="col" role="columnheader" id="sg-hash-collision-overview-col-2">内容</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-overview-row-1">対象</th>
+      <td role="cell" headers="sg-hash-collision-overview-row-1 sg-hash-collision-overview-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>ハッシュ関数</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-overview-row-2">状態</th>
+      <td role="cell" headers="sg-hash-collision-overview-row-2 sg-hash-collision-overview-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>異なる入力から同じハッシュ値が出る</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-overview-row-3">問題点</th>
+      <td role="cell" headers="sg-hash-collision-overview-row-3 sg-hash-collision-overview-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>データの同一性確認が難しくなる</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-overview-row-4">影響</th>
+      <td role="cell" headers="sg-hash-collision-overview-row-4 sg-hash-collision-overview-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>改ざん検知、電子署名などの信頼性低下</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-overview-row-5">関連用語</th>
+      <td role="cell" headers="sg-hash-collision-overview-row-5 sg-hash-collision-overview-col-2"><span class="study-comparison__label" aria-hidden="true">内容</span>衝突耐性、SHA-1、SHA-2、メッセージダイジェスト</td>
+    </tr>
+  </tbody>
+</table>
 
 ハッシュ関数では、次のような性質が重要です。
 
-| 性質 | 意味 |
-|---|---|
-| 一方向性 | ハッシュ値から元データを求めにくい |
-| 衝突耐性 | 同じハッシュ値になる別データを見つけにくい |
-| 改ざん検知 | データ変更によりハッシュ値が変わる |
+<table class="study-comparison study-comparison--stack" id="sg-hash-collision-properties" role="table" aria-label="ハッシュ関数の性質">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-hash-collision-properties-col-1">性質</th><th scope="col" role="columnheader" id="sg-hash-collision-properties-col-2">意味</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-properties-row-1">一方向性</th>
+      <td role="cell" headers="sg-hash-collision-properties-row-1 sg-hash-collision-properties-col-2"><span class="study-comparison__label" aria-hidden="true">意味</span>ハッシュ値から元データを求めにくい</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-properties-row-2">衝突耐性</th>
+      <td role="cell" headers="sg-hash-collision-properties-row-2 sg-hash-collision-properties-col-2"><span class="study-comparison__label" aria-hidden="true">意味</span>同じハッシュ値になる別データを見つけにくい</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-properties-row-3">改ざん検知</th>
+      <td role="cell" headers="sg-hash-collision-properties-row-3 sg-hash-collision-properties-col-2"><span class="study-comparison__label" aria-hidden="true">意味</span>データ変更によりハッシュ値が変わる</td>
+    </tr>
+  </tbody>
+</table>
 
 この中で、衝突と特に関係が深いのが**衝突耐性**です。
 
@@ -70,12 +104,29 @@ SHA-1の安全性低下については、CRYPTRECの[SHA-1の安全性低下に�
 ## どんな場面で使う？
 衝突は、ハッシュ値を使ってデータの正しさを確認する場面で問題になります。
 
-| 場面 | 衝突が起きると困る理由 |
-|---|---|
-| ファイルの改ざん検知 | 改ざん後も同じハッシュ値に見える可能性がある |
-| 電子署名 | 別の文書を正しい文書のように見せかけられる可能性がある |
-| 証明書 | 信頼してはいけない証明書を信頼してしまうリスクがある |
-| ソフトウェア配布 | 偽ファイルを正規ファイルのように見せるリスクがある |
+<table class="study-comparison study-comparison--stack" id="sg-hash-collision-impacts" role="table" aria-label="衝突が問題になる場面">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-hash-collision-impacts-col-1">場面</th><th scope="col" role="columnheader" id="sg-hash-collision-impacts-col-2">衝突が起きると困る理由</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-impacts-row-1">ファイルの改ざん検知</th>
+      <td role="cell" headers="sg-hash-collision-impacts-row-1 sg-hash-collision-impacts-col-2"><span class="study-comparison__label" aria-hidden="true">衝突が起きると困る理由</span>改ざん後も同じハッシュ値に見える可能性がある</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-impacts-row-2">電子署名</th>
+      <td role="cell" headers="sg-hash-collision-impacts-row-2 sg-hash-collision-impacts-col-2"><span class="study-comparison__label" aria-hidden="true">衝突が起きると困る理由</span>別の文書を正しい文書のように見せかけられる可能性がある</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-impacts-row-3">証明書</th>
+      <td role="cell" headers="sg-hash-collision-impacts-row-3 sg-hash-collision-impacts-col-2"><span class="study-comparison__label" aria-hidden="true">衝突が起きると困る理由</span>信頼してはいけない証明書を信頼してしまうリスクがある</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-impacts-row-4">ソフトウェア配布</th>
+      <td role="cell" headers="sg-hash-collision-impacts-row-4 sg-hash-collision-impacts-col-2"><span class="study-comparison__label" aria-hidden="true">衝突が起きると困る理由</span>偽ファイルを正規ファイルのように見せるリスクがある</td>
+    </tr>
+  </tbody>
+</table>
 
 特に電子署名では、文書全体ではなく、文書から作ったハッシュ値に署名することがあります。
 
@@ -89,12 +140,29 @@ SHA-1は、ハッシュ関数の一つです。
 
 SG試験では、SHA-1が出てきたときに、次のように整理すると判断しやすいです。
 
-| 用語 | 試験での見方 |
-|---|---|
-| SHA-1 | ハッシュ関数。ただし衝突への注意が必要 |
-| SHA-2 | SHA-1より安全性を高めたハッシュ関数群 |
-| SHA-256 | SHA-2に含まれる代表的なハッシュ関数 |
-| 衝突 | 異なる入力で同じハッシュ値になること |
+<table class="study-comparison study-comparison--stack" id="sg-hash-collision-sha" role="table" aria-label="SHA-1と関連用語">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-hash-collision-sha-col-1">用語</th><th scope="col" role="columnheader" id="sg-hash-collision-sha-col-2">試験での見方</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-sha-row-1">SHA-1</th>
+      <td role="cell" headers="sg-hash-collision-sha-row-1 sg-hash-collision-sha-col-2"><span class="study-comparison__label" aria-hidden="true">試験での見方</span>ハッシュ関数。ただし衝突への注意が必要</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-sha-row-2">SHA-2</th>
+      <td role="cell" headers="sg-hash-collision-sha-row-2 sg-hash-collision-sha-col-2"><span class="study-comparison__label" aria-hidden="true">試験での見方</span>SHA-1より安全性を高めたハッシュ関数群</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-sha-row-3">SHA-256</th>
+      <td role="cell" headers="sg-hash-collision-sha-row-3 sg-hash-collision-sha-col-2"><span class="study-comparison__label" aria-hidden="true">試験での見方</span>SHA-2に含まれる代表的なハッシュ関数</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-sha-row-4">衝突</th>
+      <td role="cell" headers="sg-hash-collision-sha-row-4 sg-hash-collision-sha-col-2"><span class="study-comparison__label" aria-hidden="true">試験での見方</span>異なる入力で同じハッシュ値になること</td>
+    </tr>
+  </tbody>
+</table>
 
 「SHA-1＝暗号化方式」ではありません。  
 SHA-1は、あくまでハッシュ関数です。
@@ -106,11 +174,25 @@ SHA-1は、あくまでハッシュ関数です。
 衝突は、**別々のデータが同じハッシュ値になること**です。  
 ハッシュ値から元データを取り出せる、という話ではありません。
 
-| 用語 | 意味 |
-|---|---|
-| 衝突 | 異なる入力で同じハッシュ値になる |
-| 復号 | 暗号文を元の平文に戻す |
-| 解析 | 秘密情報や元データを推測する |
+<table class="study-comparison study-comparison--stack" id="sg-hash-collision-terms" role="table" aria-label="衝突・復号・解析の違い">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-hash-collision-terms-col-1">用語</th><th scope="col" role="columnheader" id="sg-hash-collision-terms-col-2">意味</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-terms-row-1">衝突</th>
+      <td role="cell" headers="sg-hash-collision-terms-row-1 sg-hash-collision-terms-col-2"><span class="study-comparison__label" aria-hidden="true">意味</span>異なる入力で同じハッシュ値になる</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-terms-row-2">復号</th>
+      <td role="cell" headers="sg-hash-collision-terms-row-2 sg-hash-collision-terms-col-2"><span class="study-comparison__label" aria-hidden="true">意味</span>暗号文を元の平文に戻す</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-hash-collision-terms-row-3">解析</th>
+      <td role="cell" headers="sg-hash-collision-terms-row-3 sg-hash-collision-terms-col-2"><span class="study-comparison__label" aria-hidden="true">意味</span>秘密情報や元データを推測する</td>
+    </tr>
+  </tbody>
+</table>
 
 「復号」「元に戻す」という表現が出たら、ハッシュ関数の衝突とは別の話です。
 
