@@ -24,12 +24,33 @@ image:
 
 SG試験では、次の役割を切り分けます。
 
-| 用語 | 役割 | 判断キーワード |
-|---|---|---|
-| JVN | 脆弱性情報や対策情報を公開するポータル | 最新情報、影響、対策、回避策 |
-| JVN iPedia | 公開済みの脆弱性情報を蓄積・検索するデータベース | 検索、蓄積、過去情報 |
-| CVSS | 脆弱性の深刻度を数値で表す評価指標 | スコア、深刻度 |
-| IPA・JPCERT/CC | JVNを共同運営する組織 | 組織、運営主体 |
+<table class="study-comparison study-comparison--stack" id="jvn-terms" role="table" aria-label="JVNに関連する用語と判断キーワード">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="jvn-terms-col-1">用語</th><th scope="col" role="columnheader" id="jvn-terms-col-2">役割</th><th scope="col" role="columnheader" id="jvn-terms-col-3">判断キーワード</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-terms-row-1" headers="jvn-terms-col-1">JVN</th>
+      <td role="cell" headers="jvn-terms-row-1 jvn-terms-col-2"><span class="study-comparison__label" aria-hidden="true">役割</span>脆弱性情報や対策情報を公開するポータル</td>
+      <td role="cell" headers="jvn-terms-row-1 jvn-terms-col-3"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>最新情報、影響、対策、回避策</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-terms-row-2" headers="jvn-terms-col-1">JVN iPedia</th>
+      <td role="cell" headers="jvn-terms-row-2 jvn-terms-col-2"><span class="study-comparison__label" aria-hidden="true">役割</span>公開済みの脆弱性情報を蓄積・検索するデータベース</td>
+      <td role="cell" headers="jvn-terms-row-2 jvn-terms-col-3"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>検索、蓄積、過去情報</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-terms-row-3" headers="jvn-terms-col-1">CVSS</th>
+      <td role="cell" headers="jvn-terms-row-3 jvn-terms-col-2"><span class="study-comparison__label" aria-hidden="true">役割</span>脆弱性の深刻度を数値で表す評価指標</td>
+      <td role="cell" headers="jvn-terms-row-3 jvn-terms-col-3"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>スコア、深刻度</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-terms-row-4" headers="jvn-terms-col-1">IPA・JPCERT/CC</th>
+      <td role="cell" headers="jvn-terms-row-4 jvn-terms-col-2"><span class="study-comparison__label" aria-hidden="true">役割</span>JVNを共同運営する組織</td>
+      <td role="cell" headers="jvn-terms-row-4 jvn-terms-col-3"><span class="study-comparison__label" aria-hidden="true">判断キーワード</span>組織、運営主体</td>
+    </tr>
+  </tbody>
+</table>
 
 迷ったら、**「情報を見る場所」「蓄積情報を検索する場所」「深刻度を評価する尺度」「運営する組織」**のどれかを確認します。
 
@@ -63,36 +84,96 @@ JVNは、IPA（情報処理推進機構）とJPCERT/CCが共同で運営する�
 
 JVNで確認できる主な内容は次のとおりです。
 
-| 内容 | 確認できること |
-|---|---|
-| 脆弱性の概要 | どのような問題があるか |
-| 影響を受ける製品 | 対象製品やバージョン |
-| 想定される影響 | 情報漏えい、サービス停止など |
-| 対策 | パッチ適用、アップデートなど |
-| 回避策 | 機能停止、設定変更、アクセス制限など |
-| 参考情報 | ベンダ情報、識別番号、関連リンクなど |
+<table class="study-comparison study-comparison--stack" id="jvn-information" role="table" aria-label="JVNで確認できる内容">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="jvn-information-col-1">内容</th><th scope="col" role="columnheader" id="jvn-information-col-2">確認できること</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-information-row-1" headers="jvn-information-col-1">脆弱性の概要</th>
+      <td role="cell" headers="jvn-information-row-1 jvn-information-col-2"><span class="study-comparison__label" aria-hidden="true">確認できること</span>どのような問題があるか</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-information-row-2" headers="jvn-information-col-1">影響を受ける製品</th>
+      <td role="cell" headers="jvn-information-row-2 jvn-information-col-2"><span class="study-comparison__label" aria-hidden="true">確認できること</span>対象製品やバージョン</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-information-row-3" headers="jvn-information-col-1">想定される影響</th>
+      <td role="cell" headers="jvn-information-row-3 jvn-information-col-2"><span class="study-comparison__label" aria-hidden="true">確認できること</span>情報漏えい、サービス停止など</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-information-row-4" headers="jvn-information-col-1">対策</th>
+      <td role="cell" headers="jvn-information-row-4 jvn-information-col-2"><span class="study-comparison__label" aria-hidden="true">確認できること</span>パッチ適用、アップデートなど</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-information-row-5" headers="jvn-information-col-1">回避策</th>
+      <td role="cell" headers="jvn-information-row-5 jvn-information-col-2"><span class="study-comparison__label" aria-hidden="true">確認できること</span>機能停止、設定変更、アクセス制限など</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-information-row-6" headers="jvn-information-col-1">参考情報</th>
+      <td role="cell" headers="jvn-information-row-6 jvn-information-col-2"><span class="study-comparison__label" aria-hidden="true">確認できること</span>ベンダ情報、識別番号、関連リンクなど</td>
+    </tr>
+  </tbody>
+</table>
 
 公式情報は、[JVN](https://jvn.jp/)で確認できます。
 
 ### JVNとJVN iPediaの違い
 
-| 観点 | JVN | JVN iPedia |
-|---|---|---|
-| 主な役割 | 脆弱性情報と対策情報を公開する | 脆弱性情報を蓄積して検索できるようにする |
-| 向いている使い方 | 新しい情報や個別の注意事項を確認する | 製品名などの条件から過去情報を調べる |
-| 試験キーワード | 公開、注意喚起、対策・回避策 | データベース、検索、蓄積 |
+<table class="study-comparison study-comparison--pair" id="jvn-ipedia-comparison" role="table" aria-label="JVNとJVN iPediaの比較">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="jvn-ipedia-comparison-col-1">観点</th><th scope="col" role="columnheader" id="jvn-ipedia-comparison-col-2">JVN</th><th scope="col" role="columnheader" id="jvn-ipedia-comparison-col-3">JVN iPedia</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-ipedia-comparison-row-1" headers="jvn-ipedia-comparison-col-1">主な役割</th>
+      <td role="cell" headers="jvn-ipedia-comparison-row-1 jvn-ipedia-comparison-col-2"><span class="study-comparison__label" aria-hidden="true">JVN</span>脆弱性情報と対策情報を公開する</td>
+      <td role="cell" headers="jvn-ipedia-comparison-row-1 jvn-ipedia-comparison-col-3"><span class="study-comparison__label" aria-hidden="true">JVN iPedia</span>脆弱性情報を蓄積して検索できるようにする</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-ipedia-comparison-row-2" headers="jvn-ipedia-comparison-col-1">向いている使い方</th>
+      <td role="cell" headers="jvn-ipedia-comparison-row-2 jvn-ipedia-comparison-col-2"><span class="study-comparison__label" aria-hidden="true">JVN</span>新しい情報や個別の注意事項を確認する</td>
+      <td role="cell" headers="jvn-ipedia-comparison-row-2 jvn-ipedia-comparison-col-3"><span class="study-comparison__label" aria-hidden="true">JVN iPedia</span>製品名などの条件から過去情報を調べる</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-ipedia-comparison-row-3" headers="jvn-ipedia-comparison-col-1">試験キーワード</th>
+      <td role="cell" headers="jvn-ipedia-comparison-row-3 jvn-ipedia-comparison-col-2"><span class="study-comparison__label" aria-hidden="true">JVN</span>公開、注意喚起、対策・回避策</td>
+      <td role="cell" headers="jvn-ipedia-comparison-row-3 jvn-ipedia-comparison-col-3"><span class="study-comparison__label" aria-hidden="true">JVN iPedia</span>データベース、検索、蓄積</td>
+    </tr>
+  </tbody>
+</table>
 
 JVN iPediaは、[JVN iPedia 脆弱性対策情報データベース](https://jvndb.jvn.jp/)で確認できます。
 
 ### 関連する用語との役割分担
 
-| 用語・組織 | 主な役割 |
-|---|---|
-| IPA | 情報セキュリティの支援、啓発、制度運用などを行う組織 |
-| JPCERT/CC | インシデント対応や脆弱性情報の調整を行う組織 |
-| JVN | 調整された脆弱性情報や対策情報を公開するサイト |
-| CVE | 脆弱性を識別するための共通番号 |
-| CVSS | 脆弱性の深刻度を評価する尺度 |
+<table class="study-comparison study-comparison--stack" id="jvn-roles" role="table" aria-label="関連する用語と組織の役割分担">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="jvn-roles-col-1">用語・組織</th><th scope="col" role="columnheader" id="jvn-roles-col-2">主な役割</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-roles-row-1" headers="jvn-roles-col-1">IPA</th>
+      <td role="cell" headers="jvn-roles-row-1 jvn-roles-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>情報セキュリティの支援、啓発、制度運用などを行う組織</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-roles-row-2" headers="jvn-roles-col-1">JPCERT/CC</th>
+      <td role="cell" headers="jvn-roles-row-2 jvn-roles-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>インシデント対応や脆弱性情報の調整を行う組織</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-roles-row-3" headers="jvn-roles-col-1">JVN</th>
+      <td role="cell" headers="jvn-roles-row-3 jvn-roles-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>調整された脆弱性情報や対策情報を公開するサイト</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-roles-row-4" headers="jvn-roles-col-1">CVE</th>
+      <td role="cell" headers="jvn-roles-row-4 jvn-roles-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>脆弱性を識別するための共通番号</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="jvn-roles-row-5" headers="jvn-roles-col-1">CVSS</th>
+      <td role="cell" headers="jvn-roles-row-5 jvn-roles-col-2"><span class="study-comparison__label" aria-hidden="true">主な役割</span>脆弱性の深刻度を評価する尺度</td>
+    </tr>
+  </tbody>
+</table>
 
 SG試験では、**組織・公開サイト・識別番号・評価指標**を混同しないことが重要です。
 
