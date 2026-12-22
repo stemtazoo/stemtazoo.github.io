@@ -5,7 +5,7 @@ description: CSIRTは、組織内外のセキュリティ事故に対して連�
 permalink: /sg/csirt/  
 tags: [sg, sg-security-management]  
 next: /sg/nisc/  
-last_modified_at: 2026-06-24
+last_modified_at: 2026-12-23
 ---
 
 ## まず結論  
@@ -38,22 +38,38 @@ CSIRTはまさにそれで、
 ---
 
 ## 定義・仕組み  
-CSIRT（Computer Security Incident Response Team）は、  
-
-- インシデントの  
-  - 検知  
-  - 分析  
-  - 対応  
-  - 復旧  
-を行うチームや機能の総称です。  
+CSIRT（シーサート：Computer Security Incident Response Team）は、対象となる組織や利用者のセキュリティインシデントに備え、調査・対応・復旧を支援または調整するチームや機能の総称です。実際の作業範囲は組織や委任された役割によって異なります。
 
 ---
 
-### 基本の役割（共通）  
-1. インシデントの検知  
-2. 影響範囲の調査  
-3. 被害拡大の防止  
-4. 原因分析と再発防止  
+### 平時・有事・事後の役割
+
+事故が起きてから動くだけでなく、普段から対応できる体制を整えます。
+
+<table class="study-comparison study-comparison--stack" role="table" aria-label="組織内CSIRTの活動段階">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="csirt-phase-col-0" scope="col" role="columnheader">段階</th>
+      <th id="csirt-phase-col-1" scope="col" role="columnheader">主な役割</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="csirt-phase-row-0" scope="row" role="rowheader" headers="csirt-phase-col-0">平時（備え）</th>
+      <td role="cell" headers="csirt-phase-row-0 csirt-phase-col-1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>脅威・脆弱性情報の収集、対応手順や連絡網の整備、訓練</td>
+    </tr>
+    <tr role="row">
+      <th id="csirt-phase-row-1" scope="row" role="rowheader" headers="csirt-phase-col-0">有事（対応）</th>
+      <td role="cell" headers="csirt-phase-row-1 csirt-phase-col-1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>報告受付、影響範囲の調査、関係部署と封じ込めや復旧を調整</td>
+    </tr>
+    <tr role="row">
+      <th id="csirt-phase-row-2" scope="row" role="rowheader" headers="csirt-phase-col-0">事後（改善）</th>
+      <td role="cell" headers="csirt-phase-row-2 csirt-phase-col-1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>原因の振り返り、再発防止策の検討、手順や訓練の見直し</td>
+    </tr>
+  </tbody>
+</table>
+
+たとえば社内PCに不審な動作が見つかった場合、組織内CSIRTは関係部署と影響を確認し、必要な隔離や復旧を調整します。実作業は担当部署と分担することがあります。
 
 ---
 
@@ -119,7 +135,7 @@ CSIRT（Computer Security Incident Response Team）は、
 
 ### 使うと誤解しやすい場面  
 - ❌ 外部の相談窓口だけ（それはコーディネーション系CSIRT）  
-- ❌ 経営判断を行う組織（それはISMSや経営層）  
+- ❌ 経営方針の決定そのものを担う組織（CSIRTは経営層の判断を支援することがある）  
 
 ---
 
@@ -138,9 +154,11 @@ CSIRT（Computer Security Incident Response Team）は、
 
 ### ② SOCとの違い  
 - SOC：監視・検知が中心  
-- CSIRT：**対応・復旧まで行う**  
+- 組織内CSIRT：**インシデント対応・復旧の調整が中心**
 
-👉 「対応するか？」で切る  
+SOCも定められた手順で初動対応を担う場合があります。試験では「監視・検知」と「事故対応全体の調整」のどちらが主役かを見ます。
+
+SOC・CSIRT・JPCERT/CCの関係や連携の流れは、[3組織の役割比較](/sg/soc-csirt-jpcert/)で図と表を使って整理しています。
 
 ---
 
@@ -149,6 +167,12 @@ CSIRT（Computer Security Incident Response Team）は、
 - CSIRT：**実働部隊**  
 
 👉 「ルール」か「現場」か  
+
+### ④ PSIRTとの違い
+- PSIRT（Product Security Incident Response Team）：提供する製品・サービスの脆弱性報告の受付、分析、修正・情報公開などが中心
+- 組織内CSIRT：自組織のIT環境で発生したインシデントへの対応が中心
+
+両者は連携することもあります。試験では対象が「自社のIT環境」か「提供する製品・サービス」かを見ます。
 
 ---
 
@@ -193,6 +217,8 @@ CSIRTは「インシデント発生後に、調査・対応・復旧まで動く
 👉 **「誰のために動くか（自社か外部か）」で切る**
 
 ## 公式情報・参考リンク
+- [JPCERT/CC｜CSIRTガイド（平時・有事・事後の活動）](https://www.jpcert.or.jp/csirt_material/files/guide_ver1.0_20211130.pdf)
+- [FIRST｜Team Types Within the Context of Services Frameworks v1.2（CSIRT・PSIRT・SOC）](https://www.first.org/standards/frameworks/csirts/team-type_1-2)
 - [JPCERT/CC｜脆弱性情報ハンドリング](https://www.jpcert.or.jp/vh/)
 - [IPA｜セキュリティインシデント対応机上演習教材](https://www.ipa.go.jp/security/anshin/mgdayori20210720.html)
 
