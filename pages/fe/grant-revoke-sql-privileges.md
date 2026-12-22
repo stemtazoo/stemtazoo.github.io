@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 40
 date: 2026-09-15
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-22
 ---
 
 ## まず結論
@@ -80,6 +80,53 @@ ON employees
 TO user_a;
 ```
 
+### GRANT文の使い方：何を・どの表に・誰に
+
+構文は、次の3つの項目に分けて読むと理解しやすくなります。
+
+- `GRANT UPDATE`：何を許可するか（更新）
+- `ON employees`：どの表に対する権限か（従業員表）
+- `TO user_a`：誰に許可するか（利用者A）
+
+次の例では、表と利用者が既に存在し、実行者には権限を付与できる権限があるものとします。まずはそれぞれ独立した例として読みましょう。
+
+#### 1つの権限を与える
+
+```sql
+GRANT SELECT ON employees TO user_a;
+GRANT INSERT ON employees TO user_a;
+GRANT UPDATE ON employees TO user_a;
+GRANT DELETE ON employees TO user_a;
+```
+
+上から順に、閲覧、行の追加、値の更新、行の削除を許可します。例えば `GRANT SELECT` を実行しても検索結果が表示されるわけではありません。利用者がその後に `SELECT` 文を実行できるようにする命令です。
+
+#### 複数の権限をまとめて与える
+
+```sql
+GRANT SELECT, INSERT
+ON employees
+TO user_a;
+```
+
+閲覧と追加の2つの権限を一度に付与します。この命令だけでは更新や削除の権限は付与されません。
+
+`ALL PRIVILEGES` を指定すると対象オブジェクトについて付与可能なすべての権限をまとめて指定できます。ただし、必要のない権限まで与えないよう、通常は必要な権限だけを選ぶことが重要です。
+
+#### WITH GRANT OPTION：ほかの利用者にも権限を与えられる
+
+```sql
+GRANT SELECT ON employees
+TO user_a WITH GRANT OPTION;
+```
+
+通常の権限付与では利用者A自身が表を参照できます。さらに `WITH GRANT OPTION` を指定すると、利用者Aはその参照権限を別の利用者にも付与できます。
+
+- 通常の GRANT：管理者 → A（参照できる）
+- WITH GRANT OPTION：管理者 → A → B（AがBにも参照権限を付与できる）
+
+自分が操作できることと、その操作を他人に許可できることは別の権限です。
+
 ### REVOKE文
 
 `REVOKE` は、付与済みの権限を取り消すときに使います。
@@ -124,6 +171,88 @@ FROM user_a;
 削除する権限を与える
 → GRANT DELETE
 ```
+
+### GRANTとREVOKEを続けて使う例
+
+入力担当者に閲覧・追加を許可した後、閲覧だけの担当になった場合を考えます。
+
+```sql
+GRANT SELECT, INSERT
+ON employees TO user_a;
+
+REVOKE INSERT
+ON employees FROM user_a;
+```
+
+- 付与前：閲覧も追加も不可
+- GRANT後：閲覧と追加が可能
+- REVOKE後：閲覧は可能、追加は不可
+
+REVOKEは権限を取り消す命令であり、過去に追加した行を削除する命令ではありません。構文では、付与先を指定する `TO` と取消し対象を指定する `FROM` を区別しましょう。
+
+ここでは他のロールなどから権限を得ていない場合を想定しています。実際のDBMSでは別のロールや全員向けの権限が残っていると、直接付与した権限を取り消しても操作できる場合があります。SQLの細かな構文や権限体系はDBMSによって異なります。
+
+参考：[PostgreSQL公式マニュアル：GRANT](https://www.postgresql.org/docs/current/sql-grant.html)、[REVOKE](https://www.postgresql.org/docs/current/sql-revoke.html)（表の権限、再付与の例）。
+
+### 触って覚える：権限の付与・取消し
+
+見るポイント：ボタンを押して、利用者Aが行える操作とSQL文がどのように変わるか確認しましょう。最初は閲覧のみ可能です。ほかの経路からの権限付与はないと仮定した学習用モデルであり、実際のデータベースには接続しません。
+
+{% include study_demo_assets.html %}
+
+<div id="fe-grant-demo" class="study-demo" hidden>
+  <p><strong>対象：</strong> employees 表 / user_a</p>
+  <div class="fe-grant-controls">
+    <button type="button" data-priv="SELECT">SELECT：許可済み（取消す）</button>
+    <button type="button" data-priv="INSERT">INSERT：未許可（付与する）</button>
+    <button type="button" data-priv="UPDATE">UPDATE：未許可（付与する）</button>
+    <button type="button" data-priv="DELETE">DELETE：未許可（付与する）</button>
+  </div>
+  <p><strong>直前のSQL</strong></p>
+  <pre class="fe-grant-sql"><code id="fe-grant-sql">初期状態（SELECTのみ許可）</code></pre>
+  <p id="fe-grant-status" role="status" aria-live="polite">現在の許可：SELECT</p>
+  <button type="button" id="fe-grant-reset">最初から</button>
+</div>
+
+<style>
+#fe-grant-demo{margin:1rem 0;padding:12px;border:1px solid #94a3b8;border-radius:10px}
+#fe-grant-demo .fe-grant-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fe-grant-demo button{min-width:0;min-height:44px;padding:8px;border:1px solid #64748b;border-radius:6px;background:#f1f5f9;color:#172033;white-space:normal;overflow-wrap:anywhere;font:inherit;cursor:pointer}
+#fe-grant-demo button[data-allowed="true"]{background:#dcfce7;border-color:#15803d;color:#14532d}
+#fe-grant-demo button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+#fe-grant-demo .fe-grant-sql,#fe-grant-demo .fe-grant-sql code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:640px){#fe-grant-demo .fe-grant-controls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+(function(){
+  "use strict";
+  const root=document.getElementById("fe-grant-demo");
+  if(!root)return;
+  const buttons=Array.from(root.querySelectorAll("[data-priv]"));
+  const sql=root.querySelector("#fe-grant-sql");
+  const status=root.querySelector("#fe-grant-status");
+  let allowed=new Set(["SELECT"]);
+  function render(message){
+    buttons.forEach(button=>{
+      const p=button.dataset.priv,yes=allowed.has(p);
+      button.dataset.allowed=String(yes);
+      button.textContent=p+(yes?"：許可済み（取消す）":"：未許可（付与する）");
+    });
+    sql.textContent=message;
+    status.textContent="現在の許可："+(buttons.map(b=>b.dataset.priv).filter(p=>allowed.has(p)).join("、")||"なし");
+  }
+  buttons.forEach(button=>button.addEventListener("click",()=>{
+    const p=button.dataset.priv,yes=allowed.has(p);
+    if(yes)allowed.delete(p);else allowed.add(p);
+    render(yes?"REVOKE "+p+"\nON employees FROM user_a;":"GRANT "+p+"\nON employees TO user_a;");
+  }));
+  root.querySelector("#fe-grant-reset").addEventListener("click",()=>{
+    allowed=new Set(["SELECT"]);render("初期状態（SELECTのみ許可）");
+  });
+  render("初期状態（SELECTのみ許可）");
+  root.hidden=false;
+})();
+</script>
 
 ## 科目Aでどう出る？
 
