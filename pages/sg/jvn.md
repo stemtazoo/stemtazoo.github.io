@@ -6,12 +6,21 @@ permalink: /sg/jvn/
 prev: /sg/vulnerability-information-jvn-cve-cvss/
 next: /sg/cvss/
 tags: [sg, sg-security-management, incident_management, it_security_operations]
-last_modified_at: 2026-08-30
+last_modified_at: 2026-12-22
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/jvn.png
+  width: 1734
+  height: 907
+  alt: "JVNは脆弱性の対策情報を読むポータル、JVN iPediaは蓄積された脆弱性情報を検索するデータベース。"
 ---
 
 ## まず結論
 
 **JVN（Japan Vulnerability Notes）とは、ソフトウェアなどの脆弱性情報と、その対策・回避策を確認するためのポータルサイトです。**
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/jvn.png" width="1734" height="907" alt="JVNは脆弱性の対策情報を読むポータル、JVN iPediaは蓄積された脆弱性情報を検索するデータベース。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 SG試験では、次の役割を切り分けます。
 
