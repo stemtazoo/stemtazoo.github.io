@@ -6,7 +6,12 @@ permalink: /sg/panic-open/
 prev: /sg/interlock-gate/
 tags: [sg, sg-security-measures, access_control, physical_security]
 date: 2026-05-10
-last_modified_at: 2026-07-27
+last_modified_at: 2026-12-22
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/panic-open.png
+  width: 1733
+  height: 907
+  alt: "通常時は入退室ゲートを施錠・認証で管理し、非常時は自動解錠して避難経路を確保するパニックオープンの仕組み。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ SG試験では、
 と判断できればOKです。
 
 ポイントは、**不正入室を防ぐ仕組みではなく、人命を守るための仕組み**であることです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/panic-open.png" width="1733" height="907" alt="通常時は入退室ゲートを施錠・認証で管理し、非常時は自動解錠して避難経路を確保するパニックオープンの仕組み。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
