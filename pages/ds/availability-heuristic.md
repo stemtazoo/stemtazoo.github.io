@@ -3,13 +3,18 @@ layout: page
 title: 利用可能性ヒューリスティックとは？代表性ヒューリスティックとの違い【DS検定】
 description: 利用可能性ヒューリスティックは、思い出しやすい出来事ほど起こりやすいと判断してしまう傾向です。事故報道後のリスク評価や印象的な顧客事例に偏るビジネス判断を例に、代表性ヒューリスティック、確証バイアス、アンカリングとの違いを比較し、データの母数や発生率を確認すべき選択肢を見分けて判断の偏りを防ぎます。
 permalink: /ds/availability-heuristic/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/availability-heuristic.png
+  width: 1734
+  height: 907
+  alt: "利用可能性ヒューリスティックの図解。事故の報道を繰り返し見ると、実際の発生頻度を確認せずに事故が増えたように感じることがある。"
 categories: [business]
 tags: [ds, design]
 ds_area: foundation
 ds_section: logical-thinking
 prev: /ds/anchoring-effect/
 next: /ds/bi-operations-cheatsheet/
-last_modified_at: 2026-08-13
+last_modified_at: 2026-12-22
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -28,6 +33,10 @@ DS検定では、次の言葉が判断の手掛かりになります。
 - ニュースで繰り返し見た
 
 迷ったら、**実際の頻度ではなく、記憶から取り出しやすい情報で判断していないか**を確認します。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/availability-heuristic.png" width="1734" height="907" alt="利用可能性ヒューリスティックの図解。事故の報道を繰り返し見ると、実際の発生頻度を確認せずに事故が増えたように感じることがある。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
