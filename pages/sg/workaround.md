@@ -77,12 +77,33 @@ Japan Vulnerability Notes（JVN）の説明では、対策情報には「解決�
 
 ワークアラウンドとパッチの違いは、次のように整理できます。
 
-| 観点 | ワークアラウンド | パッチ |
-|---|---|---|
-| 位置づけ | 暫定対策・回避策 | 根本対策・修正プログラム |
-| 目的 | 悪用リスクや影響を下げる | 脆弱性そのものを修正する |
-| 実施例 | 機能停止、通信制限、設定変更 | 修正プログラム適用、アップデート |
-| 注意点 | リスクは残る | 適用検証や業務影響確認が必要 |
+<table class="study-comparison study-comparison--pair" id="sg-workaround-patch" role="table" aria-label="ワークアラウンドとパッチの比較">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-workaround-patch-col-1">観点</th><th scope="col" role="columnheader" id="sg-workaround-patch-col-2">ワークアラウンド</th><th scope="col" role="columnheader" id="sg-workaround-patch-col-3">パッチ</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-patch-row-1">位置づけ</th>
+      <td role="cell" headers="sg-workaround-patch-row-1 sg-workaround-patch-col-2"><span class="study-comparison__label" aria-hidden="true">ワークアラウンド</span>暫定対策・回避策</td>
+      <td role="cell" headers="sg-workaround-patch-row-1 sg-workaround-patch-col-3"><span class="study-comparison__label" aria-hidden="true">パッチ</span>根本対策・修正プログラム</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-patch-row-2">目的</th>
+      <td role="cell" headers="sg-workaround-patch-row-2 sg-workaround-patch-col-2"><span class="study-comparison__label" aria-hidden="true">ワークアラウンド</span>悪用リスクや影響を下げる</td>
+      <td role="cell" headers="sg-workaround-patch-row-2 sg-workaround-patch-col-3"><span class="study-comparison__label" aria-hidden="true">パッチ</span>脆弱性そのものを修正する</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-patch-row-3">実施例</th>
+      <td role="cell" headers="sg-workaround-patch-row-3 sg-workaround-patch-col-2"><span class="study-comparison__label" aria-hidden="true">ワークアラウンド</span>機能停止、通信制限、設定変更</td>
+      <td role="cell" headers="sg-workaround-patch-row-3 sg-workaround-patch-col-3"><span class="study-comparison__label" aria-hidden="true">パッチ</span>修正プログラム適用、アップデート</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-patch-row-4">注意点</th>
+      <td role="cell" headers="sg-workaround-patch-row-4 sg-workaround-patch-col-2"><span class="study-comparison__label" aria-hidden="true">ワークアラウンド</span>リスクは残る</td>
+      <td role="cell" headers="sg-workaround-patch-row-4 sg-workaround-patch-col-3"><span class="study-comparison__label" aria-hidden="true">パッチ</span>適用検証や業務影響確認が必要</td>
+    </tr>
+  </tbody>
+</table>
 
 ワークアラウンドの例としては、次のようなものがあります。
 
@@ -111,12 +132,29 @@ SG試験では、ワークアラウンドは「リスク低減」の一種とし
 
 例えば、次のような判断です。
 
-| 状況 | 適切な考え方 |
-|---|---|
-| パッチをすぐ適用できる | 原則としてパッチ適用を検討する |
-| パッチ適用に時間がかかる | ワークアラウンドで暫定的にリスクを下げる |
-| パッチがまだない | 回避策、アクセス制限、監視強化などを検討する |
-| 業務停止が大きい | リスクと業務影響を比較して段階的に対応する |
+<table class="study-comparison study-comparison--stack" id="sg-workaround-situations" role="table" aria-label="状況別の適切な考え方">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-workaround-situations-col-1">状況</th><th scope="col" role="columnheader" id="sg-workaround-situations-col-2">適切な考え方</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-situations-row-1">パッチをすぐ適用できる</th>
+      <td role="cell" headers="sg-workaround-situations-row-1 sg-workaround-situations-col-2"><span class="study-comparison__label" aria-hidden="true">適切な考え方</span>原則としてパッチ適用を検討する</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-situations-row-2">パッチ適用に時間がかかる</th>
+      <td role="cell" headers="sg-workaround-situations-row-2 sg-workaround-situations-col-2"><span class="study-comparison__label" aria-hidden="true">適切な考え方</span>ワークアラウンドで暫定的にリスクを下げる</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-situations-row-3">パッチがまだない</th>
+      <td role="cell" headers="sg-workaround-situations-row-3 sg-workaround-situations-col-2"><span class="study-comparison__label" aria-hidden="true">適切な考え方</span>回避策、アクセス制限、監視強化などを検討する</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-workaround-situations-row-4">業務停止が大きい</th>
+      <td role="cell" headers="sg-workaround-situations-row-4 sg-workaround-situations-col-2"><span class="study-comparison__label" aria-hidden="true">適切な考え方</span>リスクと業務影響を比較して段階的に対応する</td>
+    </tr>
+  </tbody>
+</table>
 
 ただし、ワークアラウンドを実施したからといって、パッチ管理が不要になるわけではありません。  
 ワークアラウンドは、正式な修正までのつなぎとして管理します。
