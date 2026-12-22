@@ -54,11 +54,25 @@ SG試験では、
 
 ### 基本の動き
 
-| 状況 | ゲートの動き |
-|---|---|
-| 通常時 | 認証された人だけ通過できる |
-| 火災発生時 | 自動的に解錠して避難できるようにする |
-| 停電時 | 解錠して閉じ込めを防ぐ場合がある |
+<table class="study-comparison study-comparison--stack" id="panic-open-basic" role="table" aria-label="状況ごとのゲートの動き">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="panic-open-basic-col-1">状況</th><th scope="col" role="columnheader" id="panic-open-basic-col-2">ゲートの動き</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="panic-open-basic-row-1">通常時</th>
+      <td role="cell" headers="panic-open-basic-row-1 panic-open-basic-col-2"><span class="study-comparison__label" aria-hidden="true">ゲートの動き</span>認証された人だけ通過できる</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="panic-open-basic-row-2">火災発生時</th>
+      <td role="cell" headers="panic-open-basic-row-2 panic-open-basic-col-2"><span class="study-comparison__label" aria-hidden="true">ゲートの動き</span>自動的に解錠して避難できるようにする</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="panic-open-basic-row-3">停電時</th>
+      <td role="cell" headers="panic-open-basic-row-3 panic-open-basic-col-2"><span class="study-comparison__label" aria-hidden="true">ゲートの動き</span>解錠して閉じ込めを防ぐ場合がある</td>
+    </tr>
+  </tbody>
+</table>
 
 ポイントは、
 
