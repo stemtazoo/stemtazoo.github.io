@@ -14,7 +14,7 @@ ds_area: foundation
 ds_section: data-understanding
 prev: /ds/primary-data/
 next: /ds/publickey-vs-symmetric/
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-22
 ---
 
 ## まず結論
@@ -29,12 +29,12 @@ last_modified_at: 2026-12-03
     <tr role="row">
       <th role="rowheader" scope="row" id="ds-primary-secondary-data-definition-r0" headers="ds-primary-secondary-data-definition-c0">一次データ</th>
       <td role="cell" headers="ds-primary-secondary-data-definition-r0 ds-primary-secondary-data-definition-c1"><span class="study-comparison__label" aria-hidden="true">判断基準</span>自分たちが目的に合わせて直接収集した</td>
-      <td role="cell" headers="ds-primary-secondary-data-definition-r0 ds-primary-secondary-data-definition-c2"><span class="study-comparison__label" aria-hidden="true">例</span>自社アンケート、実験結果、自社ログ</td>
+      <td role="cell" headers="ds-primary-secondary-data-definition-r0 ds-primary-secondary-data-definition-c2"><span class="study-comparison__label" aria-hidden="true">例</span>今回の調査用アンケート、実験結果、計測ログ</td>
     </tr>
     <tr role="row">
       <th role="rowheader" scope="row" id="ds-primary-secondary-data-definition-r1" headers="ds-primary-secondary-data-definition-c0">二次データ</th>
-      <td role="cell" headers="ds-primary-secondary-data-definition-r1 ds-primary-secondary-data-definition-c1"><span class="study-comparison__label" aria-hidden="true">判断基準</span>他者が収集・加工・公開した既存データを利用する</td>
-      <td role="cell" headers="ds-primary-secondary-data-definition-r1 ds-primary-secondary-data-definition-c2"><span class="study-comparison__label" aria-hidden="true">例</span>政府統計、調査会社レポート、新聞記事</td>
+      <td role="cell" headers="ds-primary-secondary-data-definition-r1 ds-primary-secondary-data-definition-c1"><span class="study-comparison__label" aria-hidden="true">判断基準</span>今回と別の目的で収集済みのデータを再利用する（自社・他者を問わない）</td>
+      <td role="cell" headers="ds-primary-secondary-data-definition-r1 ds-primary-secondary-data-definition-c2"><span class="study-comparison__label" aria-hidden="true">例</span>政府統計、調査会社レポート、過去の自社保守記録</td>
     </tr>
   </tbody>
 </table>
@@ -49,7 +49,7 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 
 自社で顧客アンケートを実施して回答を集めるなら、その回答は一次データです。
 
-一方、政府が公開している統計や調査会社のレポートを使うなら、それは二次データです。
+一方、政府が公開している統計や調査会社のレポートを使うなら、それは二次データです。以前の業務で蓄積した自社データを別の調査に再利用する場合も、二次データとして扱います。
 
 <figure style="margin:16px 0 20px;">
   <picture>
@@ -61,7 +61,7 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 
 ここで迷いやすいのがWebから取得したデータです。
 
-たとえば、政府統計を自分でPythonから取得しても、**元のデータを作ったのは政府**なので、自分にとっては二次データです。
+たとえば、政府統計を自分でPythonから取得しても、政府が別の目的で収集した既存データを利用するので、自分にとっては二次データです。
 
 つまり、
 
@@ -71,7 +71,7 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 
 ## 定義・仕組み
 
-### 一次データ
+### 一次データ（Primary Data）
 
 一次データは、分析や調査の目的に合わせて、自分たちが直接収集したデータです。
 
@@ -82,15 +82,15 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 - 観察結果
 - 実験結果
 - センサー計測値
-- 自社サービスの利用ログ
+- 調査目的に合わせて新たに取得する自社サービスの利用ログ
 
 一次データの強みは、**知りたい課題に合わせて収集方法を設計できること**です。
 
 一方で、調査設計、収集、品質確認に時間やコストがかかります。
 
-### 二次データ
+### 二次データ（Secondary Data）
 
-二次データは、他者がすでに収集・加工・公開したデータを、別の目的で利用するものです。
+二次データ（Secondary Data）は、今回の調査・分析とは別の目的で、すでに自分たちや他者が収集したデータを再利用するものです。
 
 代表例は次のとおりです。
 
@@ -99,8 +99,18 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 - 論文や公開データセット
 - 新聞記事
 - 他社Webサイトの価格情報
+- 以前の業務で収集した自社の売上・保守記録
 
-二次データはすぐ利用しやすい一方、**自分の分析目的に完全には合わない可能性**があります。
+二次データは新たな収集の負担を減らせる一方、**自分の分析目的に完全には合わない可能性**があります。取得・加工・利用条件の確認にも時間が必要です。
+
+### 二次データを使う前の確認ポイント
+
+- **収集時期・対象範囲**：分析したい期間、地域、対象者と合っているか。
+- **定義・測定条件**：項目の意味、集計単位、測定方法がそろっているか。
+- **信頼性・品質**：出典が明確か、欠損や偏り、加工履歴などを確認できるか。
+- **利用条件**：公開・社内データの利用目的や権限を確認したか。
+
+一次データでも測定誤差や対象者の偏りは起こるため、どちらも品質確認が必要です。
 
 ### 一覧で比較
 
@@ -116,7 +126,7 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
     <tr role="row">
       <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r0" headers="ds-primary-secondary-data-compare-c0">収集主体</th>
       <td role="cell" headers="ds-primary-secondary-data-compare-r0 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>自分たち</td>
-      <td role="cell" headers="ds-primary-secondary-data-compare-r0 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>他者</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r0 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>自社または他者（別目的で収集）</td>
     </tr>
     <tr role="row">
       <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r1" headers="ds-primary-secondary-data-compare-c0">収集目的</th>
@@ -135,19 +145,34 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
     </tr>
     <tr role="row">
       <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r4" headers="ds-primary-secondary-data-compare-c0">例</th>
-      <td role="cell" headers="ds-primary-secondary-data-compare-r4 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>自社アンケート</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r4 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>今回の調査用アンケート</td>
       <td role="cell" headers="ds-primary-secondary-data-compare-r4 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>政府統計</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r5" headers="ds-primary-secondary-data-compare-c0">独自性</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r5 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>目的に合わせて独自の項目を取得できる</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r5 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>既存項目を利用。非公開の自社記録もあり得る</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r6" headers="ds-primary-secondary-data-compare-c0">調査範囲</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r6 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>予算・対象・期間に制約される</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r6 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>全国や長期間の既存統計を利用できる場合がある</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="ds-primary-secondary-data-compare-r7" headers="ds-primary-secondary-data-compare-c0">品質確認</th>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r7 ds-primary-secondary-data-compare-c1"><span class="study-comparison__label" aria-hidden="true">一次データ</span>収集設計・測定条件・偏りを確認</td>
+      <td role="cell" headers="ds-primary-secondary-data-compare-r7 ds-primary-secondary-data-compare-c2"><span class="study-comparison__label" aria-hidden="true">二次データ</span>出典・収集条件・定義・欠損を確認</td>
     </tr>
   </tbody>
 </table>
 
-### 同じデータでも立場で変わる
+### 同じデータでも立場や目的で変わる
 
-一次データか二次データかは、**利用者の立場**でも変わります。
+一次データか二次データかは、**利用者の立場と利用目的**でも変わります。
 
 たとえば、A社が顧客アンケートを実施した場合、A社にとって回答は一次データです。
 
-その調査結果をB社が受け取り、自社分析に利用するなら、B社にとっては二次データです。
+その調査結果をB社が受け取り、自社分析に利用するなら、B社にとっては二次データです。A社でも、当初とは別の目的でその回答を再利用する場合は二次データとして扱えます。
 
 ## どんな場面で使う？
 
@@ -167,6 +192,17 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 
 実務では、最初に二次データで全体像を確認し、足りない部分を一次データで補うという組み合わせも有効です。
 
+### 実務例：設備の故障原因を調べる
+
+工場の設備で故障が増えたと仮定します。最初から全データを新しく集める必要はありません。
+
+1. **二次データで状況を把握**：日常の保守業務で残した故障履歴、過去の点検記録、メーカー資料から故障箇所や時期を調べます。
+2. **不足を確認**：以前の記録だけでは故障直前の温度・振動や運転負荷が分からない、といった不足を特定します。
+3. **一次データを収集**：今回の原因調査のために温度・振動を安全な運転条件で計測し、運転負荷や測定時刻も記録します。
+4. **組み合わせて分析**：設備IDや時刻、測定単位をそろえ、過去記録と新たな計測値から原因の仮説を検討します。異なる運転条件や欠損に注意し、相関だけで原因を断定しません。
+
+この例では、過去の保守記録は自社のデータでも今回の調査にとっては二次データです。今回の目的に合わせた計測結果が一次データになります。
+
 ## よくある誤解・混同
 
 ### 誤解1：Webから自分で集めたデータは一次データ
@@ -179,7 +215,7 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 
 これも決めつけられません。
 
-自社が直接収集したログやアンケートなら一次データですが、外部から購入・取得したデータは二次データです。
+今回の調査のために自社が直接収集したログやアンケートは一次データです。一方、別の業務目的で収集した既存の自社ログを再利用する場合や、他者の既存データを購入・取得する場合は二次データとして扱います。
 
 ### 誤解3：一次データの方が必ず優れている
 
@@ -200,10 +236,15 @@ DS検定では、**ダウンロードしたか、スクレイピングしたか�
 ## まとめ（試験直前用）
 
 - 一次データ＝**自分たちが目的に合わせて直接収集**
-- 二次データ＝**他者が収集・公開した既存データを利用**
-- 政府統計や他社レポートは二次データ
-- 自社アンケートや自社ログは一次データになりやすい
+- 二次データ＝**別の目的で収集済みのデータを再利用**（自社の既存データも含む）
+- 既存の政府統計や他社レポートの再利用は二次データ
+- 今回の調査のために集めたアンケートや計測ログは一次データ
 - スクレイピングしただけで一次データになるわけではない
 - DS検定では、**「誰が、何の目的で最初に収集したか」**で切り分ける
+
+## 公式情報・参考リンク
+
+- [総務省統計局掲載の教材：第2章 機械学習を用いたデータサイエンスのプロセス（PDF、p.25）](https://www.stat.go.jp/teacher/dl/pdf/c4learn/materials/fourth/dai2.pdf#page=2)
+  - 収集する目的に着目した一次データ・二次データの分類と、分析に使うデータの見極め方を確認できます。
 
 {% include ds_article_footer.html %}
