@@ -7,7 +7,7 @@ prev: /sg/incident-response/
 next: /sg/ip-spoofing/
 categories: [business]
 tags: [sg, sg-security-overview, sg-exam-outline]
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-24
 ---
 
 ## まず結論
@@ -75,7 +75,13 @@ IPAでは、特に次のような人に受験を勧めています。
 
 IPAの案内では、情報セキュリティマネジメント試験は CBT（Computer Based Testing）方式で原則として年間を通じて随時実施されます。
 
-**年末年始の受験案内：** 2026年12月28日からCBT試験は一時休止します。申込受付は2027年1月中旬以降、試験は1月下旬に再開予定です。会場ごとの年内最終日や予約変更などの詳細は、[IPAの公式案内](https://www.ipa.go.jp/shiken/2026/cbt-202701-yotei.html)をご確認ください。
+[現行の試験要綱 Ver.1.5.7](https://www.ipa.go.jp/shiken/syllabus/dbu78f0000005u03-att/youkou_ver1_5_7.pdf)では、科目Aが48問、科目Bが12問の計60問で、2科目を合わせて120分で解答します。いずれも多肢選択式です。
+
+**2027年の受験案内（CBT再開）：** システムの入れ替えに伴い、2026年12月28日からCBT試験は一時休止します。受験申込受付は2027年1月15日、試験は1月19日に再開予定です。会場ごとの年内最終日や予約変更などの詳細は、[IPAの公式案内](https://www.ipa.go.jp/shiken/2026/cbt-202701-yotei.html)をご確認ください。
+
+**2027年4月からの新試験制度：** 1月のCBT再開と4月の制度移行は別のものです。2027年3月までの受験には現行制度、4月以降の受験には新制度が適用される予定です。1月の申込開始時から4月の試験日も選択できるため、申込日ではなく受験日を基準に確認しましょう。
+
+新制度でも試験時間と出題数は変わらず、通年のCBT方式が継続予定です。科目Aの出題範囲の体系や科目Bの表記などは一部見直されますが、問われる知識・技能の範囲自体は変わりません。新制度の試験要綱（Ver.2.1.0）は公開済みですが、シラバス（Ver.2.0.2）は案の段階です。正式版（Ver.2.1.0）は2027年1月上旬ごろの公開予定です。詳しくは[IPAの新試験制度の案内](https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html)と[試験要綱・シラバスの公開ページ](https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20260630.html)をご確認ください。
 
 また、身体の不自由などによりCBT方式での受験が難しい場合には、筆記による特別措置試験も用意されています。
 
@@ -88,6 +94,7 @@ IPAの案内では、情報セキュリティマネジメント試験は CBT（C
 - [情報セキュリティマネジメント試験とは（IPA）](https://www.ipa.go.jp/shiken/kubun/sg/about.html)
 - [情報セキュリティマネジメント試験トップ（IPA）](https://www.ipa.go.jp/shiken/kubun/sg/index.html)
 - [試験概要・出題範囲（IPA）](https://www.ipa.go.jp/shiken/kubun/sg/outline.html)
+- [現行制度のSGシラバス Ver.1.4.1（IPA・PDF）](https://www.ipa.go.jp/shiken/syllabus/dbu78f0000005vcr-att/syllabus_sg_ver1_4_1.pdf)
 
 公式情報を最初に見てから学習を始めると、出題範囲と試験の目的をつかみやすくなります。
 
