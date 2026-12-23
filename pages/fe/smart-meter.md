@@ -8,7 +8,7 @@ fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 311
 date: 2026-10-03
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/smart-meter.png
   width: 1734
@@ -40,11 +40,25 @@ image:
 
 スマートメーターの中心となる機能は、電力量の計測と計測データの通信です。
 
-| 活用 | 計測データが役立つ理由 |
-|---|---|
-| 自動検針 | 電力会社が遠隔で使用量を取得できる |
-| 見える化 | 時間帯ごとの使用状況を把握する材料になる |
-| 需要制御 | 使用状況に応じて消費を抑えたり、運転時間を変えたりする判断を支える |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="smart-meter-use-c1" scope="col" role="columnheader">活用</th><th id="smart-meter-use-c2" scope="col" role="columnheader">計測データが役立つ理由</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="smart-meter-use-r1" scope="row" role="rowheader" headers="smart-meter-use-c1">自動検針</th>
+      <td role="cell" headers="smart-meter-use-r1 smart-meter-use-c2"><span class="study-comparison__label" aria-hidden="true">計測データが役立つ理由</span>電力会社が遠隔で使用量を取得できる</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-use-r2" scope="row" role="rowheader" headers="smart-meter-use-c1">見える化</th>
+      <td role="cell" headers="smart-meter-use-r2 smart-meter-use-c2"><span class="study-comparison__label" aria-hidden="true">計測データが役立つ理由</span>時間帯ごとの使用状況を把握する材料になる</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-use-r3" scope="row" role="rowheader" headers="smart-meter-use-c1">需要制御</th>
+      <td role="cell" headers="smart-meter-use-r3 smart-meter-use-c2"><span class="study-comparison__label" aria-hidden="true">計測データが役立つ理由</span>使用状況に応じて消費を抑えたり、運転時間を変えたりする判断を支える</td>
+    </tr>
+  </tbody>
+</table>
 
 東京電力パワーグリッドの[電力メーターの説明](https://www.tepco.co.jp/pg/consignment/for-general/basic-knowledge/smart-mater.html)では、自動検針やHEMSを通じた見える化、30分ごとの電気使用量の計測が紹介されています。
 
@@ -75,13 +89,33 @@ image:
 
 スマートメーターの機能や導入目的を、似たエネルギー関連技術と切り分けます。
 
-| 説明の手掛かり | 判断する用語・役割 |
-|---|---|
-| 電気使用量を計測し、通信で送信する | スマートメーター |
-| 遠隔で使用量を取得し、検針作業を効率化する | スマートメーターの活用 |
-| 家庭内の使用状況を管理し、対応家電を制御する | HEMS |
-| 電力網全体の需給をICTで調整する | スマートグリッド |
-| 停電時にバッテリーから一定時間給電する | UPSなどの電源設備 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="smart-meter-exam-c1" scope="col" role="columnheader">説明の手掛かり</th><th id="smart-meter-exam-c2" scope="col" role="columnheader">判断する用語・役割</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="smart-meter-exam-r1" scope="row" role="rowheader" headers="smart-meter-exam-c1">電気使用量を計測し、通信で送信する</th>
+      <td role="cell" headers="smart-meter-exam-r1 smart-meter-exam-c2"><span class="study-comparison__label" aria-hidden="true">判断する用語・役割</span>スマートメーター</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-exam-r2" scope="row" role="rowheader" headers="smart-meter-exam-c1">遠隔で使用量を取得し、検針作業を効率化する</th>
+      <td role="cell" headers="smart-meter-exam-r2 smart-meter-exam-c2"><span class="study-comparison__label" aria-hidden="true">判断する用語・役割</span>スマートメーターの活用</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-exam-r3" scope="row" role="rowheader" headers="smart-meter-exam-c1">家庭内の使用状況を管理し、対応家電を制御する</th>
+      <td role="cell" headers="smart-meter-exam-r3 smart-meter-exam-c2"><span class="study-comparison__label" aria-hidden="true">判断する用語・役割</span>HEMS</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-exam-r4" scope="row" role="rowheader" headers="smart-meter-exam-c1">電力網全体の需給をICTで調整する</th>
+      <td role="cell" headers="smart-meter-exam-r4 smart-meter-exam-c2"><span class="study-comparison__label" aria-hidden="true">判断する用語・役割</span>スマートグリッド</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-exam-r5" scope="row" role="rowheader" headers="smart-meter-exam-c1">停電時にバッテリーから一定時間給電する</th>
+      <td role="cell" headers="smart-meter-exam-r5 smart-meter-exam-c2"><span class="study-comparison__label" aria-hidden="true">判断する用語・役割</span>UPSなどの電源設備</td>
+    </tr>
+  </tbody>
+</table>
 
 「通信機能がある」「高機能である」という説明から、給電や発電までできると考えないようにします。**何を計測・管理・供給しているのか**を見ると、選択肢を判断しやすくなります。
 
@@ -99,13 +133,33 @@ image:
 
 ## よくある誤解・混同
 
-| 誤解 | 正しい理解 |
-|---|---|
-| スマートメーターは停電時に家電へ給電する | 計測・通信が中心。停電時の給電にはUPSや蓄電設備などが必要 |
-| スマートメーター単体で家電を最適制御する | 計測情報を使い、HEMSや対応機器などと連携して管理・制御する |
-| 通信できれば、すべての表示が常にリアルタイム | データの種類・更新間隔・表示は機器やサービスによる |
-| 見える化すれば自動的に節電できる | 状況を把握し、設定や使い方を変えるための材料になる |
-| スマートメーターとスマートグリッドは同じ | 前者は計測・通信する装置、後者は電力網全体の仕組み |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="smart-meter-misconception-c1" scope="col" role="columnheader">誤解</th><th id="smart-meter-misconception-c2" scope="col" role="columnheader">正しい理解</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="smart-meter-misconception-r1" scope="row" role="rowheader" headers="smart-meter-misconception-c1"><span class="study-comparison__label" aria-hidden="true">誤解</span>スマートメーターは停電時に家電へ給電する</th>
+      <td role="cell" headers="smart-meter-misconception-r1 smart-meter-misconception-c2"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>計測・通信が中心。停電時の給電にはUPSや蓄電設備などが必要</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-misconception-r2" scope="row" role="rowheader" headers="smart-meter-misconception-c1"><span class="study-comparison__label" aria-hidden="true">誤解</span>スマートメーター単体で家電を最適制御する</th>
+      <td role="cell" headers="smart-meter-misconception-r2 smart-meter-misconception-c2"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>計測情報を使い、HEMSや対応機器などと連携して管理・制御する</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-misconception-r3" scope="row" role="rowheader" headers="smart-meter-misconception-c1"><span class="study-comparison__label" aria-hidden="true">誤解</span>通信できれば、すべての表示が常にリアルタイム</th>
+      <td role="cell" headers="smart-meter-misconception-r3 smart-meter-misconception-c2"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>データの種類・更新間隔・表示は機器やサービスによる</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-misconception-r4" scope="row" role="rowheader" headers="smart-meter-misconception-c1"><span class="study-comparison__label" aria-hidden="true">誤解</span>見える化すれば自動的に節電できる</th>
+      <td role="cell" headers="smart-meter-misconception-r4 smart-meter-misconception-c2"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>状況を把握し、設定や使い方を変えるための材料になる</td>
+    </tr>
+    <tr role="row">
+      <th id="smart-meter-misconception-r5" scope="row" role="rowheader" headers="smart-meter-misconception-c1"><span class="study-comparison__label" aria-hidden="true">誤解</span>スマートメーターとスマートグリッドは同じ</th>
+      <td role="cell" headers="smart-meter-misconception-r5 smart-meter-misconception-c2"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>前者は計測・通信する装置、後者は電力網全体の仕組み</td>
+    </tr>
+  </tbody>
+</table>
 
 スマートメーターに通信や内部動作用の電源があっても、それは家庭の機器へ電力を供給し続ける機能とは別です。停電時の電源確保は[UPSの役割](/fe/ups/)で確認できます。
 
