@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 170
 date: 2026-08-14
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-23
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/reentrant-program.png
+  width: 1734
+  height: 907
+  alt: "タスクAとタスクBが共通の手続を呼び出し、それぞれのデータA・データBを分離して持つため、実行中の再呼出しでも互いの途中状態を壊さない。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ last_modified_at: 2026-12-10
 再入可能とは、**あるプログラムが実行中でも、別の処理から再度呼び出されて正しく動作できる性質**です。
 
 再入可能は、英語では **reentrant（リエントラント）** と呼ばれます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/reentrant-program.png" width="1734" height="907" alt="タスクAとタスクBが共通の手続を呼び出し、それぞれのデータA・データBを分離して持つため、実行中の再呼出しでも互いの途中状態を壊さない。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 基本情報技術者試験では、次の4語を切り分けられるようにしておくと判断しやすくなります。
 
