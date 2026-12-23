@@ -27,10 +27,32 @@ DS検定では、相関係数は「関係の強さ」、決定係数は「モデ
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/correlation-coefficient-determination.png" width="1200" height="630" alt="相関係数は散布図で示す2変数の直線的な関係の強さと向きを表し、決定係数は回帰モデルの説明力を表す。決定係数0.64の例では、ばらつきの64%を説明でき、36%が残る。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
 </figure>
 
-| 指標 | 何を見る？ | 値の範囲 | 使う場面 |
-|---|---|---|---|
-| 相関係数 | 2変数の直線的な関係の強さと向き | -1〜1 | 関係の確認 |
-| 決定係数 | 回帰モデルの説明力 | 通常0〜1（学習データ上の切片付き最小二乗回帰） | 回帰モデルの評価 |
+<table class="study-comparison study-comparison--pair" id="ds-correlation-determination" role="table" aria-label="相関係数と決定係数の比較">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-correlation-determination-c1">比較項目</th>
+      <th scope="col" role="columnheader" id="ds-correlation-determination-c2">相関係数</th>
+      <th scope="col" role="columnheader" id="ds-correlation-determination-c3">決定係数</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-correlation-determination-r1">何を見る？</th>
+      <td role="cell" headers="ds-correlation-determination-r1 ds-correlation-determination-c2"><span class="study-comparison__label" aria-hidden="true">相関係数</span>2変数の直線的な関係の強さと向き</td>
+      <td role="cell" headers="ds-correlation-determination-r1 ds-correlation-determination-c3"><span class="study-comparison__label" aria-hidden="true">決定係数</span>回帰モデルの説明力</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-correlation-determination-r2">値の範囲</th>
+      <td role="cell" headers="ds-correlation-determination-r2 ds-correlation-determination-c2"><span class="study-comparison__label" aria-hidden="true">相関係数</span>-1〜1</td>
+      <td role="cell" headers="ds-correlation-determination-r2 ds-correlation-determination-c3"><span class="study-comparison__label" aria-hidden="true">決定係数</span>通常0〜1（学習データ上の切片付き最小二乗回帰）</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-correlation-determination-r3">使う場面</th>
+      <td role="cell" headers="ds-correlation-determination-r3 ds-correlation-determination-c2"><span class="study-comparison__label" aria-hidden="true">相関係数</span>関係の確認</td>
+      <td role="cell" headers="ds-correlation-determination-r3 ds-correlation-determination-c3"><span class="study-comparison__label" aria-hidden="true">決定係数</span>回帰モデルの評価</td>
+    </tr>
+  </tbody>
+</table>
 
 特に切片を含む最小二乗法の単回帰では、**決定係数は相関係数の2乗**です。  
 たとえば、相関係数が 0.8 なら、決定係数は 0.64 です。
@@ -69,11 +91,28 @@ DS検定では、相関係数は「関係の強さ」、決定係数は「モデ
 
 値の範囲は、-1〜1です。
 
-| 相関係数 | 意味 |
-|---:|---|
-| 1に近い | 強い正の相関 |
-| 0に近い | 直線的な相関が弱い |
-| -1に近い | 強い負の相関 |
+<table class="study-comparison study-comparison--stack" id="ds-correlation-meaning" role="table" aria-label="相関係数の値と意味">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-correlation-meaning-c1">相関係数</th>
+      <th scope="col" role="columnheader" id="ds-correlation-meaning-c2">意味</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-correlation-meaning-r1">1に近い</th>
+      <td role="cell" headers="ds-correlation-meaning-r1 ds-correlation-meaning-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>強い正の相関</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-correlation-meaning-r2">0に近い</th>
+      <td role="cell" headers="ds-correlation-meaning-r2 ds-correlation-meaning-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>直線的な相関が弱い</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-correlation-meaning-r3">-1に近い</th>
+      <td role="cell" headers="ds-correlation-meaning-r3 ds-correlation-meaning-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>強い負の相関</td>
+    </tr>
+  </tbody>
+</table>
 
 たとえば、次のような関係です。
 
@@ -87,10 +126,24 @@ DS検定では、相関係数は「関係の強さ」、決定係数は「モデ
 
 切片付き最小二乗回帰を学習データ上で評価すると、通常0〜1です。未知データで評価した場合などには負になることもあります。
 
-| 決定係数 | 意味 |
-|---:|---|
-| 1に近い | モデルの説明力が高い |
-| 0に近い | モデルの説明力が低い |
+<table class="study-comparison study-comparison--stack" id="ds-determination-meaning" role="table" aria-label="決定係数の値と意味">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader" id="ds-determination-meaning-c1">決定係数</th>
+      <th scope="col" role="columnheader" id="ds-determination-meaning-c2">意味</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-determination-meaning-r1">1に近い</th>
+      <td role="cell" headers="ds-determination-meaning-r1 ds-determination-meaning-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>モデルの説明力が高い</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="ds-determination-meaning-r2">0に近い</th>
+      <td role="cell" headers="ds-determination-meaning-r2 ds-determination-meaning-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>モデルの説明力が低い</td>
+    </tr>
+  </tbody>
+</table>
 
 たとえば、決定係数が 0.64 の場合、  
 モデルがデータのばらつきの約64%を説明できている、と解釈します。
