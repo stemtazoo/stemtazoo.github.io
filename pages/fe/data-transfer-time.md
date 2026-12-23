@@ -10,7 +10,12 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 140
 date: 2026-08-11
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-23
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/data-transfer-time.png
+  width: 1200
+  height: 630
+  alt: "5 MBを40 Mbitに換算し、回線速度2 Mbit/sに伝送効率80%を掛けて実効転送速度1.6 Mbit/sを求め、40 Mbitを1.6 Mbit/sで割ると転送時間は25秒になる。"
 ---
 
 ## まず結論
@@ -36,6 +41,10 @@ $$
 ```
 
 FE試験では、ここをそろえずに計算すると誤答しやすくなります。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/data-transfer-time.png" width="1200" height="630" alt="5 MBを40 Mbitに換算し、回線速度2 Mbit/sに伝送効率80%を掛けて実効転送速度1.6 Mbit/sを求め、40 Mbitを1.6 Mbit/sで割ると転送時間は25秒になる。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
