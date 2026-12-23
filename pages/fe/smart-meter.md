@@ -8,7 +8,12 @@ fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 311
 date: 2026-10-03
-last_modified_at: 2026-10-03
+last_modified_at: 2026-12-23
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/smart-meter.png
+  width: 1734
+  height: 907
+  alt: "スマートメーターが電気使用量を計測し、計測データを電力会社へ送って自動検針に利用する仕組み。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ last_modified_at: 2026-10-03
 **スマートメーターは、電気の使用量を計測し、通信機能で計測データを送る電力量計**です。自動検針や電気使用状況の見える化に役立ち、計測情報を需要制御に活用できます。
 
 判断の軸は、**「測る・データを送る」がスマートメーター、「家庭内を管理・制御する」がHEMS、「停電時に給電する」がUPS**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/smart-meter.png" width="1734" height="907" alt="スマートメーターが電気使用量を計測し、計測データを電力会社へ送って自動検針に利用する仕組み。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
