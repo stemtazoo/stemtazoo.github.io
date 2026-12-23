@@ -6,7 +6,12 @@ permalink: /gk/human-centered-ai-principles/
 tags: [gk, ethics, governance]
 gk_section: AIの法律と倫理/AI倫理・ガバナンス/基礎・原則
 gk_order: 2
-last_modified_at: 2026-08-27
+last_modified_at: 2026-12-23
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/human-centered-ai-principles.png"
+  width: 1732
+  height: 908
+  alt: "人間中心のAI社会原則では公正競争とイノベーションが7原則に含まれ、企業の収益最大化そのものは含まれないことを示す比較図"
 ---
 
 ## まず結論
@@ -14,6 +19,10 @@ last_modified_at: 2026-08-27
 **人間中心のAI社会原則**は、AIを人間の尊厳や社会的価値と両立させるために、日本政府が示した基本原則です。
 
 G検定では、**7つの原則に含まれる考え方と、単なる企業利益・技術優先の主張を切り分ける**ことが重要です。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/human-centered-ai-principles.png" width="1732" height="908" alt="人間中心のAI社会原則では公正競争とイノベーションが7原則に含まれ、企業の収益最大化そのものは含まれないことを示す比較図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 📌 **Instagramでも5枚のカルーセルで復習できます。**  
 [人間中心のAI社会原則｜G検定対策カルーセルを見る](https://www.instagram.com/p/DcNQSOiGQ11/)
