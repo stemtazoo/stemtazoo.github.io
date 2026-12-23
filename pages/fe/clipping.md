@@ -30,15 +30,10 @@ related_articles:
 
 FE試験では、次の言葉が出たらクリッピングを疑います。
 
-```text
-表示範囲・ウィンドウを決める
-        ↓
-範囲の外側を除外する
-        ↓
-見える部分だけを残す
-        ↓
-クリッピング
-```
+1. 表示範囲・ウィンドウを決める
+2. 範囲の外側を除外する
+3. 見える部分だけを残す
+4. クリッピング
 
 細かな計算方法より、**「範囲外を切る」処理**だと判断できることが重要です。
 
@@ -77,12 +72,33 @@ OpenGLの仕様でも、プリミティブは**clip volume（クリップ領域�
 
 試験では、次の違いを押さえておけば十分です。
 
-| 処理 | 何をする？ | 試験での合図 |
-|---|---|---|
-| クリッピング | 表示範囲の外を除外 | 範囲外、ウィンドウ、見える部分 |
-| レンダリング | 最終的な画像を生成 | 描画、映像化 |
-| アンチエイリアシング | 輪郭のギザギザを滑らかにする | 階段状、ギザギザ |
-| シェーディング | 明暗を付けて立体感を出す | 光源、陰影、立体感 |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup">
+    <tr role="row"><th id="clipping-techniques-c1" scope="col" role="columnheader">処理</th><th id="clipping-techniques-c2" scope="col" role="columnheader">何をする？</th><th id="clipping-techniques-c3" scope="col" role="columnheader">試験での合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="clipping-techniques-r1" scope="row" role="rowheader" headers="clipping-techniques-c1">クリッピング</th>
+      <td role="cell" headers="clipping-techniques-r1 clipping-techniques-c2"><span class="study-comparison__label" aria-hidden="true">何をする？</span>表示範囲の外を除外</td>
+      <td role="cell" headers="clipping-techniques-r1 clipping-techniques-c3"><span class="study-comparison__label" aria-hidden="true">試験での合図</span>範囲外、ウィンドウ、見える部分</td>
+    </tr>
+    <tr role="row">
+      <th id="clipping-techniques-r2" scope="row" role="rowheader" headers="clipping-techniques-c1">レンダリング</th>
+      <td role="cell" headers="clipping-techniques-r2 clipping-techniques-c2"><span class="study-comparison__label" aria-hidden="true">何をする？</span>最終的な画像を生成</td>
+      <td role="cell" headers="clipping-techniques-r2 clipping-techniques-c3"><span class="study-comparison__label" aria-hidden="true">試験での合図</span>描画、映像化</td>
+    </tr>
+    <tr role="row">
+      <th id="clipping-techniques-r3" scope="row" role="rowheader" headers="clipping-techniques-c1">アンチエイリアシング</th>
+      <td role="cell" headers="clipping-techniques-r3 clipping-techniques-c2"><span class="study-comparison__label" aria-hidden="true">何をする？</span>輪郭のギザギザを滑らかにする</td>
+      <td role="cell" headers="clipping-techniques-r3 clipping-techniques-c3"><span class="study-comparison__label" aria-hidden="true">試験での合図</span>階段状、ギザギザ</td>
+    </tr>
+    <tr role="row">
+      <th id="clipping-techniques-r4" scope="row" role="rowheader" headers="clipping-techniques-c1">シェーディング</th>
+      <td role="cell" headers="clipping-techniques-r4 clipping-techniques-c2"><span class="study-comparison__label" aria-hidden="true">何をする？</span>明暗を付けて立体感を出す</td>
+      <td role="cell" headers="clipping-techniques-r4 clipping-techniques-c3"><span class="study-comparison__label" aria-hidden="true">試験での合図</span>光源、陰影、立体感</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 科目Aでどう出る？
 
@@ -90,19 +106,10 @@ OpenGLの仕様でも、プリミティブは**clip volume（クリップ領域�
 
 このタイプは、**「何を変える処理か」**に注目します。
 
-```text
-表示範囲の外を切る
-→ クリッピング
-
-最終的な画像を作る
-→ レンダリング
-
-輪郭のギザギザを滑らかにする
-→ アンチエイリアシング
-
-光・陰影で立体感を出す
-→ シェーディング
-```
+- 表示範囲の外を切る → クリッピング
+- 最終的な画像を作る → レンダリング
+- 輪郭のギザギザを滑らかにする → アンチエイリアシング
+- 光・陰影で立体感を出す → シェーディング
 
 ### 「切る」という言葉だけで決めない
 
@@ -130,13 +137,8 @@ FEでは実装方法を深掘りするより、
 
 レンダリングは、物体などのデータから最終的に表示する画像を生成する処理です。
 
-```text
-範囲外を除外
-→ クリッピング
-
-最終画像を作る
-→ レンダリング
-```
+- 範囲外を除外 → クリッピング
+- 最終画像を作る → レンダリング
 
 ### アンチエイリアシングと混同する
 
@@ -144,25 +146,15 @@ FEでは実装方法を深掘りするより、
 
 詳しくは[アンチエイリアシングとは？](/fe/anti-aliasing/)で整理しています。
 
-```text
-表示範囲
-→ クリッピング
-
-輪郭の滑らかさ
-→ アンチエイリアシング
-```
+- 表示範囲 → クリッピング
+- 輪郭の滑らかさ → アンチエイリアシング
 
 ### シェーディングと混同する
 
 シェーディングは、光源などを基に物体表面の明暗を表現する処理です。
 
-```text
-見える・見えない範囲
-→ クリッピング
-
-明るい・暗い
-→ シェーディング
-```
+- 見える・見えない範囲 → クリッピング
+- 明るい・暗い → シェーディング
 
 ## 一次情報で確認する
 
@@ -185,11 +177,9 @@ OpenGL仕様の「Clipping」では、図形（primitive）をクリップ領域
 
 試験直前は、次の4つをセットで確認します。
 
-```text
-範囲外 → クリッピング
-画像化 → レンダリング
-ギザギザ → アンチエイリアシング
-陰影 → シェーディング
-```
+- 範囲外 → クリッピング
+- 画像化 → レンダリング
+- ギザギザ → アンチエイリアシング
+- 陰影 → シェーディング
 
 {% include fe_article_footer.html %}
