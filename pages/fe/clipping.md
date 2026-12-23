@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: マルチメディア
 fe_order: 24
 date: 2026-09-23
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-24
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/clipping.png
+  width: 1734
+  height: 907
+  alt: "表示範囲をまたぐ三角形の枠外の部分が除外され、枠内の部分だけが残るクリッピングの処理前後の比較。"
 related_articles:
   - /fe/computer-graphics-overview/
   - /fe/hidden-line-and-surface-removal/
@@ -18,6 +23,10 @@ related_articles:
 ## まず結論
 
 クリッピング（clipping）とは、**表示する範囲の外側にある部分を描画対象から除外し、見える範囲だけを残す処理**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/clipping.png" width="1734" height="907" alt="表示範囲をまたぐ三角形の枠外の部分が除外され、枠内の部分だけが残るクリッピングの処理前後の比較。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 FE試験では、次の言葉が出たらクリッピングを疑います。
 
