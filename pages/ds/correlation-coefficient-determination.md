@@ -3,13 +3,18 @@ layout: page
 title: 相関係数と決定係数の違いとは？回帰分析の基本を理解する【DS検定】
 description: "相関係数は2つの変数の直線的な関係の強さと向きを表し、決定係数は回帰モデルの説明力を表します。単回帰でのR²=r²の関係、相関と因果の違い、DS検定での判断ポイントを整理します。定義、具体例、似た概念との違い、選択肢の見分け方を整理します。"
 permalink: /ds/correlation-coefficient-determination/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/correlation-coefficient-determination.png
+  width: 1200
+  height: 630
+  alt: "相関係数は散布図で示す2変数の直線的な関係の強さと向きを表し、決定係数は回帰モデルの説明力を表す。決定係数0.64の例では、ばらつきの64%を説明でき、36%が残る。"
 categories: [data-science]
 tags: [ds, statistics]
 ds_area: datascience
 ds_section: statistics
 prev: /ds/correlation-and-causation/
 next: /ds/correlation-vs-causation/
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-23
 ---
 
 ## まず結論
@@ -17,6 +22,10 @@ last_modified_at: 2026-12-02
 決定係数は、**回帰モデルがデータのばらつきをどれくらい説明できているか**を表す指標です。
 
 DS検定では、相関係数は「関係の強さ」、決定係数は「モデルの説明力」と切り分けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/correlation-coefficient-determination.png" width="1200" height="630" alt="相関係数は散布図で示す2変数の直線的な関係の強さと向きを表し、決定係数は回帰モデルの説明力を表す。決定係数0.64の例では、ばらつきの64%を説明でき、36%が残る。" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 | 指標 | 何を見る？ | 値の範囲 | 使う場面 |
 |---|---|---|---|
