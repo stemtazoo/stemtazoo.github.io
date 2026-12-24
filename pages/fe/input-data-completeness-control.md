@@ -8,7 +8,12 @@ fe_section: マネジメント系
 fe_subsection: システム監査
 fe_order: 430
 date: 2026-09-23
-last_modified_at: 2026-10-03
+last_modified_at: 2026-12-25
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/input-data-completeness-control.png
+  width: 1734
+  height: 907
+  alt: "原始伝票A・B・C・DとプルーフリストA・B・B・Dを照合し、Cの入力漏れとBの重複入力を見つける例。"
 ---
 
 ## まず結論
@@ -31,6 +36,11 @@ last_modified_at: 2026-10-03
 起票された伝票が**漏れなく、重複なく**入力されたことを確かめたいなら、原始伝票と入力結果を照合できる方法を選びます。
 
 その代表例が、**プルーフリストと原始伝票の照合**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/input-data-completeness-control.png" width="1734" height="907" alt="原始伝票A・B・C・DとプルーフリストA・B・B・Dを照合し、Cの入力漏れとBの重複入力を見つける例。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+  <figcaption style="font-size:0.88em;line-height:1.5;color:#586069;margin-top:6px;">件数が一致していても、伝票番号ごとの照合が必要です。</figcaption>
+</figure>
 
 ## 直感的な説明
 
