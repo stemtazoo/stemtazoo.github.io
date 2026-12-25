@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 情報戦略とは？経営計画との整合性と計画の上下関係【基本情報技術者試験】
-description: 情報戦略を、経営目標を実現するために情報やITをどう活用するかを決める方針として整理し、中長期の経営計画、情報システム戦略、個別システム計画との違いをFE科目A向けに解説します。
+description: "情報戦略は、中長期の経営計画に基づいて全社の情報・IT活用方針を決めるものです。基本情報技術者試験の科目Aで問われる整合先を、経営計画、情報システム戦略、基幹システムの改修計画、部門の年度計画の上下関係から判断します。最新技術の導入だけでは適切な戦略にならない理由も確認します。"
 permalink: /fe/information-strategy/
 tags: [fe, fe-strategy, system-strategy]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 15
 date: 2026-07-27
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

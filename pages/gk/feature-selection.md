@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 特徴量選択とは？Filter・Wrapper・Embedded法の違い【G検定対策】
-description: "特徴量選択を、元の特徴量の中から有用なものを残す前処理として整理します。Filter法・Wrapper法・Embedded法の違い、相互情報量やL1正則化との関係、PCAなど次元削減との違いをG検定で選択肢を切る判断軸として確認します。"
+description: "特徴量選択は、元の特徴量から有用なものを選んで残す処理です。統計量で評価するFilter法、モデルの性能で選ぶWrapper法、学習過程で選ぶEmbedded法を比較します。元の特徴名を保ちやすい利点や、特徴量を組み合わせて新しい軸へ変換するPCAとの違いを判断できます。"
 permalink: /gk/feature-selection/
 tags: [gk, machine_learning]
 gk_section: 機械学習の概要/特徴量・前処理/特徴量選択・高次元
 gk_order: 0
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

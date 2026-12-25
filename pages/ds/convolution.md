@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 畳み込み（Convolution）とは？画像フィルタ処理の基本【DS検定】
-description: "畳み込み（Convolution）とは、画像上で小さなカーネルを移動させ、周囲の画素との積和から新しい値を計算する処理です。画像フィルタ、カーネル、CNNとの役割の違いと、DS検定での判断基準を整理します。"
+description: "畳み込みは、小さな行列（カーネル）を画像上で移動させ、周辺画素との積和を計算する処理です。ぼかし・エッジ検出・シャープ化で異なる結果が得られる理由を、カーネルの役割から理解します。固定カーネルによる画像処理と、カーネル自体を学ぶCNNとの違いもDS検定向けに確認します。"
 permalink: /ds/convolution/
 categories: [data-science]
 tags: [ds, modeling]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: modeling
 prev: /ds/cnn/
 next: /ds/curse-of-dimensionality/
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-25
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

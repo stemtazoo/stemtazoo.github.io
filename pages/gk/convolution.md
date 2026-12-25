@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 畳み込み（Convolution）とは？フィルタと特徴マップ【G検定】
-description: "CNNの畳み込みを、画像とフィルタの対応要素を掛けて足し、特徴マップを作る処理として整理します。フィルタ数と出力チャネルの関係、重み共有、ストライド・パディングによる出力サイズの変化を確認します。"
+description: "CNNの畳み込みは、画像の局所領域と学習されたフィルタの対応要素を掛けて足し、特徴マップを作る処理です。同じフィルタを全体に適用する重み共有と、フィルタ数が出力チャネル数に対応する理由を確認します。ストライドやパディングによる出力サイズの変化もG検定向けに学びます。"
 permalink: /gk/convolution/
 tags: [gk, neural_network, cnn, convolution]
 gk_section: ディープラーニングの要素技術/ネットワークの構成要素
 gk_order: 2
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

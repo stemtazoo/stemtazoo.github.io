@@ -1,14 +1,14 @@
 ---
 layout: page
 title: インシデント及びサービス要求管理とは？受付後の記録・分類・優先度を切り分ける【基本情報技術者試験】
-description: インシデント及びサービス要求管理について、受付後に最初に行う記録、分類、優先度の割当て、段階的取扱いの違いを、基本情報技術者試験の選択肢を切る視点で整理します。
+description: "インシデントやサービス要求を受け付けたときは、対応担当者への連絡や優先度の決定より先に記録を行います。ログインできないという連絡を例に、受付・記録・分類・優先度の割当てから解決までの順序と、対応できないときの段階的取扱いを区別する科目Aの判断軸を解説します。"
 permalink: /fe/incident-service-request-management/
 tags: [fe, fe-management, service-management, incident-management]
 fe_section: マネジメント系
 fe_subsection: サービスマネジメント
 fe_order: 220
 date: 2026-08-15
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

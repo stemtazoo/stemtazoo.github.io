@@ -1,7 +1,7 @@
 ---
 layout: page
 title: EAP-MD5とは？チャレンジレスポンスで認証する方式【SG試験】
-description: "EAP-MD5を、チャレンジレスポンスで利用者を認証するEAP方式として整理し、クライアント証明書による相互認証を行うEAP-TLSや、TLSトンネルを使うPEAP・EAP-TTLSとの違いを確認します。"
+description: "EAP-MD5は、MD5を使ったチャレンジレスポンスによって利用者を認証するEAP方式です。秘密情報そのものを送らず応答で確認する流れと、サーバ認証がなく相互認証にならない点を説明します。証明書を使うEAP-TLS、TLSトンネルを利用するPEAP・EAP-TTLSとも比較します。"
 permalink: /sg/eap-md5/
 tags: [sg, sg-security-overview, crypto_auth, network, access_control]
 last_modified_at: 2026-09-26

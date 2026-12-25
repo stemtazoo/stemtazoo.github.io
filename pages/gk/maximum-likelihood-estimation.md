@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 最尤推定（MLE）とは？尤度を最大にするパラメータ推定【G検定】
-description: "最尤推定（MLE）を、観測データが得られる尤度を最大にするようモデルのパラメータを選ぶ推定法として整理します。確率と尤度の違い、対数尤度を使う理由、MAP推定との違いをG検定向けに確認します。"
+description: "最尤推定（MLE）は、観測データの尤度が最大になるようにモデルのパラメータを決める方法です。コインを10回投げて8回表が出た例で尤度の意味をつかみ、積を和に変える対数尤度でも最適解が変わらない理由や、事前分布を考慮するMAP推定との違いを確認します。"
 permalink: /gk/maximum-likelihood-estimation/
 tags: [gk, probability]
 gk_section: AIに必要な数理・統計知識
 gk_order: 5
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

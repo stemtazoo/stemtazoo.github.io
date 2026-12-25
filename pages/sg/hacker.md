@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "ハッカーとは？本来の意味とホワイトハッカーとの違い【SG試験】"
-description: "ハッカーは本来、高い技術力を持つ人を指す中立的な言葉です。ホワイトハット、ブラックハット、グレーハット、クラッカーの違いを、目的・許可・行為の3点で整理します。"
+description: "ハッカーは本来、コンピュータやネットワークに高い技術力を持つ人を指し、必ずしも犯罪者ではありません。ホワイトハット、ブラックハット、グレーハット、クラッカーを比較し、善意の調査でも無許可なら正当化されない理由を、目的・許可・行為の範囲から判断します。"
 permalink: /sg/hacker/
 tags: [sg, threat_vulnerability, security_awareness, risk_assessment, sg-security-overview]
 prev: /sg/fraud-triangle/

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: SOAとは？サービスを組み合わせる設計思想とSFA・BPO・BPRの違い【基本情報技術者試験】
-description: SOAを、ソフトウェア機能を独立したサービスとして分割し、再利用・連携してシステムを構築する設計思想として整理します。SFA、BPO、BPR、SaaSとの違いと、基本情報技術者試験で略語を切り分ける判断軸を解説します。
+description: "SOA（サービス指向アーキテクチャ）は、ソフトウェアの機能を独立したサービスに分け、それらを組み合わせてシステムを構築する設計思想です。機能別ユニットを組み合わせる機械の例から連携・再利用の考え方を理解し、SaaSによる提供形態、SFA、BPO、BPRとの違いを目的で見分けます。"
 permalink: /fe/soa/
 tags: [fe, fe-technology, system-architecture, soa]
 fe_section: テクノロジ系
 fe_subsection: システム構成
 fe_order: 10
 date: 2026-07-18
-last_modified_at: 2026-10-15
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

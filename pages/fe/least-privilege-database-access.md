@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 最小権限の原則とは？データベースの参照権限・更新権限の違い【基本情報技術者試験】
-description: 最小権限の原則を、データベースの参照権限・更新権限・管理者権限の違いから整理します。検索・表示だけを行うアプリケーションに必要な権限と、基本情報技術者試験で過剰権限を見抜く判断軸を解説します。
+description: "最小権限の原則は、利用者やアプリケーションに業務で必要となる最低限の権限だけを与える考え方です。データベースの検索・表示だけを行うアプリを例に、参照権限と更新・削除・管理者権限を区別し、不要な権限を付与した場合のリスクと、科目Aで過剰権限を見抜く基準を確認します。"
 permalink: /fe/least-privilege-database-access/
 tags: [fe, fe-technology, security, database, access-control]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 75
 date: 2026-07-18
-last_modified_at: 2026-09-27
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

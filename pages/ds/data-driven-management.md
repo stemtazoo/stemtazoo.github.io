@@ -1,7 +1,7 @@
 ---
 layout: page
 title: データドリブン経営の具体例：KPIで投資の継続・中止を判断【DS検定】
-description: "設備の予防保全を試行する架空事例で、停止損失額をKPIにして費用と比較します。全社展開・継続検証・中止の基準、比較条件、品質や安全の制約から、分析を経営判断につなぐ流れを確認します。"
+description: "データドリブン経営では、数値を集めるだけでなく、施策の継続・中止や資源配分にデータを使います。予防保全で月間停止損失が100万円から60万円へ下がった架空事例をもとに、費用を含む採算、稼働条件、安全・品質を確認し、前後比較だけで投資効果を断定しない判断を学びます。"
 permalink: /ds/data-driven-management/
 categories: [business]
 tags: [ds, design]
@@ -9,7 +9,7 @@ ds_area: foundation
 ds_section: data-understanding
 prev: /ds/data-driven/
 next: /ds/data-transformation/
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-25
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: システムインテグレータとは？アウトソーシング・SaaS・ASPとの違い【基本情報技術者試験】
-description: システムインテグレータの役割を、情報システムの企画・設計・構築・運用を一括して請け負う企業という視点から整理します。アウトソーシング、SaaS、ASPとの違いを比較し、基本情報技術者試験で選択肢を切る判断軸を解説します。
+description: "システムインテグレータ（SIer）は、顧客の業務要件に応じてサーバ、ネットワーク、ソフトウェアなどを統合し、情報システムの企画から構築・運用までを請け負う企業です。受注や在庫管理の統合例から業務範囲を理解し、ソフトウェア開発会社、アウトソーシング、SaaS、ASPと比較します。"
 permalink: /fe/system-integrator/
 tags: [fe, fe-strategy, system-strategy, system-integration]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 55
 date: 2026-08-07
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論
