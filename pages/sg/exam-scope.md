@@ -6,246 +6,214 @@ permalink: /sg/exam-scope/
 prev: /sg/information-security-management-exam/
 next: /sg/study-method/
 tags: [sg, sg-security-overview, it_security_operations]
-last_modified_at: 2026-06-24
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論
 
-情報セキュリティマネジメント試験の出題内容は、情報セキュリティの基礎知識を理解し、業務の現場で安全な判断ができるかを問う内容です。
+情報セキュリティマネジメント試験（SG試験）は、**情報を守るための知識（科目A）と、職場でその知識を使って判断する力（科目B）**を問う試験です。
 
-SG試験では、単に用語を知っているかだけでなく、
+現行制度では、科目Aが48問、科目Bが12問の計60問を、合わせて120分で解答します。
 
-この場面では何を守るべきか
+<figure style="margin:1.25rem 0;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 94" role="img" aria-labelledby="sg-exam-scope-chart-title sg-exam-scope-chart-desc" style="display:block;width:100%;max-width:600px;height:auto;margin:0 auto;">
+    <title id="sg-exam-scope-chart-title">SG試験の出題数の内訳</title>
+    <desc id="sg-exam-scope-chart-desc">全60問のうち科目Aは48問、科目Bは12問。試験時間は両科目共通で120分。</desc>
+    <rect x="4" y="6" width="392" height="82" rx="8" fill="#e6edf5"/>
+    <rect x="4" y="6" width="313.6" height="82" rx="8" fill="#1956a3"/>
+    <rect x="317.6" y="6" width="78.4" height="82" rx="8" fill="#08796d"/>
+    <g fill="#ffffff" text-anchor="middle" font-size="20" font-weight="bold">
+      <text x="160.8" y="36">科目A</text>
+      <text x="160.8" y="64">48問</text>
+      <text x="356.8" y="36">科目B</text>
+      <text x="356.8" y="64">12問</text>
+    </g>
+  </svg>
+  <figcaption style="text-align:center;">全60問・120分（横幅は出題数の比率。配点の比率ではありません）</figcaption>
+</figure>
 
-どの対策を優先すべきか
+<table id="sg-exam-scope-ab" class="study-comparison study-comparison--pair" role="table" aria-label="科目Aと科目Bの違い">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader">観点</th><th scope="col" role="columnheader" id="sg-exam-scope-ab-c2">科目A</th><th scope="col" role="columnheader" id="sg-exam-scope-ab-c3">科目B</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-ab-r1">問う力</th>
+      <td role="cell" headers="sg-exam-scope-ab-r1 sg-exam-scope-ab-c2"><span class="study-comparison__label" aria-hidden="true">科目A</span>基本知識</td>
+      <td role="cell" headers="sg-exam-scope-ab-r1 sg-exam-scope-ab-c3"><span class="study-comparison__label" aria-hidden="true">科目B</span>実務で知識を使う技能</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-ab-r2">形式</th>
+      <td role="cell" headers="sg-exam-scope-ab-r2 sg-exam-scope-ab-c2"><span class="study-comparison__label" aria-hidden="true">科目A</span>四つの選択肢から一つ選ぶ</td>
+      <td role="cell" headers="sg-exam-scope-ab-r2 sg-exam-scope-ab-c3"><span class="study-comparison__label" aria-hidden="true">科目B</span>ケースを踏まえた多肢選択式</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-ab-r3">読み取ること</th>
+      <td role="cell" headers="sg-exam-scope-ab-r3 sg-exam-scope-ab-c2"><span class="study-comparison__label" aria-hidden="true">科目A</span>用語の意味・対策の目的</td>
+      <td role="cell" headers="sg-exam-scope-ab-r3 sg-exam-scope-ab-c3"><span class="study-comparison__label" aria-hidden="true">科目B</span>本文の条件・役割・対応の優先度</td>
+    </tr>
+  </tbody>
+</table>
 
-誰に報告し、どのように管理すべきか
-
-を判断できるかが問われます。
-
-そのため、プログラミングや高度な暗号理論を深く学ぶ試験というより、組織でITを安全に使うための考え方を身につける試験と考えると分かりやすいです。
-
-受験を迷っている人にとっては、SG試験は「セキュリティ専門家になるための最初の試験」というより、仕事で情報を扱う人が、最低限知っておきたい判断基準を学べる試験です。
+SG試験で大切なのは、対策の名前を覚えるだけでなく、**守る情報・リスク・責任者・対応の順序**を結びつけることです。試験の目的や受験方式は[情報セキュリティマネジメント試験の概要](/sg/information-security-management-exam/)で確認できます。
 
 ## 直感的な説明
 
-情報セキュリティマネジメント試験は、会社や組織の中で起こりそうなセキュリティ上の困りごとに対して、安全な行動を選べるかを確認する試験です。
+たとえば、製造会社が外部の委託先に製品の設計図面を共有する場面を考えてみましょう。
 
-たとえば、次のような場面を考えます。
+- 図面が無関係な人に見られないようにするには、どんな対策が必要でしょうか。
+- 委託先の担当者が交代したら、古いアクセス権限はどう扱うべきでしょうか。
+- 業務終了後、図面のコピーが委託先に残らないようにするには何を決めておくべきでしょうか。
 
-重要なファイルをメールで送ってよいか
+科目Aでは、こうした判断に必要な機密性、アクセス管理、委託先管理などの意味や目的を学びます。科目Bでは、業務の条件を読んで、どの管理策をいつ、誰が実施すべきかを考えます。
 
-退職者のアカウントをいつ削除すべきか
-
-委託先に個人情報を渡すとき、何を確認すべきか
-
-不審なメールを受け取ったとき、誰に報告すべきか
-
-クラウドサービスを使う前に、どんなリスクを確認すべきか
-
-これらは、専門のセキュリティ部署だけの仕事ではありません。
-
-総務、営業、製造、設計、教育、管理部門など、どの職場でも起こり得る判断です。
-
-SG試験では、こうした身近な業務場面を題材にして、安全性・業務効率・ルール遵守のバランスを考えられるかが問われます。
-
-選択肢では「とりあえず禁止する」「技術的に難しい対策を入れる」「担当者だけに任せる」といった極端な対応が出ることがあります。
-
-そのようなときは、組織として継続的に管理できる対応かを基準にすると、誤った選択肢を切りやすくなります。
+まず知識を理解し、次に職場の状況に当てはめる。このつながりがSG試験の特徴です。
 
 ## 定義・仕組み
 
-> e-Gov法令: 不正アクセス行為の禁止等に関する法律：[e-Gov法令: 不正アクセス行為の禁止等に関する法律](https://elaws.e-gov.go.jp/document?lawid=411AC0000000128)
+### 科目A：どの分野の知識が問われる？
 
-情報セキュリティマネジメント試験は、出題内容を大きく分けると、科目Aと科目Bで構成されています。
+IPAの[出題内容の案内](https://www.ipa.go.jp/shiken/kubun/sg/outline.html)をもとに、現行制度の分野を学習者向けに整理します。最初の4分野が重点分野で、それ以外にもIT・管理・経営の知識が問われます。
 
-科目Aは知識を問う問題
+<table id="sg-exam-scope-fields" class="study-comparison study-comparison--stack" role="table" aria-label="現行制度の科目Aの重点分野と関連分野">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader">出題分野</th><th scope="col" role="columnheader" id="sg-exam-scope-fields-c2">主な学習内容</th><th scope="col" role="columnheader" id="sg-exam-scope-fields-c3">判断のポイント</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-fields-r1">セキュリティ全般</th>
+      <td role="cell" headers="sg-exam-scope-fields-r1 sg-exam-scope-fields-c2"><span class="study-comparison__label" aria-hidden="true">主な学習内容</span>機密性・完全性・可用性（CIA）、脅威と脆弱性、暗号、認証</td>
+      <td role="cell" headers="sg-exam-scope-fields-r1 sg-exam-scope-fields-c3"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>何を守るのか、どのような危険があるのか</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-fields-r2">セキュリティ管理</th>
+      <td role="cell" headers="sg-exam-scope-fields-r2 sg-exam-scope-fields-c2"><span class="study-comparison__label" aria-hidden="true">主な学習内容</span>情報資産、リスク、ISMS、インシデント対応</td>
+      <td role="cell" headers="sg-exam-scope-fields-r2 sg-exam-scope-fields-c3"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>誰が、どのような手順で継続的に管理するのか</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-fields-r3">セキュリティ対策</th>
+      <td role="cell" headers="sg-exam-scope-fields-r3 sg-exam-scope-fields-c2"><span class="study-comparison__label" aria-hidden="true">主な学習内容</span>マルウェア対策、アクセス管理、漏えい防止、教育</td>
+      <td role="cell" headers="sg-exam-scope-fields-r3 sg-exam-scope-fields-c3"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>どの脅威・リスクに対する対策か</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-fields-r4">セキュリティ関連法規</th>
+      <td role="cell" headers="sg-exam-scope-fields-r4 sg-exam-scope-fields-c2"><span class="study-comparison__label" aria-hidden="true">主な学習内容</span>個人情報保護法、不正アクセス禁止法、サイバーセキュリティ基本法</td>
+      <td role="cell" headers="sg-exam-scope-fields-r4 sg-exam-scope-fields-c3"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>法令が守る対象と求める行為は何か</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-fields-r5">関連分野：テクノロジ</th>
+      <td role="cell" headers="sg-exam-scope-fields-r5 sg-exam-scope-fields-c2"><span class="study-comparison__label" aria-hidden="true">主な学習内容</span>ネットワーク、データベース、システム構成</td>
+      <td role="cell" headers="sg-exam-scope-fields-r5 sg-exam-scope-fields-c3"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>情報がどこにあり、どの経路・仕組みで扱われるか</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-fields-r6">関連分野：マネジメント</th>
+      <td role="cell" headers="sg-exam-scope-fields-r6 sg-exam-scope-fields-c2"><span class="study-comparison__label" aria-hidden="true">主な学習内容</span>システム監査、サービス管理、プロジェクト管理</td>
+      <td role="cell" headers="sg-exam-scope-fields-r6 sg-exam-scope-fields-c3"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>運用・監査・改善の役割は何か</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-fields-r7">関連分野：ストラテジ</th>
+      <td role="cell" headers="sg-exam-scope-fields-r7 sg-exam-scope-fields-c2"><span class="study-comparison__label" aria-hidden="true">主な学習内容</span>経営管理、システム戦略・企画</td>
+      <td role="cell" headers="sg-exam-scope-fields-r7 sg-exam-scope-fields-c3"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>組織の目的とITの利用がどう結びつくか</td>
+    </tr>
+  </tbody>
+</table>
 
-科目Aでは、情報セキュリティの基本的な考え方や、管理・対策・法規などの知識が問われます。
+暗号や認証などの技術も必要ですが、プログラムを作る試験ではありません。対策の仕組みと役割を理解し、利用場面に合った用語を選べることが重要です。
 
-主な重点分野は次のとおりです。
+### 科目B：どのような業務の判断が問われる？
 
-分野	主な内容	判断のポイント
+ケース問題では、部門の役割、業務手順、既存のルールや問題点などを読み取って判断します。
 
-情報セキュリティ全般	CIA、脅威、脆弱性、攻撃手法、暗号、認証	何を守るための考え方か
-情報セキュリティ管理	情報資産、リスク、ISMS、インシデント管理、CSIRT	組織としてどう管理するか
-情報セキュリティ対策	マルウェア対策、不正アクセス対策、情報漏えい対策、アクセス管理、啓発	どのリスクに効く対策か
-情報セキュリティ関連法規	サイバーセキュリティ基本法、個人情報保護法、不正アクセス禁止法など	何を守るためのルールか
+- **情報資産の管理**：重要な情報を把握し、適切な扱い方を決める。
+- **リスクアセスメント**：危険の可能性と影響を評価する。
+- **ITの安全な利用**：利用者・端末・権限・サービスなどの管理を考える。
+- **委託先管理**：契約で決める事項や履行状況を確認する。
+- **教育・訓練**：ルールの理解や事故時の対応を確認し、改善する。
 
-さらに、関連分野として、ネットワーク、データベース、システム監査、サービスマネジメント、経営管理、システム戦略なども出題されます。
+テーマは異なっても、判断の根拠は科目Aで学んだ知識です。具体的な問題の形式はIPAの[2026年度公開問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2026r08.html)で確認できます。
 
-ここで大事なのは、細かい用語を丸暗記することではありません。
+### 2027年度以降の出題範囲について
 
-SG試験では、セキュリティの問題を、技術・管理・法令・業務のつながりで理解できるかが問われることが多いです。
+2026年12月25日時点では、受験する年度で確認する資料が異なります。
 
-科目Bはケース判断を問う問題
+- **2027年3月までの現行制度**：試験要綱Ver.1.5.7、SGシラバスVer.1.4.1。
+- **2027年4月以降の新制度**：試験要綱Ver.2.1.0は公表済み。SGシラバスVer.2.0.2は案であり、正式版の公開後に確認が必要です。
 
-科目Bでは、業務の現場を想定したケーススタディ形式の問題が出題されます。
+IPAの2026年12月22日の発表では、新制度でも科目A48問・科目B12問、合計120分の構成が維持されます。科目Aの分類体系や科目Bの範囲の表記などが見直される一方、評価する知識・技能の範囲自体は変更しないとされています。
 
-主なテーマは次のようなものです。
-
-情報資産管理
-
-リスクアセスメント
-
-IT利用における情報セキュリティ確保
-
-委託先管理
-
-情報セキュリティ教育・訓練
-
-科目Bでは、長めの文章を読み、状況に合った対応を選ぶ力が必要です。
-
-たとえば、委託先に業務を任せる場面では、
-
-契約前に確認すべきこと
-
-契約書や委託先管理で明確にすべきこと
-
-問題発生時の報告ルート
-
-再委託の扱い
-
-個人情報や機密情報の管理方法
-
-などが問われます。
-
-SG試験では「知っている用語を答える」だけでなく、その知識を現場の判断に使えるかが重要です。
-
-## 出題の特色
-
-SG試験の出題は、身近な事例をベースにした実践的な内容が多いです。
-
-内部不正、標的型攻撃、クラウドサービスの利用、法令対応など、実際の職場で起こり得るテーマが扱われます。
-
-また、ISO/IEC 27000規格群やJIS Q 27000規格群、公的ガイドラインに基づく考え方も出題されます。
-
-ただし、規格番号や条文を細かく暗記するより、管理策や対策が何を守るためにあるのかを理解することが大切です。
+上の科目Aの表は現行制度の分類です。2027年度以降の受験者は[新制度の試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20260630.html)も確認してください。
 
 ## どんな場面で使う？
 
-SG試験の学習内容は、実務のさまざまな場面で役に立ちます。
+### 科目Aの知識を科目Bの判断につなげる
 
-情報資産を扱う場面
+設計図面を外部に共有する事例で、知識がどのような判断材料になるのかを整理します。
 
-顧客情報、設計情報、売上データ、社内資料などを扱うとき、どの情報が重要で、どのように管理すべきかを考える力が必要です。
+<table id="sg-exam-scope-bridge" class="study-comparison study-comparison--stack" role="table" aria-label="科目Aの知識と科目Bの判断のつながり">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader">科目Aで学ぶ知識</th><th scope="col" role="columnheader" id="sg-exam-scope-bridge-c2">科目Bで使う判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-bridge-r1">CIA（機密性・完全性・可用性）</th>
+      <td role="cell" headers="sg-exam-scope-bridge-r1 sg-exam-scope-bridge-c2"><span class="study-comparison__label" aria-hidden="true">科目Bで使う判断</span>図面の漏えい、改ざん、利用不能のどれを防ぐべきか</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-bridge-r2"><a href="/sg/risk-assessment/">リスクアセスメント</a></th>
+      <td role="cell" headers="sg-exam-scope-bridge-r2 sg-exam-scope-bridge-c2"><span class="study-comparison__label" aria-hidden="true">科目Bで使う判断</span>発生の可能性と影響を考え、対応するリスクの優先度を決める</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-bridge-r3"><a href="/sg/access-control/">アクセス管理</a></th>
+      <td role="cell" headers="sg-exam-scope-bridge-r3 sg-exam-scope-bridge-c2"><span class="study-comparison__label" aria-hidden="true">科目Bで使う判断</span>誰に閲覧・編集などの権限を与え、いつ見直すか</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-bridge-r4"><a href="/sg/incident-response/">インシデント対応</a></th>
+      <td role="cell" headers="sg-exam-scope-bridge-r4 sg-exam-scope-bridge-c2"><span class="study-comparison__label" aria-hidden="true">科目Bで使う判断</span>事故が疑われるとき、規程や報告経路に従ってどう対応するか</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="sg-exam-scope-bridge-r5"><a href="/sg/vendor-management/">委託先管理</a></th>
+      <td role="cell" headers="sg-exam-scope-bridge-r5 sg-exam-scope-bridge-c2"><span class="study-comparison__label" aria-hidden="true">科目Bで使う判断</span>情報の利用範囲、再委託、報告、返却・削除をどう確認するか</td>
+    </tr>
+  </tbody>
+</table>
 
-SG試験では、情報資産を「何となく大切なもの」としてではなく、価値があり、漏えい・改ざん・利用不能になると困るものとして整理します。
+たとえば「委託先に任せれば自社の責任はなくなる」という対応では、委託元による確認や監督が抜けてしまいます。契約前の確認、契約中の監督、業務終了時の情報の扱いまで考えると、判断の根拠が明確になります。
 
-選択肢では「すべての情報を同じレベルで管理する」と書かれていたら注意です。
+同じ考え方は顧客情報、社内の経理データ、クラウドサービスなどにも応用できます。
 
-実務では、情報の重要度に応じて分類し、必要な管理策を決めます。
-
-リスクを判断する場面
-
-セキュリティ対策は、すべてを完璧に行うことが目的ではありません。
-
-限られた人員・予算・時間の中で、重要なリスクから優先して対応する必要があります。
-
-SG試験では、リスクアセスメントを通じて、どのリスクを低減し、どのリスクを受容するかを判断する考え方が問われます。
-
-選択肢で「リスクをゼロにする」と書かれていたら注意です。
-
-現実の情報セキュリティ管理では、リスクをゼロにするのではなく、組織が受け入れられる範囲まで管理します。
-
-委託先を管理する場面
-
-業務を外部に委託する場合、自社だけで対策しても十分とは限りません。
-
-委託先がどのように情報を扱うか、再委託をどう管理するか、問題発生時にどう報告するかを確認する必要があります。
-
-SG試験では、委託先管理について、契約前・契約中・終了時まで継続して管理する視点が問われることが多いです。
-
-選択肢で「契約したら委託先に任せればよい」と書かれていたら誤りと考えます。
-
-教育・訓練を行う場面
-
-セキュリティ対策は、システムだけで完結しません。
-
-利用者がルールを知らなかったり、不審なメールへの対応を理解していなかったりすると、事故につながります。
-
-SG試験では、情報セキュリティ教育・訓練について、一度実施して終わりではなく、継続的に行うものとして理解することが大切です。
-
-選択肢では「周知したので対策は完了」といった表現に注意します。
-
-教育は、理解度の確認や訓練、改善まで含めて考えます。
+実際に学習を始めるときは、[SG試験の勉強法](/sg/study-method/)で学習順序を確認し、長文の設問で迷うときは[ケース問題の解き方](/sg/case-solving-template/)で状況や設問の読み取り方を練習しましょう。
 
 ## よくある誤解・混同
 
-誤解1：SG試験は技術者だけの試験である
+### 科目Aだけ勉強すれば科目Bも解ける？
 
-これは誤解です。
+知識は必要ですが、それだけでは十分ではありません。科目Bでは、本文の制約や登場人物の責任、対策の実施順序を踏まえて判断します。一般論として正しそうでも、そのケースでは不適切なことがあります。
 
-SG試験では、暗号、認証、ネットワークなどの技術用語も出てきますが、目的は技術の深掘りだけではありません。
+### 科目Bは技術を知らなくても読解だけで解ける？
 
-重要なのは、業務の中で情報を安全に扱うための判断力です。
+本文を読む力に加え、例えば認証と認可、リスクの評価と対応など、用語の役割を区別する力が必要です。用語の意味が分からないと、本文中の判断材料を取り違えやすくなります。
 
-そのため、情報システム部門だけでなく、管理部門、現場部門、リーダー職、委託先と関わる人にも役立ちます。
+### 最も厳しい対策を選べばよい？
 
-誤解2：用語を暗記すれば合格できる
+リスクと業務上の必要性を考慮し、規程や法令に従って対策を決めます。ただし、禁止や遮断が必要な場合もあるため、選択肢の強い表現だけで誤りと決めつけず、本文の条件を確認します。
 
-用語の知識は必要ですが、暗記だけでは科目Bで迷いやすくなります。
+### 法律や規格は名前だけ覚えればよい？
 
-SG試験では、同じ用語でも、場面によって正しい対応が変わります。
-
-たとえば、インシデント対応では、原因調査も大事ですが、最初に被害拡大防止や報告が必要になることがあります。
-
-選択肢では「正しそうな一般論」が出てくることがあります。
-
-そのときは、今の場面で最優先すべき行動かを確認します。
-
-誤解3：対策は強ければ強いほどよい
-
-強い対策がいつも正解とは限りません。
-
-業務を止めてしまう対策、運用できない対策、費用に見合わない対策は、現実的な管理策とはいえない場合があります。
-
-SG試験では、リスクの大きさに応じた適切な対策を選ぶことが大切です。
-
-選択肢で「全員に最高権限を与える」「すべての通信を無条件に許可する」「すべてを禁止する」など、極端な対応が出たら注意します。
-
-誤解4：科目Aと科目Bは別々に勉強すればよい
-
-科目Aと科目Bはつながっています。
-
-科目Aで学ぶ用語は、科目Bのケース問題で使う判断材料になります。
-
-たとえば、
-
-情報資産管理を知るから、重要情報の扱いを判断できる
-
-リスクアセスメントを知るから、対策の優先順位を判断できる
-
-アクセス管理を知るから、権限設定の誤りを判断できる
-
-委託先管理を知るから、契約や報告体制の不備を判断できる
-
-という流れです。
-
-SG試験では、科目Aの知識を、科目Bの文章問題の中で使えるようにすることが重要です。
-
-誤解5：法律や規格は細かい条文まで暗記する必要がある
-
-法律や規格は大切ですが、SG試験では、細かい条文暗記よりも、何を守るためのルールかを押さえることが大切です。
-
-たとえば、個人情報保護法であれば、個人情報を適切に取り扱うためのルールとして理解します。
-
-不正アクセス禁止法であれば、不正なログインや他人の識別符号の悪用を防ぐためのルールとして理解します。
-
-選択肢では、法律名と目的をずらしてくることがあります。
-
-そのため、法律名だけで覚えるのではなく、守る対象と禁止・要求される行為をセットで整理すると切り分けやすくなります。
+名称に加え、保護する対象、適用される場面、求められる行為を押さえましょう。規程や契約を守ること、組織として継続管理することも科目Bの判断につながります。
 
 ## まとめ（試験直前用）
 
-情報セキュリティマネジメント試験は、知識だけでなく、業務現場での判断力を問う試験。
+- **科目Aは知識、科目Bは業務場面で知識を使う技能**を問う。
+- 出題は科目A48問・科目B12問、試験時間は合わせて120分。
+- 科目Aではセキュリティ全般・管理・対策・法規を中心に、ITや経営の関連分野も学ぶ。
+- 科目Bでは守る情報、リスク、責任、手順を本文から確認する。
+- 受験年度に対応したIPAの正式資料を確認する。
 
-科目Aは用語・管理・対策・法規の知識、科目Bはケーススタディでの実践判断が中心。
+## 公式情報・参考リンク
 
-選択肢では「極端な対策」「担当者任せ」「一度やれば完了」に注意する。
-
-リスクはゼロにするのではなく、重要度に応じて管理する。
-
-受験を迷っている人は、まず「自分の仕事で情報を安全に扱う力を身につける試験」と考えると取り組みやすい。
+- [IPA：SG試験の出題内容](https://www.ipa.go.jp/shiken/kubun/sg/outline.html) — 現行制度の重点分野とケース問題のテーマ。
+- [IPA：現行の試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) — 出題数、知識・技能の詳細、改訂状況。
+- [IPA：2026年度公開問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2026r08.html) — 実際の出題形式。
+- [IPA：2027年度以降の試験制度について](https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html) — 新制度の出題構成と変更点。
 
 {% include sg_article_footer.html %}
