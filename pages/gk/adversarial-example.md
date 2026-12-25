@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 敵対的サンプルとは？Evasion Attackと学習時攻撃の違い【G検定】
-description: "敵対的サンプルを、学習済みモデルへの入力を攻撃者が意図的に変化させ、推論時に誤認識を引き起こすEvasion Attackの代表例として整理します。データポイズニング、データ窃取、モデル窃取との違いを攻撃時点と目的で確認します。"
+description: "敵対的サンプルは、入力に意図的な変化を加えて学習済みモデルに推論時の誤認識を起こさせる入力です。画像や音声の例から、モデルの重みを直接変更する攻撃ではないことを理解します。回避攻撃（Evasion Attack）と、学習時のデータポイズニングやモデル窃取を攻撃対象・時点・目的で比較します。"
 permalink: /gk/adversarial-example/
 tags: [gk, security, neural_network]
 gk_section: AIの法律と倫理/AIセキュリティ・プライバシー攻撃/推論時の攻撃
 gk_order: 1
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

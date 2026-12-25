@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 推定量の性質の違いとは？（不偏性・一貫性・効率性・信頼性）【DS検定リテラシー】
-description: "推定量の性質を、不偏性・一貫性・効率性を中心に整理します。標準誤差は推定値のばらつきや不確かさを見る指標として扱い、DS検定で迷いやすい『平均が真値』『サンプル増加』『分散が小さい』の違いを確認します。"
+description: "推定量の不偏性は期待値が真値に一致すること、一貫性は標本数を増やすと真値に近づくこと、効率性は推定値のばらつきが比較的小さいことです。商品の平均売上を一部店舗から推定する例で三つの性質を区別し、標準誤差が示す推定の不確かさと混同しない読み方を学びます。"
 permalink: /ds/estimator-properties/
 categories: [business]
 tags: [ds, design]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/encapsulation/
 next: /ds/feature/
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-25
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

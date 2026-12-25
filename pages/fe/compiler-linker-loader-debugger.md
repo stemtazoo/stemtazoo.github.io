@@ -1,14 +1,14 @@
 ---
 layout: page
 title: "コンパイラ・リンカ・ローダ・デバッガの違い｜プログラム実行までの流れ【基本情報技術者試験】"
-description: "コンパイラ・リンカ・ローダ・デバッガの違いを、ソースプログラムから実行までの流れで整理します。相互参照の解決、ロードモジュール、主記憶への読込みなどFE科目Aで迷いやすい役割を判断基準で解説します。"
+description: "コンパイラはソースを翻訳し、リンカは目的モジュールの相互参照を解決して結合し、ローダは実行に必要なプログラムを主記憶へ読み込みます。デバッガは不具合の調査を担います。プログラム実行までの図解で各ソフトウェアの入出力と役割を比較し、科目Aの用語選択に備えます。"
 permalink: /fe/compiler-linker-loader-debugger/
 tags: [fe, fe-technology, software]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 50
 date: 2026-10-06
-last_modified_at: 2026-10-06
+last_modified_at: 2026-12-25
 ---
 
 <style>

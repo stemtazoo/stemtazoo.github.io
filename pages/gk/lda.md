@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 潜在的ディリクレ配分法（LDA）とは？G検定対策
-description: "LDA（Latent Dirichlet Allocation）を、各文書を複数トピックの混合、各トピックを単語の確率分布として表す代表的な確率的トピックモデルとして整理します。線形判別分析との略称混同もG検定向けに確認します。"
+description: "潜在的ディリクレ配分法（LDA）は、文書に含まれる複数トピックの割合と、各トピックの単語の確率分布を推定する教師なしトピックモデルです。政治・経済・国際の記事を例に潜在的な話題を捉える仕組みを学び、正解ラベルによる文書分類や、同じ略称を持つ線形判別分析と区別します。"
 permalink: /gk/lda/
 tags: [gk, nlp, unsupervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/トピックモデル
 gk_order: 2
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

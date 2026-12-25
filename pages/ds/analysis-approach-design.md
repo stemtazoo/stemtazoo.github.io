@@ -7,8 +7,8 @@ tags: [ds, design]
 ds_area: foundation
 ds_section: problem-definition
 prev: /ds/why-structure/
-description: "目的・仮説・対象範囲を、必要データ・分析手法・可視化の選択へつなぐ分析アプローチ設計を説明します。売上分析の具体例と、関連の探索と因果効果の検証の違い、EDAで設計を見直す反復を整理します。"
-last_modified_at: 2026-10-19
+description: "分析アプローチ設計とは、目的や仮説から必要なデータ、分析手法、可視化方法を決める工程です。小売店の売上を天候・曜日・販促と結び付ける例で、データ収集前に何を明らかにするかを考えます。関連性の探索と因果効果の検証を区別し、EDAの結果に応じて設計を見直す流れも確認します。"
+last_modified_at: 2026-12-25
 next: /ds/analytics-4types/
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">

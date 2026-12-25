@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 情報戦略とは？経営戦略と情報システムをつなぐ考え方【SG試験】
-description: "情報戦略は、経営戦略を実現するために情報やITをどう活用するかを決める方針です。SG試験で問われる経営戦略・情報システム戦略との違い、選択肢の切り分け方を整理します。"
+description: "情報戦略とは、経営目標を実現するために情報やITをどう活用するかを決める方針です。顧客満足度向上を例に、顧客情報の一元管理や問い合わせ履歴の分析をどう位置づけるかを確認します。経営戦略、情報戦略、情報システム戦略を区別し、システム導入自体を目的としない判断を学びます。"
 permalink: /sg/information-strategy/
 categories: [sg]
 tags: [sg, sg-strategy, system_strategy, business_management]

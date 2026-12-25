@@ -1,14 +1,14 @@
 ---
 layout: page
 title: IPA擬似言語の読み方とは？科目Bで迷わない記号とトレースの基本【基本情報技術者試験】
-description: IPA公式の擬似言語Ver.5.1別紙2をもとに、代入・比較・ループ・配列・演算子の読み方と、科目Bで変数を追跡するトレース表の作り方を整理します。
+description: "IPAの擬似言語を読むときは、初期値、条件判定、代入の順序を追い、変数の変化を表に記録します。基本情報技術者試験の科目Bに向け、←と＝の違い、繰返し、配列の添字、論理演算の優先順位を確認し、配列の具体例でトレース表を作る練習ができます。問題文の添字指定を優先する点も押さえます。"
 permalink: /fe/pseudocode-reading-guide/
 tags: [fe, fe-technology, pseudocode, trace, programming]
 fe_section: 科目B対策
 fe_subsection: 疑似言語
 fe_order: 10
 date: 2026-10-09
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-25
 related_articles:
   - /fe/array/
   - /fe/control-structures-loop-selection/

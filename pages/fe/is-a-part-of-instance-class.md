@@ -1,14 +1,14 @@
 ---
 layout: page
 title: is-a関係・part-of関係とは？クラスとインスタンスの違いを整理【基本情報技術者試験】
-description: is-a関係、part-of関係、クラスとインスタンスの違いを、具体例から見分ける判断基準として基本情報技術者試験向けに整理します。
+description: "is-aは種類同士の継承関係、instance-ofは具体物とクラスの関係、part-ofは部分と全体の関係です。三角形と図形、日本と国、部屋と家を例に、単に「AはBである」と言えるだけではis-aと決められない理由を説明します。左右の対象が種類か具体物かを見分ける科目A対策です。"
 permalink: /fe/is-a-part-of-instance-class/
 tags: [fe, fe-technology, software, object-oriented]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 40
 date: 2026-09-15
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

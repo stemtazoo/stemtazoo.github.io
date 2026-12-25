@@ -1,14 +1,14 @@
 ---
 layout: page
 title: JavaBeansとは？再利用可能なJava部品の仕組み【基本情報技術者試験】
-description: JavaBeansを、Javaで作られた再利用可能なソフトウェア部品として整理します。部品化の考え方やgetter・setter、Javaアプリケーションなどとの役割の違いを、基本情報技術者試験向けに解説します。
+description: "JavaBeansは、Javaで書いたクラスを再利用可能な部品として扱うための仕様です。顧客名を保持するUserBeanのコード例で、引数なしコンストラクタやgetter・setterの役割を確認します。Pythonのパッケージ全体とは異なる点や、JavaScript、サーブレットなどとの違いを科目A向けに整理します。"
 permalink: /fe/java-beans/
 tags: [fe, fe-technology, programming, java]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 21
 date: 2026-07-20
-last_modified_at: 2026-08-30
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論

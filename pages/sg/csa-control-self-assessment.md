@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CSAとは？統制自己評価でリスクを見つける考え方【SG試験】
-description: "CSAを、業務部門が自ら統制やリスクを点検する活動として整理し、独立した監査人が保証を与えるシステム監査との違いを、自己点検・改善促進・現場主体の観点で判断します。"
+description: "CSA（統制自己評価）は、業務部門が自ら管理策の有効性やリスクを点検し、改善につなげる活動です。退職者のアカウントや過剰なアクセス権を確認する例を通じて、現場主体の自己評価と独立した監査人による評価・保証の違いを押さえ、SG試験で実施主体と目的を見分けます。"
 permalink: /sg/csa-control-self-assessment/
 tags: [sg, sg-management, system_audit, risk_assessment]
 last_modified_at: 2026-07-04

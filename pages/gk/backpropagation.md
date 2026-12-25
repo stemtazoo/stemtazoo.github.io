@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 誤差逆伝播法（Backpropagation）とは？連鎖律との関係【G検定】
-description: "誤差逆伝播法を、損失から出力側→入力側へ連鎖律を適用し、各パラメータの勾配を効率よく計算する方法として整理します。勾配降下法やSGD・Adamが重みを更新する役割との違いを、G検定の判断軸として確認します。"
+description: "誤差逆伝播法（Backpropagation）は、損失に対する各重みの勾配を、連鎖律によって出力側から入力側へ効率よく計算する方法です。順伝播、損失計算、逆伝播、重み更新の順序を確認します。勾配を求める処理と、SGDやAdamがその勾配を使って更新する処理の違いが分かります。"
 permalink: /gk/backpropagation/
 tags: [gk, neural_network, backprop]
 gk_section: ディープラーニングの概要/誤差逆伝播法（Backpropagation）
 gk_order: 2
-last_modified_at: 2026-08-21
+last_modified_at: 2026-12-25
 ---
 
 ## まず結論
