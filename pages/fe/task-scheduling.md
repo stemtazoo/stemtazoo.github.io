@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: オペレーティングシステム
 fe_order: 20
 date: 2026-07-05
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-25
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/task-scheduling.png
+  width: 1734
+  height: 907
+  alt: "プリエンプティブ方式では実行中のタスクAをOSが中断してBを実行し、Aを再開できる例、ノンプリエンプティブ方式ではAがCPUを手放すまで待ってBへ切り替える例を比較した図。"
 related_articles:
   - /fe/job-vs-task/
   - /fe/preemptive-scheduling/
@@ -18,6 +23,10 @@ related_articles:
 ## まず結論
 
 タスクスケジューリング方式とは、**OSが、どのタスクにCPUを使わせるかを決める方法**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/task-scheduling.png" width="1734" height="907" alt="プリエンプティブ方式では実行中のタスクAをOSが中断してBを実行し、Aを再開できる例、ノンプリエンプティブ方式ではAがCPUを手放すまで待ってBへ切り替える例を比較した図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 基本情報技術者試験では、まず次のように切り分けます。
 
