@@ -6,7 +6,12 @@ permalink: /gk/cross-entropy/
 tags: [gk, metrics, neural_network]
 gk_section: ディープラーニングの概要/誤差関数
 gk_order: 1
-last_modified_at: 2026-08-22
+last_modified_at: 2026-12-25
+image:
+  path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/cross-entropy.png"
+  width: 1734
+  height: 907
+  alt: "正解が犬の場合、犬の予測確率が10%なら交差エントロピー損失は大きく、95%なら小さくなる比較図"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、次の対応で切り分けます。
 - 正解数の割合 → **Accuracy（評価指標）**
 
 > **分類の学習で使う損失か、学習後に性能を測る指標か**を分けるのが重要です。
+
+<figure class="gk-eyecatch" style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/cross-entropy.png" width="1734" height="907" alt="正解が犬の場合、犬の予測確率が10%なら交差エントロピー損失は大きく、95%なら小さくなる比較図" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
