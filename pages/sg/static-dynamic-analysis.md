@@ -4,13 +4,22 @@ title: 静的解析と動的解析の違いとは？検査タイミングで整�
 description: 静的解析と動的解析は、ソフトウェアの脆弱性や不具合を見つける検査手法です。静的解析はプログラムを動かさずコードや設定を確認し、動的解析は実行時の挙動を見る点が異なります。SAST・DASTとの関係をSG試験向けに整理します。SG試験の出題文で迷いやすい判断ポイントも確認します。
 permalink: /sg/static-dynamic-analysis/
 tags: [sg, sg-security-measures, threat_vulnerability, unauthorized_access]
-last_modified_at: 2026-05-18
+last_modified_at: 2026-12-25
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/static-dynamic-analysis.png
+  width: 1732
+  height: 908
+  alt: "静的解析はプログラムを実行せずコードを調べ、動的解析は実行して挙動を調べるという違いを示した比較図。"
 ---
 
 ## まず結論
 - **静的解析**は、プログラムを実行せずに、ソースコードや設計情報を確認して問題を見つける方法です。
 - **動的解析**は、プログラムを実際に動かして、入力に対する応答や挙動から問題を見つける方法です。
 - SG試験では、**「動かさずに調べる」のか「動かして挙動を見る」のか**で切り分けることが重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/static-dynamic-analysis.png" width="1732" height="908" alt="静的解析はプログラムを実行せずコードを調べ、動的解析は実行して挙動を調べるという違いを示した比較図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 静的解析と動的解析の違いは、車の点検にたとえると分かりやすいです。
