@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: システム開発技術
 fe_order: 30
 date: 2026-07-06
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-25
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/stub-driver.png
+  width: 1734
+  height: 907
+  alt: "トップダウンでは上位モジュールが下位の代役であるスタブを呼び出し、ボトムアップでは上位の代役であるドライバが下位モジュールを呼び出す比較図。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ last_modified_at: 2026-10-25
 **スタブ**は、未完成の下位モジュールの代わりです。
 
 **ドライバ**は、未完成の上位モジュールの代わりです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/stub-driver.png" width="1734" height="907" alt="トップダウンでは上位モジュールが下位の代役であるスタブを呼び出し、ボトムアップでは上位の代役であるドライバが下位モジュールを呼び出す比較図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 FE試験では、次のように切り分けます。
 
