@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 再配置とは？ロード時のアドレス補正とリンクとの違い【基本情報技術者試験】
-description: 再配置を、プログラムのロード位置に合わせて内部アドレスを補正する処理として整理し、リンク・再コンパイル・最適化・リロードとの違いを解説します。
+description: "再配置は、プログラムが実際に読み込まれた主記憶の位置に合わせて内部アドレスを補正する処理です。0番地を想定したプログラムが500番地へ配置される例で、絶対アドレスと相対アドレス、ローダの役割を理解します。リンク、再コンパイル、最適化、リロードとの違いも確認します。"
 permalink: /fe/relocation/
 tags: [fe, fe-technology, operating-system, loader]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 75
 date: 2026-08-02
-last_modified_at: 2026-08-02
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: STP分析とは？セグメンテーション・ターゲティング・ポジショニングの違い【基本情報技術者試験】
-description: STP分析の3段階を、工場向けの設備監視サービスの例で整理。4Pとの違い、ターゲット市場の選定、競合と異なる価値の位置付けを比較します。
+description: "STP分析は、市場を分類するセグメンテーション、狙う顧客層を選ぶターゲティング、競合と異なる価値を定めるポジショニングの3段階で考えます。工場向け設備監視サービスを例に、どの顧客を選び、どんな価値を届けるかを整理し、販売施策を具体化する4Pとの違いも確認します。"
 permalink: /fe/stp-analysis/
 tags: [fe, fe-strategy, business-strategy, marketing]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 57
 date: 2026-11-05
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/marketing-mix/
   - /fe/competitive-position-strategy/

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "HTTPとHTTPSの違いとは？安全な通信の判断ポイント【SG試験】"
-description: "HTTPは暗号化されない通信、HTTPSは暗号化された安全な通信であり、SG試験では「情報が保護されるかどうか」を判断する問題として出題される。"
+description: "HTTPは通信内容を暗号化せず、HTTPSはHTTPの通信をTLSで保護して盗聴や改ざんのリスクを低減します。ログイン情報や個人情報を扱う場面を例に、通信経路の保護が重要な理由を説明します。HTTPSでもフィッシングサイト自体の安全性が保証されるわけではない点も押さえます。"
 permalink: /sg/http-https/
 tags: [sg, network, data_leakage, sg-technology]
 prev: /sg/honeypot/

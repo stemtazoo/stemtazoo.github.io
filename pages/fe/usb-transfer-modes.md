@@ -1,14 +1,14 @@
 ---
 layout: page
 title: USBの転送モードとは？4種類の用途と違い【基本情報技術者試験】
-description: USBのコントロール・バルク・インタラプト・アイソクロナス転送を、設定、データ量、応答性、時間的な連続性の観点から見分けます。
+description: "USBの転送タイプは、設定・制御を行うコントロール、大量データ向けのバルク、少量で応答性を重視するインタラプト、時間的な連続性を重視するアイソクロナスに分かれます。USBメモリやキーボードなどの用途を比較し、操作教材で通信の目的から適切な方式を選ぶ練習ができます。"
 permalink: /fe/usb-transfer-modes/
 tags: [fe, fe-technology, hardware, interface, usb]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 49
 date: 2026-12-07
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/usb/
   - /fe/usb-interface/

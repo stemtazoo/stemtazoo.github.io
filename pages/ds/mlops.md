@@ -1,7 +1,7 @@
 ---
 layout: page
 title: MLOpsとは？学習・評価・配備・監視の更新サイクル【DS検定】
-description: "MLOpsを、需要予測モデルの更新サイクルで説明します。データ・コード・モデルの版管理、評価条件、配備と切り戻し、CI・CD・継続的トレーニングの役割を整理します。"
+description: "MLOpsは、機械学習モデルの開発と継続運用をつなぎ、品質を評価しながら配備・監視・更新する取り組みです。需要予測モデルを更新する例でデータ、コード、モデルの版管理と同条件の評価、切り戻しの考え方を確認します。CI・CD・継続的トレーニングの違いも学びます。"
 permalink: /ds/mlops/
 categories: [ai-utilization]
 tags: [ds, environment-setup, ai-use]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: environment-setup
 prev: /ds/llm-temperature/
 next: /ds/sora-ame-kasa/
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-26
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">

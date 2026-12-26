@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 分散型強化学習とは？マルチエージェントとの違いを整理【G検定対策】
-description: "分散型強化学習を、複数の計算資源・環境・ワーカーを使って経験収集や学習を並列化する方法として整理します。マルチエージェント強化学習との違いと、G検定での判断基準を確認できます。"
+description: "分散型強化学習は、複数の計算ノードやシミュレーション環境、ワーカーを使い、経験収集や学習処理を並列化する方法です。単一のエージェントでも利用できる点を押さえ、複数エージェントの相互作用を扱うマルチエージェント強化学習とは何を複数にするのかで区別します。"
 permalink: /gk/distributed-reinforcement-learning/
 tags: [gk, reinforcement_learning, machine_learning]
 gk_section: 機械学習の概要/代表的な手法/強化学習/発展・大規模化
 gk_order: 2
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

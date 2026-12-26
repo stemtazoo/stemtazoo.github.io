@@ -1,7 +1,7 @@
 ---
 layout: page
 title: SLAとは？委託先とのサービス品質を決める考え方【SG試験】
-description: SLAは、サービス提供者と利用者の間でサービス内容や品質水準を合意する文書です。OLA・サービスカタログ・業務要件との違いも含め、SG試験での判断軸を整理します。
+description: "SLA（サービスレベル合意）は、サービス提供者と利用者が提供内容や品質水準を具体的に合意したものです。運用委託を例に、稼働率、障害受付時間、初動対応時間などを定める理由を説明します。提供組織内の合意であるOLAやサービスカタログ、サービスレベル管理との違いも確認します。"
 permalink: /sg/sla/
 tags: [sg, sg-management, service_management, vendor_management]
 last_modified_at: 2026-07-29

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: JOINとは？テーブル結合の基本を理解する【DS検定】
-description: "JOINを、複数テーブルを結合条件に基づいて組み合わせるSQL操作として整理します。内部結合・外部結合、ON条件、NULLの扱い、DS検定での見分け方を確認できます。"
+description: "SQLのJOINは、結合条件を使って複数のテーブルの情報を組み合わせる操作です。顧客テーブルと注文テーブルを顧客IDで結び、顧客名と購入商品を取得するSQL例を解説します。条件で行を絞るWHEREやデータを変更するINSERT・UPDATEとの役割の違いを確認します。"
 permalink: /ds/sql-join/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/sql-join.png
@@ -14,7 +14,7 @@ ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/sql-in-exists/
 next: /ds/sql-union/
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-26
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

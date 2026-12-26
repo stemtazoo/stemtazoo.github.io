@@ -1,14 +1,14 @@
 ---
 layout: page
 title: "コミュニケーション経路数の求め方とは？組合せnC2と増員時の計算【基本情報技術者試験】"
-description: "1対1の打合せ回数を組合せnC2で求める方法を、順列との違い、二重計数、増員時の考え方とあわせて基本情報技術者試験向けに解説します。"
+description: "n人が互いに1回ずつ1対1で連絡する経路数は、順番を区別しない組合せn(n−1)÷2で求めます。3人なら3経路、4人なら6経路となる理由を線の本数で確かめます。増員時は変更後と変更前の経路数の差を計算し、同じ組を2回数える誤りや順列との混同を防ぎます。"
 permalink: /fe/communication-paths-combination/
 tags: [fe, fe-management, project-management, mathematics, combination]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 90
 date: 2026-08-27
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

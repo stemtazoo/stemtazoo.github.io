@@ -1,7 +1,7 @@
 ---
 layout: page
 title: ISBN・JAN・ITF・QRの違いは？識別コードの選択肢を切るコツ【SG試験】
-description: "ISBNは図書を世界標準で識別する番号です。SG試験で混同しやすいJAN・ITF・QRとの違いを、用途ベースで整理し、選択肢の切り分け方をやさしく解説します。"
+description: "ISBNは書籍を国際的に識別する番号です。一般商品のJANコード、物流で使われるITFコード、縦横に情報を格納するQRコードと用途を比較します。JANの末尾のチェックディジットは読み取り誤りの検出に使われ、価格を示す桁ではないことなど、SG試験の判断基準も確認します。"
 permalink: /sg/isbn-jan-itf-qr/
 tags: [sg, sg-technology, system_strategy, it_security_operations]
 last_modified_at: 2026-07-18

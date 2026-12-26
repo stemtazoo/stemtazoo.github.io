@@ -1,14 +1,14 @@
 ---
 layout: page
 title: バランススコアカード（Balanced Scorecard / BSC）とは？4つの視点の違い【基本情報技術者試験】
-description: バランススコアカードを、財務、顧客、内部ビジネスプロセス、学習と成長の4つの視点で整理し、戦略マップとの違いやFE試験での判断軸まで解説します。
+description: "バランススコアカード（BSC）は、企業の戦略を財務、顧客、内部ビジネスプロセス、学習と成長の4つの視点で評価する手法です。売上高、顧客満足度、製造期間、不良率、研修受講時間などから評価指標を選び、戦略目標の因果関係を矢印で結ぶ戦略マップとの違いを確認します。"
 permalink: /fe/balanced-scorecard/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 50
 date: 2026-07-05
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

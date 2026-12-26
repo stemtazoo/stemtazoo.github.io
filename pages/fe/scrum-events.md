@@ -1,14 +1,14 @@
 ---
 layout: page
 title: スクラムのイベントとは？プランニング・デイリースクラム・レビュー・レトロスペクティブを整理【基本情報技術者試験】
-description: スクラムの代表的なイベントについて、いつ行うか・何を確認するかの違いから、基本情報技術者試験で迷わない判断基準を整理します。
+description: "スクラムのイベントは、スプリントのどの時点で何を確認するかで見分けます。プランニングでは作業を計画し、デイリースクラムでは毎日の進捗を検査して調整します。成果を確認するスプリントレビューと、仕事の進め方を振り返るレトロスペクティブの違いも科目A向けに整理します。"
 permalink: /fe/scrum-events/
 tags: [fe, fe-technology, software-development, agile, scrum]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア開発
 fe_order: 42
 date: 2026-09-16
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

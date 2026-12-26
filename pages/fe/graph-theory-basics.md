@@ -1,14 +1,14 @@
 ---
 layout: page
 title: グラフ理論とは？ノード・エッジ・次数と有向グラフの違い【基本情報技術者試験】
-description: グラフ理論の頂点・辺・次数・有向グラフ・無向グラフ・経路・閉路・木を簡単な例で説明し、関数のグラフやゲーム理論との違いも整理します。
+description: "グラフ理論では、頂点と辺を使ってネットワークや依存関係を表します。5台の端末を結ぶ図で頂点数・辺数・各頂点の次数を数え、有向グラフと無向グラフ、経路・閉路・木を区別します。図を見て答えを予想する確認教材で、次数を到達可能な頂点数と混同しない読み方を練習できます。"
 permalink: /fe/graph-theory-basics/
 tags: [fe, fe-technology, basic-theory, graph]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 46
 date: 2026-11-05
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/grid-shortest-path-combinations/
   - /fe/linear-programming/
