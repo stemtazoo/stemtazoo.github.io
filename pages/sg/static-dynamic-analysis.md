@@ -99,13 +99,38 @@ IPAのセキュア・プログラミング講座でも、ソースコードの�
 ## よくある誤解・混同
 静的解析と動的解析は、SG試験で混同しやすい用語です。
 
-| 観点 | 静的解析 | 動的解析 |
-|---|---|---|
-| プログラムを実行するか | 実行しない | 実行する |
-| 主な対象 | ソースコード、設計情報、設定など | 実行中のソフトウェア |
-| 得意なこと | 危険な書き方やルール違反を早めに見つける | 実際の入力や操作に対する挙動を確認する |
-| 使う場面 | 開発中、レビュー、CIなど | テスト、リリース前検証、脆弱性診断など |
-| 代表例 | ソースコード検査ツール | ファジング、実行時テスト、脆弱性診断 |
+<table class="study-comparison study-comparison--pair" role="table" aria-label="観点・静的解析・動的解析">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="sg-static-dynamic-analysis-comparison-c0">観点</th><th role="columnheader" scope="col" id="sg-static-dynamic-analysis-comparison-c1">静的解析</th><th role="columnheader" scope="col" id="sg-static-dynamic-analysis-comparison-c2">動的解析</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-static-dynamic-analysis-comparison-r0" headers="sg-static-dynamic-analysis-comparison-c0">プログラムを実行するか</th>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r0 sg-static-dynamic-analysis-comparison-c1"><span class="study-comparison__label" aria-hidden="true">静的解析</span>実行しない</td>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r0 sg-static-dynamic-analysis-comparison-c2"><span class="study-comparison__label" aria-hidden="true">動的解析</span>実行する</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-static-dynamic-analysis-comparison-r1" headers="sg-static-dynamic-analysis-comparison-c0">主な対象</th>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r1 sg-static-dynamic-analysis-comparison-c1"><span class="study-comparison__label" aria-hidden="true">静的解析</span>ソースコード、設計情報、設定など</td>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r1 sg-static-dynamic-analysis-comparison-c2"><span class="study-comparison__label" aria-hidden="true">動的解析</span>実行中のソフトウェア</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-static-dynamic-analysis-comparison-r2" headers="sg-static-dynamic-analysis-comparison-c0">得意なこと</th>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r2 sg-static-dynamic-analysis-comparison-c1"><span class="study-comparison__label" aria-hidden="true">静的解析</span>危険な書き方やルール違反を早めに見つける</td>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r2 sg-static-dynamic-analysis-comparison-c2"><span class="study-comparison__label" aria-hidden="true">動的解析</span>実際の入力や操作に対する挙動を確認する</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-static-dynamic-analysis-comparison-r3" headers="sg-static-dynamic-analysis-comparison-c0">使う場面</th>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r3 sg-static-dynamic-analysis-comparison-c1"><span class="study-comparison__label" aria-hidden="true">静的解析</span>開発中、レビュー、CIなど</td>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r3 sg-static-dynamic-analysis-comparison-c2"><span class="study-comparison__label" aria-hidden="true">動的解析</span>テスト、リリース前検証、脆弱性診断など</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="sg-static-dynamic-analysis-comparison-r4" headers="sg-static-dynamic-analysis-comparison-c0">代表例</th>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r4 sg-static-dynamic-analysis-comparison-c1"><span class="study-comparison__label" aria-hidden="true">静的解析</span>ソースコード検査ツール</td>
+      <td role="cell" headers="sg-static-dynamic-analysis-comparison-r4 sg-static-dynamic-analysis-comparison-c2"><span class="study-comparison__label" aria-hidden="true">動的解析</span>ファジング、実行時テスト、脆弱性診断</td>
+    </tr>
+  </tbody>
+</table>
 
 SG試験では、次のような表現に注意します。
 
