@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ビジネスモデルキャンバスとは？9つの構成要素とブルーオーシャン戦略との違い【基本情報技術者試験】
-description: ビジネスモデルキャンバスの9要素を、誰に何を届け、どう収益を得るかという視点で整理。設備の遠隔監視サービスの例と判断問題でFE科目A対策を行います。
+description: "ビジネスモデルキャンバス（BMC）は、顧客にどんな価値をどう届け、どのように収益を得るかを9要素で整理する枠組みです。工場向け設備の遠隔監視サービスを例に、顧客セグメント・価値提案・主要活動・収益の流れなどの役割を確認し、財務計算表や業務手順書との違いを科目A向けに解説します。"
 permalink: /fe/business-model-canvas/
 tags: [fe, fe-strategy, business-strategy, business-model]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 124
 date: 2026-11-05
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/blue-ocean-strategy/
   - /fe/competitive-position-strategy/

@@ -1,12 +1,12 @@
 ---
 layout: page
 title: LeNetとは？【G検定対策】
-description: "LeNetについて、畳み込み層・サブサンプリング層・全結合層からなる基本構造、局所受容野と重み共有、教師あり学習と誤差逆伝播の役割を整理します。ネオコグニトロンやAlexNetとの違いも比較し、G検定でCNNの発展史を見分けます。"
+description: "LeNetは手書き数字認識に用いられた初期の畳み込みニューラルネットワークです。LeNet-5の畳み込み・サブサンプリング・全結合層の役割をたどり、局所受容野と重み共有で画像の特徴を捉える仕組みを確認します。教師あり学習と誤差逆伝播、ネオコグニトロンやAlexNetとの違いを整理します。"
 permalink: /gk/lenet/
 tags: [gk, neural_network, cnn]
 gk_section: ディープラーニングの応用例/画像認識/ネオコグニトロンとLeNet
 gk_order: 2
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

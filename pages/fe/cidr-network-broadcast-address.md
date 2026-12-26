@@ -1,14 +1,14 @@
 ---
 layout: page
 title: CIDR表記からネットワークアドレスとブロードキャストアドレスを求める方法【基本情報技術者試験】
-description: CIDR表記の「/22」などをネットワーク部とホスト部に分け、ネットワークアドレスとブロードキャストアドレスを求める手順を整理します。/24以外で迷いやすいブロックサイズの見方まで、FE科目Aで使える判断軸として解説します。
+description: "CIDR表記のスラッシュに続く数値は、IPv4の32ビットのうち何ビットがネットワーク部かを表します。ホスト部をすべて0にしたネットワークアドレスとすべて1にしたブロードキャストアドレスの求め方を確認し、/22や/28でブロックサイズや同一サブネットの判断に迷わない方法を解説します。"
 permalink: /fe/cidr-network-broadcast-address/
 tags: [fe, fe-technology, network, ip-address]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 58
 date: 2026-08-15
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

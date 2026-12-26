@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "スクリプトキディ・ハッカー・クラッカー｜呼称と技量の読み分け【SG試験】"
-description: "スクリプトキディ、ハッカー、クラッカー等の呼称が、技量・道具・行為への評価のどれを表すかを整理します。内部者や金銭目的という別の軸と区別し、呼称だけで許可の有無や被害の大きさを断定しない判断を学びます。"
+description: "スクリプトキディ、ハッカー、クラッカーなどの攻撃者に関する呼称は、技量や使う道具、行為への評価を表す言葉で、動機や内部者・外部者とは別の観点です。ホワイトハットを名乗る場合でも実際の調査許可や契約範囲を確認する必要がある理由を整理し、名称だけで悪意や被害を判断しない基準を学びます。"
 permalink: /sg/attacker-types/
 tags: [sg, security_general, threat_vulnerability, security_awareness, sg-security-overview]
 prev: /sg/

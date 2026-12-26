@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "データを読む・説明する・扱うとは？データリテラシー実践ガイド【DS検定】"
-description: "データリテラシーを読む・説明する・扱う力に分け、観測誤差と標本抽出による誤差、グラフの比較条件、CSVの整形と集計を例に、DS検定と実務での判断を整理します。"
+description: "データリテラシーは、データを正しく読み、誤解なく説明し、適切に加工・集計する力です。観測誤差と標本抽出による誤差、グラフの軸や比較条件、CSVデータの整形を題材に、数値や平均をそのまま信じるのではなく、データ品質と偏りを確認する判断をDS検定と実務の両面から学びます。"
 permalink: /ds/data-literacy-practice/
 categories: [business]
 tags: [ds, data-understanding, design, literacy, statistics, visualization]
@@ -9,7 +9,7 @@ ds_area: foundation
 ds_section: data-understanding
 prev: /ds/data-literacy/
 next: /ds/evidence-based/
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

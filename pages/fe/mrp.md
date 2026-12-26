@@ -1,14 +1,14 @@
 ---
 layout: page
 title: MRPとは？BOM・正味所要量・リードタイムで見分ける【基本情報技術者試験】
-description: MRP（資材所要量計画）を、生産計画とBOMから必要部品量を求め、在庫を差し引いて正味所要量を計算し、リードタイムを考慮して発注時期を決める仕組みとしてFE試験向けに整理します。
+description: "MRP（資材所要量計画）は、生産計画とBOMから必要な部品数を求め、在庫やリードタイムを考慮して手配する仕組みです。製品100個に必要な部品が200個、利用可能在庫が50個の場合を例に正味所要量を計算し、必要日から発注日を逆算する方法とJITなど他の生産方式との違いを整理します。"
 permalink: /fe/mrp/
 tags: [fe, fe-strategy, business-strategy, mrp, production-management]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 30
 date: 2026-08-08
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

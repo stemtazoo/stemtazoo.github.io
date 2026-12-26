@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ソフトウェアライセンスの最小購入費用とは？制約条件とセット購入の考え方【基本情報技術者試験】
-description: ソフトウェアライセンスの購入費用を最小にする問題を、必須条件を先に満たし、残りをセット価格で比較する手順として整理します。必要数を少し超えても安い組合せがあること、単価だけで判断しないことをFE科目A向けに解説します。
+description: "ソフトウェアライセンスの最小購入費用は、必要な使用権やマニュアルの条件を先に満たし、残りを単品価格とセット価格の総額で比較して求めます。18台のPCと4部署の例で、必要数を超えるセット購入が安い場合を確認し、科目Aの設問で単価だけに注目しない判断手順を解説します。"
 permalink: /fe/software-license-minimum-cost/
 tags: [fe, fe-strategy, law, software-license]
 fe_section: ストラテジ系
 fe_subsection: 法務
 fe_order: 200
 date: 2026-08-24
-last_modified_at: 2026-08-24
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

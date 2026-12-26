@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 確率・統計まとめ｜期待値・分散・分布・ベイズ・MLE/MAP【G検定】
-description: "G検定で必要な確率・統計を、期待値は中心、分散はばらつき、二項分布は固定回数の成功数、ポアソン分布は一定区間の発生数、ベイズは事後確率更新、MLEは尤度最大化、MAPは事後確率最大化という判断軸で整理します。"
+description: "G検定の確率・統計を、中心とばらつき、変数間の関係、確率分布、推定という目的別に整理します。固定回数の成功数を扱う二項分布と一定区間の発生数を扱うポアソン分布、観測後に確率を更新するベイズの定理、尤度を最大化するMLEと事後確率を最大化するMAPの見分け方を確認します。"
 permalink: /gk/probability-statistics-cheatsheet/
 tags: [gk, probability, cheatsheet]
 gk_section: AIに必要な数理・統計知識
 gk_order: 0
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

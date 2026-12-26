@@ -1,14 +1,14 @@
 ---
 layout: page
 title: XMLとは？独自タグでデータの構造と意味を表す【基本情報技術者試験】
-description: XMLを独自タグでデータの構造と意味を記述するマークアップ言語として解説。XML文書の基本構文と、HTML・SGML・CSS・XSL・JSONとの違いをFE科目Aの判断基準で整理します。
+description: "XMLは、用途に合わせたタグでデータの構造や意味を記述するマークアップ言語です。工場の温度センサの測定データを例に、要素・属性・入れ子・ルート要素の規則や、システム間で形式を共有する理由を理解します。HTMLやJSON、DTD、CSS、XSLとの違いも科目A向けに整理します。"
 permalink: /fe/xml/
 tags: [fe, fe-technology, programming, xml]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 41
 date: 2026-10-25
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/sgml/
   - /fe/xml-dtd/

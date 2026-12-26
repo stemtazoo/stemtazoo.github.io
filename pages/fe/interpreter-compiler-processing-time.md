@@ -1,14 +1,14 @@
 ---
 layout: page
 title: インタプリタ方式とコンパイル方式の違いとは？処理時間の比較計算【基本情報技術者試験】
-description: インタプリタ方式とコンパイル方式の処理時間を、行数に比例する時間と固定オーバーヘッドに分けて式で比較し、どの時点でコンパイル方式が有利になるかをFE試験向けに解説します。
+description: "インタプリタ方式とコンパイル方式の処理時間の比較では、行数に比例する時間と最初の1回だけ掛かる固定時間を分けて式にします。両者の時間が逆転する境界を求める例を通じ、コンパイル時間や起動時間を忘れないこと、100行単位の条件や整数の境界を正しく扱う方法を科目A向けに解説します。"
 permalink: /fe/interpreter-compiler-processing-time/
 tags: [fe, fe-technology, programming-language]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 70
 date: 2026-07-16
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

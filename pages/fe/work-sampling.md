@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ワークサンプリング法とは？瞬間観測で作業割合を推定する方法【基本情報技術者試験】
-description: ワークサンプリング法による瞬間観測と作業時間の割合の推定を解説。観測回数によるばらつきを体験し、PTS法・ストップウォッチ法と区別します。
+description: "ワークサンプリング法は、定めた時刻の瞬間観測を繰り返し、状態別の観測回数から作業時間の割合を推定する方法です。100回のうち65回が組立なら約65％と推定する例や、観測回数を変える教材で推定値のばらつきを確認し、PTS法やストップウォッチによる直接測定との違いを整理します。"
 permalink: /fe/work-sampling/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 195
 date: 2026-11-07
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

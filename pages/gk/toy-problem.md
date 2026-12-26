@@ -1,12 +1,12 @@
 ---
 layout: page
 title: トイプロブレム（Toy Problem）とは？【G検定対策】
-description: "トイプロブレム（Toy Problem）を、AIの問題解決手法を説明・検証するために簡潔かつ厳密に定義した問題として整理します。現実世界の問題、フレーム問題、シンボルグラウンディング問題との違いをG検定向けに確認します。"
+description: "トイプロブレム（Toy Problem）は、AIの問題解決手法を比較・検証するために状態や行動、ゴールを明確に定義した問題です。8パズルや掃除機世界を例に、現実の複雑さを省く理由を確認し、人にとって簡単な問題という意味ではないことやフレーム問題との違いを整理します。"
 permalink: /gk/toy-problem/
 tags: [gk]
 gk_section: 人工知能（AI）とは/AIの限界・課題
 gk_order: 2
-last_modified_at: 2026-09-04
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

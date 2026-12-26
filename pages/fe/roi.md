@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ROIとは？投資利益率の計算と案件比較の考え方【基本情報技術者試験】
-description: ROIを投資額に対してどれだけ利益を得たかを示す指標として整理し、複数年の利益合計、回収期間から年間利益を逆算する方法、案件比較、利益総額との違いをFE試験向けに解説します。
+description: "ROI（投資利益率）は、投資額に対する利益の割合で投資効率を比べる指標です。100万円の投資で120万円の利益を得る案件と、200万円で200万円を得る案件を比較し、利益総額と効率の違いを確認します。複数年の利益合計や回収期間から年間利益を逆算する設問の解き方も整理します。"
 permalink: /fe/roi/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 30
 date: 2026-07-13
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-26
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/roi.png
   width: 1200

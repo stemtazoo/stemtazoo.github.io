@@ -1,7 +1,7 @@
 ---
 layout: page
 title: セキュアコーディングとは？脆弱性を作り込まない考え方【SG試験】
-description: セキュアコーディングは、設計・実装の段階から脆弱性を作り込まないように安全に開発する考え方です。SG試験で迷いやすいソースコードレビュー、SAST、DAST、セキュリティテストとの違いを整理します。
+description: "セキュアコーディングとは、脆弱性を作り込まないよう設計・実装の段階から安全性を確保する取り組みです。外部入力の検証、出力時のエスケープ、権限確認などを例に、問題の発生を防ぐ活動と、ソースコードレビューやSAST・DASTで問題を確認する活動の違いをSG試験向けに整理します。"
 permalink: /sg/secure-coding/
 tags: [sg, sg-security-measures, threat_vulnerability, unauthorized_access]
 last_modified_at: 2026-09-13
