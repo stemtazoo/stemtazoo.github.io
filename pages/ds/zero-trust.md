@@ -1,7 +1,7 @@
 ---
 layout: page
 title: ゼロトラストとは？考え方と従来型セキュリティとの違い【DS検定リテラシー】
-description: "ゼロトラストを、社内・社外というネットワーク位置だけで暗黙に信頼せず、ユーザー・端末・資源へのアクセスを明示的に認証・認可するセキュリティの考え方として整理します。"
+description: "ゼロトラストは、社内ネットワークにいるという理由だけで利用者や端末を信頼せず、アクセス要求ごとに認証・認可を評価する考え方です。クラウドやリモートワークでの利用を例に、最小権限・端末状態の確認・継続的な監視の役割を整理し、境界防御や多要素認証単独との違いを解説します。"
 permalink: /ds/zero-trust/
 categories: [business]
 tags: [ds, security, design]
@@ -9,7 +9,7 @@ ds_area: foundation
 ds_section: security
 prev: /ds/vpn-ssh/
 next: /ds/activation-functions-hidden-layer/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-26
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 関係演算とは？選択・射影・結合の違い【基本情報技術者試験】
-description: 関係データベースの関係演算を、選択は行、射影は列、結合は表同士をつなぐ操作として整理し、SQLとの対応やFE試験での見分け方を初心者向けに解説します。
+description: "関係データベースの関係演算では、選択は条件に合う行、射影は必要な列、結合は共通項目で関連する表を取り出す操作です。商品表と在庫表の例で演算前後の変化やSQLとの対応を確認し、全行の組合せを作る直積の行数を考える教材も使って、科目Aで演算の種類を判別する方法を学びます。"
 permalink: /fe/relational-operations/
 tags: [fe, fe-technology, database, relational-model]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 25
 date: 2026-08-12
-last_modified_at: 2026-11-13
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

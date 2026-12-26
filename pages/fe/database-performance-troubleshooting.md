@@ -1,14 +1,14 @@
 ---
 layout: page
 title: データベース性能低下の原因と調査方法とは？SQL・I/O・バッファ・フラグメンテーションを切り分ける【基本情報技術者試験】
-description: データベースの応答性能が悪化したときに、重いSQL、外部負荷、バッファ不足、フラグメンテーションを原因別に整理し、「原因を直接確認できる調査項目を選ぶ」というFE科目Aの判断軸で切り分けます。
+description: "データベースの応答性能が低下したときは、原因を直接確認できる調査項目を選びます。重いSQLは実行時間、外部からの負荷は通信量やシステム負荷、バッファ不足はヒット率、フラグメンテーションは格納状態に着目します。症状が同じでも原因によって確認先が異なる理由を科目A向けに整理します。"
 permalink: /fe/database-performance-troubleshooting/
 tags: [fe, fe-technology, database, computer-system]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 170
 date: 2026-08-24
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論
