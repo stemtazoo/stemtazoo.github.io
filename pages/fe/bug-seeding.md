@@ -1,14 +1,14 @@
 ---
 layout: page
 title: バグ埋込み法とは？残存バグ数を推定する考え方【基本情報技術者試験】
-description: バグ埋込み法を、既知のバグを意図的に埋め込み、その検出率から既存バグの総数や残存バグ数を推定する方法として整理し、FE科目Aでの計算手順とひっかけポイントを解説します。
+description: "バグ埋込み法は、既知の埋込みバグの検出率が既存バグにも当てはまると仮定し、残存バグ数を推定する手法です。20個中15個を発見した例をもとに、発見済みの総数から埋込み分を引き、既存バグの総数を逆算します。未発見の埋込みバグを残存総数に含める点も科目Aの計算で確認します。"
 permalink: /fe/bug-seeding/
 tags: [fe, fe-management, project-management, testing]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 71
 date: 2026-08-12
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

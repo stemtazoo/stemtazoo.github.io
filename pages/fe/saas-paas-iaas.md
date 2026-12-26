@@ -1,14 +1,14 @@
 ---
 layout: page
 title: SaaSとは？PaaS・IaaSとの違いとクラウドサービスの切り分け【基本情報技術者試験】
-description: SaaS・PaaS・IaaSを、利用者がどこまで管理するかという視点で比較し、アプリケーション提供、開発環境、サーバ基盤の違いをFE科目A向けに整理します。
+description: "SaaSは完成したアプリケーション、PaaSはアプリの開発・実行環境、IaaSはサーバやストレージなどのIT基盤を提供するクラウドサービスです。利用者が管理する範囲を比較し、OSやアプリの脆弱性対策を誰が担うかを問う問題を読み解きます。DaaSやオンプレミスとの違いも確認します。"
 permalink: /fe/saas-paas-iaas/
 tags: [fe, fe-strategy, system-strategy, cloud]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 40
 date: 2026-07-13
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

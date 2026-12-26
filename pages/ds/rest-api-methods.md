@@ -1,7 +1,7 @@
 ---
 layout: page
 title: REST API のメソッドとは？データ操作の役割を整理【DS検定】
-description: "REST APIでよく使うHTTPメソッドを、GETは取得、POSTは処理依頼・作成、PUTは置換、PATCHは部分変更、DELETEは削除という代表的な使い方で整理します。HTTP仕様とCRUDの対応を混同しない判断軸も確認します。"
+description: "REST APIでは、HTTPメソッドでリソースへの要求の意味を示します。ECサイトの商品情報を例に、GETによる取得、POSTによる作成・処理依頼、PUTによる全体の置換、PATCHによる部分変更、DELETEによる削除を比較します。CRUDとの対応は代表例であり、HTTP仕様そのものと同一視しない点も学びます。"
 permalink: /ds/rest-api-methods/
 categories: [data-engineering]
 tags: [ds, data-collection, data-processing]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: data-collection
 prev: /ds/rest-api/
 next: /ds/soap/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-26
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

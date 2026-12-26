@@ -1,14 +1,14 @@
 ---
 layout: page
 title: パスワードはなぜハッシュ値で保存する？認証時の比較方法【基本情報技術者試験】
-description: パスワード認証を、登録時にパスワードをハッシュ化して保存し、認証時に入力パスワードを同じ方法でハッシュ化して比較する流れで整理します。平文保存、圧縮、利用者IDのハッシュ化との違いもFE科目A向けに解説します。
+description: "パスワード認証では、登録時のパスワードそのものではなく照合用のハッシュ値を保存し、ログイン時の入力から同じ方法で計算して比較します。登録時と認証時の流れを図で理解し、平文保存や圧縮、復号を前提とする暗号化との違いを確認します。ハッシュ化だけで安全が保証されない点も学びます。"
 permalink: /fe/password-hash-authentication/
 tags: [fe, fe-technology, authentication, hash]
 fe_section: 情報セキュリティ
 fe_subsection: 暗号と認証
 fe_order: 45
 date: 2026-08-24
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

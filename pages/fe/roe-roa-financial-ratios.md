@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ROEとROAの違いとは？自己資本比率・回転率まで見分ける方法【基本情報技術者試験】
-description: ROE・ROA・自己資本比率・総資本回転率を「利益を何で割るか」「比率か回転率か」で切り分け、財務指標の説明問題で似た選択肢を消す判断基準を整理します。
+description: "ROEは自己資本に対する利益の割合、ROAは総資産に対する利益の割合です。利益100万円、自己資本1,000万円、総資産2,000万円の例でROE10％とROA5％を計算します。自己資本比率や総資本回転率も含め、分子・分母を選ぶインタラクティブ教材で財務指標を見分ける練習ができます。"
 permalink: /fe/roe-roa-financial-ratios/
 tags: [fe, fe-strategy, accounting, financial-ratios]
 fe_section: ストラテジ系
 fe_subsection: 企業活動
 fe_order: 290
 date: 2026-09-05
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

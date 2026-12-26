@@ -1,14 +1,14 @@
 ---
 layout: page
 title: サラミ法とは？少額ずつ詐取するコンピュータ犯罪の特徴【基本情報技術者試験】
-description: サラミ法は多数の資産や取引から少額ずつ不正に取得する手口です。具体例、盗聴・スキャビンジング・なりすましとの違い、監査による発見の考え方をFE科目A向けに説明します。
+description: "サラミ法は、多数の資産や取引から小さな不正取得が積み重なるコンピュータ犯罪の一種です。架空の経理システムの事例で少額でも累積被害が生じることを確認し、通信を盗み聞きする盗聴や、残された情報を探すスキャビンジングと区別します。金額の突合や監査の重要性も学びます。"
 permalink: /fe/salami-method/
 tags: [fe, fe-technology, security, cyberattack]
 fe_section: 情報セキュリティ
 fe_subsection: セキュリティ技術
 fe_order: 117
 date: 2026-11-14
-last_modified_at: 2026-11-14
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/cyberattack-methods-comparison/
   - /fe/security-threat-countermeasures/

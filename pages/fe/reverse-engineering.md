@@ -1,14 +1,14 @@
 ---
 layout: page
 title: リバースエンジニアリングとは？既存ソフトウェアから仕様や構造を明らかにする手法【基本情報技術者試験】
-description: リバースエンジニアリングを「既存ソフトウェアやシステムを解析して仕様・構造を明らかにする手法」として整理し、フォワードエンジニアリング・リファクタリング・リエンジニアリングとの違いをFE科目A向けに解説します。
+description: "リバースエンジニアリングとは、既存システムのコードや動作を解析して仕様や内部構造を明らかにする手法です。データベースのテーブル定義やキーからE-R図を復元する例で、設計から実装へ進むフォワードエンジニアリング、内部構造を改善するリファクタリング、再構築するリエンジニアリングと区別します。"
 permalink: /fe/reverse-engineering/
 tags: [fe, fe-technology, software-engineering, development-method]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア開発管理技術
 fe_order: 540
 date: 2026-07-05
-last_modified_at: 2026-09-30
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

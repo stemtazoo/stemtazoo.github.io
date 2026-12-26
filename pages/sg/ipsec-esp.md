@@ -6,7 +6,7 @@ prev: /sg/ipsec-ah/
 next: /sg/ipsec-ike/
 tags: [sg, sg-technology, crypto_auth, network]
 last_modified_at: 2026-10-20
-description: "IPsecのESPで提供できる暗号化・認証・完全性と、その設定条件を整理します。暗号化有効のトンネルモードの要素表から、元のIPヘッダ・外側IPヘッダ・認証データの違いを判断し、AH・IKE・VPNとの役割の混同を防ぎます。"
+description: "IPsecのESPは、設定されたSAに応じて通信内容の暗号化や完全性・データ起源認証を提供できるプロトコルです。暗号化するトンネルモードで元のIPヘッダと外側のIPヘッダの保護範囲を比較します。暗号化を行わないAH、鍵やSAを確立するIKE、VPNとの役割の違いも確認します。"
 ---
 
 ## まず結論

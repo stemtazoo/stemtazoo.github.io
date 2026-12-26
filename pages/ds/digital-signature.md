@@ -7,8 +7,8 @@ tags: [ds, security, design]
 ds_area: dataengineering
 ds_section: security
 prev: /ds/contract-ukeoi-juninin/
-description: "電子署名を、送信者の秘密鍵による生成と公開鍵による検証で整理します。暗号化との鍵の違い、真正性・完全性、本人と公開鍵の対応を信頼する前提を、配布ファイルや電子契約の例で確認します。"
-last_modified_at: 2026-10-19
+description: "電子署名は署名者の秘密鍵で作り、対応する公開鍵で検証することで、データの改ざんと署名鍵の保有者を確認します。ソフトウェアの配布ファイルや電子契約を例に、公開鍵の持ち主を信頼できることが本人確認の前提になる理由と、内容を秘密にする暗号化やハッシュ値だけの照合との違いを学びます。"
+last_modified_at: 2026-12-26
 next: /ds/hash-function/
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">

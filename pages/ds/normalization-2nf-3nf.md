@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 第2正規化と第3正規化の違いを整理（候補キーから考える）【DS検定】
-description: "第2正規化は複合候補キーの一部だけに依存する非キー属性を分離し、第3正規化は候補キーから非キー属性への推移的関数従属を分離します。学生・科目表の例を使い、部分関数従属と推移的関数従属を見分ける順序をDS検定向けに整理します。"
+description: "第2正規化（2NF）は候補キーの一部に依存する非キー属性を分離し、第3正規化（3NF）は候補キーから非キー属性への推移的な依存を解消します。学生・科目の表で候補キーを先に特定し、学生名が学生IDだけで決まるケースと、学部IDを経由する依存を見分ける順序を確認します。"
 permalink: /ds/normalization-2nf-3nf/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/normalization-2nf-3nf.png
@@ -14,7 +14,7 @@ ds_area: dataengineering
 ds_section: data-structure
 prev: /ds/foreign-key/
 next: /ds/nosql-datastore/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-26
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

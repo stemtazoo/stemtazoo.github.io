@@ -1,7 +1,7 @@
 ---
 layout: page
 title: フェールセーフ・フェールソフト・フォールトトレランス・フールプルーフの違い【基本情報技術者試験】
-description: フォールトアボイダンスによる故障予防と、フェールセーフ・フェールソフト・フォールトトレランス・フールプルーフの違いを比較し、科目Aの判断基準を整理します。
+description: "故障対策の設計思想は、故障を未然に防ぐか、故障後に安全を優先するか、機能を維持するかで見分けます。工場の機械を例に、フォールトアボイダンス、フェールセーフ、フェールソフト、フォールトトレランスを比較し、人の誤操作を防ぐフールプルーフや縮退運用との違いも確認します。"
 permalink: /fe/fail-safe-fail-soft-fault-tolerance-foolproof/
 redirect_from:
   - /fe/fail-safe-foolproof-fail-soft/
@@ -10,7 +10,7 @@ fe_section: テクノロジ系
 fe_subsection: システム構成要素
 fe_order: 40
 date: 2026-07-13
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

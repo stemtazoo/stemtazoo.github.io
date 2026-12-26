@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 欠損値の処理方針：原因を調べて削除・補完を選ぶ【DS検定】
-description: "欠損の割合・発生理由・偏り・予測時点を確認し、再収集、行や列の削除、補完、欠損対応モデルを検討する流れを整理します。センサー停止や未回答の例から、一律に埋めない判断を説明します。"
+description: "欠損値の処理は、まず空欄が生じた理由と偏りを調べてから選びます。データ結合の誤り、年収の未回答、設備停止によるセンサー欠損を比較し、再取得、行や列の削除、補完、欠損に対応するモデルの使い分けを学びます。欠損率が低いだけで削除したり、将来の値を利用して補完したりしない判断が重要です。"
 permalink: /ds/missing-value-handling/
 categories: [data-science]
 tags: [ds, data-preparation, preprocessing]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: data-preparation
 prev: /ds/imputation/
 next: /ds/nlp-cleaning/
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-26
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">

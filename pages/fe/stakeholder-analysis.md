@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ステークホルダ分析とは？利害関係者の影響力と要求の見分け方【基本情報技術者試験】
-description: ステークホルダ分析を、利害関係者を洗い出し、関心・影響力・要求を整理する手法として説明し、コーポレートガバナンスや要求分析との違いをFE試験向けに解説します。
+description: "ステークホルダ分析は、プロジェクトの利害関係者を洗い出し、関心・要求・影響力を踏まえて対応方針を決める手法です。システム導入に関わる利用者、経営者、開発・運用部門の立場を比べ、誰を優先して情報共有するかを考えます。要求分析や経営を監督するコーポレートガバナンスとの違いも確認します。"
 permalink: /fe/stakeholder-analysis/
 tags: [fe, fe-management, project-management]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 15
 date: 2026-07-27
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

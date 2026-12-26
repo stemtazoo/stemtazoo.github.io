@@ -1,14 +1,14 @@
 ---
 layout: page
 title: SQLのDDLとは？CREATE TABLEと制約の書き方【基本情報技術者試験】
-description: DDLとDMLを区別し、CREATE TABLE・ALTER TABLE・DROP TABLE、データ型、主キー・外部キー・NOT NULL・UNIQUE・CHECKをSQL例と制約判定教材で学びます。
+description: "SQLのDDLは、CREATE TABLEなどで表の構造や制約を定義・変更・削除する命令で、データを操作するDMLと異なります。設備台帳の例でデータ型、主キー・外部キー、NOT NULL、UNIQUE、CHECKを確認し、入力値が制約を満たして登録できるかを教材で試せます。"
 permalink: /fe/sql-ddl-create-table/
 tags: [fe, fe-technology, database, sql]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 92
 date: 2026-11-04
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/database-schema/
   - /fe/primary-key/
