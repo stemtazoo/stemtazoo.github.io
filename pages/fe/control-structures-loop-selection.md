@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 前判定・後判定の繰返しとは？双岐選択・多岐選択との違い【基本情報技術者試験】
-description: プログラムの制御構造を、前判定繰返し・後判定繰返し・双岐選択・多岐選択に分けて整理します。「0回あり」「最低1回」などFE試験で選択肢を切る判断基準を図解します。
+description: "プログラムの制御構造は、条件を判定する時点と分岐先の数で区別できます。前判定繰返しは最初の条件次第で0回、後判定繰返しは最低1回実行されます。双岐選択と多岐選択の違いも図で確認し、フローチャートや擬似コードを読む際に、処理が何回実行されるかを判断する力を身につけます。"
 permalink: /fe/control-structures-loop-selection/
 tags: [fe, fe-technology, algorithm, programming, pseudocode]
 fe_section: 科目B対策
 fe_subsection: アルゴリズム
 fe_order: 61
 date: 2026-10-03
-last_modified_at: 2026-10-29
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

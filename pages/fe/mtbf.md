@@ -1,14 +1,14 @@
 ---
 layout: page
 title: MTBFとは？平均故障間隔を総稼働時間で考える【基本情報技術者試験】
-description: MTBFを平均故障間隔として整理し、総稼働時間と故障回数から求める計算方法、MTTRとの違い、基本情報技術者試験での選択肢の切り方をやさしく解説します。
+description: "MTBF（平均故障間隔）は、修理可能な機器の総稼働時間を故障回数で割って求める信頼性の指標です。200台を1日5時間、10日間使用して2回故障した例で、MTBFを5,000時間と計算します。修復に要するMTTRと区別し、予防保守と遠隔保守の効果を判断する科目A対策です。"
 permalink: /fe/mtbf/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: システム構成要素
 fe_order: 10
 date: 2026-06-24
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

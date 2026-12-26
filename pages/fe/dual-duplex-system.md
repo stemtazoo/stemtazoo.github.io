@@ -1,14 +1,14 @@
 ---
 layout: page
 title: "デュアルシステムとデュプレックスシステムの違い【基本情報技術者試験】"
-description: デュアルシステムとデュプレックスシステムの違いを、同じ処理を並行実行して結果を照合する方式と、現用系から待機系へ切り替える方式として整理します。ホットスタンバイ、フォールトトレラント、フェールオーバーとの違いも科目Aの判断軸で解説します。
+description: "デュアルシステムは2系統が同じ処理を行って結果を照合し、デュプレックスシステムは現用系の障害時に待機系へ処理を引き継ぎます。ホットスタンバイやフォールトトレラントとの違いを比較し、単に2台あるだけでなく障害検知、データ同期、切替えができるかを科目Aの判断基準として確認します。"
 permalink: /fe/dual-duplex-system/
 tags: [fe, fe-technology, system-architecture, reliability]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 50
 date: 2026-07-18
-last_modified_at: 2026-10-18
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

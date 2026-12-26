@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 主記憶管理方式の違いとは？固定区画・可変区画・ページングを比較【基本情報技術者試験】
-description: 主記憶管理方式を、固定区画方式、可変区画方式、ページング方式、セグメント方式、仮想記憶の違いで整理し、内部フラグメンテーション、外部フラグメンテーション、ページフォールトをFE試験で切り分けられるように解説します。
+description: "主記憶管理方式は、記憶領域をどの単位で分けて割り当てるかで比較できます。固定区画と可変区画では内部・外部フラグメンテーションの違い、ページングとセグメント方式では固定長か意味のある単位かを確認します。仮想記憶で生じるページフォールトやスワッピングとの関係も押さえます。"
 permalink: /fe/memory-management-methods/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 200
 date: 2026-07-10
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-26
 related_articles:
   - /fe/fixed-partition-memory-allocation/
   - /fe/variable-partition-memory-allocation/

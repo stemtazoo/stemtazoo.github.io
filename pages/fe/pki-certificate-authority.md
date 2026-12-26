@@ -1,14 +1,14 @@
 ---
 layout: page
 title: PKIと認証局（CA）とは？デジタル証明書・CRL・OCSPの役割【基本情報技術者試験】
-description: PKIと認証局（CA）の役割を、デジタル証明書の発行・失効管理、CRL・OCSPとの関係から整理します。暗号化やデジタル署名との役割分担を押さえ、FE科目Aの選択肢を切る判断基準を解説します。
+description: "PKI（公開鍵基盤）は、公開鍵とその持ち主の関係をデジタル証明書で確認できるようにする仕組みです。認証局（CA）の証明書発行・失効管理と、失効リストを取得するCRL、個別に状態を問い合わせるOCSPを比較し、通信の暗号化や電子署名の検証をCA自身の役割と混同しない判断を学びます。"
 permalink: /fe/pki-certificate-authority/
 tags: [fe, fe-technology, security]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 72
 date: 2026-10-03
-last_modified_at: 2026-10-03
+last_modified_at: 2026-12-26
 ---
 
 <style>

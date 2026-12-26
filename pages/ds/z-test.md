@@ -1,7 +1,7 @@
 ---
 layout: page
 title: z検定とは？t検定との違いまで整理【DS検定リテラシー】
-description: "z検定を、検定統計量を標準正規分布で評価する方法として整理します。母平均の検定では母分散既知などの条件、比率では正規近似の条件を確認し、サンプルサイズだけでt検定と切り分けない判断軸を押さえます。"
+description: "z検定は、標準化した検定統計量を標準正規分布で評価し、観測した差が帰無仮説の下でどれほど極端かを判断します。平均売上が100個かを確かめる例から母分散既知の場合の標準誤差を理解し、比率の正規近似や母分散未知のt検定と区別します。大標本という理由だけで選ばないことも重要です。"
 permalink: /ds/z-test/
 categories: [data-science]
 tags: [ds, statistics]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/welch-t-test/
 next: /ds/causal-inference/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-26
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

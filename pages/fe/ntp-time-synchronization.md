@@ -1,14 +1,14 @@
 ---
 layout: page
 title: NTPとは？4つの時刻から時計のずれを求める方法【基本情報技術者試験】
-description: NTPによる時刻合わせを、往復時間・サーバ処理時間・片道遅延・同じ瞬間の時刻比較という順で整理し、PCの時計が進んでいるか遅れているかをFE科目A向けに解説します。
+description: "NTPは、ネットワーク経由でコンピュータの時計を基準時刻へ合わせるプロトコルです。送受信の4時刻から往復時間とサーバ処理時間を求め、往復の伝送遅延が等しいと仮定して片道遅延と時計のずれを計算します。時刻差と処理時間を動かせる教材で、同じ瞬間の時計を比較する考え方を学びます。"
 permalink: /fe/ntp-time-synchronization/
 tags: [fe, fe-technology, network, time-synchronization]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 220
 date: 2026-08-14
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-26
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ntp-time-synchronization.png"
   width: 1734

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: KGI・CSF・KPIの違いとは？目標・成功要因・評価指標を見分ける【基本情報技術者試験】
-description: KGI・CSF・KPIの違いを、最終ゴール・成功のカギ・途中経過を測る指標という流れで整理します。KGIもKPIも数値になる点や、MBOとの違いなど、FE科目Aで選択肢を切る判断基準を初心者向けに解説します。
+description: "KGIは最終的な達成目標、CSFは目標達成のための重要な成功要因、KPIは進捗や達成状況を測る指標です。ECサイトの年間売上20％増を例に、リピーター増加とリピート率などの関係を整理します。KGIも数値で表せるため、数値というだけでKPIを選ばず、目的と測定対象で見分けます。"
 permalink: /fe/kgi-csf-kpi/
 tags: [fe, fe-strategy, business-strategy, kgi, kpi]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略マネジメント
 fe_order: 175
 date: 2026-09-23
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

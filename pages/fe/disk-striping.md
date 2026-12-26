@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ストライピングとは？複数ディスクにデータを分散して高速化する仕組み【基本情報技術者試験】
-description: ストライピングを、データを複数ディスクへ分散して並行処理することで入出力を高速化する仕組みとして整理します。RAID 0やミラーリングとの違い、基本情報技術者試験での判断基準を解説します。
+description: "ストライピングは、データを一定の単位に分けて複数ディスクへ分散し、並行して読み書きすることで入出力を高速化する方式です。図からデータの配置を読み取り、複製して信頼性を高めるミラーリングや一時保存するキャッシュと比較します。RAID 0では冗長性がないため、1台の故障でもデータ損失につながります。"
 permalink: /fe/disk-striping/
 tags: [fe, fe-technology, computer-architecture]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 110
 date: 2026-07-20
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論
