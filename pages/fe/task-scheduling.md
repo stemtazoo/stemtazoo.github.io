@@ -162,12 +162,33 @@ OSの判断で切り替える
 
 次の説明はどの用語でしょうか。先に自分で考えてから答えを確認してください。
 
-| 説明 | 答え | 判断の理由 |
-|---|---|---|
-| ① 優先度を比較し、次に実行する仕事を決める | スケジューリング | 実行する順番を決めている |
-| ② 実行可能な仕事にCPUの使用権を渡す | ディスパッチ | CPUを割り当てている |
-| ③ 切替え前のレジスタ値を保存し、次の仕事の値を復元する | コンテキストスイッチ | 実行状態を保存・復元している |
-| ④ 一つのCPUで複数の仕事を切り替えながら進める | マルチタスク | 複数の仕事を並行して扱う |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="説明・答え・判断の理由">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-task-scheduling-practice-c0">説明</th><th role="columnheader" scope="col" id="fe-task-scheduling-practice-c1">答え</th><th role="columnheader" scope="col" id="fe-task-scheduling-practice-c2">判断の理由</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-practice-r0" headers="fe-task-scheduling-practice-c0">① 優先度を比較し、次に実行する仕事を決める</th>
+      <td role="cell" headers="fe-task-scheduling-practice-r0 fe-task-scheduling-practice-c1"><span class="study-comparison__label" aria-hidden="true">答え</span>スケジューリング</td>
+      <td role="cell" headers="fe-task-scheduling-practice-r0 fe-task-scheduling-practice-c2"><span class="study-comparison__label" aria-hidden="true">判断の理由</span>実行する順番を決めている</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-practice-r1" headers="fe-task-scheduling-practice-c0">② 実行可能な仕事にCPUの使用権を渡す</th>
+      <td role="cell" headers="fe-task-scheduling-practice-r1 fe-task-scheduling-practice-c1"><span class="study-comparison__label" aria-hidden="true">答え</span>ディスパッチ</td>
+      <td role="cell" headers="fe-task-scheduling-practice-r1 fe-task-scheduling-practice-c2"><span class="study-comparison__label" aria-hidden="true">判断の理由</span>CPUを割り当てている</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-practice-r2" headers="fe-task-scheduling-practice-c0">③ 切替え前のレジスタ値を保存し、次の仕事の値を復元する</th>
+      <td role="cell" headers="fe-task-scheduling-practice-r2 fe-task-scheduling-practice-c1"><span class="study-comparison__label" aria-hidden="true">答え</span>コンテキストスイッチ</td>
+      <td role="cell" headers="fe-task-scheduling-practice-r2 fe-task-scheduling-practice-c2"><span class="study-comparison__label" aria-hidden="true">判断の理由</span>実行状態を保存・復元している</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-practice-r3" headers="fe-task-scheduling-practice-c0">④ 一つのCPUで複数の仕事を切り替えながら進める</th>
+      <td role="cell" headers="fe-task-scheduling-practice-r3 fe-task-scheduling-practice-c1"><span class="study-comparison__label" aria-hidden="true">答え</span>マルチタスク</td>
+      <td role="cell" headers="fe-task-scheduling-practice-r3 fe-task-scheduling-practice-c2"><span class="study-comparison__label" aria-hidden="true">判断の理由</span>複数の仕事を並行して扱う</td>
+    </tr>
+  </tbody>
+</table>
 
 なお、**コンテキストとTCB（タスク制御ブロック）は同じ意味ではありません**。コンテキストは実行再開に必要な状態情報、TCBはタスクIDや状態・優先度などを管理するデータ構造です。
 
@@ -186,12 +207,29 @@ OSの判断で切り替える
 実行状態 ── 時間切れ・より優先度の高いタスクなど ──→ 実行可能状態
 ```
 
-| 遷移 | 何が起きた？ |
-|---|---|
-| 実行可能 → 実行 | CPUが割り当てられた |
-| 実行 → 待ち | 入出力など、CPU以外の処理完了を待つことになった |
-| 待ち → 実行可能 | 入出力などが完了し、CPUを使える状態になった |
-| 実行 → 実行可能 | タイムクォンタム終了やプリエンプトなどでCPUを手放した |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="遷移・何が起きた？">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-task-scheduling-transition-c0">遷移</th><th role="columnheader" scope="col" id="fe-task-scheduling-transition-c1">何が起きた？</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-transition-r0" headers="fe-task-scheduling-transition-c0">実行可能 → 実行</th>
+      <td role="cell" headers="fe-task-scheduling-transition-r0 fe-task-scheduling-transition-c1"><span class="study-comparison__label" aria-hidden="true">何が起きた？</span>CPUが割り当てられた</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-transition-r1" headers="fe-task-scheduling-transition-c0">実行 → 待ち</th>
+      <td role="cell" headers="fe-task-scheduling-transition-r1 fe-task-scheduling-transition-c1"><span class="study-comparison__label" aria-hidden="true">何が起きた？</span>入出力など、CPU以外の処理完了を待つことになった</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-transition-r2" headers="fe-task-scheduling-transition-c0">待ち → 実行可能</th>
+      <td role="cell" headers="fe-task-scheduling-transition-r2 fe-task-scheduling-transition-c1"><span class="study-comparison__label" aria-hidden="true">何が起きた？</span>入出力などが完了し、CPUを使える状態になった</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-transition-r3" headers="fe-task-scheduling-transition-c0">実行 → 実行可能</th>
+      <td role="cell" headers="fe-task-scheduling-transition-r3 fe-task-scheduling-transition-c1"><span class="study-comparison__label" aria-hidden="true">何が起きた？</span>タイムクォンタム終了やプリエンプトなどでCPUを手放した</td>
+    </tr>
+  </tbody>
+</table>
 
 特に間違えやすいのは、**待ち状態から直接実行状態へ戻るとは限らない**点です。
 
@@ -234,13 +272,33 @@ OSの判断で切り替える
 
 選択肢を切るときは、次のキーワードを見ます。
 
-| 問題文のキーワード | 選ぶ用語 |
-|---|---|
-| OSが中断する、CPU使用時間、優先度で切替え | プリエンプティブ |
-| 自ら待ち状態に移る、終了するまで切り替えない | ノンプリエンプティブ |
-| 一定時間、時間片、次のタスクへ回す | ラウンドロビン方式 |
-| 優先度が高い方を実行する | 優先順位方式 |
-| 残りの実行時間が短い順 | 残余処理時間順方式 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="問題文のキーワード・選ぶ用語">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-task-scheduling-keywords-c0">問題文のキーワード</th><th role="columnheader" scope="col" id="fe-task-scheduling-keywords-c1">選ぶ用語</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-keywords-r0" headers="fe-task-scheduling-keywords-c0">OSが中断する、CPU使用時間、優先度で切替え</th>
+      <td role="cell" headers="fe-task-scheduling-keywords-r0 fe-task-scheduling-keywords-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>プリエンプティブ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-keywords-r1" headers="fe-task-scheduling-keywords-c0">自ら待ち状態に移る、終了するまで切り替えない</th>
+      <td role="cell" headers="fe-task-scheduling-keywords-r1 fe-task-scheduling-keywords-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ノンプリエンプティブ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-keywords-r2" headers="fe-task-scheduling-keywords-c0">一定時間、時間片、次のタスクへ回す</th>
+      <td role="cell" headers="fe-task-scheduling-keywords-r2 fe-task-scheduling-keywords-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>ラウンドロビン方式</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-keywords-r3" headers="fe-task-scheduling-keywords-c0">優先度が高い方を実行する</th>
+      <td role="cell" headers="fe-task-scheduling-keywords-r3 fe-task-scheduling-keywords-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>優先順位方式</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-keywords-r4" headers="fe-task-scheduling-keywords-c0">残りの実行時間が短い順</th>
+      <td role="cell" headers="fe-task-scheduling-keywords-r4 fe-task-scheduling-keywords-c1"><span class="study-comparison__label" aria-hidden="true">選ぶ用語</span>残余処理時間順方式</td>
+    </tr>
+  </tbody>
+</table>
 
 例えば、
 
@@ -290,12 +348,29 @@ OSの判断で切り替える
 
 一番多い混同は、**ノンプリエンプティブでも、優先度が高いタスクが来たらすぐ切り替える** と思ってしまうことです。
 
-| 混同しやすい点 | 正しい理解 |
-|---|---|
-| ノンプリエンプティブでもOSが途中で止める | ノンプリエンプティブでは、基本的にタスクが手放すまで待つ |
-| ラウンドロビンは優先度順で実行する | ラウンドロビンは一定時間ごとに順番に回す |
-| 残余処理時間順は到着順で実行する | 残り時間が短いタスクを優先する |
-| 優先順位方式は必ずプリエンプティブである | 優先順位方式にも、切替えルールの違いがあり得る |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="混同しやすい点・正しい理解">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-task-scheduling-misconceptions-c0">混同しやすい点</th><th role="columnheader" scope="col" id="fe-task-scheduling-misconceptions-c1">正しい理解</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-misconceptions-r0" headers="fe-task-scheduling-misconceptions-c0">ノンプリエンプティブでもOSが途中で止める</th>
+      <td role="cell" headers="fe-task-scheduling-misconceptions-r0 fe-task-scheduling-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>ノンプリエンプティブでは、基本的にタスクが手放すまで待つ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-misconceptions-r1" headers="fe-task-scheduling-misconceptions-c0">ラウンドロビンは優先度順で実行する</th>
+      <td role="cell" headers="fe-task-scheduling-misconceptions-r1 fe-task-scheduling-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>ラウンドロビンは一定時間ごとに順番に回す</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-misconceptions-r2" headers="fe-task-scheduling-misconceptions-c0">残余処理時間順は到着順で実行する</th>
+      <td role="cell" headers="fe-task-scheduling-misconceptions-r2 fe-task-scheduling-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>残り時間が短いタスクを優先する</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-task-scheduling-misconceptions-r3" headers="fe-task-scheduling-misconceptions-c0">優先順位方式は必ずプリエンプティブである</th>
+      <td role="cell" headers="fe-task-scheduling-misconceptions-r3 fe-task-scheduling-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>優先順位方式にも、切替えルールの違いがあり得る</td>
+    </tr>
+  </tbody>
+</table>
 
 プリエンプティブとノンプリエンプティブを見分けるコツは、**中断の主導権がどこにあるか** です。
 
