@@ -1,14 +1,14 @@
 ---
 layout: page
 title: CSVとは？コンマ・改行・引用符の役割とTSVとの違い【基本情報技術者試験】
-description: CSV形式を、項目をコンマ、レコードを改行で区切るテキスト形式として整理します。引用符の役割、TSV・Excel形式・HTMLとの違い、基本情報技術者試験での選択肢の切り方を解説します。
+description: "CSV（Comma-Separated Values）は、項目をコンマ、レコードを改行で区切るテキスト形式です。商品名・価格・在庫数を並べた表を例に、データにコンマや改行が含まれるときの引用符の役割を確認します。タブ区切りのTSV、Excelのファイル形式、HTMLとの違いも科目A向けに整理します。"
 permalink: /fe/csv-format/
 tags: [fe, fe-technology, data-format, computer-literacy]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 29
 date: 2026-07-18
-last_modified_at: 2026-07-18
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

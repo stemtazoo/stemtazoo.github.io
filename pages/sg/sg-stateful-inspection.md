@@ -1,7 +1,7 @@
 ---
 layout: page
 title: ステートフルインスペクションとは？ファイアウォールとパケットフィルタリングの違い【SG試験】
-description: ステートフルインスペクションは、通信セッションの状態を記録し、通信の流れに合うパケットだけを通すファイアウォール方式です。パケットフィルタリングやWAFとの違い、戻り通信を許可できる理由をSG試験向けに整理します。
+description: "ステートフルインスペクションは、通信セッションの状態を記録し、通信の流れと整合するパケットを通すファイアウォール方式です。社内から開始した通信の応答を許可できる理由をステートテーブルで確認し、パケット単体を調べるフィルタリング方式やWeb通信の内容を見るWAFとの違いを整理します。"
 permalink: /sg/stateful-inspection/
 tags: [sg, sg-security-measures, unauthorized_access, network, access_control]
 last_modified_at: 2026-08-30

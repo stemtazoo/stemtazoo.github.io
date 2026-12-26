@@ -7,8 +7,8 @@ tags: [ds, data-understanding, statistics]
 ds_area: datascience
 ds_section: statistics
 prev: /ds/spearman-rank-correlation/
-description: "代表値・ばらつき・相関・回帰の説明力・分布を、何を知りたいかから選ぶ統計の入口です。各指標の役割を比較し、相関と因果、予測精度、箱ひげ図や正規分布の読み方へ案内します。"
-last_modified_at: 2026-10-19
+description: "統計の指標は、データの何を知りたいかで使い分けます。平均・中央値は中心、分散・標準偏差はばらつき、相関係数は変数間の関係、決定係数は回帰モデルの説明力を表します。年齢や気温と売上の例から指標を選ぶ考え方を整理し、相関と因果の違いや分布の確認方法へつなげます。"
+last_modified_at: 2026-12-26
 next: /ds/student-t-test/
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">

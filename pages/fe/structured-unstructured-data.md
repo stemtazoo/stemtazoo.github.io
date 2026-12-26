@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 構造化データ・非構造化データ・半構造化データの違い【基本情報技術者試験】
-description: 構造化データ、非構造化データ、半構造化データの違いを、RDB・表形式・SNSの口コミ・画像・JSON・XMLなどの具体例から整理し、FE試験で選択肢を切る判断基準を解説します。
+description: "構造化データは項目が定まった表形式、非構造化データは自由文や画像、半構造化データはタグやキーで構造を表すJSON・XMLなどです。SNSの口コミを評価や分類の項目に加工する例から構造化の意味を確認し、匿名化や表記の統一だけではデータ構造が変わるとは限らない点を解説します。"
 permalink: /fe/structured-unstructured-data/
 tags: [fe, fe-technology, database, big-data]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 85
 date: 2026-09-16
-last_modified_at: 2026-09-16
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

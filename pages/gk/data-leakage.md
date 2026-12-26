@@ -1,12 +1,12 @@
 ---
 layout: page
 title: データリーケージ（Data Leakage）とは？評価が不正に良くなる原因【G検定対策】
-description: "データリーケージを、予測時には使えない情報や検証・テスト側の情報が学習やモデル選択へ混入する問題として整理します。分割前の前処理、目的変数リーク、テストデータでの調整、過学習との違いをG検定向けに確認します。"
+description: "データリーケージは、本番の予測時には得られない情報や検証・テストデータの情報が学習やモデル選択へ混入し、性能が実力以上に見える問題です。未来情報、目的変数に由来する特徴量、データ分割前の前処理などを例に、過学習との違いと独立した評価を守るための判断基準を整理します。"
 permalink: /gk/data-leakage/
 tags: [gk, machine_learning, evaluation]
 gk_section: 機械学習の概要/よくあるつまずき（過学習など）/学習状態の診断・評価設計
 gk_order: 2
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-26
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/data-leakage.png"
   width: 1200
