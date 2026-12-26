@@ -1,7 +1,7 @@
 ---
 layout: page
 title: DWHとデータマートの違い：全社・部門とBI・OLAPの関係【DS検定】
-description: "DWHとデータマートを、全社横断の売上・在庫データと営業向けの集計で比較します。対象範囲と指標の共有、DWHに依存しないマート、BI・OLAPとの役割の違いを整理します。"
+description: "DWH（データウェアハウス）は広い範囲のデータを統合する分析基盤、データマートは部門や目的に合わせて範囲を絞った分析基盤です。全社の売上・在庫と営業向けの月次集計を例に、対象範囲や指標の共有、DWHを経由せず作る場合、BI・OLAPとの役割の違いを学びます。"
 permalink: /ds/data-warehouse-vs-datamart/
 categories: [data-engineering]
 tags: [ds, data-storage, data-structure, database]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: data-storage
 prev: /ds/data-warehouse/
 next: /ds/database-constraints/
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-26
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">

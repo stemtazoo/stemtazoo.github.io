@@ -1,7 +1,7 @@
 ---
 layout: page
 title: デジタルツインとは？現実に対応するモデルと更新の仕組み【DS検定】
-description: "デジタルツインを、現実の対象のデータと結び付いて更新するモデルとして説明します。設備の故障予測、用途に応じた同期、通常のシミュレーションとの違いと、CPSでの活用を整理します。"
+description: "デジタルツインは、現実の設備やシステムのデータに結び付けて更新するデジタル上のモデルです。温度や振動の測定値を使って機械の故障の兆候を予測する例から、用途に応じた同期や保守・制御への活用を理解します。通常のシミュレーション、IoT、CPSとの違いも確認します。"
 permalink: /ds/digital-twin/
 categories: [business]
 tags: [ds, design]
@@ -9,7 +9,7 @@ ds_area: value-creation
 ds_section: technology-social-trends
 prev: /ds/digital-image-representation/
 next: /ds/dunning-kruger-effect/
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-26
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">

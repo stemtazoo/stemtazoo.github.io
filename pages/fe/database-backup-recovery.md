@@ -1,14 +1,14 @@
 ---
 layout: page
 title: データベースのバックアップと復旧とは？フルバックアップ・ジャーナル・ロールフォワードの関係【基本情報技術者試験】
-description: フルバックアップ、ジャーナル、ロールフォワード、ロールバックの違いを整理し、バックアップ間隔と復旧時間の関係をFE試験向けに解説します。
+description: "データベースの復旧では、まずフルバックアップを戻し、その後の更新履歴をジャーナルから反映します。ロールフォワードとロールバック、差分・増分バックアップとの違いを整理し、フルバックアップの間隔が長くなると復旧時に適用する更新履歴が増える理由を確認します。"
 permalink: /fe/database-backup-recovery/
 tags: [fe, fe-technology, database, backup, recovery]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 60
 date: 2026-07-20
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

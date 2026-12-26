@@ -1,7 +1,7 @@
 ---
 layout: page
 title: リスクマネジメントとは？企業がリスクを管理する基本【DS検定】
-description: "リスクマネジメントとは、将来起こり得るリスクを特定・評価し、対応策を決めて継続的に監視する活動です。インシデント管理との違いをDS検定向けに整理します。"
+description: "リスクマネジメントは、将来起こり得る問題を特定し、発生可能性と影響を評価して対応・監視する活動です。AIが設備の点検順を提案する架空事例から、判断の偏りや追跡可能性、データの利用目的を考えます。リスクをゼロにするのではなく管理し、発生後のインシデント管理と区別します。"
 permalink: /ds/risk-management/
 categories: [business]
 tags: [ds, design]
@@ -9,7 +9,7 @@ ds_area: value-creation
 ds_section: governance-risk
 prev: /ds/reputation-risk/
 next: /ds/rpo-rto/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-26
 ---
 
 <div style="font-size: 14px; margin-bottom: 12px;">

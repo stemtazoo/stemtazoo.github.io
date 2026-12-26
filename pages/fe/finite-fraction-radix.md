@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 有限小数になる条件とは？2進・8進・10進の基数変換を分母で見分ける【基本情報技術者試験】
-description: 2進・8進・10進の有限小数が、別の基数でも有限小数になるかを「約分した分母の素因数」で判断する方法を、FE科目A向けに整理します。
+description: "分数が有限小数になるかは、約分した後の分母の素因数と基数の関係で判断します。2進数・8進数では分母の素因数が2のみ、10進数では2と5のみで表せます。10進数の有限小数でも2進数で循環することがある理由を具体例から確認し、基数変換の前に有限桁かどうかを見分けます。"
 permalink: /fe/finite-fraction-radix/
 tags: [fe, fe-technology, basic-theory, binary, radix-conversion]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 16
 date: 2026-09-27
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

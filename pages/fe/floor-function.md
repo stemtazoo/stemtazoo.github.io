@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 「aを超えない最大の整数」とは？負の数で間違えやすいint(a)の考え方【基本情報技術者試験】
-description: 「aを超えない最大の整数」という定義を、正の小数・負の小数・数直線で整理し、小数点以下の切捨てとの違いやFE科目Aでの解き方を解説します。
+description: "床関数は、ある実数aを超えない最大の整数を返します。3.7は3、−3.7は−4となることを数直線で確認し、負の小数で小数点以下を単純に切り捨てる処理と異なる理由を学びます。aとその整数部分の差を考える問題を通じ、定義に戻って選択肢を判断する方法を解説します。"
 permalink: /fe/floor-function/
 tags: [fe, fe-technology, mathematics, algorithm]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 240
 date: 2026-08-14
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

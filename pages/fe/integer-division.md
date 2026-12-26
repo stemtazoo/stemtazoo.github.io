@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 整数型の除算は四捨五入？小数部分の切り捨てと科目Bの注意点【基本情報技術者試験】
-description: FE科目Bの擬似言語で整数型の除算結果をどう読むかを、配列の添字と段階的な計算、触って確認できる例で整理します。
+description: "科目Bの擬似言語で整数型へ除算結果を格納するときは、端数処理の指定と配列の添字の開始番号を確認します。正の値の小数部分を切り捨てる例では9÷2は4となり、続く除算にも4を使います。数値を変えられる教材で途中結果を追い、四捨五入や添字の取り違えを防ぎます。"
 permalink: /fe/integer-division/
 tags: [fe, fe-technology, algorithm]
 fe_section: 科目B対策
 fe_subsection: アルゴリズム
 fe_order: 242
 date: 2026-10-28
-last_modified_at: 2026-10-28
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

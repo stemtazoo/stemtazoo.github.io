@@ -1,13 +1,13 @@
 ---
 layout: page
 title: PMOとは？プロジェクトマネージャ・プログラムマネジメントとの違い【基本情報技術者試験】
-description: PMOの役割を、プロジェクトマネージャやプログラムマネジメントとの違いとあわせて整理し、基本情報技術者試験で選択肢を切る判断基準を解説します。
+description: "PMO（プロジェクトマネジメントオフィス）は、組織内のプロジェクト管理を支援し、管理手法やルールを標準化する専門組織です。部署ごとに異なる進捗表やリスク管理を共通化する例で役割を理解し、個別案件を管理するプロジェクトマネージャやプログラム、ポートフォリオ管理と区別します。"
 permalink: /fe/project-management-office/
 tags: [fe, fe-management, project-management]
 fe_section: マネジメント系
 fe_order: 13
 fe_subsection: プロジェクトマネジメント
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 再帰関数のトレースとは？呼び出しスタックと戻り値を見える化【基本情報技術者試験】
-description: 科目Bで再帰関数の実行位置を見失わないために、呼び出し中・待機中・戻り処理を区別し、スタックと戻り値を1ステップずつ追う練習教材です。
+description: "再帰関数のトレースでは、呼出しごとに引数や実行位置が別に保持され、呼出し元は結果を待って処理を再開します。f(3)からf(2)、f(1)へ進み、終了条件から戻り値を返す流れを操作教材で1ステップずつ追えます。呼出し中・待機中・戻り処理を区別する科目Bの練習に役立ちます。"
 permalink: /fe/recursion-trace/
 tags: [fe, fe-technology, algorithm, programming, trace]
 fe_section: 科目B対策
 fe_subsection: トレース
 fe_order: 71
 date: 2026-10-09
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-26
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/recursion-trace.png"
   width: 1732

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 標準偏差とは？平行移動と倍率変換を切り分ける【基本情報技術者試験】
-description: 標準偏差をデータの散らばりとして整理し、平行移動・倍率変換に加えて、正規分布の平均・標準偏差とグラフの読み方をFE科目A向けに解説します。
+description: "標準偏差は、データが平均の周囲にどれほど散らばるかを表す指標です。全データへ同じ値を加えても標準偏差は変わらず、k倍すると絶対値|k|倍になる理由を具体例で確認します。正規分布の平均と標準偏差がグラフの中心や横方向の広がりに与える影響も科目A向けに整理します。"
 permalink: /fe/standard-deviation/
 tags: [fe, fe-technology, basic-theory, statistics]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 60
 date: 2026-07-28
-last_modified_at: 2026-08-12
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

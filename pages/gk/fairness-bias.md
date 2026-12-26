@@ -1,12 +1,12 @@
 ---
 layout: page
 title: AIの公平性とバイアス（Fairness）とは？G検定対策
-description: AIの公平性とバイアスを、学習データや設計判断が特定集団に不利益を生むリスクとして整理します。グループ全体の通過率と、要件を満たす人の通過率の違いを例で確認できます。
+description: "AIの公平性は、属性などの違いによって特定集団に不当な不利益が生じないよう考えることです。架空の研修選考で全体の通過率が同じでも、要件を満たした人の通過率に差が出る例から人口統計的均等と機会均等を比較します。学習前・中・後のバイアス対策も確認します。"
 permalink: /gk/fairness-bias/
 tags: [gk, ethics, fairness]
 gk_section: AIの法律と倫理/AI倫理・ガバナンス/公平性・包摂性
 gk_order: 1
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-26
 ---
 
 ## まず結論

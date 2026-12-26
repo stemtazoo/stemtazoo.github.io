@@ -1,11 +1,11 @@
 ---
 layout: page
 title: トップダウンテストとボトムアップテストの違いとは？スタブとドライバの切り分け【基本情報技術者試験】
-description: トップダウンテストとボトムアップテストの違いを、スタブとドライバの役割、上位・下位モジュールの関係、試験での判断基準とともに整理します。
+description: "トップダウンテストは上位モジュールから結合し、未完成の下位モジュールの代わりにスタブを使います。ボトムアップテストは下位から結合し、未完成の上位モジュールをドライバで代用します。結合する順序と代用品の役割を比較表で確認し、どちらを選ぶべきか科目Aの判断基準を学びます。"
 permalink: /fe/top-down-bottom-up-test/
 tags: [fe, fe-technology, software-testing, integration-test]
 date: 2026-08-01
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-26
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア開発管理技術
 fe_order: 130
