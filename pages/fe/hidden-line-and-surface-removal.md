@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 隠線消去・隠面消去とは？見えない線や面を描画しない処理【基本情報技術者試験】
-description: 隠線消去と隠面消去を「指定した視点から見えない線や面を描画しない処理」として整理し、シェーディング、クリッピング、Zバッファ法との違いを科目A向けに解説します。
+description: "隠線消去と隠面消去は、3次元物体を描画するときに視点から見えない線や面を除く処理です。ワイヤフレームの線と塗りつぶし表示の面を比較し、奥行きによって手前の面を選ぶZバッファ法の役割を確認します。描画範囲を切るクリッピングや明暗を表すシェーディングとの違いも整理します。"
 permalink: /fe/hidden-line-and-surface-removal/
 tags: [fe, fe-technology, computer-graphics, multimedia]
 fe_section: テクノロジ系
 fe_subsection: マルチメディア
 fe_order: 28
 date: 2026-08-03
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/computer-graphics-overview/
   - /fe/clipping/

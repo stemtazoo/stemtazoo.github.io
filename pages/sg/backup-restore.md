@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "バックアップと復元とは？RTO・RPOとの違いを整理【SG試験】"
-description: "バックアップは障害や誤操作に備えてデータのコピーを保存し、復元はそのコピーからデータやシステムを戻すことです。SG試験で迷いやすいRTO・RPOや冗長化との違い、復元確認の重要性を整理します。"
+description: "バックアップは復旧用のコピーを保存する手段、復元（リストア）はそのコピーでデータやシステムを戻す作業です。コピーが存在しても必要な状態に戻せるとは限らない理由を確認し、どの時点まで戻すかを表すRPO、いつまでに再開するかを表すRTO、冗長化との違いを整理します。"
 permalink: /sg/backup-restore/
 tags: [sg, risk_assessment, it_security_operations, sg-security-management]
 last_modified_at: 2026-09-22

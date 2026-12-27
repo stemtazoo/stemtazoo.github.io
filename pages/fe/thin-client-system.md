@@ -1,14 +1,14 @@
 ---
 layout: page
 title: シンクライアントシステムとは？ファットクライアント・VDIとの違い【基本情報技術者試験】
-description: シンクライアントの端末とサーバの役割を整理し、ファットクライアントやVDIとの違いを比較します。処理場所・データ管理・画面表示を切り替える教材で科目Aの判断軸を学びます。
+description: "シンクライアントは、端末の機能を軽くしてアプリ実行やデータ管理をサーバ側に集約する構成です。ファットクライアントや仮想デスクトップ（VDI）を比較し、端末とサーバの処理・表示・保存の担当を切り替える教材で違いを確認します。通信障害やデータ持出しへの注意点も整理します。"
 permalink: /fe/thin-client-system/
 tags: [fe, fe-technology, computer-system, client-server]
 fe_section: テクノロジ系
 fe_subsection: システム構成要素
 fe_order: 115
 date: 2026-11-04
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/vdi/
   - /fe/client-server-system/

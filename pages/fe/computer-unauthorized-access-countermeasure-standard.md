@@ -1,14 +1,14 @@
 ---
 layout: page
 title: コンピュータ不正アクセス対策基準とは？ID管理・最小権限・ネットワーク分離を整理【基本情報技術者試験】
-description: コンピュータ不正アクセス対策基準を、利用者IDの共有禁止、最小権限、不要なネットワーク接続の回避、セキュリティ方針の周知・教育という判断軸で整理し、FE科目Aでの選択肢の切り方を解説します。
+description: "コンピュータ不正アクセス対策基準を題材に、利用者IDの共有禁止、必要最小限の権限、不要な通信経路の削減を整理します。管理者権限を常時使うことや全ネットワークを接続することが適切でない理由を確認し、セキュリティ方針の周知・教育を含めた科目Aの選択肢を判断します。"
 permalink: /fe/computer-unauthorized-access-countermeasure-standard/
 tags: [fe, fe-technology, security, guideline, access-control]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 74
 date: 2026-09-27
-last_modified_at: 2026-09-27
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

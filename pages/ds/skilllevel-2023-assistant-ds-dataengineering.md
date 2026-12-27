@@ -1,13 +1,13 @@
 ---
 layout: page
 title: Assistant DSのデータエンジニアリング力【DS検定】
-description: "④ Assistant Data Scientist（見習いレベル）に求められるデータエンジニアリング力とは、データを安全に扱い、必要な形に加工し、正しく取り出せる基礎的なITスキルを持っている状態です。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。"
+description: "2023年版のAssistant Data Scientist（見習い）のデータエンジニアリング力を、分析に必要なデータを安全に準備する技能として整理します。SQLの抽出・結合・集計、CSV加工、API・クラウド利用、機密性・完全性・可用性を確認し、高度な分散処理との違いを理解します。"
 permalink: /ds/skilllevel-2023-assistant-ds-dataengineering/
 categories: [business]
 tags: [ds, skillcheck]
 prev: /ds/skilllevel-2023-assistant-ds-business/
 next: /ds/skilllevel-2023-assistant-ds-datascience/
-last_modified_at: 2026-07-06
+last_modified_at: 2026-12-27
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

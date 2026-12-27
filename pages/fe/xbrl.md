@@ -1,14 +1,14 @@
 ---
 layout: page
 title: XBRLとは？財務情報の意味をデータとして交換する仕組み【基本情報技術者試験】
-description: XBRLを財務情報などに共通の意味を付けて交換・集計する規格として解説。XMLとの関係、タクソノミ・インスタンス、EDINETでの利用、HTML・PDFとの違いを科目A向けに整理します。
+description: "XBRLは、財務報告などの項目に共通の意味を与え、データの交換・集計・比較を機械的に行うための規格です。売上高の報告例を使い、項目の定義を表すタクソノミと実際の報告値を表すインスタンスを区別します。XMLとの関係や、表示目的のHTML・PDFとの違いを確認問題で学びます。"
 permalink: /fe/xbrl/
 tags: [fe, fe-strategy, business-management]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 340
 date: 2026-11-07
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/xml/
   - /fe/financial-statements-comparison/

@@ -1,12 +1,12 @@
 ---
 layout: page
 title: デンドログラムとは？次元削減との違い【G検定】
-description: "デンドログラムは、階層型クラスタリングでデータやクラスタが結合された順序と距離を木構造で表す図です。PCA・SVDなどの次元削減ではないこと、k-meansとの違い、縦軸と切る高さの読み方をG検定向けに整理します。"
+description: "デンドログラム（樹形図）は、階層型クラスタリングでデータが結合される順番と距離を木構造で表す図です。縦軸の結合距離と枝を切る高さからクラスタ数を読み取り、事前にクラスタ数を指定するk-meansや、データの次元を減らすPCA・SVDとの違いをG検定向けに確認します。"
 permalink: /gk/dendrogram/
 tags: [gk, unsupervised_learning, clustering]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/クラスタリング
 gk_order: 4
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

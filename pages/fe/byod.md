@@ -1,14 +1,14 @@
 ---
 layout: page
 title: BYODとは？BYOAとの違いとセキュリティ対策【基本情報技術者試験】
-description: BYODを個人所有の端末を業務に利用する仕組みとして整理し、会社貸与端末やBYOAとの違い、導入時のセキュリティ対策をFE試験向けに解説します。
+description: "BYOD（Bring Your Own Device）は、個人所有のスマートフォンやPCを業務に利用する仕組みです。会社貸与端末との所有者の違いと、アプリを持ち込むBYOAを比較し、端末登録や認証、業務領域と私用領域の分離を確認します。未承認のシャドーITとの違いも整理します。"
 permalink: /fe/byod/
 tags: [fe, fe-technology, security]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 50
 date: 2026-07-13
-last_modified_at: 2026-09-19
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論
