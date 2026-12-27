@@ -1,7 +1,7 @@
 ---
 layout: page
 title: マッピング処理とは？データを対応づける基本操作【DS検定】
-description: "マッピング処理をデータ項目や値を別の表現へ対応付ける基本操作として整理します。コード変換、カテゴリ対応、前処理での利用場面をDS検定向けに確認できます。定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。"
+description: "マッピング処理は、対応表などの規則でデータの値を別の表現へ変換する操作です。商品コードをカテゴリ名へ置き換える例や、満足度の高・中・低を数値化する前処理を確認します。Pythonのmapやreplaceとの関係、テーブルを結合するJOINや集計処理との違いも整理します。"
 permalink: /ds/mapping/
 categories: [data-science]
 tags: [ds, data-processing, preprocessing]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/jupyter-r-usage/
 next: /ds/web-crawling-scraping/
-last_modified_at: 2026-08-16
+last_modified_at: 2026-12-27
 
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 疎行列とは？0以外の値を行・列・値で保存する方法【基本情報技術者試験】
-description: 疎行列の0以外の要素を「行番号・列番号・値」の3配列へ変換する仕組みを、二重ループと図解で説明します。FE科目Bでiとjを取り違えずに追う方法、配列へ追加される順番、選択肢の違いから必要な箇所だけを確かめる判断法を整理します。
+description: "疎行列は0の要素が多い行列で、0以外の値を行番号・列番号・値の3配列に記録する方法があります。二重ループで行列を走査する例から、添字iとj、配列に追加される順番を追います。記憶容量が必ず減るとは限らない理由や、科目Bで必要な箇所を効率よく確認する方法も整理します。"
 permalink: /fe/sparse-matrix/
 tags: [fe, fe-technology, data-structure, algorithm, pseudocode]
 fe_section: 科目B対策
 fe_subsection: データ構造
 fe_order: 15
 date: 2026-10-24
-last_modified_at: 2026-10-24
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/array/
   - /fe/pseudocode-reading-guide/

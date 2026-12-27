@@ -1,14 +1,14 @@
 ---
 layout: page
 title: データディクショナリとは？データの定義情報を管理する辞書【基本情報技術者試験】
-description: データディクショナリを「DBMSがテーブル名・列名・データ型・制約などの定義情報（メタデータ）を管理する仕組み」として整理し、スキーマ・データウェアハウス・データマイニングとの違いをFE科目A向けに解説します。
+description: "データディクショナリは、テーブル名・列名・データ型・制約など、データの内容を定義するメタデータを管理する仕組みです。顧客IDや価格の定義を例に、DBMSで管理する情報の種類を確認します。構造を定めるスキーマ、データウェアハウス、データマイニングとの役割の違いも整理します。"
 permalink: /fe/data-dictionary/
 tags: [fe, fe-technology, database, rdbms]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 180
 date: 2026-09-27
-last_modified_at: 2026-09-27
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: アンチエイリアシングとは？ギザギザを滑らかにするCG技術【基本情報技術者試験】
-description: アンチエイリアシングを「斜め線や曲線のギザギザを目立たなくする処理」として整理し、シェーディング・テクスチャマッピング・バンプマッピングとの違いをFE試験の選択肢で切れるように解説します。
+description: "アンチエイリアシングは、画素の境界で生じる斜め線や曲線のギザギザを目立たなくするCG技術です。同じ斜め線の処理前後を比較し、明暗を表すシェーディング、模様を付けるテクスチャマッピング、凹凸を表すバンプマッピング、表示範囲を切るクリッピングとの違いを整理します。"
 permalink: /fe/anti-aliasing/
 tags: [fe, fe-technology, multimedia, computer-graphics]
 fe_section: テクノロジ系
 fe_subsection: マルチメディア
 fe_order: 32
 date: 2026-08-21
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/computer-graphics-overview/
   - /fe/raster-vector-graphics/

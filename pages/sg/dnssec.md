@@ -1,7 +1,7 @@
 ---
 layout: page
 title: DNSSECとは？DNS応答の正当性と完全性を確認する仕組み【SG試験】
-description: DNSSECは、DNS応答にデジタル署名を付けて、名前解決結果の正当性と完全性を検証する仕組みです。DNSキャッシュポイズニング対策としての役割、通信内容を暗号化する技術ではない点、HTTPSやDoHとの違いをSG試験向けに整理します。科目Aの用語理解と科目Bのケース判断で迷いやすい表現も確認します。
+description: "DNSSECは、DNS応答のデジタル署名を公開鍵で検証し、名前解決結果の正当性と完全性を確認する仕組みです。偽の応答を覚え込ませるDNSキャッシュポイズニングへの対策を例に、通信を暗号化するHTTPS/TLSや、可用性を高めるセカンダリDNSとの役割の違いを整理します。"
 permalink: /sg/dnssec/
 tags: [sg, sg-security-measures, network_security, dns, cryptography]
 prev: /sg/dns/

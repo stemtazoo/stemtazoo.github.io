@@ -1,14 +1,14 @@
 ---
 layout: page
 title: MOT・技術開発戦略と事業化の壁とは？死の谷・ダーウィンの海・リーンスタートアップ【基本情報技術者試験】
-description: 技術経営MOT、研究開発から事業化までの魔の川・死の谷・ダーウィンの海、技術ロードマップ、デザイン思考、リーンスタートアップを比較して学ぶFE科目Aの記事。
+description: "MOT（技術経営）は技術開発を事業・経営戦略に結び付ける考え方です。設備監視サービスを例に、研究から開発への魔の川、開発から事業化への死の谷、市場競争のダーウィンの海を比較します。技術ロードマップ、デザイン思考、リーンスタートアップが担う役割も整理します。"
 permalink: /fe/technology-commercialization-strategy/
 tags: [fe, fe-strategy, business-strategy, technology-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 126
 date: 2026-11-05
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/core-technology/
   - /fe/technology-s-curve/

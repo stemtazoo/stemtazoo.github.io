@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 統合開発環境（IDE）とは？Eclipse・GCC・Tomcat・Linuxの違い【基本情報技術者試験】
-description: 統合開発環境（IDE）をEclipseを例に整理し、GCC（コンパイラ）、Apache Tomcat（Webアプリケーション実行環境）、Linux（OS）との役割の違いをFE試験の判断基準で解説します。
+description: "統合開発環境（IDE）は、コード編集・実行・デバッグなどの開発作業をまとめて行うための環境です。Eclipseを例に、ソースコードを翻訳するGCC、JavaのWebアプリを動かすApache Tomcat、コンピュータを管理するLinuxとの役割の違いを比較し、科目Aの選択肢を判断します。"
 permalink: /fe/ide-development-environment/
 tags: [fe, fe-technology, programming]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 23
 date: 2026-10-05
-last_modified_at: 2026-10-05
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

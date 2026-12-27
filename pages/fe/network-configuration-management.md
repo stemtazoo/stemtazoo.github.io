@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ネットワークの構成管理とは？機器管理台帳・ネットワーク図を最新に保つ理由【基本情報技術者試験】
-description: ネットワーク構成管理を、運用開始後の変更に備えて機器管理台帳やネットワーク図を最新に保つ考え方として整理し、変更管理・属人化との違いをFE試験向けに解説します。
+description: "ネットワーク構成管理は、機器管理台帳やネットワーク図を最新に維持し、実際の構成を把握できるようにする活動です。機器の交換、IPアドレスやVLANの変更を例に、設定や接続先の情報を記録する意味を確認します。障害対応や変更管理で、担当者の記憶だけに頼らない判断基準を整理します。"
 permalink: /fe/network-configuration-management/
 tags: [fe, fe-technology, network, operation-management]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 95
 date: 2026-08-18
-last_modified_at: 2026-08-18
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

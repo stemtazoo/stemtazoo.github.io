@@ -1,12 +1,12 @@
 ---
 layout: page
 title: G検定の数理・統計まとめ｜確率・分布・相関の判断基準
-description: "G検定の数理・統計を、代表値とばらつき、確率・確率分布、変数間の関係、推定・検定、距離・類似度に分けて整理します。相関と共分散、二項分布とポアソン分布など、選択肢を切る判断基準を確認します。"
+description: "G検定の数理・統計を、代表値とばらつき、確率分布、変数間の関係、推定・検定、距離・類似度に分けて比較します。5個の測定値から平均や分散などを計算する例を確認し、共分散と相関係数、二項分布とポアソン分布などを目的に応じて選ぶための判断基準を整理します。"
 permalink: /gk/math-statistics-cheatsheet/
 tags: [gk, probability, machine_learning, cheatsheet]
 gk_section: AIに必要な数理・統計知識
 gk_order: 8
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

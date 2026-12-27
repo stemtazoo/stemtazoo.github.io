@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 入れ子のif文とは？二つのカウンタをトレースする方法【基本情報技術者試験】
-description: 入れ子のif文で外側だけ成立した回数と、内側も成立した回数を区別する方法を、5件の注文データと科目B向け疑似言語で解説。カウンタの変化を一件ずつ確認し、式と変数の対応を読み取ります。
+description: "入れ子のif文では、外側の条件を満たした場合にだけ内側の判定を行います。5件の注文データを例に、牛乳を含む注文数Kと牛乳・パンの両方を含む注文数Mがどう増えるかをトレースします。カウンタの更新位置と配列の添字を確認し、科目Bの疑似言語で数える対象を読み取る方法を学びます。"
 permalink: /fe/nested-if-counter-trace/
 tags: [fe, fe-technology, algorithm, pseudocode, trace]
 fe_section: 科目B対策
 fe_subsection: アルゴリズム
 fe_order: 62
 date: 2026-10-25
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/pseudocode-reading-guide/
   - /fe/array/

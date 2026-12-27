@@ -1,12 +1,12 @@
 ﻿---
 layout: page
 title: SENet（Squeeze-and-Excitation Network）とは？G検定対策
-description: "SENetについて、G検定で問われるAI・機械学習分野の観点から、基本的な意味、代表モデル・手法との関係、試験で問われやすい判断軸を整理します。暗記だけでなく、似た概念との混同を避ける見分け方や、選択肢を切るためのポイントも確認します。具体例や典型的なひっかけも意識して、試験でどの知識として使うかを押さえます。"
+description: "SENetは、CNNの特徴チャネルごとの重要度を学習して必要な特徴を強調するアーキテクチャです。Squeezeで空間方向の情報を集約し、Excitationでチャネルの重みを求める流れから、位置ではなくチャネル方向に注目するAttentionの特徴を確認します。"
 permalink: /gk/senet/
 tags: [gk, cnn]
 gk_section: ディープラーニングの応用例/画像認識/物体認識タスク
 gk_order: 7
-last_modified_at: 2026-06-21
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

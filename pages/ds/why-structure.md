@@ -1,7 +1,7 @@
 ---
 layout: page
 title: WHYの並び立てとは？ストーリー構築の基本【DS検定】
-description: WHYの並び立てをストーリー構築の基本として整理します。問題の背景、原因、目的を論理的につなげる考え方を押さえ、DS検定で問われる説明設計や提案資料の判断ポイントを確認できます。本文では、用語の定義、具体例、似た概念との違い、試験で迷いやすい選択肢の見分け方まで、短時間で復習できるようにまとめています。
+description: "WHYの並び立ては、伝えたい結論に対して理由を論理的な順序で並べるストーリー構築の考え方です。売上が伸びる理由、対象顧客を選ぶ理由、今取り組む理由などを例に、結論・根拠・背景データをつなげます。分析結果の報告や施策提案で、見た目のデザインと説明の論理を区別します。"
 permalink: /ds/why-structure/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/why-structure.png
@@ -14,7 +14,7 @@ ds_area: foundation
 ds_section: logical-thinking
 prev: /ds/optional-math-algorithm/
 next: /ds/analysis-approach-design/
-last_modified_at: 2026-05-01
+last_modified_at: 2026-12-27
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
