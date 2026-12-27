@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 線形代数の基礎｜ベクトル・行列・固有値をG検定向けに整理
-description: "G検定で必要な線形代数を、ベクトルは数値の並び、行列は線形変換やデータ表現、内積は類似度や射影、固有ベクトルは行列を掛けると自分の定数倍になるベクトル、固有値はその倍率という判断軸で整理し、PCA・SVDとのつながりを確認します。"
+description: "G検定で使う線形代数を、ベクトルによる特徴量の表現、行列による線形変換、内積による射影や向きの比較から学びます。行列を掛けても自分の定数倍になる固有ベクトルと、その倍率である固有値を区別し、次元削減に使うPCAや行列を分解するSVDとの関係も確認します。"
 permalink: /gk/linear-algebra-basics/
 tags: [gk, linear_algebra]
 gk_section: AIに必要な数理・統計知識
 gk_order: 7
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-27
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/linear-algebra-basics.png
   width: 1200

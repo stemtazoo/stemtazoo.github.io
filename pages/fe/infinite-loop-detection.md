@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 無限ループの見抜き方とは？終了条件と変数更新を確認する方法【基本情報技術者試験】
-description: FE科目Bの疑似言語で無限ループを見抜くため、終了条件と変数更新をセットで確認する手順を解説。二分探索のlow・highが動かない例を図解し、具体例を試す方法から効率的なトレースへつなげます。
+description: "無限ループを見抜くには、終了条件と変数の更新をセットで確認します。二分探索でlowとmiddleが同じ値になり探索範囲が縮まらない疑似言語の例を追い、中央要素を除外する更新方法を比較します。Pythonでの安全な再現や、同じ状態が繰り返される科目Bの判断手順も確認します。"
 permalink: /fe/infinite-loop-detection/
 tags: [fe, fe-technology, algorithm, pseudocode, trace]
 fe_section: 科目B対策
 fe_subsection: アルゴリズム
 fe_order: 55
 date: 2026-10-20
-last_modified_at: 2026-10-22
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/binary-search/
   - /fe/pseudocode-reading-guide/

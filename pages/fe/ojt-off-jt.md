@@ -1,14 +1,14 @@
 ---
 layout: page
 title: OJTとOff-JTの違いとは？現場教育と集合研修の見分け方【基本情報技術者試験】
-description: OJTとOff-JTの違いを「実務の中で学ぶか、実務を離れて学ぶか」で整理します。OJTの長所と指導者によって教育効果が左右される注意点まで、FE科目Aの判断基準として解説します。
+description: "OJT（On the Job Training）は上司や先輩の指導を受けながら実務で学ぶ教育、Off-JTは通常業務を離れて研修などで体系的に学ぶ教育です。新人教育を例に、社内外の場所ではなく実務の中で学ぶかで判断し、OJTの教育効果が指導者の能力に左右される点も確認します。"
 permalink: /fe/ojt-off-jt/
 tags: [fe, fe-strategy, business-activity]
 fe_section: ストラテジ系
 fe_subsection: 企業活動
 fe_order: 123
 date: 2026-10-04
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-27
 ---
 
 <style>

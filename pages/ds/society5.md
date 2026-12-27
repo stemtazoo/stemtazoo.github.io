@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Society5.0とは？超スマート社会の本質を整理【DS検定】
-description: "Society5.0とは、「サイバー空間（データ）と現実空間を高度に融合させて社会課題を解決する未来社会の構想」です。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。"
+description: "Society5.0（超スマート社会）は、サイバー空間と現実空間を融合し、人間中心の社会課題解決を目指す構想です。高齢者の見守りや交通渋滞の最適化を例に、センサー・AI・データ分析は実現手段であることを確認し、情報社会や企業のDXとの違いをDS検定向けに整理します。"
 permalink: /ds/society5/
 categories: [ai-utilization]
 tags: [ds, ai-use]
@@ -9,7 +9,7 @@ ds_area: value-creation
 ds_section: technology-social-trends
 prev: /ds/social-data-ai-utilization/
 next: /ds/aiops/
-last_modified_at: 2026-06-21
+last_modified_at: 2026-12-27
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

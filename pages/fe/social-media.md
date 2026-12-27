@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ソーシャルメディアとは？利用者同士で情報を発信・共有する仕組み【基本情報技術者試験】
-description: ソーシャルメディアを利用者同士の投稿・交流・共有を支えるメディアとして整理し、SNS・CGM・UGCやアフィリエイト・検索連動型広告との違いをFE科目A向けに解説します。
+description: "ソーシャルメディアとは、利用者自身が投稿し、交流や共有によって情報を広げる仕組みです。SNSは人とのつながり、CGMは利用者の投稿中心のメディア、UGCは投稿されたコンテンツそのものと整理します。成果報酬型のアフィリエイトや検索・位置情報連動型広告との違いを確認問題で学びます。"
 permalink: /fe/social-media/
 tags: [fe, fe-strategy, business-strategy, marketing]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 57
 date: 2026-11-08
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/cgm/
   - /fe/relationship-marketing/

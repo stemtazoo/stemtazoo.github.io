@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 匿名加工情報とは？仮名加工情報・個人情報との違い【DS検定】
-description: "匿名加工情報は、特定の個人を識別できず、元の個人情報を復元できないように加工した情報です。仮名加工情報・個人情報との違いを『個人を識別できるか』『他の情報との照合が必要か』『元の個人情報を復元できないようにしたか』で整理します。"
+description: "匿名加工情報は、特定の個人を識別できず、元の個人情報を復元できないように加工した情報です。購買データの加工例を通じ、氏名の削除だけで十分とは限らない点を確認します。他の情報との照合による識別可能性や復元の可否から、個人情報・仮名加工情報との違いを整理します。"
 permalink: /ds/anonymized-information/
 categories: [ai-utilization]
 tags: [ds, ethics]
@@ -9,7 +9,7 @@ ds_area: foundation
 ds_section: action-norms
 prev: /ds/third-party-provision/
 next: /ds/k-anonymity/
-last_modified_at: 2026-09-13
+last_modified_at: 2026-12-27
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 特徴量（Feature）とは？機械学習で使う入力データを理解する【DS検定】
-description: 特徴量は、機械学習モデルが予測や分類に使う入力データです。目的変数や生データとの違い、特徴量エンジニアリング、リークや不要な変数による精度低下を避ける実務上の判断ポイントをDS検定向けに整理します。数値化・カテゴリ変換・業務知識の使いどころも確認します。
+description: "特徴量（Feature）とは、機械学習モデルが予測に使う入力項目です。住宅価格予測の面積・築年数と目的変数の住宅価格を比較し、生年月日から年齢を作る特徴量エンジニアリングも確認します。解約後の情報を予測時に使うデータリークや、不要な列をそのまま入力する誤りも整理します。"
 permalink: /ds/feature/
 categories: [business]
 tags: [ds, design]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: data-preparation
 prev: /ds/estimator-properties/
 next: /ds/feature-engineering2/
-last_modified_at: 2026-06-24
+last_modified_at: 2026-12-27
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

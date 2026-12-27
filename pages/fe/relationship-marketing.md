@@ -1,14 +1,14 @@
 ---
 layout: page
 title: リレーションシップマーケティングとは？顧客との長期的な関係を築く手法【基本情報技術者試験】
-description: リレーションシップマーケティングは長期的な顧客関係を重視する手法。CRMやリテンション率との関係、短期間・位置情報・複数メディアを使う手法との違いをFE科目A向けに整理します。
+description: "リレーションシップマーケティングは、購入後の対応などを通じて顧客との長期的な関係を育てる手法です。顧客情報を活用するCRMや継続割合を測るリテンション率との役割の違いを確認し、短期間の集客、位置情報、複数メディアの連携を特徴とする他の手法を科目Aで選び分けます。"
 permalink: /fe/relationship-marketing/
 tags: [fe, fe-strategy, business-strategy, marketing]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 56
 date: 2026-10-25
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/marketing-mix/
   - /fe/retention-rate/

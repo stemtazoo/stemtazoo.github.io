@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 勾配消失と勾配爆発の違い｜原因・対策で切り分け【G検定】
-description: "勾配消失と勾配爆発を、勾配が小さくなるか大きくなるか、学習が停滞するか不安定になるか、対策がReLU・LSTM/GRU・残差接続か勾配クリッピングかで比較します。G検定で似た選択肢を切る判断基準を整理します。"
+description: "勾配消失と勾配爆発は、誤差逆伝播で勾配が極端に小さくなるか、大きくなるかの違いです。深いネットワークや長いRNN系列で学習が停滞する場合と不安定になる場合を比較し、ReLU・残差接続・LSTMやGRUと、勾配クリッピングの対策を症状に対応付けて整理します。"
 permalink: /gk/gradient-vanishing-exploding/
 tags: [gk, neural_network, cheatsheet]
 gk_section: ディープラーニングの概要/ニューラルネットワークとディープラーニング
 gk_order: 6
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-27
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/gradient-vanishing-exploding.png"
   width: 1200

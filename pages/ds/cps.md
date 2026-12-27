@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CPS（サイバーフィジカルシステム）とは？Society5.0の中核技術を理解する【DS検定】
-description: "CPS（Cyber-Physical System）とは、「現実世界（フィジカル空間）とサイバー空間（データ空間）を連携させる仕組み」です。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。"
+description: "CPS（サイバーフィジカルシステム）は、現実世界のデータを収集・分析し、その結果を現実の制御へ戻す仕組みです。スマート工場や農業での自動調整を例に、センサーから分析・フィードバックまでの流れを確認します。機器を接続するIoTや社会構想であるSociety5.0との違いも整理します。"
 permalink: /ds/cps/
 categories: [business]
 tags: [ds, design]
@@ -9,7 +9,7 @@ ds_area: value-creation
 ds_section: technology-social-trends
 prev: /ds/confirmation-bias/
 next: /ds/cps-iot-digitaltwin-cheatsheet/
-last_modified_at: 2026-06-21
+last_modified_at: 2026-12-27
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

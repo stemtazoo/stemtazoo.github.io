@@ -1,14 +1,14 @@
 ---
 layout: page
 title: プロジェクト統合マネジメントとは？変更管理とPMBOKの知識エリア【基本情報技術者試験】
-description: プロジェクト統合マネジメントを変更要求・影響分析・承認の流れで理解し、PMBOK第6版の10の知識エリアと第8版のパフォーマンス領域、PDCAとの違いを整理します。
+description: "プロジェクト統合マネジメントは、スコープ・日程・費用などの管理を横断して全体の整合性を保つ活動です。変更要求の受付から影響分析、承認、計画更新、結果確認までの流れを追います。PMBOK第6版の知識エリアと第8版の分類との違い、PDCAとの関係も記事の比較表で整理します。"
 permalink: /fe/project-integration-management/
 tags: [fe, fe-management, project-management]
 fe_section: マネジメント系
 fe_subsection: プロジェクトマネジメント
 fe_order: 11
 date: 2026-11-05
-last_modified_at: 2026-11-05
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/project-management-process-groups/
   - /fe/project-management-subject-groups/
