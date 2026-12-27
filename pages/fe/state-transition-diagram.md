@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: システム開発技術
 fe_order: 100
 date: 2026-07-07
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-27
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/state-transition-diagram.png"
   width: 1200
@@ -18,7 +18,7 @@ image:
 
 ## まず結論
 
-状態遷移図とは、**ある状態が、イベントをきっかけに別の状態へ変わる様子を表す図**です。
+状態遷移図（じょうたいせんいず）とは、**システムの状態と、イベントなどをきっかけに起こる状態の変化を、図形と矢印で表した図**です。
 
 基本情報技術者試験では、次の3語を見つけたら状態遷移図を疑います。
 
@@ -30,13 +30,9 @@ image:
 
 このページでは、**状態・イベント・遷移を図として表す考え方**を中心に扱います。入力列を順に追って次状態を求める表形式の問題は、[状態遷移表とは？](/fe/state-transition-table/) で整理しています。
 
-```text
-現在の状態
-＋
-入力やイベント
-→
-次の状態が決まる
-```
+**現在の状態 ＋ 入力・イベント → 次の状態**
+
+矢印に条件が付いている場合は、条件を満たすかどうかも確認します。
 
 単なる集計や料金計算より、センサー入力やボタン操作によって運転状態が切り替わる制御システムに向いています。
 
@@ -52,27 +48,18 @@ image:
 
 例えば、信号機なら次のように状態が変わります。
 
-```text
-青 --一定時間が経過--> 黄
-黄 --一定時間が経過--> 赤
-赤 --一定時間が経過--> 青
-```
+- 青 → 黄（一定時間が経過）
+- 黄 → 赤（一定時間が経過）
+- 赤 → 青（一定時間が経過）
 
 ここでは、青・黄・赤が**状態**、時間の経過が**イベント**、青から黄へ変わることが**遷移**です。
 
 単に処理が上から下へ進むのではなく、今どの状態にいるかによって次の動きが決まります。
 
-例えば温度制御では、同じ温度情報でも現在の運転状態によって処理が変わります。
+例えば温度制御では、現在の運転状態と温度の条件に応じて処理が変わります。
 
-```text
-停止中
-＋ 温度が設定値を下回る
-→ 加温中
-
-加温中
-＋ 温度が設定値に達する
-→ 停止中
-```
+- 停止中で温度が設定値を下回る → 加温中
+- 加温中で温度が設定値に達する → 停止中
 
 このようなシステムを整理するのに、状態遷移図が向いています。
 
@@ -82,26 +69,38 @@ image:
 
 1. **初期状態を探す**：最初にどの状態から始まるか確認します。
 2. **入力やイベントを1つ読む**：例えば「起動ボタンを押す」です。
-3. **今の状態から出る矢印をたどる**：そのイベントが書かれた矢印を選びます。
+3. **今の状態から出る矢印をたどる**：そのイベントが書かれ、指定された条件を満たす矢印を選びます。
 4. **矢印の先を次の状態とする**：次のイベントがあれば、そこから繰り返します。
 
 例えば、設備制御の状態遷移図に次の矢印があるとします。
 
-```text
-停止中 --起動--> 運転中
-運転中 --異常検知--> 異常停止
-異常停止 --リセット--> 停止中
-```
+- 停止中 → 運転中（起動）
+- 運転中 → 異常停止（異常検知）
+- 異常停止 → 停止中（リセット）
 
 初期状態を「停止中」、イベントの順番を「起動 → 異常検知 → リセット」とすると、次のように読めます。
 
-| 順番 | 今の状態 | 起きたイベント | 矢印の先（次の状態） |
-|---|---|---|---|
-| 1 | 停止中 | 起動 | 運転中 |
-| 2 | 運転中 | 異常検知 | 異常停止 |
-| 3 | 異常停止 | リセット | 停止中 |
+<table class="study-trace-table" role="table" aria-label="イベントを順に処理する例">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-state-diagram-trace-c0">順番・今の状態とイベント</th><th role="columnheader" scope="col" id="fe-state-diagram-trace-c1">次の状態</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-trace-r0" headers="fe-state-diagram-trace-c0">1. 停止中で起動</th>
+      <td role="cell" headers="fe-state-diagram-trace-r0 fe-state-diagram-trace-c1">運転中</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-trace-r1" headers="fe-state-diagram-trace-c0">2. 運転中で異常検知</th>
+      <td role="cell" headers="fe-state-diagram-trace-r1 fe-state-diagram-trace-c1">異常停止</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-trace-r2" headers="fe-state-diagram-trace-c0">3. 異常停止でリセット</th>
+      <td role="cell" headers="fe-state-diagram-trace-r2 fe-state-diagram-trace-c1">停止中</td>
+    </tr>
+  </tbody>
+</table>
 
-**ポイントは、毎回「今いる状態」を更新してから、次の矢印を探すこと**です。矢印が存在しないイベントについては、図や問題文に動作の指定がない限り、勝手に状態が変わるとは考えません。
+**ポイントは、毎回「今いる状態」を更新してから、次の矢印を探すこと**です。矢印が存在しないイベントは、図や問題文で扱いを確認します。仕様が未定義なら、状態が変化しないと決めつけないようにしましょう。
 
 なお、**状態遷移表**の行と列を追う問題は、[状態遷移表の読み方](/fe/state-transition-table/)で詳しく扱います。
 
@@ -180,28 +179,72 @@ image:
 
 状態遷移図では、主に次の要素を見ます。
 
-| 要素 | 意味 | 例 |
-|---|---|---|
-| 状態 | 対象が現在どのような状況にあるか | 待機中、処理中、停止中 |
-| イベント | 状態が変わるきっかけ | ボタン押下、時間経過、エラー発生 |
-| 遷移 | ある状態から別の状態へ移ること | 待機中から処理中へ移る |
-| 動作 | 遷移時や状態中に実行する処理 | ヒーターをONにする |
-| 初期状態 | 最初にいる状態 | 起動直後の待機状態 |
-| 終了状態 | 処理が終了した状態 | 完了、停止 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="状態遷移図の主な要素">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-state-diagram-elements-c0">要素</th><th role="columnheader" scope="col" id="fe-state-diagram-elements-c1">意味</th><th role="columnheader" scope="col" id="fe-state-diagram-elements-c2">例</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-elements-r0" headers="fe-state-diagram-elements-c0">状態</th>
+      <td role="cell" headers="fe-state-diagram-elements-r0 fe-state-diagram-elements-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>ある期間続く対象の状況</td>
+      <td role="cell" headers="fe-state-diagram-elements-r0 fe-state-diagram-elements-c2"><span class="study-comparison__label" aria-hidden="true">例</span>待機中、処理中</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-elements-r1" headers="fe-state-diagram-elements-c0">イベント</th>
+      <td role="cell" headers="fe-state-diagram-elements-r1 fe-state-diagram-elements-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>遷移のきっかけとなる出来事</td>
+      <td role="cell" headers="fe-state-diagram-elements-r1 fe-state-diagram-elements-c2"><span class="study-comparison__label" aria-hidden="true">例</span>ボタン押下、時間経過</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-elements-r2" headers="fe-state-diagram-elements-c0">遷移</th>
+      <td role="cell" headers="fe-state-diagram-elements-r2 fe-state-diagram-elements-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>状態間を移ること（同じ状態への遷移もある）</td>
+      <td role="cell" headers="fe-state-diagram-elements-r2 fe-state-diagram-elements-c2"><span class="study-comparison__label" aria-hidden="true">例</span>待機中から処理中へ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-elements-r3" headers="fe-state-diagram-elements-c0">ガード条件</th>
+      <td role="cell" headers="fe-state-diagram-elements-r3 fe-state-diagram-elements-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>遷移できるかを判定する条件</td>
+      <td role="cell" headers="fe-state-diagram-elements-r3 fe-state-diagram-elements-c2"><span class="study-comparison__label" aria-hidden="true">例</span>温度が設定値以上</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-elements-r4" headers="fe-state-diagram-elements-c0">動作</th>
+      <td role="cell" headers="fe-state-diagram-elements-r4 fe-state-diagram-elements-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>遷移時や状態への出入りなどで実行する処理</td>
+      <td role="cell" headers="fe-state-diagram-elements-r4 fe-state-diagram-elements-c2"><span class="study-comparison__label" aria-hidden="true">例</span>表示を更新する</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-elements-r5" headers="fe-state-diagram-elements-c0">初期状態</th>
+      <td role="cell" headers="fe-state-diagram-elements-r5 fe-state-diagram-elements-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>処理を開始するときにいる状態</td>
+      <td role="cell" headers="fe-state-diagram-elements-r5 fe-state-diagram-elements-c2"><span class="study-comparison__label" aria-hidden="true">例</span>起動直後の待機中</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-elements-r6" headers="fe-state-diagram-elements-c0">終了状態</th>
+      <td role="cell" headers="fe-state-diagram-elements-r6 fe-state-diagram-elements-c1"><span class="study-comparison__label" aria-hidden="true">意味</span>モデル化した処理が完了したことを表す状態</td>
+      <td role="cell" headers="fe-state-diagram-elements-r6 fe-state-diagram-elements-c2"><span class="study-comparison__label" aria-hidden="true">例</span>注文処理の完了</td>
+    </tr>
+  </tbody>
+</table>
 
-基本形は次のように読めます。
+### 状態遷移図の記号と矢印のラベル
 
-```text
-状態A --イベント--> 状態B
-```
+状態を囲む図形は「今どこにいるか」、矢印は「どちらへ移るか」を示します。UMLのステートマシン図では、状態は角の丸い長方形、開始点は黒丸、終了状態は二重の丸（内側が黒丸）で表すのが一般的です。開始点自体は通常の状態ではありません。また、試験のオートマトンでは円で状態を表す場合もあるので、問題文の凡例を優先します。
+
+矢印の基本的な読み方は **状態A → 状態B（イベント）** です。UMLでは、イベントに加えて、遷移が許可される条件（ガード）と遷移時の動作も矢印に記述できます。
+
+例えば、待機中から処理中へ移る矢印のラベルが次の場合です。
+
+`開始ボタン [準備完了] / 表示更新`
+
+- 開始ボタン：遷移のきっかけとなるイベント
+- 準備完了：遷移を許可するガード条件
+- 表示更新：遷移に伴って実行する動作
+
+開始ボタンを押しても準備が完了していなければ、この矢印は選べません。同じイベントでも状態やガード条件によって結果が変わります。これは学習用に簡略化した例です。
+
+[OMG：UML 2.5.1（公式仕様の公開ページ）](https://www.omg.org/spec/UML/2.5.1/) の StateMachines がUMLの状態・遷移の仕様を扱います。また、状態機械を実装するための別の標準である [W3C：SCXML 1.0、3.5 transition](https://www.w3.org/TR/scxml/#transition) にも、イベント・ガード条件・実行する処理が定義されています。
 
 例えば、注文処理なら次のように整理できます。
 
-```text
-未注文 --注文確定--> 受付済み
-受付済み --発送--> 発送済み
-受付済み --取消し--> 取消済み
-```
+- 未注文 → 受付済み（注文確定）
+- 受付済み → 発送済み（発送）
+- 受付済み → 取消済み（取消し）
 
 重要なのは、矢印が単なる処理順ではなく、**イベントによる状態の変化**を表していることです。
 
@@ -211,10 +254,8 @@ image:
 
 動作は、その状態へ移るときや、その状態にいる間に実行する処理です。
 
-```text
-状態：加温中
-動作：ヒーターをONにする
-```
+- 状態：加温中
+- 動作：ヒーターをONにする
 
 状態と処理を同じものとして考えないようにします。
 
@@ -222,13 +263,11 @@ image:
 
 イベントが起きても、同じ状態にとどまることがあります。
 
-```text
-入力待ち --無効な入力--> 入力待ち
-```
+- 入力待ち → 入力待ち（無効な入力）
 
-このように同じ状態へ戻る遷移を、自己遷移と考えます。
+同じ状態へ戻る矢印が明示されているものを**自己遷移**と呼びます。自己遷移でも動作や出力が発生する場合があります。矢印がなく、イベントの扱いが未定義である場合とは区別しましょう。
 
-このテーマは、基本情報技術者試験の「システム開発技術」やUMLに関係する内容です。公式の出題範囲やシラバスは、[IPA：基本情報技術者試験](https://www.ipa.go.jp/shiken/kubun/fe.html) から確認できます。
+[IPA：基本情報技術者試験シラバス Ver.1.9.2（2026年12月22日掲載）](https://www.ipa.go.jp/shiken/syllabus/dbu78f0000005ve1-att/syllabus_fe_ver1_9_2.pdf#page=65) では、構造化手法の用語例に状態遷移図が挙げられています。試験対策では図の用途だけでなく、状態を更新しながら矢印を追う力も重要です。受験年度に対応する資料は [IPA：試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) で確認できます。
 
 ## 科目Aでどう出る？
 
@@ -236,11 +275,9 @@ image:
 
 まず、次の3点を確認します。
 
-```text
 1. 複数の状態がある
 2. イベントで状態が変わる
 3. 現在の状態によって次の動作が変わる
-```
 
 ### 状態遷移図が適するシステム
 
@@ -253,11 +290,9 @@ image:
 
 例えば温室制御では、センサー値をきっかけに加温、冷却、停止などが切り替わります。
 
-```text
-停止中 --温度低下--> 加温中
-加温中 --設定温度到達--> 停止中
-停止中 --温度上昇--> 冷却中
-```
+- 停止中 → 加温中（温度低下）
+- 加温中 → 停止中（設定温度到達）
+- 停止中 → 冷却中（温度上昇）
 
 これは、状態遷移図で表すのに適した典型例です。
 
@@ -265,53 +300,110 @@ image:
 
 次のような処理では、状態遷移図が最適とは限りません。
 
-| システム | 主な処理 | 向きやすい表現 |
-|---|---|---|
-| 在庫棚卸 | 月末在庫を集計する | 処理フロー、データベース設計 |
-| 稼働状況レポート | 測定値を日次集計する | データフロー、帳票設計 |
-| 水道料金計算 | 使用量から料金を求める | 決定表、フローチャート |
-| 温室制御 | センサー値で運転状態を切り替える | 状態遷移図 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="システムの目的と適する表現">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-state-diagram-system-c0">システム</th><th role="columnheader" scope="col" id="fe-state-diagram-system-c1">主な処理</th><th role="columnheader" scope="col" id="fe-state-diagram-system-c2">向きやすい表現</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-system-r0" headers="fe-state-diagram-system-c0">在庫棚卸</th>
+      <td role="cell" headers="fe-state-diagram-system-r0 fe-state-diagram-system-c1"><span class="study-comparison__label" aria-hidden="true">主な処理</span>月末在庫を集計する</td>
+      <td role="cell" headers="fe-state-diagram-system-r0 fe-state-diagram-system-c2"><span class="study-comparison__label" aria-hidden="true">向きやすい表現</span>処理フロー、データベース設計</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-system-r1" headers="fe-state-diagram-system-c0">稼働状況レポート</th>
+      <td role="cell" headers="fe-state-diagram-system-r1 fe-state-diagram-system-c1"><span class="study-comparison__label" aria-hidden="true">主な処理</span>測定値を日次集計する</td>
+      <td role="cell" headers="fe-state-diagram-system-r1 fe-state-diagram-system-c2"><span class="study-comparison__label" aria-hidden="true">向きやすい表現</span>データフロー、帳票設計</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-system-r2" headers="fe-state-diagram-system-c0">水道料金計算</th>
+      <td role="cell" headers="fe-state-diagram-system-r2 fe-state-diagram-system-c1"><span class="study-comparison__label" aria-hidden="true">主な処理</span>使用量から料金を求める</td>
+      <td role="cell" headers="fe-state-diagram-system-r2 fe-state-diagram-system-c2"><span class="study-comparison__label" aria-hidden="true">向きやすい表現</span>決定表、フローチャート</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-system-r3" headers="fe-state-diagram-system-c0">温室制御</th>
+      <td role="cell" headers="fe-state-diagram-system-r3 fe-state-diagram-system-c1"><span class="study-comparison__label" aria-hidden="true">主な処理</span>センサー値で運転状態を切り替える</td>
+      <td role="cell" headers="fe-state-diagram-system-r3 fe-state-diagram-system-c2"><span class="study-comparison__label" aria-hidden="true">向きやすい表現</span>状態遷移図</td>
+    </tr>
+  </tbody>
+</table>
 
 「稼働状態を測定する」のように、問題文に**状態**という言葉があっても、状態間の遷移を設計するとは限りません。
 
-```text
-状態を記録・集計する
-≠
-イベントによって状態が変化する
-```
+**状態を記録・集計することと、イベントによって状態が変化することは別です。**
 
 ### 他の図との切り分け
 
-| 問題文のキーワード | 選びやすい図 |
-|---|---|
-| 状態・イベント・遷移 | 状態遷移図 |
-| メッセージを送る順番 | シーケンス図 |
-| オブジェクト同士のつながり | コミュニケーション図 |
-| 時間に伴う状態や値の変化 | タイミング図 |
-| 処理手順・分岐・繰返し | フローチャート、アクティビティ図 |
-| 条件と処理の組合せ | 決定表 |
-| データの流れ | データフロー図 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="表したい内容と適する図">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-state-diagram-compare-c0">問題文のキーワード</th><th role="columnheader" scope="col" id="fe-state-diagram-compare-c1">選びやすい図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-compare-r0" headers="fe-state-diagram-compare-c0">状態・イベント・遷移</th>
+      <td role="cell" headers="fe-state-diagram-compare-r0 fe-state-diagram-compare-c1"><span class="study-comparison__label" aria-hidden="true">選びやすい図</span>状態遷移図</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-compare-r1" headers="fe-state-diagram-compare-c0">メッセージを送る順番</th>
+      <td role="cell" headers="fe-state-diagram-compare-r1 fe-state-diagram-compare-c1"><span class="study-comparison__label" aria-hidden="true">選びやすい図</span>シーケンス図</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-compare-r2" headers="fe-state-diagram-compare-c0">オブジェクト同士のつながり</th>
+      <td role="cell" headers="fe-state-diagram-compare-r2 fe-state-diagram-compare-c1"><span class="study-comparison__label" aria-hidden="true">選びやすい図</span>コミュニケーション図</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-compare-r3" headers="fe-state-diagram-compare-c0">時間に伴う状態や値の変化</th>
+      <td role="cell" headers="fe-state-diagram-compare-r3 fe-state-diagram-compare-c1"><span class="study-comparison__label" aria-hidden="true">選びやすい図</span>タイミング図</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-compare-r4" headers="fe-state-diagram-compare-c0">処理手順・分岐・繰返し</th>
+      <td role="cell" headers="fe-state-diagram-compare-r4 fe-state-diagram-compare-c1"><span class="study-comparison__label" aria-hidden="true">選びやすい図</span>フローチャート、アクティビティ図</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-compare-r5" headers="fe-state-diagram-compare-c0">条件と処理の組合せ</th>
+      <td role="cell" headers="fe-state-diagram-compare-r5 fe-state-diagram-compare-c1"><span class="study-comparison__label" aria-hidden="true">選びやすい図</span>決定表</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-state-diagram-compare-r6" headers="fe-state-diagram-compare-c0">データの流れ</th>
+      <td role="cell" headers="fe-state-diagram-compare-r6 fe-state-diagram-compare-c1"><span class="study-comparison__label" aria-hidden="true">選びやすい図</span>データフロー図</td>
+    </tr>
+  </tbody>
+</table>
 
 一方、オブジェクト間のメッセージ交換を表したい場合は、[シーケンス図とコミュニケーション図の違い](/fe/sequence-communication-diagram/)を使います。
 
 ### 試験中の判断手順
 
-```text
 1. 複数の状態が書かれているか
 2. 状態を変えるイベントがあるか
-3. 前の状態によって次の処理が変わるか
+3. 現在の状態によって次の処理が変わるか
 4. 単なる集計・計算・帳票出力ではないか
-```
 
 特に覚えたい判断基準は次です。
 
+**状態を持ち、イベントで切り替わる → 状態遷移図**
+
+### 矢印に「入力／出力」が書かれた問題
+
+[IPA：科目Aサンプル問題 問4（問題冊子5ページ）](https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=5) は、状態遷移図に入力列を与えて、対応する出力列を求める形式です。この形式では、矢印のラベルの左側を入力、右側を出力として読みます（UMLの動作表記とは区別し、問題文の指定に従います）。
+
+別の学習用の小さな例で確認しましょう。ランプが消灯している状態をS0、点灯している状態をS1とします。入力0は状態を維持し、入力1は点灯と消灯を切り替えます。出力は遷移後のランプの状態（消灯0、点灯1）です。
+
 ```text
-状態を持つ
-＋
-イベントで切り替わる
-→
-状態遷移図
+S0 --0/0--> S0
+S0 --1/1--> S1
+S1 --0/1--> S1
+S1 --1/0--> S0
 ```
+
+初期状態S0で入力 `1011` を左から与えると、次のようになります。
+
+1. S0で1を入力 → S1、出力1
+2. S1で0を入力 → S1、出力1（自己遷移）
+3. S1で1を入力 → S0、出力0
+4. S0で1を入力 → S1、出力1
+
+**最後の状態はS1、出力列は `1101`** です。出力を左から順に記録し、最後の状態と出力列を混同しないことがポイントです。
 
 ### 状態が数値を表す問題
 
@@ -319,40 +411,25 @@ image:
 
 例えば、10円単位で投入金額を記憶する自動販売機なら、次のように読み替えます。
 
-```text
-Q0 → 0円
-Q1 → 10円
-Q2 → 20円
-Q3 → 30円
-Q4 → 40円
-```
+- Q0：0円、Q1：10円
+- Q2：20円、Q3：30円、Q4：40円
 
 このタイプは、矢印をすべて追う前に、**各状態が何を記憶しているか**を確認します。
 
-```text
 1. 状態と値の対応を整理する
 2. 現在の状態が表す値を確認する
 3. イベントによる増減を計算する
 4. 次の状態や終了条件を判定する
-```
 
 例えば、現在が40円の状態で、70円以上になると終了状態へ移る場合を考えます。
 
-```text
-40円 + 10円  = 50円 → 継続
-40円 + 50円  = 90円 → 終了
-40円 + 100円 = 140円 → 終了
-```
+- 40円 + 10円 = 50円 → 継続
+- 40円 + 50円 = 90円 → 終了
+- 40円 + 100円 = 140円 → 終了
 
 判断の基本形は次です。
 
-```text
-現在の状態が表す値
-＋
-入力による変化
-→
-次の状態
-```
+**現在の状態が表す値 ＋ 入力による変化 → 次の状態**
 
 「又は」を含む選択肢では、挙げられた入力が**どちらも条件を満たすか**を確認します。
 
@@ -375,11 +452,9 @@ Q4 → 40円
 
 例えば設備制御では、同じスタート操作でも、停止中なら運転を開始し、異常中なら開始できないことがあります。
 
-```text
-停止 --起動ボタン--> 運転中
-運転中 --異常検知--> 異常停止
-異常停止 --リセット--> 停止
-```
+- 停止 → 運転中（起動ボタン）
+- 運転中 → 異常停止（異常検知）
+- 異常停止 → 停止（リセット）
 
 このように、**同じイベントでも現在の状態によって結果が変わる**対象と相性がよい図です。
 
@@ -393,13 +468,8 @@ Q4 → 40円
 
 ### フローチャートとの違い
 
-```text
-フローチャート
-→ 何をどの順番で処理するか
-
-状態遷移図
-→ どの状態から、何をきっかけに、どの状態へ移るか
-```
+- フローチャート：何をどの順番で処理するか
+- 状態遷移図：どの状態から、何をきっかけに、どの状態へ移るか
 
 処理手順が中心ならフローチャート、状態変化が中心なら状態遷移図です。
 
@@ -407,17 +477,11 @@ Q4 → 40円
 
 決定表は、複数の条件と実行する処理の組合せを整理します。
 
-```text
-条件Aと条件Bの組合せ
-→ 実行する処理
-```
+**条件Aと条件Bの組合せ → 実行する処理**
 
 状態遷移図は、現在の状態とイベントから次の状態を決めます。
 
-```text
-現在の状態とイベント
-→ 次の状態
-```
+**現在の状態とイベント → 次の状態**
 
 料金計算や割引条件の整理は決定表、運転モードの切替えは状態遷移図、と切り分けると分かりやすいです。
 
@@ -439,13 +503,8 @@ Q4 → 40円
 
 センサー値を保存するだけなら、状態遷移図が中心とは限りません。
 
-```text
-センサー値を記録するだけ
-→ 状態遷移図でなくてもよい
-
-センサー値で運転状態を切り替える
-→ 状態遷移図が適する
-```
+- センサー値を記録するだけ → 状態遷移図でなくてもよい
+- センサー値で運転状態を切り替える → 状態遷移図が適する
 
 ### シーケンス図と同じである
 
@@ -460,15 +519,13 @@ Q4 → 40円
 - 状態遷移図：イベントをきっかけとした状態の移り変わり
 - タイミング図：時間軸上での状態や値の変化
 
-「ある状態が何秒続くか」「最短時間・最長時間」といった時間的な制約は、タイミング図側の特徴です。
+「ある状態が何秒続くか」などを時間軸上で比較するならタイミング図が向きます。ただし、状態遷移図も時間経過をイベントや条件として扱えます。
 
 ### 状態とイベントを逆に読む
 
 「待機中」は状態、「ボタンを押す」はイベントです。
 
-```text
-待機中 --開始ボタン押下--> 運転中
-```
+- 待機中 → 運転中（開始ボタン押下）
 
 名詞的な状況が状態、状態を変える出来事や操作がイベント、と考えると見分けやすくなります。
 
@@ -476,10 +533,7 @@ Q4 → 40円
 
 `Q0`や`Q1`のような記号は、単なる順番ではなく、現在の金額や回数を表していることがあります。
 
-```text
-状態名
-→ その状態が記憶している値を確認する
-```
+**状態名 → その状態が記憶している値を確認する**
 
 矢印だけを見るのではなく、問題文の説明から状態と値の対応を整理します。
 
@@ -493,7 +547,7 @@ Q4 → 40円
 - エ. センサー値に応じて加温・冷却・停止を切り替えるシステム
 
 <details markdown="1">
-<summary>▶ クリックして答えと解説を見る（ここを開く）</summary>
+<summary>正解と解説を見る（タップして開く）</summary>
 
 **正解：エ**
 
@@ -507,14 +561,10 @@ Q4 → 40円
 
 ## まとめ（試験直前用）
 
-- 状態遷移図は、状態がイベントによって別の状態へ移る様子を表す
-- 「状態・イベント・遷移」が判断キーワード
-- 現在の状態によって次の動作が変わる対象に向く
-- 記号の状態は、金額・個数・回数などの値を表す場合がある
-- 数値を持つ状態は「現在値＋入力」で次の状態を判断する
-- センサー制御、自動販売機、信号機、設備制御は代表例
-- 「状態を測定する」だけでは状態遷移図とは限らない
-- メッセージの順番はシーケンス図、時間軸上の変化はタイミング図
-- フローチャートは処理手順、状態遷移図は状態変化を見る
+- 状態遷移図は、状態・イベント・遷移を図で表し、現在の状態に応じて次の動きが変わる対象に向く。
+- 初期状態 → イベント → 矢印（条件も確認） → 次の状態の順で追い、毎回現在状態を更新する。
+- 入力／出力形式では出力列も順に記録する。自己遷移でも出力が発生する場合がある。
+- 金額などを表す状態では、現在値と入力から次状態・終了条件を判断する。
+- 単なる集計は状態遷移図とは限らない。処理手順はフローチャート、メッセージ順はシーケンス図、時間軸の変化はタイミング図で表す。
 
 {% include fe_article_footer.html %}
