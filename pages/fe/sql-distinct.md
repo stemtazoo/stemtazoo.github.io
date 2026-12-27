@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 95
 date: 2026-11-04
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-27
 related_articles:
   - /fe/relational-operations/
   - /fe/sql-aggregate-functions/
@@ -18,6 +18,8 @@ related_articles:
 ## まず結論
 
 **DISTINCT**は、SQLの`SELECT`で得られた結果から、**指定した列の値の組合せが重複する行を1行にまとめる**指定です。
+
+DISTINCTを指定すると、何行が残るでしょうか。この記事では、取り出す列やDISTINCTの有無を切り替える操作教材で、重複の判定と残る行数を予想して確認できます。
 
 ```sql
 SELECT DISTINCT 顧客名, 商品名
@@ -145,6 +147,8 @@ FROM 注文表;
 は、**NULLを除いた異なる顧客名の数**を返します。この例では2です。
 
 `SELECT DISTINCT 顧客名` は、複数のNULLが存在する場合、そのNULLを重複としてまとめて**1行にできる**点に注意してください。一方、`COUNT(DISTINCT 顧客名)` はNULLを数えません。
+
+参考：PostgreSQLの公式ドキュメントでも、[DISTINCTの行の重複判定（複数列・NULL）](https://www.postgresql.org/docs/19/queries-select-lists.html#QUERIES-DISTINCT)と、[COUNT(DISTINCT)がNULLを数えない仕組み](https://www.postgresql.org/docs/19/sql-expressions.html#SYNTAX-AGGREGATES)を確認できます。
 
 ## 科目Aでどう出る？
 
