@@ -8,12 +8,21 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 98
 date: 2026-09-27
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-27
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/actuator.png
+  width: 1734
+  height: 907
+  alt: "センサーが測り、コントローラーが動かし方を決め、アクチュエータ（電動モータ）が回転運動を生み出す役割分担の図。"
 ---
 
 ## まず結論
 
 **アクチュエータ（Actuator）は、制御信号に応じて、電気・油圧・空気圧などのエネルギーを回転や直線運動などの物理的な動きに変える装置**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/actuator.png" width="1734" height="907" alt="センサーが測り、コントローラーが動かし方を決め、アクチュエータ（電動モータ）が回転運動を生み出す役割分担の図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 基本情報技術者試験では、次の3つを切り分けると判断しやすくなります。
 
