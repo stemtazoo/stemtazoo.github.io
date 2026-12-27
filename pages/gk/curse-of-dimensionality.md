@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 次元の呪いとは？特徴量が増えると何が難しい？【G検定対策】
-description: "次元の呪いを、特徴量が増えるほど高次元空間でデータが疎になり、距離の差が判別しにくくなる問題として整理します。k-NNやクラスタリングへの影響、特徴量選択とPCAなどの次元削減による対策をG検定向けに確認します。"
+description: "次元の呪いとは、特徴量が増えて高次元空間でデータが疎になり、十分な学習に必要なサンプル数が増えやすくなる問題です。近傍の距離を判別しにくくなる理由を確認し、k-NNやクラスタリングへの影響と、必要な特徴量だけを残す方法やPCAによる次元削減を整理します。"
 permalink: /gk/curse-of-dimensionality/
 tags: [gk, machine_learning, dimensionality_reduction]
 gk_section: 機械学習の概要/特徴量・前処理/特徴量選択・高次元
 gk_order: 2
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

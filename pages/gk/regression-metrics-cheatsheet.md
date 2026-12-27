@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 回帰の評価指標まとめ｜MSE・RMSE・MAE・R²【G検定】
-description: "回帰の主要評価指標MSE・RMSE・MAE・R²を、二乗・平方根・絶対値・決定係数という違いで整理します。外れ値への感度、単位、R²が負になる場合、G検定で選択肢を切るための判断基準を確認できます。"
+description: "回帰の評価指標MSE・RMSE・MAE・R²を、計算方法と単位、外れ値への感度から比較します。誤差を二乗するMSE、元の単位に戻すRMSE、絶対誤差を平均するMAEと、平均予測を基準に当てはまりを見る決定係数を区別します。R²が負になる場合も含めて指標の使い分けを整理します。"
 permalink: /gk/regression-metrics-cheatsheet/
 tags: [gk, metrics, cheatsheet]
 gk_section: 機械学習の概要/モデルの選択・評価/回帰の評価指標
 gk_order: 2
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

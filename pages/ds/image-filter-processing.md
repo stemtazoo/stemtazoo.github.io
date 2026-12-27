@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 画像のフィルタ処理とは？（ノイズ除去と特徴強調の基本）【DS検定】
-description: "画像のフィルタ処理とは、画像データに対してノイズ除去や特徴強調などの処理を行い、分析や認識に使いやすい形にする前処理のことです。DS検定で問われる定義、具体例、似た概念との違い、選択肢の見分け方を整理します。主要な混同パターンや実務での読み取り方も確認します。"
+description: "画像のフィルタ処理は、画素の値を加工して画像のノイズを抑えたり輪郭を強調したりする前処理です。平均化・ガウシアン・メディアンフィルタによる平滑化と、Sobel・Laplacianフィルタによるエッジ強調を比較します。RGBからグレースケールなどへの色変換との役割の違いも整理します。"
 permalink: /ds/image-filter-processing/
 categories: [data-science]
 tags: [ds, unstructured-data, preprocessing]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: unstructured-data
 prev: /ds/feature-engineering/
 next: /ds/image-metadata/
-last_modified_at: 2026-06-21
+last_modified_at: 2026-12-27
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

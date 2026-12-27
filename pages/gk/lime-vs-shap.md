@@ -1,12 +1,12 @@
 ---
 layout: page
 title: LIMEとSHAPの違い｜局所近似とShapley値【G検定対策】
-description: "LIMEとSHAPを、LIMEは説明対象の周辺を単純モデルで局所近似し、SHAPはShapley値を基礎に特徴量寄与を表す手法群として比較します。SHAPが常に厳密・低速、LIMEが常に高速という固定順位を避け、仕組みで選択肢を切ります。"
+description: "LIMEとSHAPは、機械学習モデルの予測理由を説明する手法です。LIMEは説明対象の周辺を解釈しやすい単純モデルで局所近似し、SHAPはShapley値を基礎に各特徴量の寄与を表します。近似や実装の違いを踏まえ、SHAPが常に厳密・低速とは限らないことをG検定向けに整理します。"
 permalink: /gk/lime-vs-shap/
 tags: [gk, xai, cheatsheet]
 gk_section: ディープラーニングの応用例/モデルの解釈性/比較・使い分け
 gk_order: 1
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

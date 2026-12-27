@@ -1,12 +1,12 @@
 ---
 layout: page
 title: SARSA（オンポリシー強化学習）とは？G検定対策
-description: SARSAを実際に選んだ次の行動に基づいてQ値を更新するオンポリシー型TD学習として整理します。Q学習との違い、探索方策の影響、G検定での見分け方を確認できます。
+description: "SARSAは、現在の方策に従って実際に選んだ次の行動のQ値を使うオンポリシー型TD学習です。状態・行動・報酬・次状態・次行動という名前の由来を確認し、次状態で最大のQ値を使うQ学習との違いを整理します。探索方策が更新に影響する理由と、常に安全・遅いとは限らない点を押さえます。"
 permalink: /gk/sarsa/
 tags: [gk, reinforcement_learning]
 gk_section: 機械学習の概要/代表的な手法/強化学習/価値ベース・TD学習
 gk_order: 3
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: As-IsとTo-Beとは？EAで現状と理想を整理する考え方【基本情報技術者試験】
-description: As-IsとTo-Beの違いを、エンタープライズアーキテクチャ（EA）の考え方とあわせて基本情報技術者試験向けに整理します。現状、理想、次期モデルの見分け方を中心に解説します。
+description: "As-Isモデルは現在の業務・システム、To-Beモデルは将来実現したい理想像、次期モデルはその移行途中の姿を表します。エンタープライズアーキテクチャ（EA）で業務の標準化やデータの一元管理を考える場面を通じ、現状・目標・段階的な移行を科目Aの問題文から判断します。"
 permalink: /fe/as-is-to-be-ea/
 tags: [fe, fe-strategy, enterprise-architecture]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 60
 date: 2026-09-17
-last_modified_at: 2026-09-17
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

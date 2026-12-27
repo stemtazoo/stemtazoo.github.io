@@ -1,14 +1,14 @@
 ---
 layout: page
 title: サーバ側ポートとクライアント側ポートの違い｜SMTP・HTTPの通信方向を見分ける【基本情報技術者試験】
-description: TCP通信の送信元ポートと宛先ポートを、SMTPを例に初心者向けに整理します。サーバのウェルノウンポートとクライアントの一時ポート、応答時の入れ替わりをFE試験の判断基準まで解説します。
+description: "TCP通信では、サーバがサービス用のポートで待ち受け、クライアントが一時ポートから接続します。SMTPの通信例で送信元と宛先が応答時に入れ替わることを追い、メール送信の25番と受信のPOP3の110番を区別します。ポート番号の暗記だけでなく、通信方向から科目Aを判断する方法を学びます。"
 permalink: /fe/server-client-port/
 tags: [fe, fe-technology, network, tcp-ip]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 40
 date: 2026-10-05
-last_modified_at: 2026-10-05
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

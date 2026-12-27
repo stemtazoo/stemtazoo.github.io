@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ROMの種類とは？マスクROM・PROM・EPROM・EEPROM・フラッシュメモリの違い【基本情報技術者試験】
-description: マスクROM・PROM・EPROM・EEPROM・フラッシュメモリを、再書込みの可否、消去方法、消去・書込み単位で比較します。EEPROMとフラッシュの関係や、単位の違いからFE科目Aの選択肢を判断できます。
+description: "ROMの種類を、出荷後に書き込めるか、紫外線と電気のどちらで消去するか、消去・書込みの単位は何かで比較します。内容が製造時に固定されるマスクROM、1回だけ書けるPROM、EPROM、EEPROM、フラッシュメモリの特徴から、SSDや組込み機器での利用を判断します。"
 permalink: /fe/rom-types/
 tags: [fe, fe-technology, computer-system]
 fe_section: テクノロジ系
 fe_subsection: コンピュータシステム
 fe_order: 54
 date: 2026-09-28
-last_modified_at: 2026-10-03
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論

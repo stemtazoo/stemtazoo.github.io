@@ -1,12 +1,12 @@
 ---
 layout: page
 title: クラスタリングと次元削減の違い【最終混同対策・G検定】
-description: "クラスタリングと次元削減を、似たデータをグループ化するか、低次元の表現へ変換するかという目的と出力の違いで比較します。PCA・SVDとk-means・階層型クラスタリングをG検定で混同しない判断軸を整理します。"
+description: "クラスタリングは似たデータをグループに分ける方法、次元削減は多くの特徴を少数の軸へ要約する方法です。k-means・階層型クラスタリング・DBSCANと、PCA・SVD・t-SNEなどの目的と出力を比較します。顧客の分類や可視化など、何を得たいかに応じた手法の選び方を確認します。"
 permalink: /gk/clustering-vs-dimensionality-reduction/
 tags: [gk, unsupervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習
 gk_order: 6
-last_modified_at: 2026-08-22
+last_modified_at: 2026-12-27
 ---
 
 ## まず結論
