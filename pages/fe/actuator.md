@@ -203,7 +203,7 @@ AIと従来型の自動制御の違いは、[AIと従来型プログラム・自
 制御対象
   ↓ 制御量
 センサー
-  └────────→ コントローラーへ戻す
+  └→ コントローラーへ戻す
 ~~~
 
 ここで、
@@ -224,12 +224,32 @@ AIと従来型の自動制御の違いは、[AIと従来型プログラム・自
 
 次のように、**何を入力して何を出力するか**を見ると判断しやすくなります。
 
-| 説明の特徴 | 考えるもの |
-|---|---|
-| 位置・温度・力などを検出して信号にする | センサー |
-| 目標値と現在値を比較して操作量を決める | コントローラー |
-| 制御信号に応じて回転・直線運動などを起こす | **アクチュエータ** |
-| 微小な電気信号を大きくする | アンプ |
+<table class="study-comparison study-comparison--stack" role="table" id="fe-actuator-judgment">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th id="fe-actuator-feature" scope="col" role="columnheader">説明の特徴</th>
+      <th id="fe-actuator-component" scope="col" role="columnheader">考えるもの</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th id="fe-actuator-feature-1" scope="row" role="rowheader" headers="fe-actuator-feature">位置・温度・力などを検出して信号にする</th>
+      <td role="cell" headers="fe-actuator-feature-1 fe-actuator-component"><span class="study-comparison__label" aria-hidden="true">考えるもの</span>センサー</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-actuator-feature-2" scope="row" role="rowheader" headers="fe-actuator-feature">目標値と現在値を比較して操作量を決める</th>
+      <td role="cell" headers="fe-actuator-feature-2 fe-actuator-component"><span class="study-comparison__label" aria-hidden="true">考えるもの</span>コントローラー</td>
+    </tr>
+    <tr role="row">
+      <th id="fe-actuator-feature-3" scope="row" role="rowheader" headers="fe-actuator-feature">制御信号に応じて回転・直線運動などを起こす</th>
+      <td role="cell" headers="fe-actuator-feature-3 fe-actuator-component"><span class="study-comparison__label" aria-hidden="true">考えるもの</span><strong>アクチュエータ</strong></td>
+    </tr>
+    <tr role="row">
+      <th id="fe-actuator-feature-4" scope="row" role="rowheader" headers="fe-actuator-feature">微小な電気信号を大きくする</th>
+      <td role="cell" headers="fe-actuator-feature-4 fe-actuator-component"><span class="study-comparison__label" aria-hidden="true">考えるもの</span>アンプ</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 「動きに変換」が強い手掛かり
 
