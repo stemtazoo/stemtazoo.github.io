@@ -22,10 +22,23 @@ MACアドレスとは、**EthernetやWi-Fiなどで、ネットワークイン�
 
 このページでは、EthernetやWi-Fiで一般的な**48ビットのMACアドレス**を扱います。FEの構成問題でよく使うのは、IEEEからOUIを割り当てられる **MA-L方式の個別アドレス**です。以下の「24＋24ビット」は、この方式を前提にしています。
 
-| 部分 | ビット数 | 意味 |
-|---|---:|---|
-| 先頭24ビット | 24ビット | OUI（ベンダID） |
-| 後続24ビット | 24ビット | 固有製造番号 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="MA-L方式のMACアドレス構成">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-mac-address-structure-c0">部分</th><th role="columnheader" scope="col" id="fe-mac-address-structure-c1">ビット数</th><th role="columnheader" scope="col" id="fe-mac-address-structure-c2">意味</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-structure-r0" headers="fe-mac-address-structure-c0">先頭24ビット</th>
+      <td role="cell" headers="fe-mac-address-structure-r0 fe-mac-address-structure-c1"><span class="study-comparison__label" aria-hidden="true">ビット数</span>24ビット</td>
+      <td role="cell" headers="fe-mac-address-structure-r0 fe-mac-address-structure-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>OUI（ベンダID）</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-structure-r1" headers="fe-mac-address-structure-c0">後続24ビット</th>
+      <td role="cell" headers="fe-mac-address-structure-r1 fe-mac-address-structure-c1"><span class="study-comparison__label" aria-hidden="true">ビット数</span>24ビット</td>
+      <td role="cell" headers="fe-mac-address-structure-r1 fe-mac-address-structure-c2"><span class="study-comparison__label" aria-hidden="true">意味</span>固有製造番号</td>
+    </tr>
+  </tbody>
+</table>
 
 OUIを使うMA-L方式の構成を聞かれたら、次の対応を選びます。
 
@@ -46,13 +59,8 @@ MACアドレスは、ネットワーク機器に付けられた **機器の識�
 
 OUIを使うMA-L方式では、ざっくり言うと、前半で「どのメーカーか」、後半で「そのメーカーの中のどの機器か」を表します。
 
-```text
-前半24ビット
-→ メーカー・ベンダを表す
-
-後半24ビット
-→ そのベンダ内での個別番号を表す
-```
+- **前半24ビット：** メーカー・ベンダを表す
+- **後半24ビット：** そのベンダ内での個別番号を表す
 
 イメージとしては、次のような構成です。
 
@@ -104,10 +112,23 @@ IEEEから組織へ割り当てられる識別子で、メーカーやベンダ�
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/mac-address.png" width="1200" height="630" alt="MA-L方式の48ビットMACアドレスの例。先頭3バイト（00:1A:2B）がOUI（ベンダID）24ビット、後続3バイト（3C:4D:5E）が組織の管理する個別識別番号24ビット。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
 </figure>
 
-| 表記 | 区切る場所 | 対応 |
-|---|---|---|
-| `00:1A:2B` | 先頭3組（3バイト） | OUI：24ビット |
-| `3C:4D:5E` | 後続3組（3バイト） | 組織が割り当てる識別部分：24ビット |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="16進数の表記と対応">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-mac-address-hex-c0">表記</th><th role="columnheader" scope="col" id="fe-mac-address-hex-c1">区切る場所</th><th role="columnheader" scope="col" id="fe-mac-address-hex-c2">対応</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-hex-r0" headers="fe-mac-address-hex-c0"><code>00:1A:2B</code></th>
+      <td role="cell" headers="fe-mac-address-hex-r0 fe-mac-address-hex-c1"><span class="study-comparison__label" aria-hidden="true">区切る場所</span>先頭3組（3バイト）</td>
+      <td role="cell" headers="fe-mac-address-hex-r0 fe-mac-address-hex-c2"><span class="study-comparison__label" aria-hidden="true">対応</span>OUI：24ビット</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-hex-r1" headers="fe-mac-address-hex-c0"><code>3C:4D:5E</code></th>
+      <td role="cell" headers="fe-mac-address-hex-r1 fe-mac-address-hex-c1"><span class="study-comparison__label" aria-hidden="true">区切る場所</span>後続3組（3バイト）</td>
+      <td role="cell" headers="fe-mac-address-hex-r1 fe-mac-address-hex-c2"><span class="study-comparison__label" aria-hidden="true">対応</span>組織が割り当てる識別部分：24ビット</td>
+    </tr>
+  </tbody>
+</table>
 
 **16進数2桁＝8ビット**なので、`2桁 × 3組 = 6桁 = 24ビット` です。ここでの「固有製造番号」はFE問題の表現であり、機器のシリアル番号そのものとは限りません。
 
@@ -130,23 +151,63 @@ IEEEにはMA-L以外にMA-M・MA-Sという割当方式もあり、組織側が�
 
 次の2表は、OUIを使うMA-L方式の構成問題を前提にしています。
 
-| 問題文の表現 | 判断 |
-|---|---|
-| 先頭24ビットがOUI（ベンダID） | MACアドレス |
-| 後続24ビットが固有製造番号 | MACアドレス |
-| 48ビットの識別番号 | MACアドレス |
-| ドメイン名とIPアドレスを対応付ける | DNS |
-| IPアドレスを自動で割り当てる | DHCP |
-| プライベートIPをグローバルIPに変換する | NAT |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="問題文の表現と判断">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-mac-address-judgment-c0">問題文の表現</th><th role="columnheader" scope="col" id="fe-mac-address-judgment-c1">判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-judgment-r0" headers="fe-mac-address-judgment-c0">先頭24ビットがOUI（ベンダID）</th>
+      <td role="cell" headers="fe-mac-address-judgment-r0 fe-mac-address-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>MACアドレス</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-judgment-r1" headers="fe-mac-address-judgment-c0">後続24ビットが固有製造番号</th>
+      <td role="cell" headers="fe-mac-address-judgment-r1 fe-mac-address-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>MACアドレス</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-judgment-r2" headers="fe-mac-address-judgment-c0">48ビットの識別番号</th>
+      <td role="cell" headers="fe-mac-address-judgment-r2 fe-mac-address-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>MACアドレス</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-judgment-r3" headers="fe-mac-address-judgment-c0">ドメイン名とIPアドレスを対応付ける</th>
+      <td role="cell" headers="fe-mac-address-judgment-r3 fe-mac-address-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>DNS</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-judgment-r4" headers="fe-mac-address-judgment-c0">IPアドレスを自動で割り当てる</th>
+      <td role="cell" headers="fe-mac-address-judgment-r4 fe-mac-address-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>DHCP</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-judgment-r5" headers="fe-mac-address-judgment-c0">プライベートIPをグローバルIPに変換する</th>
+      <td role="cell" headers="fe-mac-address-judgment-r5 fe-mac-address-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>NAT</td>
+    </tr>
+  </tbody>
+</table>
 
 似た選択肢は、次のように切ります。
 
-| 選択肢の方向性 | 判断 |
-|---|---|
-| グローバルエリアID + IPアドレス | MACアドレスの構成ではない |
-| グローバルエリアID + 固有製造番号 | 先頭24ビットが違う |
-| OUI（ベンダID） + IPアドレス | 後続24ビットが違う |
-| OUI（ベンダID） + 固有製造番号 | 正しい |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="選択肢の方向性と判断">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-mac-address-choices-c0">選択肢の方向性</th><th role="columnheader" scope="col" id="fe-mac-address-choices-c1">判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-choices-r0" headers="fe-mac-address-choices-c0">グローバルエリアID + IPアドレス</th>
+      <td role="cell" headers="fe-mac-address-choices-r0 fe-mac-address-choices-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>MACアドレスの構成ではない</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-choices-r1" headers="fe-mac-address-choices-c0">グローバルエリアID + 固有製造番号</th>
+      <td role="cell" headers="fe-mac-address-choices-r1 fe-mac-address-choices-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>先頭24ビットが違う</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-choices-r2" headers="fe-mac-address-choices-c0">OUI（ベンダID） + IPアドレス</th>
+      <td role="cell" headers="fe-mac-address-choices-r2 fe-mac-address-choices-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>後続24ビットが違う</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-choices-r3" headers="fe-mac-address-choices-c0">OUI（ベンダID） + 固有製造番号</th>
+      <td role="cell" headers="fe-mac-address-choices-r3 fe-mac-address-choices-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>正しい</td>
+    </tr>
+  </tbody>
+</table>
 
 特に、**MACアドレスの中にIPアドレスは入らない** という点を押さえます。
 
@@ -161,19 +222,10 @@ IEEEにはMA-L以外にMA-M・MA-Sという割当方式もあり、組織側が�
 
 問題文では、次のように整理すると読みやすいです。
 
-```text
-MACアドレス
-→ 同じネットワーク内で機器を識別するために使う
-
-IPアドレス
-→ ネットワーク上の通信先を指定するために使う
-
-DNS
-→ 名前からIPアドレスを調べる
-
-DHCP
-→ 端末にIPアドレスを配る
-```
+- **MACアドレス：** 同じネットワーク内で機器を識別するために使う
+- **IPアドレス：** ネットワーク上の通信先を指定するために使う
+- **DNS：** 名前からIPアドレスを調べる
+- **DHCP：** 端末にIPアドレスを配る
 
 つまり、MACアドレスは **機器の識別**、IPアドレスは **通信先の住所** と分けて考えます。
 
@@ -181,13 +233,33 @@ DHCP
 
 MACアドレスで混同しやすいのは、IPアドレス、DNS、DHCPです。以下の24＋24ビットの説明は、OUIを使うMA-L方式についてのものです。
 
-| 混同 | 正しい切り分け |
-|---|---|
-| MACアドレスの後半がIPアドレスだと思う | 後半24ビットは固有製造番号 |
-| MACアドレスとIPアドレスを同じだと思う | MACは機器識別、IPは通信先の住所 |
-| DNSがMACアドレスを調べる仕組みだと思う | DNSは名前とIPアドレスを対応付ける |
-| DHCPがMACアドレスを作る仕組みだと思う | DHCPはIPアドレスなどを自動割当する |
-| OUIをIPアドレスの一部だと思う | OUIはMACアドレスの先頭24ビット |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="よくある混同と正しい切り分け">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-mac-address-confusion-c0">混同</th><th role="columnheader" scope="col" id="fe-mac-address-confusion-c1">正しい切り分け</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-confusion-r0" headers="fe-mac-address-confusion-c0">MACアドレスの後半がIPアドレスだと思う</th>
+      <td role="cell" headers="fe-mac-address-confusion-r0 fe-mac-address-confusion-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>後半24ビットは固有製造番号</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-confusion-r1" headers="fe-mac-address-confusion-c0">MACアドレスとIPアドレスを同じだと思う</th>
+      <td role="cell" headers="fe-mac-address-confusion-r1 fe-mac-address-confusion-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>MACは機器識別、IPは通信先の住所</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-confusion-r2" headers="fe-mac-address-confusion-c0">DNSがMACアドレスを調べる仕組みだと思う</th>
+      <td role="cell" headers="fe-mac-address-confusion-r2 fe-mac-address-confusion-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>DNSは名前とIPアドレスを対応付ける</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-confusion-r3" headers="fe-mac-address-confusion-c0">DHCPがMACアドレスを作る仕組みだと思う</th>
+      <td role="cell" headers="fe-mac-address-confusion-r3 fe-mac-address-confusion-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>DHCPはIPアドレスなどを自動割当する</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-confusion-r4" headers="fe-mac-address-confusion-c0">OUIをIPアドレスの一部だと思う</th>
+      <td role="cell" headers="fe-mac-address-confusion-r4 fe-mac-address-confusion-c1"><span class="study-comparison__label" aria-hidden="true">正しい切り分け</span>OUIはMACアドレスの先頭24ビット</td>
+    </tr>
+  </tbody>
+</table>
 
 特に、次の切り分けは重要です。
 
@@ -205,13 +277,33 @@ IPアドレス
 
 OUIを使うMA-L方式の構成問題では、次のひっかけにも注意します。
 
-| ひっかけ表現 | なぜ注意する？ |
-|---|---|
-| 先頭24ビットがIPアドレス | MACアドレスの構成ではない |
-| 後続24ビットがIPアドレス | 後続24ビットは固有製造番号 |
-| グローバルエリアID | MACアドレスの標準的な構成としては選ばない |
-| ドメイン名を対応付ける | DNSの説明 |
-| IPアドレスを割り当てる | DHCPの説明 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="ひっかけ表現と注意点">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-mac-address-traps-c0">ひっかけ表現</th><th role="columnheader" scope="col" id="fe-mac-address-traps-c1">なぜ注意する？</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-traps-r0" headers="fe-mac-address-traps-c0">先頭24ビットがIPアドレス</th>
+      <td role="cell" headers="fe-mac-address-traps-r0 fe-mac-address-traps-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>MACアドレスの構成ではない</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-traps-r1" headers="fe-mac-address-traps-c0">後続24ビットがIPアドレス</th>
+      <td role="cell" headers="fe-mac-address-traps-r1 fe-mac-address-traps-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>後続24ビットは固有製造番号</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-traps-r2" headers="fe-mac-address-traps-c0">グローバルエリアID</th>
+      <td role="cell" headers="fe-mac-address-traps-r2 fe-mac-address-traps-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>MACアドレスの標準的な構成としては選ばない</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-traps-r3" headers="fe-mac-address-traps-c0">ドメイン名を対応付ける</th>
+      <td role="cell" headers="fe-mac-address-traps-r3 fe-mac-address-traps-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>DNSの説明</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-mac-address-traps-r4" headers="fe-mac-address-traps-c0">IPアドレスを割り当てる</th>
+      <td role="cell" headers="fe-mac-address-traps-r4 fe-mac-address-traps-c1"><span class="study-comparison__label" aria-hidden="true">なぜ注意する？</span>DHCPの説明</td>
+    </tr>
+  </tbody>
+</table>
 
 FE試験では、用語を細かく深掘りするより、**OUIが前、固有製造番号が後ろ** と覚えると選択肢を切りやすいです。
 
