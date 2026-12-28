@@ -8,7 +8,12 @@ fe_section: 情報セキュリティ
 fe_subsection: セキュリティ対策
 fe_order: 35
 date: 2026-07-18
-last_modified_at: 2026-10-24
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/full-differential-incremental-backup.png
+  width: 1200
+  height: 630
+  alt: 日曜のフルバックアップ後に、差分バックアップはフル以降の変更すべてを、増分バックアップは直前以降の変更だけを保存し、復旧に必要な組合せが異なることを比較した図。
 ---
 
 ## まず結論
@@ -28,6 +33,10 @@ last_modified_at: 2026-10-24
 > **差分はフルからの差、増分は前回からの増えた分。**
 
 このページは、**フル・差分・増分の保存範囲と復旧に必要なファイルの順序**を図で理解する記事です。データの整合性、バックアップを取る時間帯、保存媒体、復旧テストなどの運用面は、[バックアップ方式と運用上の注意点](/fe/backup-methods/)で確認できます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/full-differential-incremental-backup.png" width="1200" height="630" loading="lazy" decoding="async" alt="日曜のフルバックアップ後に、差分バックアップはフル以降の変更すべてを、増分バックアップは直前以降の変更だけを保存し、復旧に必要な組合せが異なることを比較した図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
