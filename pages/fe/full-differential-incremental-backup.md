@@ -8,7 +8,12 @@ fe_section: 情報セキュリティ
 fe_subsection: セキュリティ対策
 fe_order: 35
 date: 2026-07-18
-last_modified_at: 2026-10-24
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/full-differential-incremental-backup.png
+  width: 1200
+  height: 630
+  alt: 日曜のフルバックアップ後に、差分バックアップはフル以降の変更すべてを、増分バックアップは直前以降の変更だけを保存し、復旧に必要な組合せが異なることを比較した図。
 ---
 
 ## まず結論
@@ -17,17 +22,26 @@ last_modified_at: 2026-10-24
 
 基本情報技術者試験では、次のように切り分けると判断しやすいです。
 
-| 方式 | 保存する範囲 | 復旧時に必要なもの |
-|---|---|---|
-| フルバックアップ | 全データ | フルバックアップ1個 |
-| 差分バックアップ | 最後のフル以降の変更すべて | フル＋最新の差分 |
-| 増分バックアップ | 直前のバックアップ以降の変更 | フル＋その後の増分すべて |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="フル・差分・増分バックアップの保存範囲と復旧時に必要なもの">
+  <thead role="rowgroup">
+    <tr role="row"><th id="fe-backup-summary-c0" scope="col" role="columnheader">方式</th><th id="fe-backup-summary-c1" scope="col" role="columnheader">保存する範囲</th><th id="fe-backup-summary-c2" scope="col" role="columnheader">復旧時に必要なもの</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-backup-summary-r0" scope="row" role="rowheader" headers="fe-backup-summary-c0">フルバックアップ</th><td role="cell" headers="fe-backup-summary-r0 fe-backup-summary-c1"><span class="study-comparison__label" aria-hidden="true">保存する範囲</span>全データ</td><td role="cell" headers="fe-backup-summary-r0 fe-backup-summary-c2"><span class="study-comparison__label" aria-hidden="true">復旧時に必要なもの</span>フルバックアップ1個</td></tr>
+    <tr role="row"><th id="fe-backup-summary-r1" scope="row" role="rowheader" headers="fe-backup-summary-c0">差分バックアップ</th><td role="cell" headers="fe-backup-summary-r1 fe-backup-summary-c1"><span class="study-comparison__label" aria-hidden="true">保存する範囲</span>最後のフル以降の変更すべて</td><td role="cell" headers="fe-backup-summary-r1 fe-backup-summary-c2"><span class="study-comparison__label" aria-hidden="true">復旧時に必要なもの</span>フル＋最新の差分</td></tr>
+    <tr role="row"><th id="fe-backup-summary-r2" scope="row" role="rowheader" headers="fe-backup-summary-c0">増分バックアップ</th><td role="cell" headers="fe-backup-summary-r2 fe-backup-summary-c1"><span class="study-comparison__label" aria-hidden="true">保存する範囲</span>直前のバックアップ以降の変更</td><td role="cell" headers="fe-backup-summary-r2 fe-backup-summary-c2"><span class="study-comparison__label" aria-hidden="true">復旧時に必要なもの</span>フル＋その後の増分すべて</td></tr>
+  </tbody>
+</table>
 
 覚え方は、次のとおりです。
 
 > **差分はフルからの差、増分は前回からの増えた分。**
 
 このページは、**フル・差分・増分の保存範囲と復旧に必要なファイルの順序**を図で理解する記事です。データの整合性、バックアップを取る時間帯、保存媒体、復旧テストなどの運用面は、[バックアップ方式と運用上の注意点](/fe/backup-methods/)で確認できます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/full-differential-incremental-backup.png" width="1200" height="630" loading="lazy" decoding="async" alt="日曜のフルバックアップ後に、差分バックアップはフル以降の変更すべてを、増分バックアップは直前以降の変更だけを保存し、復旧に必要な組合せが異なることを比較した図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
@@ -107,10 +121,12 @@ last_modified_at: 2026-10-24
 
 ```text
 差分
-フル ██████████ ＋ 最新の差分 ■■■■
+フル ██████████
+＋ 最新の差分 ■■■■
 
 増分
-フル ██████████ ＋ ■ ＋ ■ ＋ ■ ＋ ■
+フル ██████████
+＋ ■ ＋ ■ ＋ ■ ＋ ■
 ```
 
 つまり、**差分は最新の差分1個で済み、増分は途中の増分を順番につなぐ**必要があります。
@@ -171,12 +187,17 @@ last_modified_at: 2026-10-24
 
 **フル1回＋必要な増分2回**を順番に戻すので、復元時間は **4＋0.25×2＝4.50時間** です。「最後の増分だけ戻せばよい」と考えないことがポイントです。
 
-| 観点 | フル | 差分 | 増分 |
-|---|---|---|---|
-| 毎回の保存量 | 大きい | 日数とともに増える | 小さい |
-| バックアップ時間 | 長い | 中程度 | 短い |
-| 復旧に使うファイル数 | 1個 | 2個 | 複数 |
-| 復旧のしやすさ | 最も簡単 | 比較的簡単 | 手順が多い |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="フル・差分・増分バックアップの保存量、時間、復旧の比較">
+  <thead role="rowgroup">
+    <tr role="row"><th id="fe-backup-comparison-c0" scope="col" role="columnheader">観点</th><th id="fe-backup-comparison-c1" scope="col" role="columnheader">フル</th><th id="fe-backup-comparison-c2" scope="col" role="columnheader">差分</th><th id="fe-backup-comparison-c3" scope="col" role="columnheader">増分</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-backup-comparison-r0" scope="row" role="rowheader" headers="fe-backup-comparison-c0">毎回の保存量</th><td role="cell" headers="fe-backup-comparison-r0 fe-backup-comparison-c1"><span class="study-comparison__label" aria-hidden="true">フル</span>大きい</td><td role="cell" headers="fe-backup-comparison-r0 fe-backup-comparison-c2"><span class="study-comparison__label" aria-hidden="true">差分</span>日数とともに増える</td><td role="cell" headers="fe-backup-comparison-r0 fe-backup-comparison-c3"><span class="study-comparison__label" aria-hidden="true">増分</span>小さい</td></tr>
+    <tr role="row"><th id="fe-backup-comparison-r1" scope="row" role="rowheader" headers="fe-backup-comparison-c0">バックアップ時間</th><td role="cell" headers="fe-backup-comparison-r1 fe-backup-comparison-c1"><span class="study-comparison__label" aria-hidden="true">フル</span>長い</td><td role="cell" headers="fe-backup-comparison-r1 fe-backup-comparison-c2"><span class="study-comparison__label" aria-hidden="true">差分</span>中程度</td><td role="cell" headers="fe-backup-comparison-r1 fe-backup-comparison-c3"><span class="study-comparison__label" aria-hidden="true">増分</span>短い</td></tr>
+    <tr role="row"><th id="fe-backup-comparison-r2" scope="row" role="rowheader" headers="fe-backup-comparison-c0">復旧に使うファイル数</th><td role="cell" headers="fe-backup-comparison-r2 fe-backup-comparison-c1"><span class="study-comparison__label" aria-hidden="true">フル</span>1個</td><td role="cell" headers="fe-backup-comparison-r2 fe-backup-comparison-c2"><span class="study-comparison__label" aria-hidden="true">差分</span>2個</td><td role="cell" headers="fe-backup-comparison-r2 fe-backup-comparison-c3"><span class="study-comparison__label" aria-hidden="true">増分</span>複数</td></tr>
+    <tr role="row"><th id="fe-backup-comparison-r3" scope="row" role="rowheader" headers="fe-backup-comparison-c0">復旧のしやすさ</th><td role="cell" headers="fe-backup-comparison-r3 fe-backup-comparison-c1"><span class="study-comparison__label" aria-hidden="true">フル</span>最も簡単</td><td role="cell" headers="fe-backup-comparison-r3 fe-backup-comparison-c2"><span class="study-comparison__label" aria-hidden="true">差分</span>比較的簡単</td><td role="cell" headers="fe-backup-comparison-r3 fe-backup-comparison-c3"><span class="study-comparison__label" aria-hidden="true">増分</span>手順が多い</td></tr>
+  </tbody>
+</table>
 
 ### 一次情報で確認すると
 
@@ -207,13 +228,18 @@ IPAが公開しているNIST文書の日本語版「ITシステム緊急時対�
 
 判断するときは、**何を基準に変更分を保存しているか**を確認します。
 
-| 選択肢の表現 | 判断 |
-|---|---|
-| 最後のフルバックアップ以降の変更を保存 | 差分バックアップ |
-| 前回のバックアップ以降の変更を保存 | 増分バックアップ |
-| 毎回すべてのデータを保存 | フルバックアップ |
-| フルを戻した後、最新の差分を適用 | 差分バックアップの復旧 |
-| フルを戻した後、その後の変更分をすべて順番に適用 | 増分バックアップの復旧 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="選択肢の表現とバックアップ方式の判断">
+  <thead role="rowgroup">
+    <tr role="row"><th id="fe-backup-judgment-c0" scope="col" role="columnheader">選択肢の表現</th><th id="fe-backup-judgment-c1" scope="col" role="columnheader">判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-backup-judgment-r0" scope="row" role="rowheader" headers="fe-backup-judgment-c0">最後のフルバックアップ以降の変更を保存</th><td role="cell" headers="fe-backup-judgment-r0 fe-backup-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>差分バックアップ</td></tr>
+    <tr role="row"><th id="fe-backup-judgment-r1" scope="row" role="rowheader" headers="fe-backup-judgment-c0">前回のバックアップ以降の変更を保存</th><td role="cell" headers="fe-backup-judgment-r1 fe-backup-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>増分バックアップ</td></tr>
+    <tr role="row"><th id="fe-backup-judgment-r2" scope="row" role="rowheader" headers="fe-backup-judgment-c0">毎回すべてのデータを保存</th><td role="cell" headers="fe-backup-judgment-r2 fe-backup-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>フルバックアップ</td></tr>
+    <tr role="row"><th id="fe-backup-judgment-r3" scope="row" role="rowheader" headers="fe-backup-judgment-c0">フルを戻した後、最新の差分を適用</th><td role="cell" headers="fe-backup-judgment-r3 fe-backup-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>差分バックアップの復旧</td></tr>
+    <tr role="row"><th id="fe-backup-judgment-r4" scope="row" role="rowheader" headers="fe-backup-judgment-c0">フルを戻した後、その後の変更分をすべて順番に適用</th><td role="cell" headers="fe-backup-judgment-r4 fe-backup-judgment-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>増分バックアップの復旧</td></tr>
+  </tbody>
+</table>
 
 特に重要なのは、次の切り分けです。
 
