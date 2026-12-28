@@ -80,17 +80,27 @@ class TestPortalFreshness(unittest.TestCase):
                             if "past_after" in item:
                                 day(item["past_after"])
 
-    def test_pilot_scope_and_gk_filter(self):
-        for path in ("index.md", "pages/gk/Index.md"):
-            text = (ROOT / path).read_text(encoding="utf-8")
-            for component in ("exam_schedule.html", "exam_news.html", "portal_updates.html"):
-                self.assertIn("{% include " + component, text)
-            self.assertIn("/assets/css/portal-freshness.css", text)
-            self.assertIn("/assets/js/portal-freshness.js", text)
-        gk = (ROOT / "pages/gk/Index.md").read_text(encoding="utf-8")
-        self.assertIn('exam_schedule.html exam="gk"', gk)
-        self.assertIn('exam_news.html exam="gk"', gk)
-        self.assertIn('portal_updates.html category="G検定"', gk)
+    def test_all_five_portals_and_exam_filters(self):
+        portals = {
+            "index.md": (None, None),
+            "pages/gk/Index.md": ("gk", "G検定"),
+            "pages/ds/index.md": ("ds", "DS検定"),
+            "pages/fe/index.md": ("fe", "FE試験"),
+            "pages/sg/index.md": ("sg", "SG試験"),
+        }
+        for path, (exam, category) in portals.items():
+            with self.subTest(path=path):
+                text = (ROOT / path).read_text(encoding="utf-8")
+                for component in ("exam_schedule.html", "exam_news.html", "portal_updates.html"):
+                    self.assertEqual(text.count("{% include " + component), 1)
+                    arg = (f' category="{category}"' if component == "portal_updates.html"
+                           else f' exam="{exam}"') if exam else ""
+                    self.assertIn("{% include " + component + arg + " %}", text)
+                self.assertEqual(text.count("/assets/css/portal-freshness.css"), 1)
+                self.assertEqual(text.count("/assets/js/portal-freshness.js"), 1)
+                if exam:
+                    header = yaml.safe_load(text.split("\n---\n", 1)[0][4:])
+                    self.assertEqual(header["permalink"], "/" + exam + "/")
 
 
 if __name__ == "__main__":

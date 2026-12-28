@@ -5,8 +5,14 @@ description: DS検定リテラシー対策の学習まとめページです。�
 permalink: /ds/
 categories: [business]
 tags: [ds, index]
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-28
 ---
+
+<link rel="stylesheet" href="{{ '/assets/css/portal-freshness.css' | relative_url }}">
+<script src="{{ '/assets/js/portal-freshness.js' | relative_url }}" defer></script>
+
+{% include exam_schedule.html exam="ds" %}
+{% include exam_news.html exam="ds" %}
 
 <div class="portal-card-grid">
   <section class="portal-card">
@@ -35,6 +41,8 @@ last_modified_at: 2026-09-25
     <a class="portal-card__button" href="{{ '/search/' | relative_url }}">サイト内の記事を検索する</a>
   </section>
 </div>
+
+{% include portal_updates.html category="DS検定" %}
 
 <a id="ds-ver6"></a>
 ## 🧭 DS検定 ver.6 の試験範囲

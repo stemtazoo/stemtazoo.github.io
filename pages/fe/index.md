@@ -4,10 +4,16 @@ title: 基本情報技術者試験 学習まとめ
 description: 基本情報技術者試験（FE）の学習記事を、科目Aのテクノロジ・マネジメント・ストラテジ・情報セキュリティと、科目Bのアルゴリズム・データ構造・疑似言語・トレースに分けた総合索引です。用語の選択肢判断からプログラム読解へ進む学習順、分野別の頻出テーマ、苦手論点の関連記事を一覧から探し、試験対策に活用できます。
 permalink: /fe/
 tags: [fe]
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 ---
 
 # 基本情報技術者試験 学習まとめ
+
+<link rel="stylesheet" href="{{ '/assets/css/portal-freshness.css' | relative_url }}">
+<script src="{{ '/assets/js/portal-freshness.js' | relative_url }}" defer></script>
+
+{% include exam_schedule.html exam="fe" %}
+{% include exam_news.html exam="fe" %}
 
 <div class="portal-card-grid">
   <section class="portal-card">
@@ -132,6 +138,8 @@ OS・メモリ・画像を学ぶ場合は、次の入口から進めます。
 - 主記憶管理：[方式の全体像](/fe/memory-management-methods/) → 固定区画・可変区画 → [断片化](/fe/memory-fragmentation/)・[コンパクション](/fe/memory-compaction/)。
 - 仮想記憶：[仮想記憶](/fe/virtual-memory/) → [ページング](/fe/paging/) → [DAT](/fe/dynamic-address-translation/) → ページ置換・スラッシング。
 - 画像・CG：[ラスタとベクタ](/fe/raster-vector-graphics/) → [CG技術の全体像](/fe/computer-graphics-overview/) → 表示範囲・可視性・輪郭・動きの個別技術。
+
+{% include portal_updates.html category="FE試験" %}
 
 ## 科目A対策
 
