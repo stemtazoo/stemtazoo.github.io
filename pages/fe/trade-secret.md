@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 営業秘密とは？秘密管理性・有用性・非公知性の3要件【基本情報技術者試験】
-description: 不正競争防止法における営業秘密を、秘密管理性・有用性・非公知性の3要件で整理し、特許との違いやFE科目Aでの見分け方を解説します。
+description: "営業秘密は、秘密として管理され、事業活動に有用で、公然と知られていない情報です。製造ノウハウや顧客リストを例に、アクセス制限は秘密管理性、業務に役立つかは有用性、公開状況は非公知性の判断材料として整理します。特許出願や固定の保護期間が成立要件ではない点も確認します。"
 permalink: /fe/trade-secret/
 tags: [fe, fe-strategy, legal, intellectual-property]
 fe_section: ストラテジ系
 fe_subsection: 法務
 fe_order: 200
 date: 2026-08-14
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

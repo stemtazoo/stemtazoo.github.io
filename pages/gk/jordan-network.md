@@ -1,12 +1,12 @@
 ---
 layout: page
 title: Jordan Networkとは？出力側の情報を状態へ戻すRNN【G検定対策】
-description: "Jordan Networkの出力からStateへ戻る経路を、前出力・前状態・次状態の時間表で確認します。出力を外部入力へ単純コピーする説明と区別し、出力履歴を状態として次時刻の計算に利用する仕組みを整理します。"
+description: "Jordan Networkは、出力側の情報をState Unitへ戻し、その状態を次時刻の隠れ層計算に利用する初期RNNです。前出力と前状態から次状態を作る時間表を追い、出力を外部入力へ単純コピーする説明との違いや、隠れ層を戻すElmanとの判別基準をG検定向けに整理します。"
 permalink: /gk/jordan-network/
 tags: [gk, neural_network, rnn]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 12
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

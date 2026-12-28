@@ -1,12 +1,12 @@
 ---
 layout: page
 title: "S/MIMEとは？メールの暗号化と電子署名の仕組み【SG試験】"
-description: "S/MIMEはメールの内容を暗号化し改ざんを防ぐ技術です。SMTP-AUTHやSPF・DKIMとの違いを整理し、SG試験・情報セキュリティマネジメント試験で問われる判断基準を解説します。 選択肢で問われる目的・対象・責任範囲を押さえ、似た用語や対策との違いを判断できるようにします。"
+description: "S/MIMEは、電子メールの内容を暗号化し、電子署名で改ざん検知や送信者確認を行う仕組みです。AさんからBさんへのメールを例に、署名の検証には送信者、暗号化には受信者の公開鍵証明書が関係する違いを整理し、SMTP-AUTHやSPF・DKIMとの役割を切り分けます。"
 permalink: /sg/smime/
 prev: /sg/spf-dkim/
 next: /sg/secure-protocol/
 tags: [sg, sg-security-measures, crypto_auth, network]
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

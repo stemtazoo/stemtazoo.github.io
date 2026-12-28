@@ -1,7 +1,7 @@
 ---
 layout: page
 title: グラフの種類と使い分け（可視化の基本）【DS検定】
-description: 棒グラフ、折れ線、積み上げ棒、ヒストグラム、箱ひげ図、散布図などを目的別に整理します。数量と構成比、カテゴリ比較と分布、相関と因果の違いを確認し、合計が異なる2店舗の例から通常の積み上げ棒と100%積み上げ棒の読み方を判断できるようにします。
+description: グラフは、何を比較したいかで選びます。項目ごとの数量は棒グラフ、時間変化は折れ線、構成比は円グラフや100%積み上げ棒、分布はヒストグラムや箱ひげ図、2変数の関係は散布図です。合計が異なる2店舗の例から、通常の積み上げ棒と100%積み上げ棒の読み方をDS検定向けに整理します。
 permalink: /ds/chart-types/
 categories: [data-science]
 tags: [ds, visualization]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: visualization
 prev: /ds/boxplot/
 next: /ds/drilldown-drillup/
-last_modified_at: 2026-10-12
+last_modified_at: 2026-12-28
 
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">

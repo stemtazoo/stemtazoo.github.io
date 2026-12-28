@@ -1,12 +1,12 @@
 ---
 layout: page
 title: MnasNetとは？AutoMLで設計されたモバイル向けCNN【G検定対策】
-description: "MnasNetAutoMLで設計されたモバイル向けCNNについて、G検定で問われる画像認識・CNN分野の観点から、画像タスクでの役割、特徴抽出の流れ、代表モデルとの関係を整理します。暗記だけでなく、似た概念との混同を避ける見分け方や、選択肢を切るためのポイントも確認します。"
+description: "MnasNetは、ニューラルアーキテクチャ探索（NAS）を利用して設計されたモバイル向けCNNです。スマートフォンでの実際の推論レイテンシと精度を考慮して構造を探索する点が特徴です。軽量化を重視するMobileNetやNASNet、GoogLeNetとの違いをG検定向けに整理します。"
 permalink: /gk/mnasnet/
 tags: [gk, cnn, neural_network]
 gk_section: ディープラーニングの応用例/画像認識/物体認識タスク
 gk_order: 9
-last_modified_at: 2026-06-18
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

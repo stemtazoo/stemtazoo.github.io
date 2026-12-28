@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 期待値と分散とは？平均とばらつきを整理【G検定対策】
-description: "期待値を確率変数の長期的な平均、分散を期待値からの二乗偏差の平均として整理します。E[X]、Var(X)、標準偏差との関係を押さえ、期待値が最頻値や実際に必ず観測される値ではない点をG検定向けに確認します。"
+description: "期待値は確率を重みとした長期的な平均、分散は期待値からの二乗偏差の平均で、値の散らばりを表します。サイコロの例やE[X]、Var(X)、標準偏差との関係を確認し、期待値が最頻値や必ず観測される値ではない点も含めて、中心とばらつきの見分け方をG検定向けに整理します。"
 permalink: /gk/expectation-variance/
 tags: [gk, probability]
 gk_section: AIに必要な数理・統計知識
 gk_order: 1
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

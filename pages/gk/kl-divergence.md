@@ -1,12 +1,12 @@
 ---
 layout: page
 title: KLダイバージェンスとは？2つの確率分布の違い【G検定対策】
-description: "KLダイバージェンスを、確率分布Pを基準にQで近似したときの分布の違いを表す非対称な量として整理します。0以上、対称ではないため距離ではないこと、VAEとの関係、相互情報量がKLダイバージェンスで表せる関係を確認します。"
+description: "KLダイバージェンスは、真の分布Pを近似分布Qで表したときの分布の違いを表す量です。0以上で、PとQが同じなら0になりますが、向きを逆にすると値が変わる非対称性のため距離ではありません。VAEとの関係や、相互情報量をKLダイバージェンスで表せる関係もG検定向けに整理します。"
 permalink: /gk/kl-divergence/
 tags: [gk, metrics, probability]
 gk_section: ディープラーニングの概要/誤差関数
 gk_order: 2
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

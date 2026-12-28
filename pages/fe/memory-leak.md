@@ -1,14 +1,14 @@
 ---
 layout: page
 title: メモリリークとは？メモリ解放・ガベージコレクションとの関係【基本情報技術者試験】
-description: メモリリークを、不要になったメモリが解放・再利用されず使用量が増えていく問題として整理し、フラグメンテーションやガベージコレクションとの違いをFE試験向けに解説します。
+description: "メモリリークは、不要なメモリ領域を解放・再利用できず、使えるメモリが減っていく問題です。処理の繰り返しで使用量が増える仕組みと、空き領域が分断されるフラグメンテーションの違いを整理します。ガベージコレクションがあっても不要な参照が残れば発生し得る点を確認します。"
 permalink: /fe/memory-leak/
 tags: [fe, fe-technology, software]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア
 fe_order: 126
 date: 2026-10-07
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-28
 related_articles:
   - /fe/memory-management-methods/
   - /fe/memory-fragmentation/

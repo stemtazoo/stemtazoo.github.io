@@ -1,7 +1,7 @@
 ---
 layout: page
 title: バイアス・バリアンスのトレードオフとは？過学習との関係【DS検定】
-description: "バイアス・バリアンスのトレードオフは、モデルを複雑にすると訓練データには合いやすい一方で汎化性能が下がる関係です。過学習・未学習、モデル複雑度、交差検証、正則化による調整、データ量が少ない場合の揺らぎやテストデータでの評価をDS検定向けに整理します。"
+description: "バイアス・バリアンスのトレードオフは、モデルが単純すぎることによる誤差と、学習データの違いに対する予測の敏感さのバランスを考える概念です。決定木の深さや正則化を例に、未学習と過学習の違い、モデルの複雑さを調整する理由をDS検定向けに確認します。"
 permalink: /ds/bias-variance-tradeoff/
 categories: [data-science]
 tags: [ds, modeling, evaluation]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: modeling
 prev: /ds/ab-test/
 next: /ds/gini-vs-entropy/
-last_modified_at: 2026-06-21
+last_modified_at: 2026-12-28
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>

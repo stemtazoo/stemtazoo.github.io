@@ -1,10 +1,10 @@
 ---
 layout: page
 title: DMZとファイアウォールの関係とは？公開サーバを守るネットワーク構成【SG試験】
-description: "DMZは、インターネットに公開するサーバを内部ネットワークから分離して配置するためのネットワーク領域です。ファイアウォールとの関係、公開サーバをDMZに置く理由、SG試験・情報セキュリティマネジメント試験で問われる判断ポイントを整理します。"
+description: "DMZは、インターネットに公開するサーバを内部ネットワークから分離して配置するためのネットワーク領域です。WebサーバなどをDMZに置き、内部への直接アクセスを避ける理由と、通信を制御するファイアウォールとの役割の違いを、SG試験の選択肢を切る判断軸として整理します。"
 permalink: /sg/dmz-firewall/
 tags: [sg, sg-security-measures, network_security, firewall, access_control]
-last_modified_at: 2026-05-06
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

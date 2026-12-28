@@ -1,14 +1,14 @@
 ---
 layout: page
 title: JISC・JIS・JEC・IEEE・JEITAの違いとは？標準化団体と規格を切り分ける【基本情報技術者試験】
-description: JISC、JIS、JEC、IEEE、JEITAを「規格そのものか、規格を扱う団体か」という視点で整理し、FE試験で標準化団体・規格名の選択肢を切れるように解説します。
+description: "JISC（日本産業標準調査会）はJISの制定・改正などを審議する機関で、JISは日本産業規格そのものです。電気学会系のJEC規格、電気・電子・情報通信分野の国際的な団体IEEE、電子情報技術産業協会JEITAと比較し、規格名と団体名の違いをFE科目A向けに整理します。"
 permalink: /fe/jisc-jis-jec-ieee-jeita/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略・業務システム
 fe_order: 56
 date: 2026-07-10
-last_modified_at: 2026-10-18
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

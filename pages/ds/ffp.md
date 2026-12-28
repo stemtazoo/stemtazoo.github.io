@@ -1,13 +1,13 @@
 ---
 layout: page
 title: FFPとは？研究不正の3分類【DS検定】
-description: FFPとは、研究不正の代表例であるFabrication（捏造）、Falsification（改ざん）、Plagiarism（盗用）の総称です。データサイエンスでの具体例、ミスやバイアスとの違い、DS検定で問われやすい判断ポイントを整理します。
+description: FFPは、研究不正の代表例であるFabrication（捏造）、Falsification（改ざん）、Plagiarism（盗用）の総称です。存在しない結果を作る、都合の悪いデータを削除する、他人の成果を自分のものとして発表する例から、分析ミスやバイアスとの違いをDS検定向けに整理します。
 permalink: /ds/ffp/
 categories: [business]
 tags: [ds, ethics, governance]
 ds_area: foundation
 ds_section: action-norms
-last_modified_at: 2026-07-06
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

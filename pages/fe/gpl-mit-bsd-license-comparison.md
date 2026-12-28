@@ -1,14 +1,14 @@
 ---
 layout: page
 title: GPL・MIT・BSDライセンスの違いとは？ソースコード公開義務を比較【基本情報技術者試験】
-description: GPL・MIT・BSDライセンスを、改変版の配布、ソースコード提供、著作権表示の3点で比較し、OSSライセンスを問う科目Aの選択肢を切る判断軸を整理します。
+description: GPL・MIT・BSDライセンスは、改変したプログラムを配布するときにどこまで条件が及ぶかで切り分けます。対応するソースコードの提供が重要になるGPLと、著作権表示やライセンス条件を残して広く再利用できるMIT・BSDを比較し、OSSを問うFE科目Aの判断軸を整理します。
 permalink: /fe/gpl-mit-bsd-license-comparison/
 tags: [fe, fe-strategy, law, open-source]
 fe_section: ストラテジ系
 fe_subsection: 企業と法務
 fe_order: 30
 date: 2026-07-13
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

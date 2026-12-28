@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ソフトウェア開発のリポジトリとは？成果物を一元管理する理由【基本情報技術者試験】
-description: ソフトウェア開発・保守におけるリポジトリを、仕様書・設計書・ソースコードなどの成果物を一元管理する仕組みとして整理し、進捗管理・不具合管理・構成管理との違いをFE科目A向けに解説します。
+description: "ソフトウェア開発・保守のリポジトリは、仕様書・設計書・コード・テスト資料などの成果物や変更情報を一元管理する仕組みです。複数の担当者が別々に最新版を管理する問題から、共有する情報の範囲を整理します。Gitのコード管理だけに限定せず、進捗管理・不具合管理との違いを確認します。"
 permalink: /fe/software-repository/
 tags: [fe, fe-technology, software-development, configuration-management]
 fe_section: テクノロジ系
 fe_subsection: ソフトウェア開発
 fe_order: 42
 date: 2026-09-23
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

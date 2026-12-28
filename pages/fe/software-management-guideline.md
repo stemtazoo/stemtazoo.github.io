@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ソフトウェア管理ガイドラインとは？違法コピー防止とライセンス管理【基本情報技術者試験】
-description: ソフトウェア管理ガイドラインを、違法複製防止、ライセンス管理、管理責任者、管理台帳の観点で整理し、開発管理や品質保証との違いをFE科目A向けに解説します。
+description: "ソフトウェア管理ガイドラインは、組織による違法複製を防ぎ、使用許諾に従った利用を促すための指針です。法人等による管理責任者の任命・監査、責任者による管理台帳の整備・使用条件の周知、利用者によるルールの遵守を区別し、開発管理や品質保証との違いを整理します。"
 permalink: /fe/software-management-guideline/
 tags: [fe, fe-strategy, legal, software-license]
 fe_section: ストラテジ系
 fe_subsection: 法務
 fe_order: 190
 date: 2026-07-28
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 一次電池と二次電池の違いとは？充電できる電池の見分け方【基本情報技術者試験】
-description: 一次電池・二次電池・燃料電池の違いを、充電の可否と発電の仕組みから整理。リチウム一次電池とリチウムイオン電池の混同を防ぎ、FE科目Aで電池の種類を判断する方法を解説します。
+description: "一次電池は通常充電せず使い切り、二次電池は充放電を繰り返し、燃料電池は外部から燃料と酸化剤を供給して発電します。リモコンの乾電池やスマートフォンの電池を例に、リチウム一次電池とリチウムイオン電池は名前が似ていても分類が異なる点をFE科目A向けに確認します。"
 permalink: /fe/primary-secondary-batteries/
 tags: [fe, fe-technology, computer-system, battery]
 fe_section: テクノロジ系
 fe_subsection: ハードウェア
 fe_order: 135
 date: 2026-10-31
-last_modified_at: 2026-10-31
+last_modified_at: 2026-12-28
 related_articles:
   - /fe/ups/
   - /fe/electric-power-energy-wh/

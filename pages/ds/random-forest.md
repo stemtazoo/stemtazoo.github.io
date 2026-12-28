@@ -1,7 +1,7 @@
 ---
 layout: page
 title: ランダムフォレストとは？（特徴量重要度の考え方まで理解する）【DS検定】
-description: ランダムフォレストを複数の決定木を組み合わせるアンサンブル手法として整理します。バギング、特徴量重要度、過学習抑制の考え方とDS検定の要点を確認できます。本文では、用語の定義、具体例、似た概念との違い、試験で迷いやすい選択肢の見分け方まで短時間で復習できます。
+description: "ランダムフォレストは、異なるデータや特徴量で学習した複数の決定木を組み合わせ、分類では多数決、回帰では平均で予測する手法です。各木の分岐で不純度がどれだけ減ったかによる特徴量重要度と、特徴量をシャッフルして性能低下を見る重要度の違いをDS検定向けに整理します。"
 permalink: /ds/random-forest/
 categories: [data-science]
 tags: [ds, modeling]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: modeling
 prev: /ds/pooling/
 next: /ds/feature-importance/
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-28
 
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">

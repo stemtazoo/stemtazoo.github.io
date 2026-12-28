@@ -1,12 +1,12 @@
 ---
 layout: page
 title: CRISP-DMとは？6フェーズと機械学習パイプラインとの違い【G検定対策】
-description: "CRISP-DMを、ビジネス理解から展開まで6フェーズで進めるデータマイニングのプロセスモデルとして整理します。モデル構築だけの手法ではないこと、CRISP-ML(Q)や機械学習パイプラインとの違いをG検定向けに確認します。"
+description: "CRISP-DMは、データマイニングやデータ分析プロジェクトを進めるプロセスモデルです。ビジネス理解、データ理解、データ準備、モデリング、評価、展開の6段階を整理し、必要に応じて戻ることやビジネス目的に照らした評価を確認します。CRISP-ML(Q)やMLパイプラインとも比較します。"
 permalink: /gk/crisp-dm/
 tags: [gk, data_mining, process, crisp-dm]
 gk_section: AIの社会実装に向けて/プロセス・方法論
 gk_order: 1
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-28
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/crisp-dm.png
   width: 1200
