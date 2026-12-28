@@ -6,7 +6,12 @@ permalink: /gk/attention/
 tags: [gk, neural_network, attention]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 9
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/attention.png
+  width: 1200
+  height: 630
+  alt: "QueryとKeyの対応から注目度を表す重みを求め、その重みでValueを集めて重み付き和を出力するAttentionの仕組みを示す図。"
 ---
 
 ## まず結論
@@ -25,6 +30,10 @@ G検定では、
 を押さえます。
 
 AttentionはRNNそのものではなく、RNNと組み合わせることも、TransformerのようにAttentionを中心に構成することもできます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/attention.png" width="1200" height="630" loading="lazy" decoding="async" alt="QueryとKeyの対応から注目度を表す重みを求め、その重みでValueを集めて重み付き和を出力するAttentionの仕組みを示す図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
@@ -64,10 +73,15 @@ Self-Attentionは[Transformer](/gk/transformer/)の中核技術です。
 
 ### 同じ系列か、別の系列か
 
-| 種類 | Queryの由来 | Key・Valueの由来 |
-| --- | --- | --- |
-| Self-Attention | 同じ系列の各位置 | 同じ系列の各位置 |
-| Encoder-Decoder Attention（Cross-Attention） | Decoder側の表現 | Encoder側の出力 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="Attentionの種類とQuery、Key・Valueの由来">
+  <thead role="rowgroup">
+    <tr role="row"><th id="gk-attention-origin-c0" scope="col" role="columnheader">種類</th><th id="gk-attention-origin-c1" scope="col" role="columnheader">Queryの由来</th><th id="gk-attention-origin-c2" scope="col" role="columnheader">Key・Valueの由来</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="gk-attention-origin-r0" scope="row" role="rowheader" headers="gk-attention-origin-c0">Self-Attention</th><td role="cell" headers="gk-attention-origin-r0 gk-attention-origin-c1"><span class="study-comparison__label" aria-hidden="true">Queryの由来</span>同じ系列の各位置</td><td role="cell" headers="gk-attention-origin-r0 gk-attention-origin-c2"><span class="study-comparison__label" aria-hidden="true">Key・Valueの由来</span>同じ系列の各位置</td></tr>
+    <tr role="row"><th id="gk-attention-origin-r1" scope="row" role="rowheader" headers="gk-attention-origin-c0">Encoder-Decoder Attention（Cross-Attention）</th><td role="cell" headers="gk-attention-origin-r1 gk-attention-origin-c1"><span class="study-comparison__label" aria-hidden="true">Queryの由来</span>Decoder側の表現</td><td role="cell" headers="gk-attention-origin-r1 gk-attention-origin-c2"><span class="study-comparison__label" aria-hidden="true">Key・Valueの由来</span>Encoder側の出力</td></tr>
+  </tbody>
+</table>
 
 Q・K・Vの役割は共通でも、情報の出所は異なります。Attention全体をSelf-Attentionの別名とは考えません。
 
