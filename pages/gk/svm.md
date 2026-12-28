@@ -6,7 +6,12 @@ permalink: /gk/svm/
 tags: [gk, machine_learning, supervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師あり学習/分類・回帰
 gk_order: 4
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/svm.png
+  width: 1200
+  height: 630
+  alt: "クラスAとクラスBのデータの間に決定境界を引き、境界に最も近いサポートベクトルまでのマージンを最大にするSVMの考え方を示す図。"
 ---
 
 ## まず結論
@@ -21,6 +26,10 @@ G検定では、
 - ソフトマージン
 
 を押さえます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/svm.png" width="1200" height="630" loading="lazy" decoding="async" alt="クラスAとクラスBのデータの間に決定境界を引き、境界に最も近いサポートベクトルまでのマージンを最大にするSVMの考え方を示す図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
