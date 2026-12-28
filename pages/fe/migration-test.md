@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 移行テストとは？切替手順と切戻しを確認するテスト【基本情報技術者試験】
-description: 移行テストの目的を、旧システムから新システムへの切替リハーサルで理解し、性能テスト・結合テスト・機能テストとの違いを具体例で整理します。
+description: 移行テストは、旧システムから新システムへの切替えを、計画した手順・時間・条件で実施できるか事前に確かめるテストです。在庫管理システムの移行リハーサルを例に、データ移行と所要時間の確認、失敗時の切戻しまで含める点と、性能・結合・機能テストとの違いを整理します。
 permalink: /fe/migration-test/
 tags: [fe, fe-technology, system-development, software-testing]
 fe_section: テクノロジ系
 fe_subsection: システム開発技術
 fe_order: 27
 date: 2026-10-11
-last_modified_at: 2026-10-11
+last_modified_at: 2026-12-28
 related_articles:
   - /fe/test-support-tools/
   - /fe/assertion-check/

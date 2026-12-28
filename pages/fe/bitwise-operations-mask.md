@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ビット演算のAND・OR・XORとは？マスク処理で選択肢を切る【基本情報技術者試験】
-description: ビット演算のAND、OR、XOR、NANDを「残す・1にする・反転する・ANDを反転する」で整理し、マスク処理とXORによる逆算をFE試験向けに解説します。
+description: ビット演算は、ビット列を1桁ずつ見て0と1を操作する計算です。特定のビットを残すAND、1にするOR、反転するXOR、ANDの結果を反転するNANDを比較します。A XOR B=Cなら残り1つを逆算できる性質や、マスク処理の考え方をFE試験向けに整理します。
 permalink: /fe/bitwise-operations-mask/
 tags: [fe, fe-technology, algorithm]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 25
 date: 2026-07-02
-last_modified_at: 2026-10-17
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

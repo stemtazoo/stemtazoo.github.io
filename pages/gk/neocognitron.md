@@ -1,12 +1,12 @@
 ﻿---
 layout: page
 title: ネオコグニトロンとは？【G検定対策】
-description: "ネオコグニトロンについて、S細胞とC細胞による階層構造、位置ずれへの強さ、現代CNNとのつながりを整理します。LeNetとの違いや、教師なし学習・誤差逆伝播との関係も比較し、G検定で発展史を見分ける判断軸を確認します。"
+description: "ネオコグニトロンは、福島邦彦が1980年に提案した画像認識用の階層型ニューラルネットワークで、現代CNNの原型とされます。S細胞が線や角などの局所特徴を検出し、C細胞が位置ずれに強い表現を作る流れと、畳み込み層・プーリング層やLeNetとのつながりをG検定向けに整理します。"
 permalink: /gk/neocognitron/
 tags: [gk, neural_network, cnn]
 gk_section: ディープラーニングの応用例/画像認識/ネオコグニトロンとLeNet
 gk_order: 1
-last_modified_at: 2026-07-18
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

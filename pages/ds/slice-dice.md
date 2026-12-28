@@ -1,7 +1,7 @@
 ---
 layout: page
 title: スライスとダイスの違いとは？BIツールの基本操作を整理【DS検定】
-description: "スライスは特定条件で多次元データの一部を切り出し、ダイスは複数軸を組み替えて絞り込むBI操作です。ドリルダウン・ドリルアップ・フィルターとの違い、OLAPで集計粒度をどう見るか、集計表やピボットで迷いやすい操作名も含めてDS検定向けに整理します。"
+description: "スライスは1つの条件で多次元データの一部を切り出し、ダイスは複数の条件や範囲でデータを絞り込むBI操作です。売上データから東京だけ、東京かつ2024年という例で比較し、ドリルダウン・ドリルアップ・フィルターとの違いやOLAPの集計粒度の見方をDS検定向けに整理します。"
 permalink: /ds/slice-dice/
 categories: [data-science]
 tags: [ds, visualization]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: visualization
 prev: /ds/pivot/
 next: /ds/visualization-basic-perspectives/
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-28
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/slice-dice.png
   width: 1200

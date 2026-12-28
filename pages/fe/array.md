@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 配列とは？添字でデータを順番に扱う基本構造【基本情報技術者試験】
-description: 配列を同じ型のデータを連続して並べ、添字で参照する構造として整理し、連結リストとの挿入・削除の違いや科目Bの擬似言語での読み方を解説します。
+description: 配列は、同じ種類のデータを連続して並べ、添字で要素を指定するデータ構造です。score[0]=80のような点数の例から、要素と添字の区別、添字による参照の速さを確認します。データ部とポインタ部でつなぐ連結リストとの挿入・削除の違いや、科目Bの擬似言語での読み方も整理します。
 permalink: /fe/array/
 tags: [fe, fe-technology, data-structure, algorithm]
 fe_section: 科目B対策
 fe_subsection: データ構造
 fe_order: 10
 date: 2026-06-23
-last_modified_at: 2026-10-23
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

@@ -1,12 +1,12 @@
 ---
 layout: page
 title: k-means法とk-NNの違いとは？名前ひっかけ完全対策【G検定頻出】
-description: "k-means法とk-NNを、教師なしのクラスタリングか、教師ありの分類・回帰かで比較します。kの意味がクラスタ数と近傍数で異なることを、G検定の名前ひっかけ対策として整理します。"
+description: "k-means法は正解ラベルなしで似たデータを分ける教師なしのクラスタリング、k-NNはラベル付きデータの近傍を見て新しいデータを当てる教師ありの分類・回帰です。kがクラスタ数か参照する近傍数かという意味の違いを押さえ、G検定の名前ひっかけを防ぐ判断軸を整理します。"
 permalink: /gk/k-means-vs-knn/
 tags: [gk, clustering]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/クラスタリング
 gk_order: 5
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

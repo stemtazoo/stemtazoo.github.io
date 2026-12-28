@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ラスタデータとベクタデータの違いとは？JPEG・PNG・SVGを比較【基本情報技術者試験】
-description: 画像データのラスタ形式とベクタ形式を、画素と図形情報の違いから整理し、拡大時の特徴、JPEG・PNG・SVGとの関係をFE試験向けに解説します。
+description: ラスタデータは画素の集まり、ベクタデータは座標・線・曲線などの図形情報で画像を表します。写真に向くJPEG・PNGと、拡大しても粗くなりにくいSVGを比較し、ロゴやアイコン、複雑な色の変化など用途に応じた形式の選び方や、拡大時の粗さの違いをFE試験向けに整理します。
 permalink: /fe/raster-vector-graphics/
 tags: [fe, fe-technology, multimedia]
 fe_section: テクノロジ系
 fe_subsection: マルチメディア
 fe_order: 4
 date: 2026-10-07
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-28
 related_articles:
   - /fe/computer-graphics-overview/
   - /fe/draw-software/

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 最小権限の原則とは？分析データと実行処理の権限を分ける【DS検定】
-description: "最小権限の原則を、売上分析のデータ読取り・集計結果の保存・本番モデルの配備から整理します。担当者と定期実行ジョブに必要な対象・操作を分け、元データの更新や権限変更を許可しない理由、MFA・IAMポリシー・ゼロトラストとの役割の違いを確認します。"
+description: "最小権限の原則は、業務に必要な最小限の権限だけを与えるセキュリティの基本原則です。売上分析の担当者と定期実行ジョブを例に、データの読取り、集計結果の保存、本番モデルの配備を分け、元データの更新や権限変更を許可しない理由や、MFA・IAMとの役割の違いをDS検定向けに整理します。"
 permalink: /ds/least-privilege/
 categories: [business]
 tags: [ds, security, design]
@@ -9,7 +9,7 @@ ds_area: foundation
 ds_section: security
 prev: /ds/iam-policy/
 next: /ds/malware/
-last_modified_at: 2026-10-22
+last_modified_at: 2026-12-28
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
