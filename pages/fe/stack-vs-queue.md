@@ -8,7 +8,12 @@ fe_section: 科目B対策
 fe_subsection: データ構造
 fe_order: 25
 date: 2026-08-09
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/stack-vs-queue.png
+  width: 1200
+  height: 630
+  alt: A、B、Cの順に入れたとき、スタックはC、B、Aの順に、キューはA、B、Cの順に取り出すことを比較した図。
 ux_readability_pilot: true
 ---
 
@@ -34,6 +39,10 @@ FE試験では、用語だけを暗記するより、**「どのデータが次�
 個別の仕組みを先に確認したい場合は、[スタックとは？](/fe/stack/) と [キューとは？](/fe/queue/) を読むと整理しやすくなります。
 
 探索への使い分けは、[深さ優先探索と幅優先探索の違い](/fe/dfs-vs-bfs/)で確認できます。スタックは深く進んで戻る動き、キューは浅い層から順に調べる動きにつながります。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/stack-vs-queue.png" width="1200" height="630" loading="lazy" decoding="async" alt="A、B、Cの順に入れたとき、スタックはC、B、Aの順に、キューはA、B、Cの順に取り出すことを比較した図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
