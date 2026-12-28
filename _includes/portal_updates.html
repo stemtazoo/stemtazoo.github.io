@@ -1,0 +1,38 @@
+{% assign fresh_updates = site.data.home_updates %}
+{% if include.category %}
+  {% assign fresh_updates = fresh_updates | where: "category", include.category %}
+{% endif %}
+<section class="fresh-section home-updates" aria-labelledby="home-updates-title" data-fresh-updates>
+  <h2 id="home-updates-title">新着・更新した学習記事</h2>
+  <p>新しく公開した記事と、内容を大きく見直した記事を紹介します。</p>
+  {% unless include.category %}
+  <div class="fresh-filter" data-fresh-filter hidden role="group" aria-label="学習記事の分野">
+    <button type="button" data-category="all" aria-pressed="true">すべて</button>
+    <button type="button" data-category="G検定" aria-pressed="false">G検定</button>
+    <button type="button" data-category="DS検定" aria-pressed="false">DS検定</button>
+    <button type="button" data-category="FE試験" aria-pressed="false">FE試験</button>
+    <button type="button" data-category="SG試験" aria-pressed="false">SG試験</button>
+  </div>
+  <p class="fresh-meta" data-fresh-count role="status" aria-live="polite">{{ fresh_updates.size }}件を表示中</p>
+  {% endunless %}
+  {% if fresh_updates.size > 0 %}
+  <ul class="fresh-grid fresh-update-list">
+    {% for update in fresh_updates %}
+      {% assign fresh_article = site.pages | where: "url", update.url | first %}
+      <li class="fresh-card fresh-update" data-category="{{ update.category | escape }}">
+        {% if fresh_article.image.path and fresh_article.image.width and fresh_article.image.height %}
+        <img class="fresh-thumb" src="{{ fresh_article.image.path | relative_url | escape }}" width="{{ fresh_article.image.width }}" height="{{ fresh_article.image.height }}" alt="" loading="lazy" decoding="async">
+        {% endif %}
+        <div class="fresh-update-body">
+          <p class="fresh-meta"><span class="fresh-label">{{ update.category | escape }}</span> {{ update.kind | escape }} <time datetime="{{ update.date }}">{{ update.date }}</time></p>
+          <h3><a href="{{ update.url | relative_url }}">{{ update.title | escape }}</a></h3>
+          <p>{{ update.summary | escape }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>現在紹介中の記事はありません。分野別の記事一覧やサイト内検索をご利用ください。</p>
+  {% endif %}
+  <p><a href="{{ '/search/' | relative_url }}">学習記事をサイト内検索で探す</a></p>
+</section>

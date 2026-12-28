@@ -1,0 +1,28 @@
+# 発表日・更新日と当サイトの確認日を分ける。
+- exams: [fe, sg]
+  label: "FE・SG"
+  date: "2026-12-23"
+  date_label: "公式更新"
+  checked_on: "2026-12-28"
+  title: "年末年始のCBT試験一時休止・再開予定"
+  summary: "申込開始と試験再開の予定日は異なります。受験日を確認して準備しましょう。"
+  source_label: "IPAの実施予定"
+  source_url: "https://www.ipa.go.jp/shiken/2026/cbt-202701-yotei.html"
+- exams: [fe, sg]
+  label: "FE・SG"
+  date: "2026-12-22"
+  date_label: "公式発表"
+  checked_on: "2026-12-28"
+  title: "2027年度以降の新試験制度"
+  summary: "2027年4月以降は新試験制度で実施されます。1月のCBT再開とは別の変更です。"
+  source_label: "IPAの制度案内"
+  source_url: "https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html"
+- exams: [gk]
+  label: "G検定"
+  date: "2026-11-13"
+  date_label: "公式発表"
+  checked_on: "2026-12-28"
+  title: "2027年第1回G検定の受験案内"
+  summary: "オンライン試験と会場試験で受験日・申込方法が異なります。"
+  source_label: "JDLAの発表"
+  source_url: "https://www.jdla.org/news/20261113001/"
