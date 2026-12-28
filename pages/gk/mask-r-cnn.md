@@ -6,12 +6,21 @@ permalink: /gk/mask-r-cnn/
 tags: [gk, cnn, neural_network]
 gk_section: ディープラーニングの応用例/画像認識/マルチタスク学習
 gk_order: 1
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/mask-r-cnn.png
+  width: 1200
+  height: 630
+  alt: "Faster R-CNNが位置とクラスを枠で示すのに対し、Mask R-CNNはピクセル単位のマスクまで出力して個体を分けることを比較した図。"
 ---
 
 ## まず結論
 - **Mask R-CNN** とは、「物体検出（位置・クラス）」に加えて**ピクセル単位のマスク（形状）まで出力できるモデル**である  
 - G検定では **Faster R-CNNとの違い** や **セマンティックセグメンテーションとの区別** がよく問われる
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/mask-r-cnn.png" width="1200" height="630" loading="lazy" decoding="async" alt="Faster R-CNNが位置とクラスを枠で示すのに対し、Mask R-CNNはピクセル単位のマスクまで出力して個体を分けることを比較した図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ---
 
