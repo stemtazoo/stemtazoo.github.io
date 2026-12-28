@@ -6,7 +6,12 @@ permalink: /gk/rmsprop/
 tags: [gk, neural_network, optimization]
 gk_section: ディープラーニングの概要/最適化手法
 gk_order: 7
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/rmsprop.png
+  width: 1200
+  height: 630
+  alt: "AdaGradが勾配二乗を累積し続けて学習率が小さくなり続けるのに対し、RMSpropは勾配二乗の指数移動平均で古い勾配の影響を弱めながら歩幅を調整することを比較した図。"
 ---
 
 ## まず結論
@@ -16,6 +21,10 @@ RMSprop（Root Mean Square Propagation）は、**勾配の二乗の指数移動�
 AdaGradは過去の勾配二乗を足し続けますが、RMSpropは古い勾配二乗の影響を徐々に弱めます。そのため、最近の勾配が小さくなったとき、実効学習率が回復することがあります。
 
 G検定では「二乗の累積」ならAdaGrad、「二乗の指数移動平均」ならRMSprop、と判断します。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/rmsprop.png" width="1200" height="630" loading="lazy" decoding="async" alt="AdaGradが勾配二乗を累積し続けて学習率が小さくなり続けるのに対し、RMSpropは勾配二乗の指数移動平均で古い勾配の影響を弱めながら歩幅を調整することを比較した図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
