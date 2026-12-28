@@ -6,7 +6,12 @@ permalink: /gk/adam/
 tags: [gk, neural_network, optimization]
 gk_section: ディープラーニングの概要/最適化手法
 gk_order: 9
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/adam.png
+  width: 1200
+  height: 630
+  alt: "Adamが勾配の平均的な方向を表す1次モーメント（Momentum系）と、勾配二乗の移動平均を表す2次モーメント（RMSprop系）の両方を使って更新することを示す図。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、
 - **両方使う → Adam**
 
 と切り分けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/adam.png" width="1200" height="630" alt="Adamが勾配の平均的な方向を表す1次モーメント（Momentum系）と、勾配二乗の移動平均を表す2次モーメント（RMSprop系）の両方を使って更新することを示す図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
