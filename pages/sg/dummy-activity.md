@@ -5,7 +5,7 @@ title: ダミー作業とは？PERT図で依存関係を表すための作業【
 description: ダミー作業は、PERT図やアローダイアグラムで作業の依存関係だけを表すための仮の作業です。SG試験で迷いやすい実作業や所要日数との違いを整理します。 試験対策として重要語の定義・具体例・よくある誤解をまとめ、短時間で復習できるように整理しています。
 permalink: /sg/dummy-activity/
 tags: [sg, sg-management, project_management]
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-28
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/dummy-activity.png
   width: 1731
@@ -294,5 +294,10 @@ SG試験では、ダミー作業の存在に惑わされず、**実際に日数�
 - クリティカルパスや全体日数を求めるとき、ダミー作業の日数は加算しません。
 - ただし、作業順序を読むうえでは、ダミー作業の依存関係を確認する必要があります。
 - SG試験では、**日数には足さないが、関係は読む**と覚えると判断しやすいです。
+
+📌 **Instagramでも5枚のカルーセルで復習できます。**  
+[ダミー作業｜SG試験対策カルーセルを見る](https://www.instagram.com/p/DhfCuZCjI8-/)
+
+---
 
 {% include sg_article_footer.html %}

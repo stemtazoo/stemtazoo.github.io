@@ -6,7 +6,7 @@ permalink: /gk/confusion-matrix/
 tags: [gk, 機械学習, 評価指標, 頻出]
 gk_section: 機械学習の概要/モデルの選択・評価/分類の評価指標
 gk_order: 1
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-28
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/confusion-matrix.png"
   width: 1200
@@ -208,5 +208,10 @@ Falseは、**予測が外れた**ことを表します。
 - **FN＝見逃し**
 - 行・列の位置ではなく「実際／予測」のラベルを見る
 - 多くの分類評価指標を理解する土台になる
+
+📌 **Instagramでも5枚のカルーセルで復習できます。**  
+[混同行列｜G検定対策カルーセルを見る](https://www.instagram.com/p/Dhe9V-cj7So/)
+
+---
 
 {% include gk_article_footer.html %}
