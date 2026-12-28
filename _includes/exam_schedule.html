@@ -1,0 +1,25 @@
+<section class="fresh-section fresh-schedule" aria-labelledby="fresh-schedule-title">
+  <h2 id="fresh-schedule-title">試験日程・申込情報</h2>
+  <p>公式情報の確認時点の予定です。実際の申込状況は公式サイトをご確認ください。</p>
+  <div class="fresh-grid">
+    {% for schedule in site.data.exam_schedule %}
+      {% if include.exam == nil or schedule.exams contains include.exam %}
+      <article class="fresh-card">
+        {% unless include.exam %}<p class="fresh-label">{{ schedule.label | escape }}</p>{% endunless %}
+        <h3>{{ schedule.title | escape }}</h3>
+        <dl class="fresh-dates">
+          {% for item in schedule.items %}
+          <div>
+            <dt>{{ item.label | escape }}</dt>
+            <dd>{{ item.value | escape }}{% if item.past_after %}<span class="fresh-meta" data-past-after="{{ item.past_after | escape }}"></span>{% endif %}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+        <p>{{ schedule.note | escape }}</p>
+        <p class="fresh-meta">確認日：<time datetime="{{ schedule.checked_on }}">{{ schedule.checked_on }}</time> <span data-review-on="{{ schedule.review_on | escape }}"></span></p>
+        <a href="{{ schedule.source_url | escape }}">{{ schedule.source_label | escape }}</a>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

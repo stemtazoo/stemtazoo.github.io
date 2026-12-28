@@ -186,8 +186,14 @@ gk_sections:
   - title: "チートシート（試験直前）"
 
   - title: "ひっかけ問題集"
-last_modified_at: 2026-09-25
+last_modified_at: 2026-12-28
 ---
+
+<link rel="stylesheet" href="{{ '/assets/css/portal-freshness.css' | relative_url }}">
+<script src="{{ '/assets/js/portal-freshness.js' | relative_url }}" defer></script>
+
+{% include exam_schedule.html exam="gk" %}
+{% include exam_news.html exam="gk" %}
 
 <div class="portal-card-grid">
   <section class="portal-card">
@@ -229,6 +235,8 @@ last_modified_at: 2026-09-25
 - 試験直前：**チートシート → ひっかけ問題集**
 
 ---
+
+{% include portal_updates.html category="G検定" %}
 
 ## 目次
 

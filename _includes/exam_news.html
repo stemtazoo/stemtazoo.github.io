@@ -1,0 +1,23 @@
+{% assign fresh_news_count = 0 %}
+{% for news in site.data.exam_news %}
+  {% if include.exam == nil or news.exams contains include.exam %}
+    {% assign fresh_news_count = fresh_news_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+{% if fresh_news_count > 0 %}
+<section class="fresh-section" aria-labelledby="fresh-news-title">
+  <h2 id="fresh-news-title">試験のお知らせ</h2>
+  <ul class="fresh-news-list">
+    {% for news in site.data.exam_news %}
+      {% if include.exam == nil or news.exams contains include.exam %}
+      <li>
+        <p class="fresh-meta"><span class="fresh-label">{{ news.label | escape }}</span> <time datetime="{{ news.date }}">{{ news.date }}</time> {{ news.date_label | escape }}</p>
+        <a class="fresh-news-title" href="{{ news.source_url | escape }}">{{ news.title | escape }}（{{ news.source_label | escape }}）</a>
+        <p>{{ news.summary | escape }}</p>
+        <p class="fresh-meta">確認日：<time datetime="{{ news.checked_on }}">{{ news.checked_on }}</time></p>
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
