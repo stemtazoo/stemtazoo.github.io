@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ISO・JIS・ANSI・IEEEの違いとは？国際規格と国内規格を整理【基本情報技術者試験】
-description: ISO・JIS・ANSI・IEEEは、どの範囲・組織の規格かで切り分けます。世界共通の国際規格はISO、日本の国家規格はJIS、米国の国家規格はANSI、電気・電子・情報通信分野の標準はIEEEです。問題文の「国際的に採用」などの手がかりからFE試験の選択肢を判断する方法を整理します。
+description: ISO・JIS・ANSI・IEEEの違いを、国際規格・日本・米国・電気電子分野という判断軸で整理し、基本情報技術者試験の選択肢を切るポイントを解説します。
 permalink: /fe/international-standards/
 tags: [fe, fe-strategy, standardization, iso, jis]
 fe_section: ストラテジ系
 fe_subsection: 企業と法務
 fe_order: 40
 date: 2026-08-16
-last_modified_at: 2026-12-28
+last_modified_at: 2026-11-02
 ---
 
 ## まず結論

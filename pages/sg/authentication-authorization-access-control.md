@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "認証・認可・アクセス制御の違いとは？役割の切り分けを整理【SG試験】"
-description: "認証は誰かを確認し、認可は何ができるかを決め、アクセス制御は決めた権限どおりに通すか拒否する仕組みです。ログインできることと利用権限があることの違いを、ID・パスワードによる本人確認、管理者だけ編集可という許可、実行時のアクセス拒否の例でSG試験向けに整理します。"
+description: "認証は本人確認、認可は許可判断、アクセス制御は実際の制限として整理し、ログインできることと利用権限があることの違いを確認します。ID確認、権限付与、アクセス拒否のどれを問うかで、SGの典型的なひっかけを防ぎます。"
 permalink: /sg/authentication-authorization-access-control/
 next: /sg/id-management/
 tags: [sg, sg-security-measures, access_control, crypto_auth]
-last_modified_at: 2026-12-28
+last_modified_at: 2026-06-30
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: CPUはどうやって命令を実行する？主記憶・レジスタ・命令語の全体像【基本情報技術者試験】
-description: CPUが主記憶のプログラムを実行する流れを、プログラム記憶方式、プログラムカウンタ、命令レジスタ、命令語、アドレス指定、命令実行サイクル、クロックの関係から一枚の地図として整理します。
+description: "CPUが1命令を実行する流れを、主記憶からの命令フェッチ、解読、オペランドの読出し、実行の順につなげて整理します。次の命令位置を管理するプログラムカウンタ（PC）と命令を保持する命令レジスタ（IR）の違い、アドレス指定方式やクロックの役割を一枚の地図として確認します。"
 permalink: /fe/cpu-execution-overview/
 tags: [fe, fe-technology, computer-architecture, cpu]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 8
 date: 2026-10-07
-last_modified_at: 2026-10-07
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

@@ -1,12 +1,12 @@
 ---
 layout: page
 title: Bag of Words（BoW）とは？【文章の数値化手法｜G検定対策】
-description: Bag of Wordsを、文書を語彙ごとの出現回数ベクトルで表す基本的な特徴量表現として整理します。語順と文脈を失う理由、疎な高次元ベクトルになる特徴、TF-IDF・n-gram・Word2Vec・BERTとの違いをG検定向けに確認します。
+description: "Bag of Words（BoW）は、語彙ごとの単語の出現回数や有無で文書を数値ベクトルにする手法です。語順だけが異なる文章が同じベクトルになる例や、AI・学ぶ・Pythonの3語を数える表から、疎な高次元表現の特徴とTF-IDF、n-gram、Word2Vec、BERTとの違いを整理します。"
 permalink: /gk/bag-of-words/
 tags: [gk, nlp, machine_learning]
 gk_section: ディープラーニングの応用例/自然言語処理
 gk_order: 3
-last_modified_at: 2026-08-21
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

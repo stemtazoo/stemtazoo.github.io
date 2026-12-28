@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 必要条件・十分条件・必要十分条件とは？「ならば」の向きで切り分ける【基本情報技術者試験】
-description: 必要条件と十分条件は、「AならばB」がどちら向きに成り立つかで判断します。AならばBなら、AはBの十分条件、BはAの必要条件です。正方形と四角形の例や集合関係、反例の探し方から、逆向きも成り立つ必要十分条件との違いや反例の確認手順をFE試験向けに整理します。
+description: 必要条件、十分条件、必要十分条件の違いを、「AならばB」の向き、集合関係、反例の探し方から整理します。FE試験で条件を過不足なく判断するための手順も解説します。
 permalink: /fe/necessary-and-sufficient-condition/
 tags: [fe, fe-technology, basic-theory, logic]
 fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 20
 date: 2026-06-24
-last_modified_at: 2026-12-28
+last_modified_at: 2026-07-29
 ---
 
 ## まず結論

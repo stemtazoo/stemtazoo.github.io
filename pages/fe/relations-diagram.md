@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 連関図法とは？特性要因図・親和図法・PDPC法との違い【基本情報技術者試験】
-description: 連関図法を「複雑に絡み合う事象の因果関係や相互関係を矢印で整理する手法」として解説し、特性要因図、親和図法、PDPC法、系統図法との違いを科目Aの選択肢から判断する視点をまとめます。
+description: "連関図法は、複数の原因や結果が絡み合う問題を、事象間の因果関係を示す矢印で整理する手法です。開発の遅れ、テスト不足、品質低下、手戻りが互いに影響する例から問題解決の糸口を探します。一つの結果の原因を魚の骨状に表す特性要因図や親和図法との違いも確認します。"
 permalink: /fe/relations-diagram/
 tags: [fe, fe-management, service-management, qc-tools]
 fe_section: マネジメント系
 fe_subsection: サービスマネジメント
 fe_order: 35
 date: 2026-07-23
-last_modified_at: 2026-07-23
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

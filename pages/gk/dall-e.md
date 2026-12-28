@@ -1,12 +1,12 @@
 ---
 layout: page
 title: DALL·E（テキストから画像を生成するモデル）とは？G検定対策
-description: DALL-Eをテキストから画像を生成するマルチモーダル生成AIとして整理します。画像生成モデル、プロンプトとの関係、G検定で問われる代表例を確認できます。本文では、基本定義、代表例、関連用語との違い、G検定で問われやすい観点まで短時間で復習できます。
+description: "DALL·Eは、自然言語の指示から新しい画像を生成するマルチモーダルAIです。「宇宙を飛ぶ柴犬」のような文章を入力して画像を作る例から、画像と文章の対応を評価するCLIPや画像の説明文を生成するBLIPとの役割の違いを整理し、G検定で入力・出力・目的から判断します。"
 permalink: /gk/dall-e/
 tags: [gk, neural_network, attention]
 gk_section: ディープラーニングの応用例/マルチモーダル/代表タスク・生成
 gk_order: 2
-last_modified_at: 2026-08-27
+last_modified_at: 2026-12-28
 
 ---
 

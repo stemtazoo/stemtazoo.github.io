@@ -1,12 +1,12 @@
 ---
 layout: page
 title: AdaGradとは？勾配二乗を累積する最適化手法【G検定】
-description: "AdaGradは、各パラメータについて過去の勾配の二乗を累積し、実効的な学習率を調整する最適化手法です。更新が多い方向では歩幅を小さくし、少ない方向では比較的大きな歩幅を残す仕組みと、疎な特徴量に向く理由、学習率が小さくなり続ける弱点をG検定向けに整理します。"
+description: "AdaGradを、パラメータごとに過去の勾配二乗を累積し、実効学習率を調整する最適化手法として整理します。疎な特徴量に向く理由、学習率が小さくなり続ける弱点、RMSpropとの違いをG検定向けに確認します。"
 permalink: /gk/adagrad/
 tags: [gk, neural_network, optimization]
 gk_section: ディープラーニングの概要/最適化手法
 gk_order: 6
-last_modified_at: 2026-12-28
+last_modified_at: 2026-09-26
 ---
 
 ## まず結論

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 特許・実用新案・意匠・著作権の違い｜何を保護する権利か【基本情報技術者試験】
-description: 特許・実用新案・意匠・著作権を「発明」「物品の形状・構造」「デザイン」「創作的な表現」の違いから整理し、FE試験で定義文から保護対象を見分ける判断軸を解説します。
+description: "特許・実用新案・意匠・著作権は、何を保護する制度かで区別できます。新しい機械を例に、動作原理などの発明、部品の形状・構造の工夫、外観のデザイン、取扱説明書やソフトウェアの創作的な表現を対応付けます。自然法則や物品などの定義文からFE科目Aの選択肢を判断します。"
 permalink: /fe/intellectual-property-rights-comparison/
 tags: [fe, fe-strategy, legal-affairs, intellectual-property]
 fe_section: ストラテジ系
 fe_subsection: 法務
 fe_order: 30
 date: 2026-08-11
-last_modified_at: 2026-11-07
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CPUスケジューリングとは？優先度とI/O待ちから遊休時間を求める方法【基本情報技術者試験】
-description: CPUスケジューリングは、複数のタスクのうち次にCPUを割り当てるタスクを決める仕組みです。優先度と実行可能状態、I/O待ちをタイムチャートで追い、実行できるタスクがない遊休時間の求め方を確認します。待ち時間や応答時間との違いもFE試験向けに整理します。
+description: CPUスケジューリングを、優先度、実行可能状態、I/O待ち、CPUの遊休時間という観点から整理し、タイムチャート問題の解き方をわかりやすく解説します。
 permalink: /fe/cpu-scheduling-idle-time/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cpu-scheduling-idle-time.png
@@ -13,7 +13,7 @@ fe_section: テクノロジ系
 fe_subsection: オペレーティングシステム
 fe_order: 80
 date: 2026-07-13
-last_modified_at: 2026-12-28
+last_modified_at: 2026-11-27
 related_articles:
   - /fe/cpu-scheduling/
   - /fe/preemptive-scheduling/

@@ -3,9 +3,9 @@ layout: page
 permalink: /sg/dns-amplification-attack/
 tags: [sg, sg-security-measures, threat_vulnerability, network]
 date: 2026-05-06
-description: "DNSアンプ攻撃は、送信元IPアドレスを被害者に偽装し、小さな問い合わせから大きなDNS応答を発生させて被害者へ集中させるDDoS攻撃です。第三者のサーバから応答させる反射と、応答で通信量を増やす増幅を分け、再帰問い合わせの制限など対策の判断基準をSG試験向けに整理します。"
+description: "DNSへの問い合わせの送信元を偽装し、大きな応答を被害者へ集中させる攻撃を整理します。反射と増幅の違い、オープンリゾルバの再帰問い合わせ制限、公開が必要な権威DNSとの区別から、DNSSECや負荷分散では代替できない対策を判断します。"
 title: "DNSアンプ・リフレクター攻撃とは？反射と増幅の仕組みと対策【SG試験】"
-last_modified_at: 2026-12-28
+last_modified_at: 2026-10-20
 ---
 
 ## まず結論

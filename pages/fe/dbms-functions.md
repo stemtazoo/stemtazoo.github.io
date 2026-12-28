@@ -1,14 +1,14 @@
 ---
 layout: page
 title: DBMSとは？データベース管理システムの主要機能と役割【基本情報技術者試験】
-description: DBMSは、多数の利用者がデータベースを安全かつ整合性を保って使えるよう、データの定義・検索・更新、アクセス管理、同時実行制御、障害回復を行うソフトウェアです。設備台帳を複数部署で使う例から、データベース・DBA・SQLとの役割の違いをFE科目A向けに整理します。
+description: DBMSの定義・保全・機密保護・同時実行制御・障害回復の違いを、スキーマと主キー制約の設定・検査を例に整理。DBA・SQLとの違いもFE科目A向けに解説します。
 permalink: /fe/dbms-functions/
 tags: [fe, fe-technology, database, rdbms]
 fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 25
 date: 2026-11-04
-last_modified_at: 2026-12-28
+last_modified_at: 2026-11-14
 related_articles:
   - /fe/database-schema/
   - /fe/database-consistency/

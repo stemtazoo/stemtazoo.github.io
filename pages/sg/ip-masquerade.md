@@ -1,10 +1,10 @@
 ---
 layout: page
 title: IPマスカレードとは？1つのグローバルIPで複数端末を接続する仕組み【SG試験】
-description: IPマスカレードは、1つのグローバルIPアドレスで複数の端末をインターネットに接続する仕組みです。NATやNAPTとの違い、SG試験でのひっかけポイントを整理します。 試験対策として重要語の定義・具体例・よくある誤解をまとめ、短時間で復習できるように整理しています。
+description: "IPマスカレードは、複数の内部端末が1つのグローバルIPアドレスを共有するため、IPアドレスとポート番号を対応付ける仕組みです。代表電話と内線番号の例から応答を正しい端末へ戻す流れを理解し、NAT・NAPTとの関係や暗号化・ウイルス対策ではない点を確認します。"
 permalink: /sg/ip-masquerade/
 tags: [sg, sg-technology, network, unauthorized_access]
-last_modified_at: 2026-06-04
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

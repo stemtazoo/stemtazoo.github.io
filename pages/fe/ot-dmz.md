@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 制御ネットワークのDMZとは？OTと情報ネットワークを分離する考え方【基本情報技術者試験】
-description: 制御ネットワーク（OT）と情報ネットワーク（IT）の間にDMZを置き、直接通信を避けて影響の波及を抑える考え方を整理します。センサーやコントローラは制御側、更新ファイルを配布するパッチ管理サーバはDMZ候補という配置の判断基準を、FE試験向けに具体例で確認します。
+description: 制御ネットワークと情報ネットワークの間に置くDMZについて、どの機器をDMZに配置するかを基本情報技術者試験向けに整理します。
 permalink: /fe/ot-dmz/
 tags: [fe, fe-technology, security, network, ot]
 fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 43
 date: 2026-09-17
-last_modified_at: 2026-12-28
+last_modified_at: 2026-09-17
 ---
 
 ## 1. まず結論

@@ -1,12 +1,12 @@
 ---
 layout: page
 title: トピックモデル（Topic Model）とは？G検定対策
-description: "トピックモデルは、文書集合に潜む話題を単語の出現パターンから推定する教師なし学習です。1文書を経済60%・政治30%・国際10%のような複数トピックの混合で表し、各トピックを単語の確率分布で表す考え方と、代表例LDAや文書分類との違いをG検定向けに整理します。"
+description: "トピックモデルを、各文書を複数トピックの混合、各トピックを単語の確率分布として表す教師なし学習として整理します。LDA、文書クラスタリング、文書分類、感情分析との違いをG検定の判断軸で確認します。"
 permalink: /gk/topic-model/
 tags: [gk, nlp, unsupervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/トピックモデル
 gk_order: 1
-last_modified_at: 2026-12-28
+last_modified_at: 2026-08-26
 ---
 
 ## まず結論

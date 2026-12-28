@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 非機能要件とは？機能要件・業務要件との違い【基本情報技術者試験】
-description: 非機能要件を「品質・水準・制約」、機能要件を「システムが行う具体的な動作」として整理し、警告表示や応答時間、稼働率、復旧時間などを科目Aで切り分ける判断基準を解説します。
+description: "非機能要件は、システムの品質水準や技術・運用上の制約を定める要件です。オンラインショップの例で、商品を検索できることは機能要件、検索結果を2秒以内に表示することは非機能要件として比較します。警告表示、復旧時間、開発標準などからFE科目Aの選択肢を判断します。"
 permalink: /fe/non-functional-requirements/
 tags: [fe, fe-strategy, requirements-definition]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 80
 date: 2026-07-17
-last_modified_at: 2026-09-20
+last_modified_at: 2026-12-28
 ---
 
 ## まず結論

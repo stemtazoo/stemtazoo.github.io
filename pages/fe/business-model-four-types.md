@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 業務モデルの4種類とは？現物理・現論理・新論理・新物理の見分け方【基本情報技術者試験】
-description: 業務モデルの現物理・現論理・新論理・新物理は、「現状か将来か」と「業務の本質か実現方法か」の2軸で見分けます。休暇申請を例に、紙の申請書、申請と承認、残日数確認、Web画面とデータベース記録を対応付け、FE科目Aで選択肢を切り分ける判断手順を整理します。
+description: 業務モデルの現物理・現論理・新論理・新物理を、現状と将来、業務の本質と実現方法の2軸で比較。休暇申請の例と選択肢の切り分けでFE科目A対策を行います。
 permalink: /fe/business-model-four-types/
 tags: [fe, fe-strategy, system-strategy, business-model]
 fe_section: ストラテジ系
 fe_subsection: システム戦略
 fe_order: 96
 date: 2026-10-16
-last_modified_at: 2026-12-28
+last_modified_at: 2026-10-17
 ---
 
 ## まず結論
