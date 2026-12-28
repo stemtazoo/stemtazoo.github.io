@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: セキュリティ
 fe_order: 90
 date: 2026-08-02
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/public-key-cryptography.png
+  width: 1200
+  height: 630
+  alt: 送信者が受信者の公開鍵で暗号化し、受信者だけが秘密鍵で復号する公開鍵暗号方式の流れを示す図。
 ---
 
 ## まず結論
@@ -33,6 +38,10 @@ last_modified_at: 2026-09-23
 基本情報技術者試験では、次の一文で切り分けます。
 
 > **公開鍵と暗号アルゴリズムは公開し、秘密鍵だけを秘密にする。**
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/public-key-cryptography.png" width="1200" height="630" loading="lazy" decoding="async" alt="送信者が受信者の公開鍵で暗号化し、受信者だけが秘密鍵で復号する公開鍵暗号方式の流れを示す図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
