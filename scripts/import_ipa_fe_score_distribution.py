@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
+from ipa_statistics_page import mark_updated
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "https://www.ipa.go.jp/shiken/reports/toukei_fe.html"
@@ -213,7 +214,9 @@ def archive_candidate(output, old, data, exam="FE"):
 
 def update(html=None, expected_period=None, apply=False, verify_current=False, output=None, exam="FE"):
     """Use already retrieved exam HTML when called by adaptive scheduling."""
-    output = output_path(exam) if output is None else output
+    # A custom output is a detached export, not a statistics page update.
+    site_output = output is None
+    output = output_path(exam) if site_output else output
     source = discover(download(page_url(exam), 2_000_000).decode("utf-8") if html is None else html, exam)
     data = parse(extract(download(source, 2_000_000)), source, exam)
     validate_json(data, expected_period, exam)
@@ -226,10 +229,18 @@ def update(html=None, expected_period=None, apply=False, verify_current=False, o
         raise ValueError("PDF differs from committed JSON")
     path, history = archive_candidate(output, old, data, exam)
     if apply:
-        if not path.exists() or json.loads(path.read_text(encoding="utf-8")) != history:
+        history_changed = not path.exists() or json.loads(path.read_text(encoding="utf-8")) != history
+        data_changed = data != old
+        page = ROOT / "pages" / exam.lower() / "statistics.md"
+        updated = None
+        if site_output and (history_changed or data_changed):
+            updated = mark_updated(page.read_text(encoding="utf-8"))
+        if history_changed:
             path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        if data != old:
+        if data_changed:
             output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if updated is not None:
+            page.write_text(updated, encoding="utf-8")
     return data
 
 
