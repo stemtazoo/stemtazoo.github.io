@@ -1,5 +1,8 @@
 import json
 import unittest
+from datetime import date
+from functools import partial
+from ipa_statistics_page import mark_updated
 from import_ipa_fe_score_distribution import discover, parse, update, validate_json, validate_history, archive_candidate
 from unittest.mock import patch
 from pathlib import Path
@@ -165,6 +168,32 @@ class TestSGImport(unittest.TestCase):
             self.assertEqual(json.loads(history_path.read_text())["months"], [SG_DATA, result])
             validate_history(json.loads(history_path.read_text()), result, "SG")
 
+
+class TestSiteScoreDate(unittest.TestCase):
+    def test_site_score_updates_only_on_real_changes(self):
+        for exam, old, source, text in (("FE", DATA, SOURCE, TEXT), ("SG", SG_DATA, SG_SOURCE, SG_TEXT)):
+            with self.subTest(exam=exam), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                output = root / "data/ipa-score-distribution" / exam.lower() / "latest.json"
+                output.parent.mkdir(parents=True)
+                output.write_text(json.dumps(old), encoding="utf-8")
+                output.with_name("history.json").write_text(json.dumps({"schema_version":1, "exam":exam, "months":[old]}), encoding="utf-8")
+                page = root / "pages" / exam.lower() / "statistics.md"
+                page.parent.mkdir(parents=True)
+                original = "---\ndate: 2026-12-03\nlast_modified_at: 2026-12-04\n---\nbody\n"
+                page.write_text(original, encoding="utf-8")
+                with patch("import_ipa_fe_score_distribution.ROOT", root), patch("import_ipa_fe_score_distribution.download", return_value=b"pdf"), patch("import_ipa_fe_score_distribution.extract", return_value=text) as extract, patch("import_ipa_fe_score_distribution.mark_updated", wraps=partial(mark_updated, day=date(2026,12,28))) as stamp:
+                    update(html=f'<a href="{source}">PDF</a>', expected_period="2026-10", apply=True, exam=exam)
+                    self.assertEqual(page.read_text(encoding="utf-8"), original)
+                    stamp.assert_not_called()
+                    new_source = source.replace("202610", "202611")
+                    extract.return_value = text.replace("8年10月分", "8年11月分").replace("8年11月20日", "8年12月20日")
+                    update(html=f'<a href="{new_source}">PDF</a>', expected_period="2026-11", apply=False, exam=exam)
+                    self.assertEqual(page.read_text(encoding="utf-8"), original)
+                    stamp.assert_not_called()
+                    update(html=f'<a href="{new_source}">PDF</a>', expected_period="2026-11", apply=True, exam=exam)
+                    self.assertEqual(page.read_text(encoding="utf-8"), mark_updated(original,date(2026,12,28)))
+                    stamp.assert_called_once()
 
 if __name__ == "__main__":
     unittest.main()

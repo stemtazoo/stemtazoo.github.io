@@ -6,7 +6,7 @@ permalink: /fe/statistics/
 tags: [fe-statistics]
 article_toc: true
 date: 2026-12-03
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-28
 ---
 
 基本情報技術者試験（FE）の合格率はどのくらい？ 年度や月、年齢、経験年数、都道府県、勤務先、業務によってどのような違いがあるのでしょうか。このページでは、IPAが公表する2023年度以降の統計を独自に集計・グラフ化しています。

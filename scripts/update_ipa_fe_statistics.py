@@ -11,6 +11,7 @@ from urllib.request import urlopen
 import check_ipa_fe_statistics as checks
 import import_ipa_fe_statistics as importer
 from check_ipa_fe_statistics import validate
+from ipa_statistics_page import mark_updated
 from import_ipa_fe_statistics import KINDS, build, load_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +104,8 @@ def update(exam, apply=False, links=None):
     updated, count = re.subn(r"(?ms)^## 年度別の基本統計[^\n]*\n.*?(?=^## 集計方法と注意点)", lambda _: static_table(monthly), content)
     if count != 1:
         raise ValueError("Static table marker changed")
+    # Only a changed, applied data candidate may advance the page date.
+    updated = mark_updated(updated)
     manifest = ROOT / "docs" / ("ipa-statistics-" + slug + "-" + monthly["as_of"].replace("-", "") + ".sha256")
     for p, raw in payloads.items():
         p.write_bytes(raw)
