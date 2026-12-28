@@ -28,9 +28,9 @@
 
 学習記事の更新すべてにホーム掲載を義務付けない。読者が次に読む価値がある記事を選ぶ。
 
-## ポータルの鮮度維持（HOME・GK先行）
+## ポータルの鮮度維持（HOME・4試験）
 
-- HOME と GK の共通表示は `_includes/portal_updates.html`、`exam_news.html`、`exam_schedule.html`。残りの3試験へは先行表示の確認後に展開する。分類一覧・既存導線を維持する。
+- HOME と4試験トップの共通表示は `_includes/portal_updates.html`、`exam_news.html`、`exam_schedule.html`。HOMEは全分野、各試験は対応する分類・試験の情報だけを表示する。該当する公式告知がなければその欄は表示しない。掲載記事が少ない場合も架空の更新や古い記事で水増ししない。分類一覧・既存導線を維持する。
 - 記事の更新と公式情報を分ける。統計の実データ更新・新規公開は記事紹介の候補、日付だけの修正は対象外。既存の統計・公式情報チェックや記事制作時に掲載価値のある候補を確認し、必要な場合は通常のレビューPRにデータ更新を含める。専用の追加スケジュールは作らない。
 - 掲載候補は現在の本文・front matter・実質的な変更履歴・保護条件を確認する。掲載日を記事更新日にせず、測定対象・対照への新規導線も影響を考慮して調整する。
 - `_data/exam_schedule.yml` は試験別の確認済み日程。 `exams` (gk/ds/fe/sg)、title、label、checked_on、review_on、source_label、source_url、items (label/value/任意のpast_after)、note を保持。期限はJST日付。past_after は明確に終了日がある場合だけ設定し、review_on は再確認が必要な日。予定日が過ぎても実施や受付開始を推定しない。

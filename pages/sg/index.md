@@ -4,9 +4,15 @@ title: 情報セキュリティマネジメント試験 学習まとめ
 description: 情報セキュリティマネジメント試験の学習入口として、頻出テーマ、分野別まとめ、直前復習をたどれる索引ページです。用語暗記だけでなく、目的・対象・責任範囲から選択肢を切る学習ルートを確認できます。関連ページへの導線もまとめています。初学者が分野をまたいで復習するときの起点になります。
 permalink: /sg/
 categories: [business]
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-28
 
 ---
+
+<link rel="stylesheet" href="{{ '/assets/css/portal-freshness.css' | relative_url }}">
+<script src="{{ '/assets/js/portal-freshness.js' | relative_url }}" defer></script>
+
+{% include exam_schedule.html exam="sg" %}
+{% include exam_news.html exam="sg" %}
 
 <div class="portal-card-grid">
   <section class="portal-card">
@@ -82,6 +88,8 @@ last_modified_at: 2026-09-24
 2. [リスク対応とは？4つの対処方法を整理](/sg/risk-response-cia/)
 3. [リスク対応の総合問題](/sg/risk-management-final-exercise/)
 4. [SG公式過去問](/sg/past/)
+
+{% include portal_updates.html category="SG試験" %}
 
 ## 分野別に探す
 
