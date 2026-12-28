@@ -6,7 +6,12 @@ permalink: /gk/cross-validation/
 tags: [gk, machine_learning, evaluation]
 gk_section: 機械学習の概要/モデルの選択・評価/データ分割・交差検証
 gk_order: 2
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-28
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/cross-validation.png
+  width: 1200
+  height: 630
+  alt: "データを5分割し、検証用グループを1つずつ入れ替えながら残りを学習用として5回評価し、結果を平均するk分割交差検証を示す図。"
 ---
 
 ## まず結論
@@ -18,6 +23,10 @@ G検定では、まず次を押さえます。
 > **交差検証 = モデル選択・性能見積もりのための検証**
 >
 > **テストデータ = 最後の最終評価用**
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/cross-validation.png" width="1200" height="630" loading="lazy" decoding="async" alt="データを5分割し、検証用グループを1つずつ入れ替えながら残りを学習用として5回評価し、結果を平均するk分割交差検証を示す図。" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
@@ -47,11 +56,16 @@ G検定では、まず次を押さえます。
 
 ### 学習・検証・テストの役割
 
-| データ | 主な役割 |
-|---|---|
-| 学習データ | モデルのパラメータを学習する |
-| 検証データ | モデル・ハイパーパラメータを選ぶ |
-| テストデータ | 最終性能を確認する |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="データの種類と主な役割">
+  <thead role="rowgroup">
+    <tr role="row"><th id="gk-cross-validation-role-c0" scope="col" role="columnheader">データ</th><th id="gk-cross-validation-role-c1" scope="col" role="columnheader">主な役割</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="gk-cross-validation-role-r0" scope="row" role="rowheader" headers="gk-cross-validation-role-c0">学習データ</th><td role="cell" headers="gk-cross-validation-role-r0 gk-cross-validation-role-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>モデルのパラメータを学習する</td></tr>
+    <tr role="row"><th id="gk-cross-validation-role-r1" scope="row" role="rowheader" headers="gk-cross-validation-role-c0">検証データ</th><td role="cell" headers="gk-cross-validation-role-r1 gk-cross-validation-role-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>モデル・ハイパーパラメータを選ぶ</td></tr>
+    <tr role="row"><th id="gk-cross-validation-role-r2" scope="row" role="rowheader" headers="gk-cross-validation-role-c0">テストデータ</th><td role="cell" headers="gk-cross-validation-role-r2 gk-cross-validation-role-c1"><span class="study-comparison__label" aria-hidden="true">主な役割</span>最終性能を確認する</td></tr>
+  </tbody>
+</table>
 
 交差検証をモデル選択に使う場合も、**最終テストデータは分けて残しておく**のが基本です。
 
