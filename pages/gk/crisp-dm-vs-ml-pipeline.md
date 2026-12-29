@@ -45,11 +45,9 @@ G検定では、
 - **CRISP-ML(Q)の視点**：同じ流れに加えて、センサー欠測などのデータ品質、誤警報（正常なのに警報）と見逃し（故障の兆候を検知できない）の許容水準、展開後の監視・保守まで、各工程のリスクと品質を管理します。
 - **MLパイプラインの視点**：センサーデータの取得 → 前処理 → 特徴量作成 → 学習 → 評価、という技術的な処理を再現可能な形でつなぎます。
 
-```text
-業務目的・プロジェクト全体の進め方   → CRISP-DM
-品質保証＋運用後の監視・保守まで     → CRISP-ML(Q)
-データ取得→前処理→学習→評価の連携   → MLパイプライン
-```
+- 業務目的・プロジェクト全体の進め方 → **CRISP-DM**
+- 品質保証＋運用後の監視・保守まで → **CRISP-ML(Q)**
+- データ取得 → 前処理 → 学習 → 評価の連携 → **MLパイプライン**
 
 同じプロジェクトでも、見ている範囲が違うことが分かります。
 
@@ -86,13 +84,13 @@ G検定では、
     <tr role="row">
       <th id="gk-crisp-compare-r3" scope="row" role="rowheader" headers="gk-crisp-compare-c0">運用・保守</th>
       <td role="cell" headers="gk-crisp-compare-r3 gk-crisp-compare-c1"><span class="study-comparison__label" aria-hidden="true">CRISP-DM</span>展開フェーズ内で監視・保守を計画する</td>
-      <td role="cell" headers="gk-crisp-compare-r3 gk-crisp-compare-c2"><span class="study-comparison__label" aria-hidden="true">CRISP-ML(Q)</span>**監視・保守が独立したフェーズ**</td>
+      <td role="cell" headers="gk-crisp-compare-r3 gk-crisp-compare-c2"><span class="study-comparison__label" aria-hidden="true">CRISP-ML(Q)</span><strong>監視・保守が独立したフェーズ</strong></td>
       <td role="cell" headers="gk-crisp-compare-r3 gk-crisp-compare-c3"><span class="study-comparison__label" aria-hidden="true">機械学習パイプライン</span>構成によって含めることがある</td>
     </tr>
     <tr role="row">
       <th id="gk-crisp-compare-r4" scope="row" role="rowheader" headers="gk-crisp-compare-c0">品質保証</th>
       <td role="cell" headers="gk-crisp-compare-r4 gk-crisp-compare-c1"><span class="study-comparison__label" aria-hidden="true">CRISP-DM</span>プロジェクト内で考慮できる</td>
-      <td role="cell" headers="gk-crisp-compare-r4 gk-crisp-compare-c2"><span class="study-comparison__label" aria-hidden="true">CRISP-ML(Q)</span>**各フェーズで明示的に扱う**</td>
+      <td role="cell" headers="gk-crisp-compare-r4 gk-crisp-compare-c2"><span class="study-comparison__label" aria-hidden="true">CRISP-ML(Q)</span><strong>各フェーズで明示的に扱う</strong></td>
       <td role="cell" headers="gk-crisp-compare-r4 gk-crisp-compare-c3"><span class="study-comparison__label" aria-hidden="true">機械学習パイプライン</span>パイプライン自体の中心概念ではない</td>
     </tr>
     <tr role="row">
