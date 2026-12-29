@@ -6,7 +6,12 @@ permalink: /gk/cnn/
 tags: [gk, neural_network, cnn]
 gk_section: ディープラーニングの要素技術/ネットワークの構成要素
 gk_order: 1
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/cnn.png
+  width: 1200
+  height: 630
+  alt: "入力画像の局所受容野に同じフィルタを適用する重み共有によって、局所パターンの反応を示す特徴マップを作るCNNの仕組みを示す図。"
 ---
 
 ## まず結論
@@ -22,6 +27,10 @@ G検定では、
 - 畳み込み
 
 を最優先で押さえます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/cnn.png" alt="入力画像の局所受容野に同じフィルタを適用する重み共有によって、局所パターンの反応を示す特徴マップを作るCNNの仕組みを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
