@@ -6,7 +6,12 @@ permalink: /gk/regularization/
 tags: [gk, neural_network, regularization]
 gk_section: ディープラーニングの概要/正則化
 gk_order: 1
-last_modified_at: 2026-08-22
+last_modified_at: 2026-12-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/regularization.png
+  width: 1200
+  height: 630
+  alt: "学習データに合わせすぎて細部まで丸暗記する過学習のギザギザした曲線と、複雑さへのペナルティで滑らかになり未知データにも対応しやすい正則化ありの曲線を比較した図。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、まず次を切り分けます。
 - **検証性能を見て学習を止める** → [Early Stopping](/gk/early-stopping/)
 
 > **目的は同じでも、どこへ作用するかが違う**と考えると整理しやすくなります。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/regularization.png" alt="学習データに合わせすぎて細部まで丸暗記する過学習のギザギザした曲線と、複雑さへのペナルティで滑らかになり未知データにも対応しやすい正則化ありの曲線を比較した図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
