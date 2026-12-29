@@ -6,7 +6,12 @@ permalink: /gk/word2vec/
 tags: [gk, nlp, machine_learning]
 gk_section: ディープラーニングの応用例/自然言語処理/分散表現
 gk_order: 4
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/word2vec.png
+  width: 1200
+  height: 630
+  alt: "the cat sleepsの例で、CBOWが周囲の語から中心語catを予測し、Skip-gramが中心語catから周囲の語を予測する、Word2Vecの2方式の予測方向の違いを示す図。"
 ---
 
 ## まず結論
@@ -19,6 +24,10 @@ G検定では次の2点を押さえます。
 
 - CBOW：**周囲 → 中心語**を予測
 - Skip-gram：**中心語 → 周囲**を予測
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/word2vec.png" alt="the cat sleepsの例で、CBOWが周囲の語から中心語catを予測し、Skip-gramが中心語catから周囲の語を予測する、Word2Vecの2方式の予測方向の違いを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 また、学習には文脈を使いますが、学習後は**同じ単語に基本的に同じベクトルを割り当てる静的表現**です。
 
