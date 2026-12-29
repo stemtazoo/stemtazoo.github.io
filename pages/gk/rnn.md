@@ -6,7 +6,12 @@ permalink: /gk/rnn/
 tags: [gk, neural_network, rnn]
 gk_section: ディープラーニングの要素技術/リカレントニューラルネットワーク (RNN)
 gk_order: 1
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/rnn.png
+  width: 1200
+  height: 630
+  alt: "時刻t-1、t、t+1へ隠れ状態を引き継ぎ、各時刻の入力と過去情報から次の隠れ状態を計算するRNNの仕組みを示す図。"
 ---
 
 ## まず結論
@@ -21,6 +26,10 @@ G検定では、
 - 勾配消失・勾配爆発
 
 を押さえます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/rnn.png" alt="時刻t-1、t、t+1へ隠れ状態を引き継ぎ、各時刻の入力と過去情報から次の隠れ状態を計算するRNNの仕組みを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
