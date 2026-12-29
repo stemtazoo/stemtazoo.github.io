@@ -6,7 +6,7 @@ permalink: /gk/activation-functions/
 tags: [gk, neural_network, activation]
 gk_section: ディープラーニングの概要/活性化関数
 gk_order: 1
-last_modified_at: 2026-11-01
+last_modified_at: 2026-12-30
 ---
 
 ## まず結論
@@ -55,54 +55,6 @@ G検定では、まず**「なぜ必要か」→ 非線形性**、次に**「ど
 
 活性化関数を入れることで出力に「曲がり」を作り、XORのような**線形分離できない関係**も表現できるようになります。
 
-<link rel="stylesheet" href="{{ '/assets/css/gk-visualizer.css' | relative_url }}">
-
-<div class="gk-learning-demo" data-gk-activation-demo>
-  <p class="gk-learning-demo__title">触って比較：入力を動かすと出力はどう変わる？</p>
-  <p class="gk-learning-demo__lead">関数を切り替えて、同じ入力に対する出力の違いを確認できます。</p>
-
-  <div class="gk-learning-demo__controls" aria-label="活性化関数を選択">
-    <button type="button" class="gk-learning-demo__button" data-function="relu" aria-pressed="true" disabled>ReLU</button>
-    <button type="button" class="gk-learning-demo__button" data-function="sigmoid" aria-pressed="false" disabled>Sigmoid</button>
-    <button type="button" class="gk-learning-demo__button" data-function="tanh" aria-pressed="false" disabled>tanh</button>
-  </div>
-
-  <svg class="gk-activation-demo__chart" viewBox="0 0 600 260" role="img" aria-label="選択した活性化関数のグラフ">
-    <line class="gk-activation-demo__axis" x1="30" y1="227.6" x2="570" y2="227.6"></line>
-    <line class="gk-activation-demo__axis" x1="300" y1="30" x2="300" y2="230"></line>
-    <path class="gk-activation-demo__curve" data-activation-curve></path>
-    <circle class="gk-activation-demo__point" data-activation-point r="6"></circle>
-  </svg>
-
-  <label for="gk-activation-x">入力 x：<strong data-activation-input>0.0</strong></label>
-  <input id="gk-activation-x" class="gk-activation-demo__slider" data-activation-x type="range" min="-6" max="6" step="0.1" value="0" disabled>
-
-  <p class="gk-activation-demo__readout">出力：<strong data-activation-output>0</strong><br><span data-activation-note>ReLU：負の入力は0、正の入力はそのまま。中間層で使われやすい。</span></p>
-  <p class="gk-learning-demo__hint">見るポイント：関数の「形」より、出力範囲と使う場所を結び付けます。</p>
-</div>
-
-<div class="gk-learning-demo" data-gk-softmax-demo>
-  <p class="gk-learning-demo__title">Softmaxは「複数のスコアをまとめて確率にする」</p>
-  <p class="gk-learning-demo__lead">3クラスのスコアを動かしても、変換後の確率の合計は1になります。</p>
-
-  <label>クラスAのスコア：<strong data-softmax-score-label>2.0</strong><input class="gk-activation-demo__slider" data-softmax-score type="range" min="-2" max="4" step="0.1" value="2" disabled></label>
-  <label>クラスBのスコア：<strong data-softmax-score-label>1.0</strong><input class="gk-activation-demo__slider" data-softmax-score type="range" min="-2" max="4" step="0.1" value="1" disabled></label>
-  <label>クラスCのスコア：<strong data-softmax-score-label>0.0</strong><input class="gk-activation-demo__slider" data-softmax-score type="range" min="-2" max="4" step="0.1" value="0" disabled></label>
-
-  <div class="gk-activation-demo__softmax">
-    <div class="gk-activation-demo__bar-row"><span>A</span><div class="gk-activation-demo__bar-track"><div class="gk-activation-demo__bar" data-softmax-bar></div></div><strong data-softmax-prob></strong></div>
-    <div class="gk-activation-demo__bar-row"><span>B</span><div class="gk-activation-demo__bar-track"><div class="gk-activation-demo__bar" data-softmax-bar></div></div><strong data-softmax-prob></strong></div>
-    <div class="gk-activation-demo__bar-row"><span>C</span><div class="gk-activation-demo__bar-track"><div class="gk-activation-demo__bar" data-softmax-bar></div></div><strong data-softmax-prob></strong></div>
-  </div>
-
-  <p class="gk-activation-demo__readout">確率の合計 = <strong data-softmax-total>1.00</strong></p>
-  <p class="gk-learning-demo__hint">Softmaxは1個の値を変換する曲線としてではなく、複数クラスをまとめて見るのがポイントです。</p>
-</div>
-
-<noscript><p>操作にはJavaScriptが必要です。本文の比較表と各関数の説明で、出力範囲や使いどころを確認できます。</p></noscript>
-
-<script src="{{ '/assets/js/gk-visualizer.js?v=20261101-startup' | relative_url }}" defer></script>
-
 ## 定義・仕組み
 
 ニューロンでは、入力の重み付き和とバイアスを計算した後、活性化関数を適用します。
@@ -131,11 +83,71 @@ ReLU系の違いは、[ReLU / Leaky ReLU / PReLU比較](/gk/relu-family-cheatshe
 - 0を中心とした出力を持つ
 - Sigmoidと同様、飽和領域では勾配消失が起こりうる
 
+### 触って覚える：ReLU・Sigmoid・tanhの違い
+
+重み付き和とバイアスを足した値を入力 x とし、各関数を通した値を出力とします。同じ x でも、選んだ活性化関数によって出力は変わります。
+
+<link rel="stylesheet" href="{{ '/assets/css/gk-visualizer.css' | relative_url }}">
+
+<div class="gk-learning-demo" data-gk-activation-demo>
+  <p class="gk-learning-demo__title">同じ入力で、3つの関数を比べよう</p>
+  <p class="gk-learning-demo__lead">まず入力 x を -2 に動かし、ReLU・Sigmoid・tanhを順に選びます。出力の符号と値に注目しましょう。</p>
+
+  <div class="gk-learning-demo__controls" aria-label="活性化関数を選択">
+    <button type="button" class="gk-learning-demo__button" data-function="relu" aria-pressed="true" disabled>ReLU</button>
+    <button type="button" class="gk-learning-demo__button" data-function="sigmoid" aria-pressed="false" disabled>Sigmoid</button>
+    <button type="button" class="gk-learning-demo__button" data-function="tanh" aria-pressed="false" disabled>tanh</button>
+  </div>
+
+  <label for="gk-activation-x">入力 x：<strong data-activation-input>0.0</strong></label>
+  <input id="gk-activation-x" class="gk-activation-demo__slider" data-activation-x type="range" min="-6" max="6" step="0.1" value="0" disabled>
+
+  <p class="gk-activation-demo__readout" role="status" aria-live="polite" aria-atomic="true">出力：<strong data-activation-output>0</strong><br><span data-activation-note>ReLU：負の入力は0、正の入力はそのまま。中間層で使われやすい。</span></p>
+
+  <p class="gk-learning-demo__hint">横方向は入力 x、縦方向は出力。丸い点は現在の入力と出力の組合せです。関数ごとに縦軸の表示範囲が異なるので、点の高さではなく出力の数値を比較しましょう。</p>
+  <svg class="gk-activation-demo__chart" viewBox="0 0 600 260" role="img" aria-label="選択した活性化関数のグラフ">
+    <line class="gk-activation-demo__axis" x1="30" y1="227.6" x2="570" y2="227.6"></line>
+    <line class="gk-activation-demo__axis" x1="300" y1="30" x2="300" y2="230"></line>
+    <path class="gk-activation-demo__curve" data-activation-curve></path>
+    <circle class="gk-activation-demo__point" data-activation-point r="6"></circle>
+  </svg>
+</div>
+
+入力 x = -2 のとき、ReLUでは0、Sigmoidでは約0.119、tanhでは約-0.964です。次に x を0にすると、ReLUとtanhは0、Sigmoidは0.5になります。負の値を切るのか、0〜1に変換するのか、0を中心に変換するのかという違いが分かります。
+
 ### Softmax
 
 - 複数クラスのスコアを確率分布として扱える形へ変換する
 - 出力の合計が1になる
 - 多クラス分類の出力層で使われることが多い
+
+### 触って覚える：Softmaxと多クラスの確率
+
+例えば画像の種類をA・B・Cのどれかに分類する場合、モデルは各クラスのスコアを出し、Softmaxは3つのスコアを同時に確率へ変換します。
+
+<div class="gk-learning-demo" data-gk-softmax-demo>
+  <p class="gk-learning-demo__title">Softmaxは「複数のスコアをまとめて確率にする」</p>
+  <p class="gk-learning-demo__lead">A・B・Cは3つの候補クラスです。スコアは確率に変換する前の値、棒の長さと%表示は変換後の確率です。まずクラスAのスコアを2.0から0.0へ下げ、どのクラスの確率が最大になるかを確認しましょう。</p>
+
+  <label>クラスAのスコア：<strong data-softmax-score-label>2.0</strong><input class="gk-activation-demo__slider" data-softmax-score type="range" min="-2" max="4" step="0.1" value="2" disabled></label>
+  <label>クラスBのスコア：<strong data-softmax-score-label>1.0</strong><input class="gk-activation-demo__slider" data-softmax-score type="range" min="-2" max="4" step="0.1" value="1" disabled></label>
+  <label>クラスCのスコア：<strong data-softmax-score-label>0.0</strong><input class="gk-activation-demo__slider" data-softmax-score type="range" min="-2" max="4" step="0.1" value="0" disabled></label>
+
+  <div class="gk-activation-demo__softmax">
+    <div class="gk-activation-demo__bar-row"><span>A</span><div class="gk-activation-demo__bar-track"><div class="gk-activation-demo__bar" data-softmax-bar></div></div><strong data-softmax-prob></strong></div>
+    <div class="gk-activation-demo__bar-row"><span>B</span><div class="gk-activation-demo__bar-track"><div class="gk-activation-demo__bar" data-softmax-bar></div></div><strong data-softmax-prob></strong></div>
+    <div class="gk-activation-demo__bar-row"><span>C</span><div class="gk-activation-demo__bar-track"><div class="gk-activation-demo__bar" data-softmax-bar></div></div><strong data-softmax-prob></strong></div>
+  </div>
+
+  <p class="gk-activation-demo__readout">確率の合計 = <strong data-softmax-total>1.00</strong></p>
+  <p class="gk-learning-demo__hint">1つのスコアを変えると、ほかのクラスの確率も変わります。確率の合計1.00は100%を意味します（個々の%表示は丸められます）。</p>
+</div>
+
+<noscript><p>操作にはJavaScriptが必要です。本文の比較表と各関数の説明で、出力範囲や使いどころを確認できます。</p></noscript>
+
+<script src="{{ '/assets/js/gk-visualizer.js?v=20261101-startup' | relative_url }}" defer></script>
+
+クラスAのスコアを0.0に下げると、Bの確率が最大になり、AとCの確率は等しくなります。さらに3つのスコアをすべて同じ値にすると、確率はそれぞれ約33.3%です。どの場合も確率の合計は100%です。
 
 ## いつ使う？（得意・不得意）
 
