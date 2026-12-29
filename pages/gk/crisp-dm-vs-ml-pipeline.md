@@ -7,6 +7,11 @@ tags: [gk, crisp-dm, ml_pipeline, comparison]
 gk_section: AIの社会実装に向けて/プロセス・方法論
 gk_order: 3
 last_modified_at: 2026-12-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/crisp-dm-vs-ml-pipeline.png
+  width: 1200
+  height: 630
+  alt: "CRISP-DMがプロジェクトの進め方、CRISP-ML(Q)がライフサイクルと品質保証、機械学習パイプラインが技術的な処理の流れであることを比較した図。"
 ---
 
 ## まず結論
@@ -24,6 +29,10 @@ G検定では、
 **MLパイプライン＝処理の流れ**
 
 と切り分けると迷いにくくなります。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/crisp-dm-vs-ml-pipeline.png" width="1200" height="630" alt="CRISP-DMがプロジェクトの進め方、CRISP-ML(Q)がライフサイクルと品質保証、機械学習パイプラインが技術的な処理の流れであることを比較した図。" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
