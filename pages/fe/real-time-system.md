@@ -119,12 +119,15 @@ RTOSの実例として、[FreeRTOS Fundamentals](https://learn.freertos.org/Docu
 
 最も重要な判断基準は、**時間制約が書かれているか**です。
 
-| 選択肢のキーワード | 判断 |
-|---|---|
-| 決められた時間内、期限、デッドライン | リアルタイムシステム |
-| 一定時間に多くの処理を実行 | スループット |
-| 複数のプログラムを同時並行に実行 | マルチタスク・並列処理 |
-| メモリへの不正アクセスを防止 | メモリ保護 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="選択肢のキーワードと判断">
+  <thead role="rowgroup"><tr role="row"><th id="fe-real-time-keywords-c0" scope="col" role="columnheader">選択肢のキーワード</th><th id="fe-real-time-keywords-c1" scope="col" role="columnheader">判断</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-real-time-keywords-r0" scope="row" role="rowheader" headers="fe-real-time-keywords-c0">決められた時間内、期限、デッドライン</th><td role="cell" headers="fe-real-time-keywords-r0 fe-real-time-keywords-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>リアルタイムシステム</td></tr>
+    <tr role="row"><th id="fe-real-time-keywords-r1" scope="row" role="rowheader" headers="fe-real-time-keywords-c0">一定時間に多くの処理を実行</th><td role="cell" headers="fe-real-time-keywords-r1 fe-real-time-keywords-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>スループット</td></tr>
+    <tr role="row"><th id="fe-real-time-keywords-r2" scope="row" role="rowheader" headers="fe-real-time-keywords-c0">複数のプログラムを同時並行に実行</th><td role="cell" headers="fe-real-time-keywords-r2 fe-real-time-keywords-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>マルチタスク・並列処理</td></tr>
+    <tr role="row"><th id="fe-real-time-keywords-r3" scope="row" role="rowheader" headers="fe-real-time-keywords-c0">メモリへの不正アクセスを防止</th><td role="cell" headers="fe-real-time-keywords-r3 fe-real-time-keywords-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>メモリ保護</td></tr>
+  </tbody>
+</table>
 
 例えば、
 
@@ -156,12 +159,15 @@ RTOSの実例として、[FreeRTOS Fundamentals](https://learn.freertos.org/Docu
 
 最も重要なのは、**リアルタイムと高速処理を同じ意味だと思わないこと**です。
 
-| 混同しやすい考え方 | 正しい理解 |
-|---|---|
-| リアルタイム＝処理速度が速い | 決められた時間内に処理を終えることが重要 |
-| スループットが高ければリアルタイムである | 処理量が多くてもデッドラインを守れるとは限らない |
-| RTOSは複数プログラムを動かすためだけのOS | 時間制約を満たすためのタスク管理・スケジューリングが重要 |
-| ハードリアルタイムの「ハード」はハードウェアの意味 | デッドライン違反の影響が厳しいという意味 |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="混同しやすい考え方と正しい理解">
+  <thead role="rowgroup"><tr role="row"><th id="fe-real-time-misconceptions-c0" scope="col" role="columnheader">混同しやすい考え方</th><th id="fe-real-time-misconceptions-c1" scope="col" role="columnheader">正しい理解</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th id="fe-real-time-misconceptions-r0" scope="row" role="rowheader" headers="fe-real-time-misconceptions-c0">リアルタイム＝処理速度が速い</th><td role="cell" headers="fe-real-time-misconceptions-r0 fe-real-time-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>決められた時間内に処理を終えることが重要</td></tr>
+    <tr role="row"><th id="fe-real-time-misconceptions-r1" scope="row" role="rowheader" headers="fe-real-time-misconceptions-c0">スループットが高ければリアルタイムである</th><td role="cell" headers="fe-real-time-misconceptions-r1 fe-real-time-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>処理量が多くてもデッドラインを守れるとは限らない</td></tr>
+    <tr role="row"><th id="fe-real-time-misconceptions-r2" scope="row" role="rowheader" headers="fe-real-time-misconceptions-c0">RTOSは複数プログラムを動かすためだけのOS</th><td role="cell" headers="fe-real-time-misconceptions-r2 fe-real-time-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>時間制約を満たすためのタスク管理・スケジューリングが重要</td></tr>
+    <tr role="row"><th id="fe-real-time-misconceptions-r3" scope="row" role="rowheader" headers="fe-real-time-misconceptions-c0">ハードリアルタイムの「ハード」はハードウェアの意味</th><td role="cell" headers="fe-real-time-misconceptions-r3 fe-real-time-misconceptions-c1"><span class="study-comparison__label" aria-hidden="true">正しい理解</span>デッドライン違反の影響が厳しいという意味</td></tr>
+  </tbody>
+</table>
 
 試験では、**「速いか」ではなく「期限を守るか」**を見るのがポイントです。
 
