@@ -6,7 +6,12 @@ permalink: /gk/dropout/
 tags: [gk, neural_network, regularization]
 gk_section: ディープラーニングの概要/正則化
 gk_order: 3
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/dropout.png
+  width: 1200
+  height: 630
+  alt: "学習時に一部のニューロンをランダムに無効化し、推論時には通常すべてのニューロンを使うDropoutの仕組みを示す図。"
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、次の対応で切ります。
 - **検証性能を見て学習を止める** → [Early Stopping](/gk/early-stopping/)
 
 特に重要なのは、**Dropoutは主に学習時に使い、推論時は通常すべてのニューロンを使う**ことです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/dropout.png" alt="学習時に一部のニューロンをランダムに無効化し、推論時には通常すべてのニューロンを使うDropoutの仕組みを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
