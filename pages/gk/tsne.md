@@ -6,7 +6,7 @@ permalink: /gk/tsne/
 tags: [gk, unsupervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師なし学習/次元削減
 gk_order: 5
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-30
 ---
 
 ## まず結論
@@ -27,9 +27,45 @@ G検定では、**分散最大化ではなく、近傍関係を確率として�
 
 t-SNEは、高次元空間で「ご近所だった点」が、低次元でもなるべくご近所になるような地図づくりです。ただし、地図上で離れた点群同士の距離が、元空間でも同じ比率になるとは限りません。
 
+## 定義・仕組み
+
+### 近さを確率で表し、配置を調整する
+
+t-SNEは、次の流れで点の配置を求めます。
+
+1. **高次元空間**：点同士の近さをガウス分布（正規分布）に基づく確率として表す。近いデータほど大きな類似度を持つ。
+2. **低次元空間**：仮の点の配置から、自由度1のt分布に基づく類似度を求める。
+3. **最適化**：2つの確率分布の違いが小さくなるように、低次元空間の点の位置を繰り返し調整する。
+
+この分布の違いを測る指標が、[KLダイバージェンス](/gk/kl-divergence/)です。高次元側の近傍関係の分布を $P$、低次元側の分布を $Q$ とすると、目的は $D_{\mathrm{KL}}(P\parallel Q)$ を小さくすることです。
+
+### なぜt分布を使う？
+
+高次元空間での距離関係をそのまま少ない次元に表そうとすると、多くの点が狭い範囲に押し込まれることがあります（crowding problem）。
+
+t分布は正規分布よりも裾が厚いため、低次元空間で同じ小さな類似度を表すために、正規分布よりも大きな距離を取れます。関連の薄い点を離して配置しやすくなります。これがt-SNEの「t」の由来です。
+
+ただし、t分布を使えばすべての距離関係が正確に保存されるという意味ではありません。
+
+### Perplexityとは？
+
+**Perplexity（パープレキシティ）**は、各点の近傍をどの程度の範囲で考慮するかに関係する設定です。
+
+- 小さい値：より狭い範囲の近傍関係を重視
+- 大きい値：より広い範囲の近傍関係を考慮
+
+Perplexityはクラスタ数の指定ではなく、最適な値はデータによって異なります。初期配置や乱数、反復回数も結果に影響し得ます。
+
 ### 触って覚える：PCAとt-SNEの比較
 
-同じ64次元の手書き数字データにPCAとt-SNEを適用した計算結果を切り替えてみましょう。
+同じ手書き数字（0・1・8）の画像120枚を、2次元の散布図に配置して比べます。比較する手法は次の2つです。
+
+- **PCA（主成分分析）**：データ全体のばらつき（分散）が大きい方向を使って、64次元から2次元へ写します。
+- **t-SNE**：画像どうしの近傍関係をもとに2次元へ配置します。Perplexityの値によって、重視する近傍の範囲が変わります。
+
+散布図の点1つが画像1枚です。色と形は元の数字（0・1・8）を表します。PCAの2軸は第1・第2主成分、t-SNEの2軸は配置上の座標であり、個別のピクセルの明るさではありません。
+
+**試してみよう：** まず「PCA」を選び、数字1と8の点が混じる部分を探します。次に「t-SNE（perplexity = 30）」に切り替え、同じ数字の点の集まり方を見ます。最後に5と50で、まとまり方がどう変わるか比べましょう。
 
 <div id="gk-tsne-demo" style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin:16px 0 24px;max-width:620px;box-sizing:border-box;background:#f8fafc;color:#172b4d;">
   <label for="gk-tsne-method" style="display:block;font-weight:bold;margin-bottom:5px;">表示する次元削減手法</label>
@@ -39,7 +75,10 @@ t-SNEは、高次元空間で「ご近所だった点」が、低次元でもな
     <option value="30" selected>t-SNE（perplexity = 30）</option>
     <option value="50">t-SNE（perplexity = 50）</option>
   </select>
-  <p id="gk-tsne-caption" aria-live="polite" style="margin:10px 0 4px;font-weight:bold;">t-SNE：近傍関係を重視（perplexity = 30）</p>
+  <div aria-live="polite" aria-atomic="true" style="margin:10px 0;">
+    <p id="gk-tsne-caption" style="margin:0 0 4px;font-weight:bold;">t-SNE：近傍関係を重視（perplexity = 30）</p>
+    <p id="gk-tsne-observation" style="margin:0;"><strong>見るポイント：</strong><span id="gk-tsne-hint">近傍の範囲を5より広く考慮した結果です。青い丸（0）は左上にまとまり、1と8の点は右下で一部混じっています。</span></p>
+  </div>
   <svg id="gk-tsne-plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 232" role="img" aria-labelledby="gk-tsne-plot-title gk-tsne-plot-desc" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
     <title id="gk-tsne-plot-title">t-SNEの散布図（perplexity 30）</title>
     <desc id="gk-tsne-plot-desc">数字0、1、8の画像各40点の実際の次元削減結果。丸が0、四角が1、三角が8。座標の絶対値は比較しない。</desc>
@@ -167,44 +206,15 @@ t-SNEは、高次元空間で「ご近所だった点」が、低次元でもな
       <path d="M168 136.4l4.2 7.8h-8.4z" fill="#6b49a2"/>
     </g>
   </svg>
-  <p style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;"><span style="color:#1d70a2;">● 0</span><span style="color:#a64d00;">■ 1</span><span style="color:#6b49a2;">▲ 8</span></p>
-  <p style="margin:0;">見るポイント：同じ数字の点のまとまりや、設定変更による配置の違いを観察します。図ごとに座標の表示倍率を調整しているため、点群間の距離や大きさを数値として比較しないでください。</p>
+  <p style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;"><span style="color:#1d70a2;">● 数字0</span><span style="color:#a64d00;">■ 数字1</span><span style="color:#6b49a2;">▲ 数字8</span></p>
+  <p style="margin:0;">各図は個別に表示倍率を調整しています。点群間の距離や大きさを数値で比べたり、見た目だけで分類精度や最適なPerplexityを判断したりしないでください。</p>
   <noscript><p>JavaScriptが無効な場合は、perplexity = 30 の散布図を表示します。</p></noscript>
 </div>
 <script src="{{ '/assets/js/gk-tsne-demo.js' | relative_url }}" defer></script>
 
-この教材は、scikit-learnの手書き数字データから0・1・8を各40件（合計120件）抽出し、同じ入力データでPCAとt-SNEを事前計算した結果です。数字のラベルは計算には使わず、結果の色・形の区別にのみ使用しています。
+この教材は、scikit-learnの手書き数字データから0・1・8を各40件（合計120件）抽出し、同じ入力データでPCAとt-SNEを事前計算した結果です。数字のラベルは計算には使わず、結果の色・形の区別にのみ使用しています。選択すると計算済みの図が切り替わり、点の数や元の画像は変わりません。
 
-## 定義・仕組み
-
-### 近さを確率で表し、配置を調整する
-
-t-SNEは、次の流れで点の配置を求めます。
-
-1. **高次元空間**：点同士の近さをガウス分布（正規分布）に基づく確率として表す。近いデータほど大きな類似度を持つ。
-2. **低次元空間**：仮の点の配置から、自由度1のt分布に基づく類似度を求める。
-3. **最適化**：2つの確率分布の違いが小さくなるように、低次元空間の点の位置を繰り返し調整する。
-
-この分布の違いを測る指標が、[KLダイバージェンス](/gk/kl-divergence/)です。高次元側の近傍関係の分布を $P$、低次元側の分布を $Q$ とすると、目的は $D_{\mathrm{KL}}(P\parallel Q)$ を小さくすることです。
-
-### なぜt分布を使う？
-
-高次元空間での距離関係をそのまま少ない次元に表そうとすると、多くの点が狭い範囲に押し込まれることがあります（crowding problem）。
-
-t分布は正規分布よりも裾が厚いため、低次元空間で同じ小さな類似度を表すために、正規分布よりも大きな距離を取れます。関連の薄い点を離して配置しやすくなります。これがt-SNEの「t」の由来です。
-
-ただし、t分布を使えばすべての距離関係が正確に保存されるという意味ではありません。
-
-### Perplexityとは？
-
-**Perplexity（パープレキシティ）**は、各点の近傍をどの程度の範囲で考慮するかに関係する設定です。
-
-- 小さい値：より狭い範囲の近傍関係を重視
-- 大きい値：より広い範囲の近傍関係を考慮
-
-上の教材で5・30・50を切り替えると、同じ入力でも点のまとまりや配置が変化することを確認できます。
-
-Perplexityはクラスタ数の指定ではなく、最適な値はデータによって異なります。初期配置や乱数、反復回数も結果に影響し得ます。
+**ここから分かること：** PCAとt-SNEでは配置を決める基準が異なります。さらにt-SNEはPerplexityによって配置が変化します。数字がまとまって見えても、t-SNEが数字を分類したわけではありません。
 
 ## いつ使う？（得意・不得意）
 
@@ -228,12 +238,32 @@ Perplexityはクラスタ数の指定ではなく、最適な値はデータに�
 
 いずれも次元削減や可視化に使われますが、主に何を保とうとするかで区別します。
 
-| 手法 | 重視する情報 |
-| --- | --- |
-| [PCA（主成分分析）](/gk/pca/) | 分散が大きい方向への線形射影 |
-| [MDS（多次元尺度構成法）](/gk/mds/) | 距離・非類似度の関係 |
-| t-SNE | 近傍関係を表す確率分布（非線形） |
-| [UMAP](/gk/umap/) | 近傍グラフ・多様体構造（非線形） |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="PCA・MDS・t-SNE・UMAPの比較">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="gk-tsne-compare-method">手法</th>
+      <th role="columnheader" scope="col" id="gk-tsne-compare-focus">重視する情報</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-tsne-compare-r0" headers="gk-tsne-compare-method"><a href="/gk/pca/">PCA（主成分分析）</a></th>
+      <td role="cell" headers="gk-tsne-compare-r0 gk-tsne-compare-focus"><span class="study-comparison__label" aria-hidden="true">重視する情報</span>分散が大きい方向への線形射影</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-tsne-compare-r1" headers="gk-tsne-compare-method"><a href="/gk/mds/">MDS（多次元尺度構成法）</a></th>
+      <td role="cell" headers="gk-tsne-compare-r1 gk-tsne-compare-focus"><span class="study-comparison__label" aria-hidden="true">重視する情報</span>距離・非類似度の関係</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-tsne-compare-r2" headers="gk-tsne-compare-method">t-SNE</th>
+      <td role="cell" headers="gk-tsne-compare-r2 gk-tsne-compare-focus"><span class="study-comparison__label" aria-hidden="true">重視する情報</span>近傍関係を表す確率分布（非線形）</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="gk-tsne-compare-r3" headers="gk-tsne-compare-method"><a href="/gk/umap/">UMAP</a></th>
+      <td role="cell" headers="gk-tsne-compare-r3 gk-tsne-compare-focus"><span class="study-comparison__label" aria-hidden="true">重視する情報</span>近傍グラフ・多様体構造（非線形）</td>
+    </tr>
+  </tbody>
+</table>
 
 t-SNEとUMAPはいずれも近傍構造を重視します。UMAPは大域的な関係も反映しやすいとされますが、どちらも元の全距離を正確に保つとは限りません。
 
