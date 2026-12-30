@@ -6,12 +6,21 @@ permalink: /gk/yolo/
 tags: [gk, image_recognition, object_detection]
 gk_section: ディープラーニングの応用例/画像認識/物体検出タスク
 gk_order: 5
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/yolo.png
+  width: 1200
+  height: 630
+  alt: "画像全体からバウンディングボックスとクラスを1段階で直接予測するYOLOの物体検出を示す図。"
 ---
 
 ## まず結論
 
 **YOLO（You Only Look Once）**は、画像から物体の位置とクラスを**1つの検出パイプラインで直接予測する1段階（one-stage）物体検出系モデル**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/yolo.png" alt="画像全体からバウンディングボックスとクラスを1段階で直接予測するYOLOの物体検出を示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では、
 
