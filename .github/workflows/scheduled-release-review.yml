@@ -1,0 +1,31 @@
+name: Scheduled release review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/scheduled-release-review.yml'
+      - '.github/scheduled_release/**'
+  workflow_dispatch:
+  schedule:
+    # UTC, avoid the start of the hour. Timing is best-effort.
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test reservation rules
+        run: python -m unittest discover -s .github/scheduled_release -p 'test_*.py' -v
+      - name: Review open reservations (read only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scheduled_release/review.py
