@@ -13,12 +13,12 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 100
 date: 2026-09-01
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-30
 ---
 
 ## まず結論
 
-IPv4とIPv6は、**アドレスの長さと表記方法**で見分けると迷いにくくなります。
+IPv4とIPv6は、ネットワークでパケットを届けるためのIP（Internet Protocol）の異なるバージョンです。最大の違いは**アドレスの長さと表せる組合せの数**で、IPv4は32ビット、IPv6は128ビットです。
 
 <picture>
   <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ipv4-ipv6.png"
@@ -41,6 +41,11 @@ IPv4とIPv6は、**アドレスの長さと表記方法**で見分けると迷�
       <td role="cell" headers="ipv4-ipv6-row-1 ipv6-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv6</span>128ビット</td>
     </tr>
     <tr role="row">
+      <th scope="row" role="rowheader" id="ipv4-ipv6-row-count">アドレスの組合せ総数</th>
+      <td role="cell" headers="ipv4-ipv6-row-count ipv4-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv4</span>2<sup>32</sup>通り（約43億）</td>
+      <td role="cell" headers="ipv4-ipv6-row-count ipv6-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv6</span>2<sup>128</sup>通り（約340澗）</td>
+    </tr>
+    <tr role="row">
       <th scope="row" role="rowheader" id="ipv4-ipv6-row-2">主な表記</th>
       <td role="cell" headers="ipv4-ipv6-row-2 ipv4-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv4</span>10進数</td>
       <td role="cell" headers="ipv4-ipv6-row-2 ipv6-comparison-col"><span class="study-comparison__label" aria-hidden="true">IPv6</span>16進数</td>
@@ -57,6 +62,8 @@ IPv4とIPv6は、**アドレスの長さと表記方法**で見分けると迷�
     </tr>
   </tbody>
 </table>
+
+表の組合せ総数は理論上のビット列の数であり、すべてを端末に割り当てられるわけではありません。IPv6だから必ず通信が速くなるという意味でもありません。
 
 試験中は、次の一言に置き換えると判断しやすくなります。
 
@@ -107,7 +114,7 @@ IPv6
   <p class="fe-ip-length__note">図の区切りは比較用の32ビット単位です。IPv6の通常の16進表記は、16ビットずつ8組に分けます。</p>
 </div>
 
-長さは4倍ですが、表せる組合せの数は4倍ではありません。ビットが一つ増えるたびに組合せは2倍になるため、IPv4は **2の32乗**、IPv6は **2の128乗** 通りです。これはビット列としての総数で、すべてを通常の端末に割り当てられるという意味ではありません。
+長さは4倍ですが、表せる組合せの数は4倍ではありません。1ビットは0または1の2通り、2ビットは00・01・10・11の4通りです。ビットが一つ増えるたびに組合せは2倍になります。
 
 ## 定義・仕組み
 
@@ -237,7 +244,7 @@ IPアドレスのうち、先頭から何ビットをネットワークの識別
 
 IPv4の `/24` は、サブネットマスク `255.255.255.0` と同じ区切りを表します。IPv6では、このようなドット区切りのマスクではなく、通常 `/64` などのプレフィックス長で範囲を示します。
 
-`/64` はIPv6でよく使われる例ですが、**IPv6のすべてのプレフィックスが64ビットとは限りません**。また、`/64` が付いてもアドレス全体の長さは128ビットのままです。
+`/64` はIPv6でよく使われる例ですが、**IPv6のすべてのプレフィックスが64ビットとは限りません**。例えばIPv6の `/32` は128ビットのうち先頭32ビットを示すもので、IPv4の32ビットアドレスとは意味が異なります。`/64` や `/32` が付いてもIPv6アドレス全体の長さは128ビットのままです。
 
 サブネットに分ける考え方自体はIPv4にもあります。「ネットワーク部分を区別するようになった」がIPv6だけの変更点とは判断しません。
 
@@ -249,21 +256,27 @@ IPv4の `/24` は、サブネットマスク `255.255.255.0` と同じ区切り�
 
 ### IPv4とIPv6のアドレス数
 
-IPv4は32ビットなので、理論上は次の数のアドレスを表せます。
+1ビットごとに0と1の2通りを選べるので、アドレスが $n$ ビットであれば、ビット列の組合せ総数は $2^n$ 通りです。
 
-```text
-2^32
-```
+**IPv4（32ビット）：約43億通り**
 
-IPv6は128ビットなので、
+$$
+2^{32}=4,294,967,296
+$$
 
-```text
-2^128
-```
+**IPv6（128ビット）：約340澗（かん）通り**
 
-通りのアドレスを表せます。
+$$
+2^{128}\approx 3.4\times 10^{38}
+$$
 
-試験では具体的な巨大な数を覚えるよりも、**IPv6はIPv4より非常に広いアドレス空間を持つ**と理解しておけば十分です。
+澗は $10^{36}$ を表す単位です。IPv6のアドレス長はIPv4の4倍ですが、組合せ総数の比は次のようになります。
+
+$$
+\frac{2^{128}}{2^{32}}=2^{96}
+$$
+
+予約済み・特殊用途のアドレスなども含む理論上の総数であり、実際に端末に割り当てられる数とは異なります。試験では巨大な数そのものを暗記するよりも、**ビット数が増えると組合せ数は指数的に増える**ことを押さえましょう。
 
 このテーマは、基本情報技術者試験のネットワーク分野でIPアドレスや通信プロトコルを理解する基礎になります。公式の出題範囲やシラバスは、[IPA：基本情報技術者試験](https://www.ipa.go.jp/shiken/kubun/fe.html) から確認できます。
 
@@ -323,17 +336,67 @@ IPv4とIPv6は、どちらもネットワーク上で通信相手を識別し、
 
 現在はIPv4とIPv6が併存しており、ネットワークやサービスによって利用状況が異なります。
 
-FE試験では実務上の普及状況を細かく覚えるよりも、まず次の基礎を優先します。
+### IPv6はなぜ速いといわれる？ PPPoEとIPoEの違い
 
-```text
-IPv4
-→ 32ビット
-→ ドット区切り
+IPv6を利用するだけで、インターネットの通信速度が必ず上がるわけではありません。IPのバージョンと、回線の接続方式は異なる観点です。
 
-IPv6
-→ 128ビット
-→ コロン区切り
-```
+<p><strong>見るポイント：</strong>上段は通信に使うIPの規格、下段は回線を通じてネットワークに接続する方式です。上下の列が一対一で対応する図ではありません。</p>
+
+<div class="fe-learning-demo" id="ipv4-ipv6-connection" aria-label="IPの規格と接続方式を区別する比較図">
+  <div style="display:grid;gap:.65rem">
+    <div style="border:1px solid #94a3b8;border-radius:.6rem;padding:.65rem;min-width:0">
+      <p style="margin:0 0 .45rem"><strong>IPの規格</strong>：アドレス・パケットの仕様</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;text-align:center">
+        <div style="background:#dbeafe;color:#1e3a8a;border-radius:.4rem;padding:.5rem"><strong>IPv4</strong><br>32ビット</div>
+        <div style="background:#ccfbf1;color:#134e4a;border-radius:.4rem;padding:.5rem"><strong>IPv6</strong><br>128ビット</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin:0;font-weight:700">規格と接続方式は別の観点</p>
+    <div style="border:1px solid #94a3b8;border-radius:.6rem;padding:.65rem;min-width:0">
+      <p style="margin:0 0 .45rem"><strong>接続方式</strong>：回線からの接続方法</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;text-align:center">
+        <div style="border:1px solid #94a3b8;border-radius:.4rem;padding:.5rem;overflow-wrap:anywhere"><strong>PPPoE</strong></div>
+        <div style="border:1px solid #94a3b8;border-radius:.4rem;padding:.5rem;overflow-wrap:anywhere"><strong>IPoE</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+- **PPPoE（PPP over Ethernet）**：イーサネット上でPPPを利用して接続する方式。日本の一部の光回線では網終端装置を経由します。
+- **IPoE（IP over Ethernet）**：イーサネット上でIPを扱う方式。フレッツ光のIPv6 IPoE接続ではPPPoEの網終端装置を経由しないため、その設備の混雑を回避しやすい場合があります。
+
+IPv6でもPPPoE接続は可能です。また、IPoEの利用でも回線や事業者の設備、通信先の混雑などによって実際の速度は変わります。「IPv6＝必ず高速」「IPv4＝必ず低速」とは判断しません。
+
+接続方式の具体的な違いは、[JPNIC：IPv6におけるPPPoE方式とIPoE方式とは](https://www.nic.ad.jp/ja/newsletter/No70/0800.html)で確認できます。
+
+### IPv4 over IPv6とは？ IPv4対応サービスとの共存
+
+IPv6の通信だけでは、そのままIPv4にしか対応していないサービスと通信できません。両方の規格を利用するデュアルスタックや、IPv4パケットをIPv6パケットで包んで運ぶIPv4 over IPv6などが使われます。
+
+<p><strong>見るポイント：</strong>包んだ後も内側のIPv4パケットはIPv4です。IPv6網を通過した後に取り出し、IPv4対応サービスへ届ける仕組みの一例です。</p>
+
+<div class="fe-learning-demo" id="ipv4-over-ipv6-flow" aria-label="IPv4パケットをIPv6網で運ぶカプセル化の概念図">
+  <div style="display:grid;gap:.35rem;text-align:center;max-width:30rem;margin:0 auto">
+    <div style="border:1px solid #94a3b8;border-radius:.6rem;padding:.65rem"><strong>端末・対応ルータ</strong><div style="background:#dbeafe;color:#1e3a8a;border-radius:.35rem;margin:.4rem auto 0;padding:.4rem;max-width:14rem">IPv4パケット</div></div>
+    <div aria-hidden="true" style="font-size:1.35rem;line-height:1.3">↓</div>
+    <div style="border:2px solid #0d9488;border-radius:.6rem;padding:.65rem;background:#ccfbf1;color:#134e4a">
+      <strong>IPv6ネットワーク</strong>
+      <div style="border:1px solid #0d9488;border-radius:.4rem;margin:.5rem auto 0;padding:.5rem;max-width:20rem">
+        <div>外側：IPv6パケット</div>
+        <div style="background:#dbeafe;color:#1e3a8a;border-radius:.35rem;margin:.35rem 0 0;padding:.4rem">内側：IPv4パケット</div>
+      </div>
+    </div>
+    <div aria-hidden="true" style="font-size:1.35rem;line-height:1.3">↓</div>
+    <div style="border:1px solid #94a3b8;border-radius:.6rem;padding:.65rem"><strong>事業者側の装置でIPv4を取り出す</strong></div>
+    <div aria-hidden="true" style="font-size:1.35rem;line-height:1.3">↓</div>
+    <div style="background:#dbeafe;color:#1e3a8a;border-radius:.6rem;padding:.65rem"><strong>IPv4対応サービスへ</strong><div>IPv4パケット</div></div>
+  </div>
+  <p style="margin:.65rem 0 0">代表的なカプセル化の概念図です。アドレス変換など方式ごとの詳細は省略しています。</p>
+</div>
+
+実際にはDS-LiteやMAP-Eなどの方式があり、利用可否は契約サービスや対応機器によって異なります。[IPoE協議会：IPoEサービスについて](https://ipoe-c.jp/ipoe/)では、IPv6 IPoEとIPv4 over IPv6の関係が説明されています。
+
+科目Aでは、IPのバージョン、接続方式、異なるIPの規格を共存させる技術を区別できるようにしましょう。
 
 また、IPv6ではIPv4のARPをそのまま使うのではなく、近隣探索の仕組みが使われます。ARPとの関係は、[ARPとは？IPアドレスからMACアドレスを調べる仕組み](/fe/arp/)もあわせて確認すると理解しやすくなります。
 
@@ -403,9 +466,9 @@ FE試験では、まず **IPv4＝32ビット、IPv6＝128ビット** を判断�
 ## まとめ（試験直前用）
 
 - IPv4は32ビット・10進数のドット区切り、IPv6は128ビット・16進数のコロン区切り
-- IPv6のアドレス長は4倍だが、表せる組合せの数は4倍ではない
+- 組合せ総数はIPv4が約43億通り、IPv6が約340澗通り。アドレス長は4倍だが、組合せ総数は2の96乗倍
 - サブネットやプライベートアドレスはIPv4にもあり、IPv6だけの導入事項ではない
 - IPv6の基本ヘッダーは40バイト。プレフィックス長とアドレス全体の長さも区別する
-- IPv6を使うだけで自動的に暗号化されるわけではない
+- IPv4・IPv6とPPPoE・IPoEは別の観点。IPv6を使うだけで高速化・暗号化されるわけではない
 
 {% include fe_article_footer.html %}
