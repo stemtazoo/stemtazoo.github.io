@@ -6,12 +6,21 @@ permalink: /gk/llm/
 tags: [gk, nlp, transformer, generative_ai]
 gk_section: ディープラーニングの応用例/自然言語処理/Transformer・言語モデル
 gk_order: 6
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/llm.png
+  width: 1200
+  height: 630
+  alt: "文脈から次に来るトークンの候補と確率を予測し、文章を生成するLLMの仕組みを示す図。"
 ---
 
 ## まず結論
 
 **LLM（Large Language Model：大規模言語モデル）**は、大量のテキストなどを使って事前学習し、言語のパターンや文脈を扱えるようにした大規模な言語モデルです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/llm.png" alt="文脈から次に来るトークンの候補と確率を予測し、文章を生成するLLMの仕組みを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では、LLMそのものを特定の1つの構造名だと思わないことが重要です。
 
