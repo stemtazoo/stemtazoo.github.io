@@ -7,11 +7,20 @@ tags: [gk, machine_learning, supervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師あり学習/分類・回帰
 gk_order: 3
 last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/logistic-regression.png
+  width: 1200
+  height: 630
+  alt: "線形予測値zをシグモイド関数で確率pに変換し、しきい値0.5でクラス0とクラス1に分けるロジスティック回帰の二値分類を示す図。"
 ---
 
 ## まず結論
 
 **ロジスティック回帰（Logistic Regression）は、説明変数から事象が起こる確率を推定する教師あり学習の手法**です。名前に「回帰」とありますが、代表的な用途は二値分類です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/logistic-regression.png" alt="線形予測値zをシグモイド関数で確率pに変換し、しきい値0.5でクラス0とクラス1に分けるロジスティック回帰の二値分類を示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では次の3つを区別します。
 
