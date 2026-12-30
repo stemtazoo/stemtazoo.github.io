@@ -7,11 +7,20 @@ tags: [gk, neural_network, activation]
 gk_section: ディープラーニングの概要/活性化関数
 gk_order: 1
 last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/activation-functions.png
+  width: 1200
+  height: 630
+  alt: "ReLU、Sigmoid、tanh、Softmaxの形と使いどころを比較し、活性化関数がニューラルネットワークに非線形性を与えることを示す図。"
 ---
 
 ## まず結論
 
 活性化関数の中心的な役割は、ニューラルネットワークに**非線形性**を与えることです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/activation-functions.png" alt="ReLU、Sigmoid、tanh、Softmaxの形と使いどころを比較し、活性化関数がニューラルネットワークに非線形性を与えることを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 <table class="study-comparison study-comparison--stack" role="table">
   <thead role="rowgroup">
