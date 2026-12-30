@@ -6,12 +6,21 @@ permalink: /gk/bert/
 tags: [gk, nlp, transformer, attention]
 gk_section: ディープラーニングの応用例/自然言語処理/Transformer・言語モデル
 gk_order: 1
-last_modified_at: 2026-10-04
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/bert.png
+  width: 1200
+  height: 630
+  alt: "左右の文脈から隠れたトークンを予測するMLMで事前学習する、Transformer Encoder型のBERTを示す図。"
 ---
 
 ## まず結論
 
 **BERT（Bidirectional Encoder Representations from Transformers）**は、Transformer **Encoder**を使い、各位置の表現を**左右の文脈から作る**事前学習モデルです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/bert.png" alt="左右の文脈から隠れたトークンを予測するMLMで事前学習する、Transformer Encoder型のBERTを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では、
 
