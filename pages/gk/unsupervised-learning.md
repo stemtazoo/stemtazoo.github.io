@@ -6,12 +6,21 @@ permalink: /gk/unsupervised-learning/
 tags: [gk, 機械学習, 頻出]
 gk_section: 機械学習の概要/代表的な手法/学習の種類
 gk_order: 2
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/unsupervised-learning.png
+  width: 1200
+  height: 630
+  alt: "ラベルなしデータから似たもの同士のまとまりを見つける、教師なし学習のクラスタリングを示す図。"
 ---
 
 ## まず結論
 
 教師なし学習とは、**学習時に正解ラベルを使わず、データの中にある構造や特徴を見つける方法**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/unsupervised-learning.png" alt="ラベルなしデータから似たもの同士のまとまりを見つける、教師なし学習のクラスタリングを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では、次の言葉が出たら教師なし学習を強く疑います。
 
