@@ -6,12 +6,21 @@ permalink: /gk/search-and-inference/
 tags: [gk, search, classical_ai]
 gk_section: 人工知能をめぐる動向/古典AI・探索と知識表現
 gk_order: 2
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/search-and-inference.png
+  width: 1200
+  height: 630
+  alt: "探索は候補となる状態や経路をたどって解を探し、推論は既知の事実にルールを適用して新しい結論を導くことを示す図。"
 ---
 
 ## まず結論
 
 **探索（Search）**と**推論（Inference）**は、どちらも古典AIで重要な考え方ですが、役割は異なります。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/search-and-inference.png" alt="探索は候補となる状態や経路をたどって解を探し、推論は既知の事実にルールを適用して新しい結論を導くことを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 - **探索**：候補となる状態や経路をたどり、目的の解を見つける
 - **推論**：与えられた知識・事実・ルールから、新しい結論を導く
