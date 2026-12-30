@@ -6,12 +6,21 @@ permalink: /gk/resnet/
 tags: [gk, cnn]
 gk_section: ディープラーニングの応用例/画像認識/物体認識タスク
 gk_order: 4
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/resnet.png
+  width: 1200
+  height: 630
+  alt: "入力xを変換F(x)に残差接続でそのまま足し、出力F(x)+xを得るResNetの残差ブロックを示す図。"
 ---
 
 ## まず結論
 
 **ResNet（Residual Network）**は、入力を後段へ直接つなぐ**残差接続（skip / shortcut connection）**を導入し、非常に深いニューラルネットワークを学習しやすくしたモデルです。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/resnet.png" alt="入力xを変換F(x)に残差接続でそのまま足し、出力F(x)+xを得るResNetの残差ブロックを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では、
 
