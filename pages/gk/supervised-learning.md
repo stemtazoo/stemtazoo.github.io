@@ -6,12 +6,21 @@ permalink: /gk/supervised-learning/
 tags: [gk, 機械学習, 頻出]
 gk_section: 機械学習の概要/代表的な手法/学習の種類
 gk_order: 1
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/supervised-learning.png
+  width: 1200
+  height: 630
+  alt: "正解ラベル付きの答え付き問題集のようなデータで学び、未知データの答えを予測する教師あり学習を示す図。"
 ---
 
 ## まず結論
 
 教師あり学習とは、**正解ラベル付きのデータを使って、入力と正解の対応関係を学ぶ方法**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/supervised-learning.png" alt="正解ラベル付きの答え付き問題集のようなデータで学び、未知データの答えを予測する教師あり学習を示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では、次の言葉が出たら教師あり学習を強く疑います。
 
