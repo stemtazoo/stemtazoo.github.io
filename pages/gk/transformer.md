@@ -6,12 +6,21 @@ permalink: /gk/transformer/
 tags: [gk, neural_network, transformer, attention]
 gk_section: ディープラーニングの要素技術/トランスフォーマー (Transformer)
 gk_order: 1
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/transformer.png
+  width: 1200
+  height: 630
+  alt: "各トークンがSelf-Attentionで他のトークンとの関連度を計算し、参照する量を決めるTransformerの仕組みを示す図。"
 ---
 
 ## まず結論
 
 **Transformer**は、RNNのような再帰処理を使わず、**Attentionを中心に系列中の要素同士の関係を扱うニューラルネットワーク構造**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/transformer.png" alt="各トークンがSelf-Attentionで他のトークンとの関連度を計算し、参照する量を決めるTransformerの仕組みを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では次を押さえます。
 
