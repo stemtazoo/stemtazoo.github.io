@@ -6,12 +6,21 @@ permalink: /gk/vae/
 tags: [gk, neural_network, generative_model]
 gk_section: ディープラーニングの要素技術/オートエンコーダ/基本・派生モデル
 gk_order: 4
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-30
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/vae.png
+  width: 1200
+  height: 630
+  alt: "Encoderが潜在変数の分布の平均と分散を出し、そこからサンプリングしたzをDecoderで生成データに戻すVAEの仕組みを示す図。"
 ---
 
 ## まず結論
 
 **VAE（Variational Autoencoder：変分オートエンコーダ）**は、潜在変数を確率分布として扱う**確率的生成モデル**です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/vae.png" alt="Encoderが潜在変数の分布の平均と分散を出し、そこからサンプリングしたzをDecoderで生成データに戻すVAEの仕組みを示す図。" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 G検定では、
 
