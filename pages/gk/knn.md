@@ -6,7 +6,12 @@ permalink: /gk/knn/
 tags: [gk, machine_learning, supervised_learning]
 gk_section: 機械学習の概要/代表的な手法/教師あり学習/分類・回帰
 gk_order: 20
-last_modified_at: 2026-09-26
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/knn.png
+  width: 1200
+  height: 630
+  alt: "k-NNは新しいデータに近いk個の学習データを見て多数決で分類する教師あり学習であることを示す図"
+last_modified_at: 2026-12-31
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、**k-meansとの混同**が最重要です。
 
 > **k-NN＝教師あり・近傍数k**  
 > **k-means＝教師なし・クラスタ数k**
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/knn.png" alt="k-NNは新しいデータに近いk個の学習データを見て多数決で分類する教師あり学習であることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
