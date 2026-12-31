@@ -1,4 +1,13 @@
 {
+  "categorical-variable": {
+    "source": "pages/ds/categorical-variable.md",
+    "root": "#ds-categorical-variable-quiz",
+    "url": "/ds/categorical-variable/",
+    "static": {
+      "selector": "#ds-categorical-variable-quiz .study-choice-quiz__fallback",
+      "text": "変数の種類と理由を確認する"
+    }
+  },
   "shared-exclusive-lock": {
     "source": "pages/fe/shared-exclusive-lock.md",
     "root": "#fe-lock-compat-demo",
