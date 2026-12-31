@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/predictive-analytics/
 next: /ds/bias-variance-tradeoff/
-last_modified_at: 2026-09-26
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/ab-test.png
+  width: 1200
+  height: 630
+  alt: "A/Bテストは利用者を対照群A（現行）と実験群B（新案）に分け、評価指標であるクリック率を比較する方法であることを示す図"
+last_modified_at: 2026-12-31
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -28,6 +33,10 @@ last_modified_at: 2026-09-26
 という点です。
 
 ---
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/ab-test.png" alt="A/Bテストは利用者を対照群A（現行）と実験群B（新案）に分け、評価指標であるクリック率を比較する方法であることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
