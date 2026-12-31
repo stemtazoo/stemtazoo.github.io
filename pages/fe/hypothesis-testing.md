@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 128
 date: 2026-10-04
-last_modified_at: 2026-12-09
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/hypothesis-testing.png
+  width: 1200
+  height: 630
+  alt: "仮説検定ではp値が事前に決めた有意水準以下なら帰無仮説を棄却し、棄却できなくても正しいと証明されたわけではないことを示す図"
+last_modified_at: 2027-01-01
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ last_modified_at: 2026-12-09
 > **p値が事前に決めた有意水準以下なら、帰無仮説を棄却する。棄却できなくても、帰無仮説が正しいと証明されたわけではない。**
 
 このページでは、**問題文の仮説を読み、与えられたp値から棄却を判断し、結論を文章で選ぶ**手順を扱います。個々の検定でp値を算出する詳しい計算は扱いません。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/hypothesis-testing.png" alt="仮説検定ではp値が事前に決めた有意水準以下なら帰無仮説を棄却し、棄却できなくても正しいと証明されたわけではないことを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
