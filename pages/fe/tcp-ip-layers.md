@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 61
 date: 2026-08-17
-last_modified_at: 2026-10-22
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/tcp-ip-layers.png
+  width: 1200
+  height: 630
+  alt: "TCP/IPの4階層と各層の代表プロトコルを示す図。TCPは届け方、IPは宛先と経路を担当する"
+last_modified_at: 2026-12-31
 ---
 
 ## まず結論
@@ -36,6 +41,10 @@ TCP/IP階層モデルは、ネットワーク通信の役割を**4つの層**に
 > **TCPは通信の届け方を管理し、IPは宛先まで運ぶためのアドレスと経路を扱う。**
 
 このページでは、**TCP/IPの4階層と代表プロトコルの対応**を中心に扱います。7層で整理するOSI基本参照モデルは[OSI基本参照モデル](/fe/osi-reference-model/)、IPとMACの使い分けは[IPアドレスとMACアドレスの違い](/fe/ip-mac-address-routing/)で確認できます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/tcp-ip-layers.png" alt="TCP/IPの4階層と各層の代表プロトコルを示す図。TCPは届け方、IPは宛先と経路を担当する" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
