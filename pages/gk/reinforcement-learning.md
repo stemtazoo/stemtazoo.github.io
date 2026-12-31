@@ -6,7 +6,12 @@ permalink: /gk/reinforcement-learning/
 tags: [gk, 機械学習, 頻出]
 gk_section: 機械学習の概要/代表的な手法/学習の種類
 gk_order: 3
-last_modified_at: 2026-12-07
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/reinforcement-learning.png
+  width: 1200
+  height: 630
+  alt: "強化学習はエージェントが環境で行動し、報酬が高い行動を選ぶ方策を学んで累積報酬を高める方法であることを示す図"
+last_modified_at: 2026-12-31
 ---
 
 ## まず結論
@@ -24,6 +29,10 @@ G検定では、次の言葉が出たら強化学習を強く疑います。
 ```
 
 > **行動の結果として報酬を受け取る → 強化学習**
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/reinforcement-learning.png" alt="強化学習はエージェントが環境で行動し、報酬が高い行動を選ぶ方策を学んで累積報酬を高める方法であることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
