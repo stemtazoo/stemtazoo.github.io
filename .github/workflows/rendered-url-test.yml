@@ -17,6 +17,9 @@ on:
       - 'scripts/audit_rendered_urls.py'
       - 'scripts/generate_agent_resources.py'
       - 'tests/test_rendered_urls.py'
+      - 'tests/browser/check_article_share_render.py'
+      - 'assets/css/article-share.css'
+      - 'assets/js/article-share.js'
       - '.github/workflows/pages.yml'
       - '.github/workflows/rendered-url-test.yml'
   workflow_dispatch:
@@ -44,6 +47,8 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Verify article share pilot scope and links
+        run: python tests/browser/check_article_share_render.py _site
       - name: Generate agent resources
         run: |
           sudo chown -R "$(id -u):$(id -g)" ./_site
