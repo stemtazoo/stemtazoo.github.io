@@ -122,14 +122,17 @@ BIツールが扱う多次元データには、年・地域・商品などの**�
 
 ## よくある誤解・混同
 
-| 操作 | 判断のポイント |
-|---|---|
-| スライス | 1つの次元で断面を選ぶ |
-| ダイス | 複数の次元で部分キューブを選ぶ |
-| フィルター | 条件に合うデータに絞る |
-| ピボット | 行・列などの表示軸を変える |
-| ドリルダウン | 年別から月別など、より詳細な粒度に移る |
-| ドリルアップ | 詳細から上位の集計粒度に戻る |
+<table class="study-comparison study-comparison--stack" role="table">
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="ds-slice-dice-operations-c0">操作</th><th scope="col" role="columnheader" id="ds-slice-dice-operations-c1">判断のポイント</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="ds-slice-dice-operations-r0" headers="ds-slice-dice-operations-c0">スライス</th><td role="cell" headers="ds-slice-dice-operations-r0 ds-slice-dice-operations-c1"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>1つの次元で断面を選ぶ</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-slice-dice-operations-r1" headers="ds-slice-dice-operations-c0">ダイス</th><td role="cell" headers="ds-slice-dice-operations-r1 ds-slice-dice-operations-c1"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>複数の次元で部分キューブを選ぶ</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-slice-dice-operations-r2" headers="ds-slice-dice-operations-c0">フィルター</th><td role="cell" headers="ds-slice-dice-operations-r2 ds-slice-dice-operations-c1"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>条件に合うデータに絞る</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-slice-dice-operations-r3" headers="ds-slice-dice-operations-c0">ピボット</th><td role="cell" headers="ds-slice-dice-operations-r3 ds-slice-dice-operations-c1"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>行・列などの表示軸を変える</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-slice-dice-operations-r4" headers="ds-slice-dice-operations-c0">ドリルダウン</th><td role="cell" headers="ds-slice-dice-operations-r4 ds-slice-dice-operations-c1"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>年別から月別など、より詳細な粒度に移る</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="ds-slice-dice-operations-r5" headers="ds-slice-dice-operations-c0">ドリルアップ</th><td role="cell" headers="ds-slice-dice-operations-r5 ds-slice-dice-operations-c1"><span class="study-comparison__label" aria-hidden="true">判断のポイント</span>詳細から上位の集計粒度に戻る</td></tr>
+  </tbody>
+</table>
 
 ### 「一定の条件で絞り込み表示する」はダイス？
 
