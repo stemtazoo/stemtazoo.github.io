@@ -9,7 +9,12 @@ ds_area: foundation
 ds_section: security
 prev: /ds/hash-function/
 next: /ds/iam-policy/
-last_modified_at: 2026-11-17
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/hash-vs-encryption.png
+  width: 1200
+  height: 630
+  alt: "ハッシュはデータの指紋で元に戻せない不可逆な変換、暗号化は金庫に入れるように鍵で元に戻せる可逆な変換であることを示す図"
+last_modified_at: 2027-01-01
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -25,6 +30,10 @@ DS検定では「復号できるかどうか」を判断させる問題がよく
 
 
 このページは、**ハッシュと暗号化の使い分け**を、復号の可否と利用目的から判断する比較記事です。ハッシュ値の仕組み、衝突、ソルトを詳しく学びたい場合は、[ハッシュ関数の基本](/ds/hash-function/)を確認してください。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/hash-vs-encryption.png" alt="ハッシュはデータの指紋で元に戻せない不可逆な変換、暗号化は金庫に入れるように鍵で元に戻せる可逆な変換であることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
