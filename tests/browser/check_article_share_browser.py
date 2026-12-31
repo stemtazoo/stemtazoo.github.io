@@ -45,6 +45,17 @@ try:
                     box = btn.bounding_box()
                     assert box and box["width"] >= 44 and box["height"] >= 44, (path, width, box)
                     assert box["x"] >= bounds["x"] - 1 and box["x"] + box["width"] <= bounds["x"] + bounds["width"] + 1
+                # Exercise the Threads click listener without visiting the external composer.
+                page.evaluate("""() => {
+                  window.shareEvents = [];
+                  window.clarity = (...args) => { window.shareEvents.push(args); };
+                  document.querySelector('[data-share-action="threads"]').addEventListener(
+                    'click', (event) => event.preventDefault());
+                }""")
+                threads = panel.locator('a[data-share-action="threads"]')
+                assert threads.count() == 1 and threads.is_visible()
+                threads.click()
+                assert page.evaluate("window.shareEvents") == [["event", "article_share_threads"]]
                 page.locator('[data-share-action="copy"]').click()
                 assert page.locator("[data-share-status]").inner_text() == "URLをコピーしました。"
                 assert page.evaluate("window.copied") == [canonical]
@@ -64,10 +75,11 @@ try:
             ctx.add_init_script("Object.defineProperty(navigator, 'share', {value: undefined, configurable: true});")
             page = ctx.new_page()
             page.goto(origin + path, wait_until="domcontentloaded")
+            assert page.locator('a[data-share-action="threads"]').is_visible()
             assert page.locator('[data-share-action="native"]').is_hidden()
             assert page.locator('[data-share-action="copy"]').is_visible()
             ctx.close()
-            print(f"{path}: 320/390/1024px, copy, denied-copy fallback, mock native share/cancel and unsupported share")
+            print(f"{path}: 320/390/1024px, Threads click intent, copy, denied-copy fallback, mock native share/cancel and unsupported share")
         browser.close()
 finally:
     server.shutdown()
