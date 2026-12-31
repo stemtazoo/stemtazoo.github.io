@@ -50,7 +50,8 @@ try:
                 assert page.evaluate("window.copied") == [canonical]
                 page.locator('[data-share-action="native"]').click()
                 assert page.evaluate("window.shareCalls")[0]["url"] == canonical
-                page.evaluate("navigator.clipboard.writeText = async () => { throw new Error('denied'); }")
+                # Set the failing stub without returning it to Playwright's evaluate().
+                page.evaluate("() => { navigator.clipboard.writeText = async () => { throw new Error('denied'); }; }")
                 page.locator('[data-share-action="copy"]').click()
                 assert page.locator("[data-share-fallback]").is_visible()
                 assert page.locator("#article-share-url").input_value() == canonical
