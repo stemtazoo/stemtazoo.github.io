@@ -2306,8 +2306,29 @@ def categorical_variable_quiz(page, expect):
         ('discrete', '故障件数', '数えられる量'),
         ('continuous', '振動速度', '連続的に変化'),
     )
+
+    def check_role_colors():
+        styles = root.evaluate("""el => {
+            const bg = sel => getComputedStyle(el.querySelector(sel)).backgroundColor;
+            const grid = sel => getComputedStyle(el.querySelector(sel)).gridTemplateColumns.split(' ').length;
+            return {
+                colors: [bg('[data-scenario]'), bg('[data-answer]'), bg('[data-next]'), bg('[data-reset]')],
+                choices: grid('.study-choice-quiz__choices'),
+                nav: grid('.study-choice-quiz__nav')
+            };
+        }""")
+        assert len(set(styles['colors'])) == 4, styles
+        columns = 1 if page.viewport_size['width'] <= 640 else 2
+        assert styles['choices'] == columns and styles['nav'] == columns, styles
+        assert root.locator('[data-answer]').evaluate_all(
+            'buttons => buttons.every(b => b.getBoundingClientRect().height >= 44)'
+        )
+        contained(page, selector)
+
+    page.emulate_media(color_scheme='light')
     expect(root).to_have_attribute('data-ready', 'true')
     expect(root.locator('.study-choice-quiz__fallback')).to_be_hidden()
+    check_role_colors()
     for wrong_first in (True, False):
         score = 0
         for i, (answer, prompt, reason) in enumerate(cases):
@@ -2338,6 +2359,7 @@ def categorical_variable_quiz(page, expect):
         expect(question).to_be_focused()
     expect(counter).to_have_text('問題 1 / 4　正解数：0')
     page.emulate_media(color_scheme='dark')
+    check_role_colors()
     root.locator('[data-answer="nominal"]').press('Enter')
     expect(feedback).to_have_attribute('data-result', 'correct')
     contained(page, selector)
