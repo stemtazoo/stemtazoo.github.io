@@ -80,7 +80,7 @@ DS検定の学習では、**数字で記録されていても、分類を表す�
 
 {% include study_choice_quiz_assets.html %}
 
-<div id="ds-categorical-variable-quiz" class="study-choice-quiz study-choice-quiz--scored" data-study-choice-quiz data-choice-mode="fixed-disclosure" data-scored="true" data-focus-next="true" data-question-count="4">
+<div id="ds-categorical-variable-quiz" class="study-choice-quiz study-choice-quiz--scored study-choice-quiz--role-colors" data-study-choice-quiz data-choice-mode="fixed-disclosure" data-scored="true" data-focus-next="true" data-question-count="4">
   <div class="study-choice-quiz__interactive" hidden>
     <p class="study-choice-quiz__counter" data-counter>問題 1 / 4</p>
     <p class="study-choice-quiz__scenario" data-scenario tabindex="-1"></p>
