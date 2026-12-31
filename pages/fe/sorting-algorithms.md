@@ -8,7 +8,12 @@ fe_section: 科目B対策
 fe_subsection: アルゴリズム
 fe_order: 80
 date: 2026-08-30
-last_modified_at: 2026-10-29
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/sorting-algorithms.png
+  width: 1200
+  height: 630
+  alt: "バブル・シェル・選択・挿入・クイック・ヒープソートを、隣同士の比較、一定間隔、最小値、正しい位置への挿入、基準値での分割、順序木という動作で見分ける図"
+last_modified_at: 2027-01-01
 ---
 
 ## まず結論
@@ -38,6 +43,10 @@ last_modified_at: 2026-10-29
 ```
 
 特にクイックソートは、**基準値を選んで分割する**という表現が決め手です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/sorting-algorithms.png" alt="バブル・シェル・選択・挿入・クイック・ヒープソートを、隣同士の比較、一定間隔、最小値、正しい位置への挿入、基準値での分割、順序木という動作で見分ける図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
