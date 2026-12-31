@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 20
 date: 2026-08-09
-last_modified_at: 2026-11-01
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cpu-instruction-cycle.png
+  width: 1200
+  height: 630
+  alt: "CPUの命令実行サイクルは命令フェッチ、命令の解読、オペランド読出し、命令の実行の順に進むことを示す図"
+last_modified_at: 2026-12-31
 ---
 
 ## まず結論
@@ -39,6 +44,10 @@ CPUが命令を実行するときは、基本的に次の順で考えます。
 ```
 
 迷ったら、**「指示を取る → 意味を理解する → 材料を用意する → 作業する」**の順で思い出します。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/cpu-instruction-cycle.png" alt="CPUの命令実行サイクルは命令フェッチ、命令の解読、オペランド読出し、命令の実行の順に進むことを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
