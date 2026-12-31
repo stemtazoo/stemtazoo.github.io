@@ -8,7 +8,7 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 95
 date: 2026-11-04
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-31
 related_articles:
   - /fe/relational-operations/
   - /fe/sql-aggregate-functions/
@@ -26,13 +26,15 @@ SELECT DISTINCT 顧客名, 商品名
 FROM 注文表;
 ```
 
-ここでは「顧客名だけ」でも「商品名だけ」でもなく、**顧客名と商品名の組合せ**が同じ行を重複として扱います。
+`FROM 注文表` は、次の「直感的な説明」にある注文表からデータを取り出す指定です。ここでは「顧客名だけ」でも「商品名だけ」でもなく、**顧客名と商品名の組合せ**が同じ行を重複として扱います。
 
 > DISTINCTは元の表の行を削除しません。取得結果の重複を取り除きます。
 
 ## 直感的な説明
 
-次の5件の注文データを見てください。
+次の5件の注文データが入った**注文表**を使います。
+
+**表名：注文表（5行）**
 
 | 顧客名 | 商品名 | 単価 |
 |---|---|---:|
@@ -68,9 +70,27 @@ FROM 注文表;
 
 ### 触って覚える：指定する列を変えて結果を見る
 
-まず予想してください。**「顧客名＋商品名」の2列を指定すると何行残るでしょうか？**
+この教材では、「直感的な説明」で使ったものと同じ**注文表（5行）**を使います。操作しながら比較しやすいように、ここにも掲載します。
 
-選択する列とDISTINCTの有無を変更し、予想してから「結果を表示」を押してください。元データ5行と、SELECT結果の行数を見比べましょう。
+**元データ：注文表（5行）**
+
+| 顧客名 | 商品名 | 単価 |
+|---|---|---:|
+| 大山商店 | テレビ | 25,000 |
+| 大山商店 | テレビ | 25,000 |
+| 大山商店 | テレビ | 30,000 |
+| 小川商店 | テレビ | 30,000 |
+| 小川商店 | テレビ | 30,000 |
+
+`FROM 注文表` はこの表を指定し、`SELECT` の後に並べる列名は取り出す列を指定しています。
+
+まず、DISTINCTを指定した状態で**「顧客名＋商品名」の2列を選ぶと何行残るか**予想してください。
+
+1. SELECTで取り出す列を選ぶ。
+2. DISTINCTの有無を選び、残る行数を予想する。
+3. 「結果を表示」を押し、SQL文・残った行・行数と理由を確認する。
+
+次に、単価を含む3列に切り替えたり、DISTINCTのチェックを外したりして、結果がどう変わるか見比べましょう。
 
 <link rel="stylesheet" href="{{ '/assets/css/fe-sql-distinct-visualizer.css' | relative_url }}">
 
@@ -96,7 +116,7 @@ FROM 注文表;
   <div data-result hidden>
     <p data-feedback role="status" aria-live="polite"></p>
     <div class="fe-sql-distinct-demo__table-wrap">
-      <table><thead data-head></thead><tbody data-body></tbody></table>
+      <table aria-label="注文表から取得したSELECTの結果"><caption>SELECTの結果（注文表から取得）</caption><thead data-head></thead><tbody data-body></tbody></table>
     </div>
     <p data-reason></p>
   </div>
@@ -152,17 +172,39 @@ FROM 注文表;
 
 ## 科目Aでどう出る？
 
-| 問題文の手掛かり | 判断 |
-|---|---|
-| 取得結果の重複する行を除きたい | DISTINCT |
-| 顧客名と商品名の組合せで重複を判定 | SELECT DISTINCT 顧客名, 商品名 |
-| 重複を除いた件数を数える | COUNT(DISTINCT 列名) |
-| グループ別に件数・合計を求める | GROUP BY |
-| 行を削除して元の表から消す | DELETE（DISTINCTではない） |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="問題文の手掛かりとSQLの判断">
+  <thead role="rowgroup">
+    <tr role="row"><th role="columnheader" scope="col" id="fe-sql-distinct-exam-c0">問題文の手掛かり</th><th role="columnheader" scope="col" id="fe-sql-distinct-exam-c1">判断</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-sql-distinct-exam-r0" headers="fe-sql-distinct-exam-c0">取得結果の重複する行を除きたい</th>
+      <td role="cell" headers="fe-sql-distinct-exam-r0 fe-sql-distinct-exam-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>DISTINCT</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-sql-distinct-exam-r1" headers="fe-sql-distinct-exam-c0">顧客名と商品名の組合せで重複を判定</th>
+      <td role="cell" headers="fe-sql-distinct-exam-r1 fe-sql-distinct-exam-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>SELECT DISTINCT 顧客名, 商品名</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-sql-distinct-exam-r2" headers="fe-sql-distinct-exam-c0">重複を除いた件数を数える</th>
+      <td role="cell" headers="fe-sql-distinct-exam-r2 fe-sql-distinct-exam-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>COUNT(DISTINCT 列名)</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-sql-distinct-exam-r3" headers="fe-sql-distinct-exam-c0">グループ別に件数・合計を求める</th>
+      <td role="cell" headers="fe-sql-distinct-exam-r3 fe-sql-distinct-exam-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>GROUP BY</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-sql-distinct-exam-r4" headers="fe-sql-distinct-exam-c0">行を削除して元の表から消す</th>
+      <td role="cell" headers="fe-sql-distinct-exam-r4 fe-sql-distinct-exam-c1"><span class="study-comparison__label" aria-hidden="true">判断</span>DELETE（DISTINCTではない）</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 確認問題
 
-ある表に、次の5行があるとします。
+**担当表**に、次の5行があるとします。部署と担当の2列があり、同じ組合せの行が複数あります。
+
+**表名：担当表（5行）**
 
 | 部署 | 担当 |
 |---|---|
@@ -172,7 +214,15 @@ FROM 注文表;
 | 保全 | 佐藤 |
 | 保全 | 佐藤 |
 
-`SELECT DISTINCT 部署, 担当 FROM 担当表` の結果は何行でしょうか。
+担当表から部署と担当の組合せを重複なく取り出す、次のSQL文を実行します。
+
+```sql
+SELECT DISTINCT
+  部署, 担当
+FROM 担当表;
+```
+
+このSQL文の結果は何行でしょうか。
 
 - ア：2行
 - イ：3行
