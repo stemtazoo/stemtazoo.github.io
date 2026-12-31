@@ -2292,7 +2292,60 @@ def cc_scored_choice_quiz(page, expect):
     page.emulate_media(color_scheme='light')
 
 
-CHECKS = {'command-and-control': cc_scored_choice_quiz, 'router-bridge-repeater-gateway': lan_scored_choice_quiz, 'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
+def categorical_variable_quiz(page, expect):
+    selector = '#ds-categorical-variable-quiz'
+    root = page.locator(selector)
+    question = root.locator('[data-scenario]')
+    counter = root.locator('[data-counter]')
+    feedback = root.locator('[data-feedback]')
+    next_button = root.locator('[data-next]')
+    reset = root.locator('[data-reset]')
+    cases = (
+        ('nominal', '設備番号', '識別するラベル'),
+        ('ordinal', '劣化レベル', '順序があります'),
+        ('discrete', '故障件数', '数えられる量'),
+        ('continuous', '振動速度', '連続的に変化'),
+    )
+    expect(root).to_have_attribute('data-ready', 'true')
+    expect(root.locator('.study-choice-quiz__fallback')).to_be_hidden()
+    for wrong_first in (True, False):
+        score = 0
+        for i, (answer, prompt, reason) in enumerate(cases):
+            expect(counter).to_have_text(f'問題 {i+1} / 4　正解数：{score}')
+            expect(question).to_contain_text(prompt)
+            expect(root.locator('[data-answer]')).to_have_count(4)
+            expect(feedback).to_be_hidden()
+            expect(next_button).to_be_hidden()
+            chosen = 'ordinal' if i == 0 and wrong_first else answer
+            root.locator(f'[data-answer="{chosen}"]').press('Enter')
+            score += int(chosen == answer)
+            expect(feedback).to_have_attribute('data-result', 'correct' if chosen == answer else 'incorrect')
+            expect(feedback).to_contain_text(reason)
+            correct = root.locator(f'[data-answer="{answer}"]')
+            expect(correct).to_have_attribute('data-result', 'correct')
+            correct.evaluate('el => el.click()')
+            expect(counter).to_have_text(f'問題 {i+1} / 4　正解数：{score}')
+            contained(page, selector)
+            if i < 3:
+                expect(next_button).to_be_focused()
+                next_button.press('Enter')
+                expect(question).to_be_focused()
+            else:
+                expect(next_button).to_be_hidden()
+                expect(reset).to_be_focused()
+                expect(feedback).to_contain_text(f'{score} / 4問正解')
+        reset.press('Enter')
+        expect(question).to_be_focused()
+    expect(counter).to_have_text('問題 1 / 4　正解数：0')
+    page.emulate_media(color_scheme='dark')
+    root.locator('[data-answer="nominal"]').press('Enter')
+    expect(feedback).to_have_attribute('data-result', 'correct')
+    contained(page, selector)
+    reset.click()
+    page.emulate_media(color_scheme='light')
+
+
+CHECKS = {'categorical-variable': categorical_variable_quiz, 'command-and-control': cc_scored_choice_quiz, 'router-bridge-repeater-gateway': lan_scored_choice_quiz, 'facilitator': facilitator_choice_quiz, 'software-review-inspection': inspection_choice_quizzes, 'cio': cio_quiz, 'stored-procedure': stored_procedure,
           'database-index': database_index,
           'hexadecimal-fraction': hexadecimal_fraction,
           'atrous-convolution': atrous_position,
@@ -2404,6 +2457,17 @@ def run(args):
                         details = page.locator('[data-cio-fallback] details')
                         expect(details).to_have_count(5)
                         for i, answer in enumerate(('CIO', 'CTO', 'CFO', 'CEO', 'CISO')):
+                            detail = details.nth(i)
+                            assert detail.get_attribute('open') is None
+                            detail.locator('summary').press('Enter')
+                            expect(detail).to_have_attribute('open', '')
+                            expect(detail).to_contain_text(answer)
+                            detail.locator('summary').press('Enter')
+                            assert detail.get_attribute('open') is None
+                    if slug == 'categorical-variable':
+                        details = page.locator('#ds-categorical-variable-quiz .study-choice-quiz__fallback details')
+                        expect(details).to_have_count(4)
+                        for i, answer in enumerate(('名義尺度', '順序尺度', '離散変数', '連続変数')):
                             detail = details.nth(i)
                             assert detail.get_attribute('open') is None
                             detail.locator('summary').press('Enter')
