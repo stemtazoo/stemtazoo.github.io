@@ -5,13 +5,22 @@ description: DNSは、ドメイン名とIPアドレスを対応づける名前�
 permalink: /sg/dns/
 tags: [sg, sg-technology, network, unauthorized_access]
 next: /sg/domain-hijacking/
-last_modified_at: 2026-10-20
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/DNS%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81.png
+  width: 1200
+  height: 630
+  alt: "DNSはドメイン名をIPアドレスに変換する名前解決の仕組みであり、インターネットの住所録であることを示す図"
+last_modified_at: 2026-12-31
 ---
 
 ## まず結論
 - DNSとは、**ドメイン名（例：google.com）をIPアドレスに変換する仕組み**であり、SG試験では「通信の流れ」と「なりすまし攻撃との関係」を判断させる問題として出題される。
 
 ---
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/DNS%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81.png" alt="DNSはドメイン名をIPアドレスに変換する名前解決の仕組みであり、インターネットの住所録であることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## このページで切り分けること（先にここだけ）
 
