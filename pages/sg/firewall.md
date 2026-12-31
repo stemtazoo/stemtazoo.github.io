@@ -5,13 +5,22 @@ description: "ファイアーウォールは、ネットワーク境界などで
 permalink: /sg/firewall/
 next: /sg/packet-filtering-firewall/
 tags: [sg, sg-security-measures, unauthorized_access, network]
-last_modified_at: 2026-10-20
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/firewall.png
+  width: 1200
+  height: 630
+  alt: "ファイアーウォールはインターネットと社内ネットワークの境界で、IPアドレスやポート番号のルールにより通信を許可または拒否することを示す図"
+last_modified_at: 2027-01-01
 ---
 
 ## まず結論
 - ファイアーウォールとは、ネットワークの境界で通信を制御し、不正アクセスを防ぐ仕組みであり、SG試験では「どこまで防げるか」を判断させる問題が多い。
 
 ---
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/firewall.png" alt="ファイアーウォールはインターネットと社内ネットワークの境界で、IPアドレスやポート番号のルールにより通信を許可または拒否することを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## このページで切り分けること（先にここだけ）
 
