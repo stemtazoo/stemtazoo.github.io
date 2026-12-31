@@ -6,7 +6,12 @@ permalink: /gk/batch-epoch/
 tags: [gk, neural_network, training]
 gk_section: ディープラーニングの概要/ニューラルネットワークとディープラーニング
 gk_order: 4
-last_modified_at: 2026-12-11
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/batch-epoch.png
+  width: 1200
+  height: 630
+  alt: "バッチは1回の更新で使うデータのまとまりであり、1000件を100件ずつのミニバッチで10回更新すると全体を1周して1エポックになることを示す図"
+last_modified_at: 2027-01-01
 ---
 
 ## まず結論
@@ -22,6 +27,10 @@ last_modified_at: 2026-12-11
 | 1イテレーション | 1回の更新 |
 
 G検定では、**エポック＝更新回数ではない**ことが重要です。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/batch-epoch.png" alt="バッチは1回の更新で使うデータのまとまりであり、1000件を100件ずつのミニバッチで10回更新すると全体を1周して1エポックになることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
