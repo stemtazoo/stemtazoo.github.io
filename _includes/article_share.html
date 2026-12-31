@@ -1,0 +1,38 @@
+{% assign share_url = page.url | absolute_url %}
+{% assign share_url_encoded = share_url | url_encode %}
+{% assign share_title_encoded = page.title | url_encode %}
+<link rel="stylesheet" href="{{ '/assets/css/article-share.css' | relative_url }}">
+<section class="article-share" aria-label="この記事をシェアする" data-article-share data-share-url="{{ share_url | escape }}" data-share-title="{{ page.title | escape }}" data-pagefind-ignore>
+  <p class="article-share__title">この記事をシェアする</p>
+  <div class="article-share__actions">
+    <a class="article-share__action" data-share-action="x" href="https://x.com/intent/tweet?url={{ share_url_encoded }}&amp;text={{ share_title_encoded }}" target="_blank" rel="noopener noreferrer" aria-label="Xでシェアする（新しいタブ）">
+      <span class="article-share__icon article-share__icon--x" aria-hidden="true">𝕏</span><span>X</span>
+    </a>
+    <a class="article-share__action" data-share-action="line" href="https://social-plugins.line.me/lineit/share?url={{ share_url_encoded }}&amp;text={{ share_title_encoded }}" target="_blank" rel="noopener noreferrer" aria-label="LINEで送る（新しいタブ）">
+      <span class="article-share__icon article-share__icon--line" aria-hidden="true">LINE</span><span>LINE</span>
+    </a>
+    <a class="article-share__action" data-share-action="hatena" href="https://b.hatena.ne.jp/entry/{{ share_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="はてなブックマークで保存・閲覧する（新しいタブ）">
+      <span class="article-share__icon article-share__icon--hatena" aria-hidden="true">B!</span><span>はてな</span>
+    </a>
+    <button type="button" class="article-share__action" data-share-action="copy" hidden>
+      <span class="article-share__icon article-share__icon--neutral" aria-hidden="true">🔗</span><span>URLコピー</span>
+    </button>
+    <button type="button" class="article-share__action" data-share-action="native" hidden>
+      <span class="article-share__icon article-share__icon--neutral" aria-hidden="true">↗</span><span>その他の共有</span>
+    </button>
+  </div>
+  <p class="article-share__status" data-share-status role="status" aria-live="polite"></p>
+  <div data-share-fallback hidden>
+    <label for="article-share-url">URLを選択してコピーしてください</label>
+    <input type="url" id="article-share-url" value="{{ share_url | escape }}" readonly>
+  </div>
+  <noscript><p>共有用URL：<a href="{{ share_url | escape }}">{{ share_url | escape }}</a></p></noscript>
+  <div class="article-share__follow">
+    <a class="article-share__instagram" data-share-action="instagram" href="https://www.instagram.com/stemtazoo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @stemtazooを開く（新しいタブ）">
+      <span class="article-share__camera" aria-hidden="true"></span>
+      <span><strong>Instagramでも学ぼう</strong><small>@stemtazoo · 図解で復習</small></span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+<script src="{{ '/assets/js/article-share.js' | relative_url }}" defer></script>

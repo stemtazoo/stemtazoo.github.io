@@ -1,3 +1,6 @@
+{%- if site.data.article_share_pilot contains page.url %}
+  {% include article_share.html %}
+{%- endif %}
 <footer style="margin-top: 24px; text-align: center; font-size: 14px; color: #666;">
   <p>&copy; 2024-{{ site.time | date: "%Y" }} stemtazoo. All rights reserved.</p>
 </footer>
