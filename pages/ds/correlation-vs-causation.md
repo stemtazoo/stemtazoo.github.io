@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: statistics
 prev: /ds/correlation-coefficient-determination/
 next: /ds/covariance-and-correlation/
-last_modified_at: 2026-08-16
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/correlation-vs-causation.png
+  width: 1200
+  height: 630
+  alt: "アイス売上と水の事故は一緒に増えるが、気温という第三の要因による交絡であり、相関は因果ではないことを示す図"
+last_modified_at: 2026-12-31
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
   <a href="/ds/">DS検定トップ</a>
@@ -23,6 +28,10 @@ last_modified_at: 2026-08-16
 DS検定では、**一緒に動いているだけで原因と決めつけないこと**が重要です。
 
 > **相関 ≠ 因果**
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/correlation-vs-causation.png" alt="アイス売上と水の事故は一緒に増えるが、気温という第三の要因による交絡であり、相関は因果ではないことを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
