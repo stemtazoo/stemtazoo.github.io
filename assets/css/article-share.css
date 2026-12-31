@@ -44,7 +44,7 @@
   font-weight: 700;
   font-size: 20px;
 }
-.article-share__icon--x { background: #171717; }
+.article-share__icon--x, .article-share__icon--threads { background: #171717; }
 .article-share__icon--line { background: #087c3b; font-size: 11px; }
 .article-share__icon--hatena { background: #007ba9; }
 .article-share__icon--neutral { background: #36566b; }

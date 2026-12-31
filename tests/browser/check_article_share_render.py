@@ -44,8 +44,12 @@ for path in ROOT.rglob("*.html"):
     assert url.path in PILOT and url.path not in found and page.canonical == [canonical], path
     assert path == ROOT / url.path.strip("/") / "index.html", path
     found.add(url.path)
-    assert set(page.links) == {"x", "line", "hatena", "instagram"}, path
-    for action, host, endpoint in [("x", "x.com", "/intent/tweet"), ("line", "social-plugins.line.me", "/lineit/share")]:
+    assert set(page.links) == {"x", "threads", "line", "hatena", "instagram"}, path
+    for action, host, endpoint in [
+        ("x", "x.com", "/intent/tweet"),
+        ("threads", "www.threads.com", "/intent/post"),
+        ("line", "social-plugins.line.me", "/lineit/share"),
+    ]:
         link = urlparse(page.links[action]["href"])
         query = parse_qs(link.query)
         assert (link.scheme, link.netloc, link.path) == ("https", host, endpoint), path
