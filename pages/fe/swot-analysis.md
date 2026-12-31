@@ -8,7 +8,12 @@ fe_section: ストラテジ系
 fe_order: 90
 fe_subsection: 経営戦略マネジメント
 date: 2026-07-27
-last_modified_at: 2026-11-02
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/swot-analysis.png
+  width: 1200
+  height: 630
+  alt: "SWOT分析は強みと弱みを内部要因、機会と脅威を外部要因として分けて整理する手法であることを示す図"
+last_modified_at: 2026-12-31
 ---
 
 ## まず結論
@@ -48,6 +53,10 @@ T：Threat
 このページは、**自社の内部要因と外部環境を整理する経営分析の入口記事**です。市場での立ち位置に応じた戦い方は[競争地位別戦略](/fe/competitive-position-strategy/)、新しい市場そのものを創る考え方は[ブルーオーシャン戦略](/fe/blue-ocean-strategy/)で確認できます。
 
 ---
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/swot-analysis.png" alt="SWOT分析は強みと弱みを内部要因、機会と脅威を外部要因として分けて整理する手法であることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
