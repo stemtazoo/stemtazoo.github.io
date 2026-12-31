@@ -6,13 +6,22 @@ permalink: /sg/domain-hijacking/
 tags: [sg, unauthorized_access, network, threat_vulnerability, sg-security-measures]
 prev: /sg/dns/
 next: /sg/dos-attack-difference/
-last_modified_at: 2026-07-13
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/domain-hijacking.png
+  width: 1200
+  height: 630
+  alt: "ドメイン名ハイジャックはDNS情報を書き換えて、正しいURLを入力しても偽サイトへ誘導する攻撃であることを示す図"
+last_modified_at: 2026-12-31
 ---
 
 ## まず結論
 - ドメイン名ハイジャックとは、**DNS情報を書き換えて正規のWebサイトを偽サイトにすり替える攻撃**であり、SG試験では「DNSの改ざんによるなりすまし」と「どの対策が有効か」を判断させる問題として出題される。
 
 ---
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/domain-hijacking.png" alt="ドメイン名ハイジャックはDNS情報を書き換えて、正しいURLを入力しても偽サイトへ誘導する攻撃であることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 ドメイン名ハイジャックは、
