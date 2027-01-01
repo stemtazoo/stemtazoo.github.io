@@ -10,6 +10,7 @@ ds_section: action-norms
 prev: /ds/anonymized-information/
 next: /ds/pseudonymized-information/
 last_modified_at: 2026-09-26
+ds_breadcrumb: standard
 ---
 
 ## まず結論

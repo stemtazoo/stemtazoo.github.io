@@ -15,11 +15,8 @@ ds_section: unstructured-data
 prev: /ds/design-of-experiments/
 next: /ds/digital-twin/
 last_modified_at: 2026-12-17
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

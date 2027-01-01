@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "売上の単位を円から万円に変えると共分散は20000から2に変わるが、相関係数は1のままであることを示す図"
 last_modified_at: 2026-12-06
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

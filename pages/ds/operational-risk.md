@@ -15,11 +15,8 @@ ds_section: governance-risk
 prev: /ds/internal-control/
 next: /ds/report-line-risk-management/
 last_modified_at: 2026-12-15
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

@@ -15,6 +15,7 @@ ds_section: linear-algebra
 prev: /ds/matrix-multiplication/
 next: /ds/vector-dot-product/
 last_modified_at: 2026-12-08
+ds_breadcrumb: standard
 ---
 
 ## まず結論

@@ -8,6 +8,7 @@ tags: [ds, literacy, math, algorithm, programming, study-guide]
 prev: /ds/mece/
 next: /ds/why-structure/
 last_modified_at: 2026-07-13
+ds_breadcrumb: standard
 ---
 
 ## まず結論

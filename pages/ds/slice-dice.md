@@ -15,11 +15,8 @@ image:
   width: 1200
   height: 630
   alt: "売上データから東京だけを切り出すスライスと、東京かつ2024年に絞り込むダイスの比較図"
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

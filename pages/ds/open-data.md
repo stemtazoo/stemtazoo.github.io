@@ -10,11 +10,8 @@ ds_section: data-collection
 prev: /ds/nltk/
 next: /ds/paired-vs-independent-data/
 last_modified_at: 2026-06-28
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

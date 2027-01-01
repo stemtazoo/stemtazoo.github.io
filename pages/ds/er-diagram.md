@@ -10,11 +10,8 @@ ds_section: data-structure
 prev: /ds/dwh-appliance/
 next: /ds/sql-count-diff/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

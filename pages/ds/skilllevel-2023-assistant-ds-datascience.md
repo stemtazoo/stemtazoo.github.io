@@ -8,11 +8,8 @@ tags: [ds, skillcheck]
 prev: /ds/skilllevel-2023-assistant-ds-dataengineering/
 next: /ds/skilllevel-2023-summary/
 last_modified_at: 2026-08-16
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 （スキルレベル定義2023 まとめ）
 

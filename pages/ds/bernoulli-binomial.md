@@ -10,11 +10,8 @@ ds_section: statistics
 prev: /ds/bayes-theorem/
 next: /ds/binomial-bernoulli/
 last_modified_at: 2026-11-28
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

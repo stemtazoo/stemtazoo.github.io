@@ -15,11 +15,8 @@ image:
   width: 1200
   height: 630
   alt: "有意水準5%とp値3%を数直線で比較し、p値が有意水準以下なら帰無仮説を棄却することを示す図"
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

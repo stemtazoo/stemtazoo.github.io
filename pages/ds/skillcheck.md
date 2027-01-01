@@ -6,10 +6,8 @@ permalink: /ds/skillcheck/
 categories: [business]
 tags: [ds, skillcheck, ver6]
 last_modified_at: 2026-09-05
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a> ＞ <a href="/ds/skillcheck/">ver.6スキルチェック</a> ＞ {{ page.title }}
-</div>
 
 ## まず結論
 2026年のDS検定では、公式スキルチェックリスト ver.6 の **★1（見習い）** を中心に学習します。ブログでは試験対象を次の4領域、**合計238項目**として整理します。

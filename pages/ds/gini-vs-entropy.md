@@ -10,11 +10,8 @@ ds_section: modeling
 prev: /ds/bias-variance-tradeoff/
 next: /ds/impurity/
 last_modified_at: 2026-11-27
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 ジニ不純度とエントロピーは、**どちらも「クラスの混ざり具合」を測る指標**です。  

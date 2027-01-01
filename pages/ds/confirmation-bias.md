@@ -10,6 +10,7 @@ ds_section: logical-thinking
 prev: /ds/cognitive-bias/
 next: /ds/cps/
 last_modified_at: 2026-07-18
+ds_breadcrumb: standard
 ---
 
 ## まず結論

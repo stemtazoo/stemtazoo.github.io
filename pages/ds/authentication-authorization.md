@@ -14,11 +14,8 @@ image:
   width: 1200
   height: 630
   alt: "認証で社員証による本人確認を行い、認可で一般社員の閲覧を許可し、更新と削除を禁止する例"
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

@@ -10,11 +10,8 @@ ds_section: action-norms
 prev: /ds/sensitive-personal-information/
 next: /ds/anonymized-information/
 last_modified_at: 2026-06-28
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

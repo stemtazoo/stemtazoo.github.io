@@ -8,12 +8,8 @@ tags: [ds, skillcheck]
 prev: /ds/type1-type2-error/
 next: /ds/ai-utilization-skillcheck/
 last_modified_at: 2026-12-07
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 このページでは、**数理・データサイエンス・AI リテラシーレベル モデルカリキュラムの全体像**を整理します。
 

@@ -9,11 +9,8 @@ ds_area: datascience
 ds_section: calculus
 next: /ds/eigenvalue/
 last_modified_at: 2026-12-16
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 **e（自然対数の底）を底にした指数関数は「微分しても形が変わらない」ので、増減（成長・減衰）を扱うモデルで超よく出ます。**  

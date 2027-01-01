@@ -10,6 +10,7 @@ ds_section: modeling
 prev: /ds/impurity/
 next: /ds/overfitting-tree-depth/
 last_modified_at: 2026-06-18
+ds_breadcrumb: standard
 ---
 
 ## まず結論

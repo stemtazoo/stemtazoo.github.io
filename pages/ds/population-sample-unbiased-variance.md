@@ -15,12 +15,8 @@ image:
   height: 630
   alt: "母分散と、標本2・4・6から求める標本分散（8÷3≒2.67）・不偏分散（8÷2＝4）の目的と分母の比較"
 last_modified_at: 2026-12-11
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

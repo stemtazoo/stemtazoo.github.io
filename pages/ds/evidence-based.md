@@ -10,11 +10,8 @@ ds_section: data-understanding
 prev: /ds/data-literacy-practice/
 next: /ds/hypothesis-thinking/
 last_modified_at: 2026-12-09
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

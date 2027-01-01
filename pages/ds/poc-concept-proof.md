@@ -10,12 +10,8 @@ ds_section: poc
 prev: /ds/pdca-cycle/
 next: /ds/project-management/
 last_modified_at: 2026-12-07
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

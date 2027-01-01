@@ -8,6 +8,11 @@
 {% elsif page.url contains '/fe/' %}
   {% assign study_section_url = '/fe/' %}
   {% assign study_section_name = '基本情報技術者試験' %}
+{% elsif page.url contains '/ds/' %}
+  {% if page.ds_breadcrumb == 'standard' or page.ds_breadcrumb == 'skillcheck' %}
+    {% assign study_section_url = '/ds/' %}
+    {% assign study_section_name = 'DS検定トップ' %}
+  {% endif %}
 {% endif %}
 {% if study_section_url and page.url != study_section_url %}
 <nav class="study-breadcrumb" aria-label="現在地">
@@ -15,6 +20,10 @@
   <span aria-hidden="true">›</span>
   <a href="{{ study_section_url | relative_url }}">{{ study_section_name }}</a>
   <span aria-hidden="true">›</span>
+  {% if study_section_url == '/ds/' and page.ds_breadcrumb == 'skillcheck' and page.url != '/ds/skillcheck/' %}
+    <a href="{{ '/ds/skillcheck/' | relative_url }}">ver.6スキルチェック</a>
+    <span aria-hidden="true">›</span>
+  {% endif %}
   <span aria-current="page">{{ page.title }}</span>
 </nav>
 {% endif %}

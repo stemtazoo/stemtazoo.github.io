@@ -10,11 +10,8 @@ ds_section: data-storage
 prev: /ds/data-cube/
 next: /ds/dwh-appliance/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 データレイクとは、形式を問わず生データをそのまま大量に保存するための仕組み（考え方）です。  

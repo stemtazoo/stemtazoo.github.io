@@ -9,11 +9,8 @@ ds_area: dataengineering
 ds_section: database
 next: /ds/data-warehouse/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 データマートとは、特定の部門や目的に特化した小規模な分析用データベースです。  

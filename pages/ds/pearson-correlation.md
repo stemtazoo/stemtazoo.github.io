@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "ピアソンの相関係数が−1に近い負の相関、0の直線関係なし、+1に近い正の相関を散布図で比較"
 last_modified_at: 2026-12-09
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

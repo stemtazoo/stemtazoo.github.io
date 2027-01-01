@@ -15,11 +15,8 @@ next: /ds/olap/
 description: "NoSQLをキーバリュー・ドキュメント・列族・グラフの保存モデルで整理します。セッションやプロフィールの例から保存・検索の形を学び、RDBとの要件比較へつなぎます。"
 last_modified_at: 2026-12-08
 prev: /ds/normalization-2nf-3nf/
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a> ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

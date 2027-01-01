@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "A/Bテストは利用者を対照群A（現行）と実験群B（新案）に分け、評価指標であるクリック率を比較する方法であることを示す図"
 last_modified_at: 2026-12-31
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

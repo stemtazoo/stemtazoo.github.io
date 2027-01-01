@@ -10,11 +10,8 @@ ds_section: visualization
 prev: /ds/slice-dice/
 next: /ds/dendrogram/
 last_modified_at: 2026-07-14
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 - データ可視化では「差・相関・分布・変化・構成」という基本視点で見ることで、意味のある気づきを得られる  

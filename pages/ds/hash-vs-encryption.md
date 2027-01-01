@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "ハッシュはデータの指紋で元に戻せない不可逆な変換、暗号化は金庫に入れるように鍵で元に戻せる可逆な変換であることを示す図"
 last_modified_at: 2027-01-01
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

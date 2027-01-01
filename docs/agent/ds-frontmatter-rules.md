@@ -18,6 +18,7 @@ categories: [category-name]
 tags: [ds, 分類タグ1]
 ds_area: datascience
 ds_section: statistics
+ds_breadcrumb: standard
 prev: /ds/previous-article/
 next: /ds/next-article/
 last_modified_at: YYYY-MM-DD
@@ -65,6 +66,7 @@ Rules:
 - Do not allow `layout`, `title`, `description`, `permalink`, `categories`, `tags`, `ds_area`, `ds_section`, `prev`, `next`, or `last_modified_at` to appear as accidental plain text in the body.
 - Use `layout: page` unless a nearby DS file for the same article type clearly uses a different layout.
 - Use the format `/ds/english-slug/` for `permalink`.
+- New ordinary DS articles use `ds_breadcrumb: standard` for the shared breadcrumb. For existing articles not yet migrated, preserve the current setting and manual breadcrumb until the coordinated migration; do not add a second breadcrumb. See [theme consistency](theme-consistency.md) for skill-check child pages and exclusions.
 - Preserve existing `categories` and `tags` conventions after checking nearby DS articles.
 - Always include `ds` in `tags` for DS pages.
 - Normal individual DS articles should use `last_modified_at`.

@@ -15,6 +15,7 @@ image:
   width: 1734
   height: 907
   alt: "DDLはテーブルの構造を定義し、DMLはテーブル内のデータを扱う。CREATE・ALTER・DROPとSELECT・INSERT・UPDATE・DELETEを左右で比較した図"
+ds_breadcrumb: standard
 ---
 
 ## まず結論

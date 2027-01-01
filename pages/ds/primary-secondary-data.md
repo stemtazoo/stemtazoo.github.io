@@ -15,6 +15,7 @@ ds_section: data-understanding
 prev: /ds/primary-data/
 next: /ds/publickey-vs-symmetric/
 last_modified_at: 2026-12-22
+ds_breadcrumb: standard
 ---
 
 ## まず結論

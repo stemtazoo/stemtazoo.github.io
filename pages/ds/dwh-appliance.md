@@ -10,6 +10,7 @@ ds_section: data-storage
 prev: /ds/data-lake/
 next: /ds/er-diagram/
 last_modified_at: 2026-06-17
+ds_breadcrumb: standard
 ---
 
 ## まず結論

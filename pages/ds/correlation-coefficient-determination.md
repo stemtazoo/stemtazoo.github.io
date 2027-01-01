@@ -15,6 +15,7 @@ ds_section: statistics
 prev: /ds/correlation-and-causation/
 next: /ds/correlation-vs-causation/
 last_modified_at: 2026-12-23
+ds_breadcrumb: standard
 ---
 
 ## まず結論

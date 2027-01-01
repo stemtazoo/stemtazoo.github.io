@@ -10,11 +10,8 @@ ds_section: data-processing
 prev: /ds/sql-where/
 next: /ds/sql-having/
 last_modified_at: 2026-11-17
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

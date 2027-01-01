@@ -10,6 +10,7 @@ ds_section: problem-definition
 prev: /ds/evidence-based/
 next: /ds/mece/
 last_modified_at: 2026-07-13
+ds_breadcrumb: standard
 ---
 
 ## まず結論

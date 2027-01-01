@@ -10,6 +10,7 @@ ds_section: action-norms
 prev: /ds/paper-structure/
 next: /ds/polymorphism/
 last_modified_at: 2026-08-16
+ds_breadcrumb: standard
 ---
 
 ## まず結論

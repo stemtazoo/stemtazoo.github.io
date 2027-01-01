@@ -10,11 +10,8 @@ ds_section: statistics
 prev: /ds/discrete-continuous-distribution/
 next: /ds/interpret-statistics/
 last_modified_at: 2026-09-26
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

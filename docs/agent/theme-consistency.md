@@ -22,7 +22,7 @@ The repository contains multiple study themes under `pages/`. Changes should be 
 - `_layouts/post.html`
 - `_includes/sidebar.html` (desktop)
 - `_includes/mobile_study_nav.html` (up to 1023px)
-- `_includes/study_breadcrumb.html` (GK/SG/FE; DS uses its own breadcrumb)
+- `_includes/study_breadcrumb.html` (GK/SG/FE and migrated DS pages)
 - `assets/css/style.scss` (breakpoints and current-section styles)
 - `_includes/gk_article_footer.html`
 - `_includes/sg_article_footer.html`
@@ -53,7 +53,7 @@ The sidebar is a compact route to a reader's next useful page, not a list of eve
 - Keep the shared entrance links and destinations aligned in `_includes/sidebar.html` and `_includes/mobile_study_nav.html`. The desktop sidebar is hidden at widths up to 1023px, so a link essential to all readers must have an accessible mobile route too. Do not assume the desktop-only sidebar covers mobile readers.
 - Use actual `<a href="...">` links (with `relative_url` for local paths). Do not make the only route to an important page depend on search input, a JavaScript-only click, or an invisible desktop-only control. The study index should link onward to its articles.
 - Make link text specific enough to identify the destination on its own. Avoid vague labels such as 「こちら」 or 「学習開始」 and avoid unnaturally long or keyword-stuffed labels.
-- Keep the current-section highlight (`aria-current="location"`) and the route back to a section index consistent. `study_breadcrumb.html` covers GK/SG/FE; check DS's existing page breadcrumbs before adding another shared breadcrumb.
+- Keep the current-section highlight (`aria-current="location"`) and the route back to a section index consistent. `study_breadcrumb.html` covers GK/SG/FE and migrated DS pages. DS pages opt in using `ds_breadcrumb: standard` (ordinary articles and the skill-check index) or `ds_breadcrumb: skillcheck` (skill-check child pages). The shared breadcrumb appears before the searchable article body. Remove the matching manual breadcrumb only in the same PR as the opt-in; preserve existing unmigrated pages until coordinated, and leave the DS top and redirect helpers without breadcrumbs. Do not alter footer navigation. New normal DS pages use the shared option, not a hand-written breadcrumb.
 - Keep common navigation compact. Choose section-wide links for the sidebar; use the relevant index/category or article footer for related topics. There is no fixed ideal number of links: revise the list based on whether readers can find the next useful page without wading through repeated links.
 - These are site navigation and reader-usefulness rules informed by Google's link guidance, not a promise of indexing or ranking. Google's e-commerce site-structure example supports reachable category-to-content links as a general pattern; this blog's exact sidebar design is an editorial choice.
 

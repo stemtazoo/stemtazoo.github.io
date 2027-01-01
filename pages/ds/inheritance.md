@@ -10,11 +10,8 @@ ds_section: programming
 prev: /ds/industry4-0/
 next: /ds/japanese-morphological-analysis-tools/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

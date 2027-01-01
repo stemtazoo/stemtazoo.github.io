@@ -10,11 +10,8 @@ ds_section: visualization
 prev: /ds/availability-heuristic/
 next: /ds/bi-tool-functions/
 last_modified_at: 2026-07-14
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 
