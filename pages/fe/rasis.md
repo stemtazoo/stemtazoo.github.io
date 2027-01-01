@@ -40,13 +40,42 @@ RASISを約140字でまとめると、次のようになります。
 
 予約システムでは、「予約を登録する機能がある」だけでは安心して使えません。同じシステムでも、次の5つを別々に確認します。
 
-| 観点 | 確認したいこと | 予約システムの例 |
-|---|---|---|
-| 信頼性 | 故障しにくいか | 長時間、正常に動き続ける |
-| 可用性 | 必要なときに使えるか | 受付時間に予約を登録できる |
-| 保守性 | 障害時に直しやすいか | 原因を調べやすく、復旧手順が整っている |
-| 完全性（保全性） | データの正しさが保たれるか | 予約日時や人数が欠落・改ざんされない |
-| 安全性（機密性） | 許可されていない人に情報を見せないか | 利用者の連絡先を担当者だけが閲覧できる |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="予約システムの5つの評価観点">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="fe-rasis-reservation-c0">観点</th>
+      <th role="columnheader" scope="col" id="fe-rasis-reservation-c1">確認したいこと</th>
+      <th role="columnheader" scope="col" id="fe-rasis-reservation-c2">予約システムの例</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-reservation-r0" headers="fe-rasis-reservation-c0">信頼性</th>
+      <td role="cell" headers="fe-rasis-reservation-r0 fe-rasis-reservation-c1"><span class="study-comparison__label" aria-hidden="true">確認したいこと</span>故障しにくいか</td>
+      <td role="cell" headers="fe-rasis-reservation-r0 fe-rasis-reservation-c2"><span class="study-comparison__label" aria-hidden="true">予約システムの例</span>長時間、正常に動き続ける</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-reservation-r1" headers="fe-rasis-reservation-c0">可用性</th>
+      <td role="cell" headers="fe-rasis-reservation-r1 fe-rasis-reservation-c1"><span class="study-comparison__label" aria-hidden="true">確認したいこと</span>必要なときに使えるか</td>
+      <td role="cell" headers="fe-rasis-reservation-r1 fe-rasis-reservation-c2"><span class="study-comparison__label" aria-hidden="true">予約システムの例</span>受付時間に予約を登録できる</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-reservation-r2" headers="fe-rasis-reservation-c0">保守性</th>
+      <td role="cell" headers="fe-rasis-reservation-r2 fe-rasis-reservation-c1"><span class="study-comparison__label" aria-hidden="true">確認したいこと</span>障害時に直しやすいか</td>
+      <td role="cell" headers="fe-rasis-reservation-r2 fe-rasis-reservation-c2"><span class="study-comparison__label" aria-hidden="true">予約システムの例</span>原因を調べやすく、復旧手順が整っている</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-reservation-r3" headers="fe-rasis-reservation-c0">完全性（保全性）</th>
+      <td role="cell" headers="fe-rasis-reservation-r3 fe-rasis-reservation-c1"><span class="study-comparison__label" aria-hidden="true">確認したいこと</span>データの正しさが保たれるか</td>
+      <td role="cell" headers="fe-rasis-reservation-r3 fe-rasis-reservation-c2"><span class="study-comparison__label" aria-hidden="true">予約システムの例</span>予約日時や人数が欠落・改ざんされない</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-reservation-r4" headers="fe-rasis-reservation-c0">安全性（機密性）</th>
+      <td role="cell" headers="fe-rasis-reservation-r4 fe-rasis-reservation-c1"><span class="study-comparison__label" aria-hidden="true">確認したいこと</span>許可されていない人に情報を見せないか</td>
+      <td role="cell" headers="fe-rasis-reservation-r4 fe-rasis-reservation-c2"><span class="study-comparison__label" aria-hidden="true">予約システムの例</span>利用者の連絡先を担当者だけが閲覧できる</td>
+    </tr>
+  </tbody>
+</table>
 
 例えば、故障が少なくても、故障するたびに復旧に何日もかかるなら、必要なときに使えない時間が増えます。**故障しにくさと、使える状態を保つことは同じではありません。**
 
@@ -54,13 +83,48 @@ RASISを約140字でまとめると、次のようになります。
 
 RASISは「レイシス」と読み、次の英単語の頭文字を並べたものです。
 
-| 文字 | 英語 | 日本語での呼び方 | 代表的な判断材料 |
-|---|---|---|---|
-| R | Reliability | 信頼性 | MTBF（平均故障間隔）が大きいほど、故障せず動く時間が長い |
-| A | Availability | 可用性 | 稼働率が高いほど、使える時間の割合が大きい |
-| 最初のS | Serviceability | 保守性 | MTTR（平均修理時間）が小さいほど、修理にかかる時間が短い |
-| I | Integrity | 完全性（保全性） | データや処理の正確さが保たれ、欠落や改ざんがない |
-| 最後のS | Security | 安全性（機密性） | 不正アクセスや漏えいなどからシステム・情報を守る |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="RASISの構成要素と判断材料">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="fe-rasis-definition-c0">文字</th>
+      <th role="columnheader" scope="col" id="fe-rasis-definition-c1">英語</th>
+      <th role="columnheader" scope="col" id="fe-rasis-definition-c2">日本語での呼び方</th>
+      <th role="columnheader" scope="col" id="fe-rasis-definition-c3">代表的な判断材料</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-definition-r0" headers="fe-rasis-definition-c0">R</th>
+      <td role="cell" headers="fe-rasis-definition-r0 fe-rasis-definition-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Reliability</td>
+      <td role="cell" headers="fe-rasis-definition-r0 fe-rasis-definition-c2"><span class="study-comparison__label" aria-hidden="true">日本語での呼び方</span>信頼性</td>
+      <td role="cell" headers="fe-rasis-definition-r0 fe-rasis-definition-c3"><span class="study-comparison__label" aria-hidden="true">代表的な判断材料</span>MTBF（平均故障間隔）が大きいほど、故障せず動く時間が長い</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-definition-r1" headers="fe-rasis-definition-c0">A</th>
+      <td role="cell" headers="fe-rasis-definition-r1 fe-rasis-definition-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Availability</td>
+      <td role="cell" headers="fe-rasis-definition-r1 fe-rasis-definition-c2"><span class="study-comparison__label" aria-hidden="true">日本語での呼び方</span>可用性</td>
+      <td role="cell" headers="fe-rasis-definition-r1 fe-rasis-definition-c3"><span class="study-comparison__label" aria-hidden="true">代表的な判断材料</span>稼働率が高いほど、使える時間の割合が大きい</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-definition-r2" headers="fe-rasis-definition-c0">最初のS</th>
+      <td role="cell" headers="fe-rasis-definition-r2 fe-rasis-definition-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Serviceability</td>
+      <td role="cell" headers="fe-rasis-definition-r2 fe-rasis-definition-c2"><span class="study-comparison__label" aria-hidden="true">日本語での呼び方</span>保守性</td>
+      <td role="cell" headers="fe-rasis-definition-r2 fe-rasis-definition-c3"><span class="study-comparison__label" aria-hidden="true">代表的な判断材料</span>MTTR（平均修理時間）が小さいほど、修理にかかる時間が短い</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-definition-r3" headers="fe-rasis-definition-c0">I</th>
+      <td role="cell" headers="fe-rasis-definition-r3 fe-rasis-definition-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Integrity</td>
+      <td role="cell" headers="fe-rasis-definition-r3 fe-rasis-definition-c2"><span class="study-comparison__label" aria-hidden="true">日本語での呼び方</span>完全性（保全性）</td>
+      <td role="cell" headers="fe-rasis-definition-r3 fe-rasis-definition-c3"><span class="study-comparison__label" aria-hidden="true">代表的な判断材料</span>データや処理の正確さが保たれ、欠落や改ざんがない</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-definition-r4" headers="fe-rasis-definition-c0">最後のS</th>
+      <td role="cell" headers="fe-rasis-definition-r4 fe-rasis-definition-c1"><span class="study-comparison__label" aria-hidden="true">英語</span>Security</td>
+      <td role="cell" headers="fe-rasis-definition-r4 fe-rasis-definition-c2"><span class="study-comparison__label" aria-hidden="true">日本語での呼び方</span>安全性（機密性）</td>
+      <td role="cell" headers="fe-rasis-definition-r4 fe-rasis-definition-c3"><span class="study-comparison__label" aria-hidden="true">代表的な判断材料</span>不正アクセスや漏えいなどからシステム・情報を守る</td>
+    </tr>
+  </tbody>
+</table>
 
 日本語の表記には揺れがあります。Integrityは「保全性」「完全性」、Securityは「機密性」「安全性」と表されることがあります。IPAの[基本情報技術者試験シラバス（Ver.1.9.2）](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html)では、Integrityを「完全性」、Securityを「安全性」と表記しています。教材によって「保全性」「機密性」と書かれていても、英語と意味が対応していれば同じ要素です。
 
@@ -78,6 +142,8 @@ IPAが公開する[非機能要求記述ガイドライン（2008年、PDF）](h
 
 MTBFは故障せずに稼働した時間の平均、MTTRは修理にかかった時間の平均です。
 
+小さい画面では、数値の比較表を横にスクロールして確認できます。
+
 | 条件 | MTBF | MTTR | 稼働率 |
 |---|---:|---:|---:|
 | 修理に時間がかかる | 100時間 | 10時間 | 約90.9% |
@@ -91,13 +157,36 @@ MTBFは故障せずに稼働した時間の平均、MTTRは修理にかかった
 
 RASISの構成要素や、説明と用語の対応を判断します。略称の順番に加えて、**何を評価している文か**を読み取るのがポイントです。
 
-| 説明の手掛かり | 対応する要素 |
-|---|---|
-| 故障せずに動作する、平均故障間隔が長い | 信頼性（R） |
-| 必要なときに利用できる、稼働率が高い | 可用性（A） |
-| 修理しやすい、平均修理時間が短い | 保守性（最初のS） |
-| データが正確、欠落・改ざんを防ぐ | 完全性（保全性）（I） |
-| 許可されていないアクセスや情報漏えいを防ぐ | 安全性（機密性）（最後のS） |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="科目Aの説明と対応する要素">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="fe-rasis-exam-c0">説明の手掛かり</th>
+      <th role="columnheader" scope="col" id="fe-rasis-exam-c1">対応する要素</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-exam-r0" headers="fe-rasis-exam-c0">故障せずに動作する、平均故障間隔が長い</th>
+      <td role="cell" headers="fe-rasis-exam-r0 fe-rasis-exam-c1"><span class="study-comparison__label" aria-hidden="true">対応する要素</span>信頼性（R）</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-exam-r1" headers="fe-rasis-exam-c0">必要なときに利用できる、稼働率が高い</th>
+      <td role="cell" headers="fe-rasis-exam-r1 fe-rasis-exam-c1"><span class="study-comparison__label" aria-hidden="true">対応する要素</span>可用性（A）</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-exam-r2" headers="fe-rasis-exam-c0">修理しやすい、平均修理時間が短い</th>
+      <td role="cell" headers="fe-rasis-exam-r2 fe-rasis-exam-c1"><span class="study-comparison__label" aria-hidden="true">対応する要素</span>保守性（最初のS）</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-exam-r3" headers="fe-rasis-exam-c0">データが正確、欠落・改ざんを防ぐ</th>
+      <td role="cell" headers="fe-rasis-exam-r3 fe-rasis-exam-c1"><span class="study-comparison__label" aria-hidden="true">対応する要素</span>完全性（保全性）（I）</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-exam-r4" headers="fe-rasis-exam-c0">許可されていないアクセスや情報漏えいを防ぐ</th>
+      <td role="cell" headers="fe-rasis-exam-r4 fe-rasis-exam-c1"><span class="study-comparison__label" aria-hidden="true">対応する要素</span>安全性（機密性）（最後のS）</td>
+    </tr>
+  </tbody>
+</table>
 
 経済性や拡張性などもシステムにとって大切ですが、RASISの5文字に対応する構成要素ではありません。「良いシステムの条件」というだけで選ばず、英語の頭文字との対応を確認します。
 
@@ -113,13 +202,36 @@ RASISの構成要素や、説明と用語の対応を判断します。略称の
 
 ## よくある誤解・混同
 
-| 混同 | 切り分け方 |
-|---|---|
-| 信頼性と可用性は同じ | 信頼性は故障しにくさ。可用性は必要なときに使えること |
-| 保守性と保全性は同じ | 保守性は修理・復旧のしやすさ。保全性はデータや処理の正しさ |
-| 2つのSは同じ意味 | 最初はServiceability、最後はSecurity |
-| Securityは災害や障害への耐性だけを表す | 不正アクセスや漏えいから守る観点も必要。災害対策は可用性や復旧にも関係する |
-| 稼働率が高ければ、情報も安全 | 利用できても漏えいや改ざんは起こり得る。別の観点で確認する |
+<table class="study-comparison study-comparison--stack" role="table" aria-label="よくある誤解と切り分け方">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" id="fe-rasis-confusion-c0">混同</th>
+      <th role="columnheader" scope="col" id="fe-rasis-confusion-c1">切り分け方</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-confusion-r0" headers="fe-rasis-confusion-c0">信頼性と可用性は同じ</th>
+      <td role="cell" headers="fe-rasis-confusion-r0 fe-rasis-confusion-c1"><span class="study-comparison__label" aria-hidden="true">切り分け方</span>信頼性は故障しにくさ。可用性は必要なときに使えること</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-confusion-r1" headers="fe-rasis-confusion-c0">保守性と保全性は同じ</th>
+      <td role="cell" headers="fe-rasis-confusion-r1 fe-rasis-confusion-c1"><span class="study-comparison__label" aria-hidden="true">切り分け方</span>保守性は修理・復旧のしやすさ。保全性はデータや処理の正しさ</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-confusion-r2" headers="fe-rasis-confusion-c0">2つのSは同じ意味</th>
+      <td role="cell" headers="fe-rasis-confusion-r2 fe-rasis-confusion-c1"><span class="study-comparison__label" aria-hidden="true">切り分け方</span>最初はServiceability、最後はSecurity</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-confusion-r3" headers="fe-rasis-confusion-c0">Securityは災害や障害への耐性だけを表す</th>
+      <td role="cell" headers="fe-rasis-confusion-r3 fe-rasis-confusion-c1"><span class="study-comparison__label" aria-hidden="true">切り分け方</span>不正アクセスや漏えいから守る観点も必要。災害対策は可用性や復旧にも関係する</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row" id="fe-rasis-confusion-r4" headers="fe-rasis-confusion-c0">稼働率が高ければ、情報も安全</th>
+      <td role="cell" headers="fe-rasis-confusion-r4 fe-rasis-confusion-c1"><span class="study-comparison__label" aria-hidden="true">切り分け方</span>利用できても漏えいや改ざんは起こり得る。別の観点で確認する</td>
+    </tr>
+  </tbody>
+</table>
 
 情報セキュリティの[CIA（機密性・完全性・可用性）](/fe/cia-triad/)とは重なる観点がありますが、略称を作る英単語と整理の目的が異なります。RASISの最後のSを、CIAのCと完全に同じ範囲だと考えないようにします。
 
