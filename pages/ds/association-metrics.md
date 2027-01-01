@@ -9,6 +9,11 @@ ds_area: datascience
 ds_section: modeling
 prev: /ds/association-analysis/
 next: /ds/market-basket-analysis/
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/association-metrics.png
+  width: 1200
+  height: 630
+  alt: "共起頻度は一緒に起きた回数、支持度は全体に占める割合、信頼度は条件付き確率、リフト値は基準と比べて何倍かを示す図"
 last_modified_at: 2027-01-01
 ---
 <div style="font-size: 14px; margin-bottom: 12px;">
@@ -49,6 +54,10 @@ last_modified_at: 2027-01-01
 </table>
 
 DS検定では、**「回数・全体に占める割合・条件付き確率・基準との比較」のどれを聞いているか**で切り分けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/association-metrics.png" alt="共起頻度は一緒に起きた回数、支持度は全体に占める割合、信頼度は条件付き確率、リフト値は基準と比べて何倍かを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
