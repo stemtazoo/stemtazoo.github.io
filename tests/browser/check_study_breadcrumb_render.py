@@ -48,7 +48,7 @@ def check_page(site, url, expected):
 def main(site, source):
     counts = {"standard": 0, "skillcheck": 0, "unchanged": 0}
     for path in sorted((source / "pages/ds").glob("*.md")):
-        text = path.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8-sig")
         match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
         assert match, f"{path}: missing front matter"
         fm = match.group(1)

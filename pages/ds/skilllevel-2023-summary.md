@@ -1,4 +1,4 @@
-﻿---
+---
 layout: page
 title: "スキルレベル定義2023 総まとめ【Assistant Data Scientist（見習い）】"
 description: スキルレベル定義2023の総まとめページです。Assistant Data Scientistに求められるビジネス力、データサイエンス力、データエンジニアリング力の位置づけと学習範囲を整理します。3つの力の役割とDS検定での判断ポイントを短時間で俯瞰できます。
