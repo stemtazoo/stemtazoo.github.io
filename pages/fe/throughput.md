@@ -91,15 +91,16 @@ $$
     <button type="button" class="fe-tp-demo__button" data-tp-reset disabled>初期設定に戻す</button>
   </div>
   <p class="fe-tp-demo__readout" data-tp-readout role="status" aria-live="polite">同時処理数2、1件10秒：60秒間の完了件数 12件／0.2件/秒／12件/分</p>
+  <p class="fe-tp-demo__segment-legend" data-tp-segment-legend>1ブロック＝10秒（太い右端が完了時点）</p>
   <div class="fe-tp-demo__lanes" data-tp-lanes>
-    <div class="fe-tp-demo__lane"><span class="fe-tp-demo__lane-label">レーン1</span><div class="fe-tp-demo__track" role="img" aria-label="レーン1：1件10秒の処理を60秒間に6件完了します"><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span></div></div>
-    <div class="fe-tp-demo__lane"><span class="fe-tp-demo__lane-label">レーン2</span><div class="fe-tp-demo__track" role="img" aria-label="レーン2：1件10秒の処理を60秒間に6件完了します"><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span><span class="fe-tp-demo__segment" aria-hidden="true">10秒</span></div></div>
+    <div class="fe-tp-demo__lane"><span class="fe-tp-demo__lane-label">レーン1</span><div class="fe-tp-demo__track" role="img" aria-label="レーン1：1件10秒の処理を60秒間に6件完了します"><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span></div></div>
+    <div class="fe-tp-demo__lane"><span class="fe-tp-demo__lane-label">レーン2</span><div class="fe-tp-demo__track" role="img" aria-label="レーン2：1件10秒の処理を60秒間に6件完了します"><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span><span class="fe-tp-demo__segment" aria-hidden="true"><span class="fe-tp-demo__segment-label">10秒</span></span></div></div>
   </div>
   <p class="fe-tp-demo__axis" aria-hidden="true"><span>0秒</span><span>60秒</span></p>
-  <p class="fe-tp-demo__note" data-tp-note>同時処理数を増やしても、1件の処理時間は10秒のまま短くなりません。完了件数が増えるのは、複数の処理が並行して進むためです（十分な負荷があり、共有資源の競合やオーバーヘッドがない前提）。</p>
+  <p class="fe-tp-demo__note" data-tp-note>この教材では、十分な負荷があり、共有資源の競合やオーバーヘッドがない前提で、1件の処理時間を10秒で一定としています。そのため同時処理数を増やしても1件の処理時間は短くならず、完了件数が増えるのは複数の処理が並行して進むためです。実際のシステムでは、並列数の変更に伴う競合などで1件の処理時間が変わる場合もあります。</p>
 </div>
-<noscript><p>JavaScriptが無効でも、初期設定（同時処理数2、1件10秒）では60秒間に12件完了し、0.2件/秒（12件/分）であることが上の図と説明で確認できます。同時処理数を増やしても1件の処理時間自体は短くならず、並行して進む処理が増える分だけ完了件数が増えます。</p></noscript>
-<script src="{{ '/assets/js/fe-throughput-demo.js?v=20270101' | relative_url }}" defer></script>
+<noscript><p>JavaScriptが無効でも、初期設定（同時処理数2、1件10秒）では60秒間に12件完了し、0.2件/秒（12件/分）であることが上の図と説明で確認できます。この教材では競合やオーバーヘッドがない前提で1件の処理時間を一定としているため、同時処理数を増やしても1件の処理時間自体は短くならず、並行して進む処理が増える分だけ完了件数が増えます。実際のシステムでは、並列数の変更に伴う競合などで1件の処理時間が変わる場合もあります。</p></noscript>
+<script src="{{ '/assets/js/fe-throughput-demo.js?v=20270101b' | relative_url }}" defer></script>
 
 この教材の計算は、スループット（件/秒）＝同時処理数 ÷ 1件の処理時間（秒）です。例えば同時処理数2、1件10秒なら 2 ÷ 10 = 0.2件/秒で、60を掛けると12件/分になります。
 
@@ -156,7 +157,7 @@ $$
 
 ### 並列数を増やせば比例して速くなる？
 
-競合やオーバーヘッドがない前提では比例しますが、実際には共有資源の競合、同期・切替えの負担、ボトルネックにより、増やした分だけは上がらなくなります。また、同時処理数を増やしても**1件の処理時間自体は短くなりません**。
+競合やオーバーヘッドがない前提では比例しますが、実際には共有資源の競合、同期・切替えの負担、ボトルネックにより、増やした分だけは上がらなくなります。また、この前提では1件の処理時間を一定と置くため、同時処理数を増やしても**1件の処理時間自体は短くなりません**。実際のシステムでは、並列数の変更に伴う競合などで1件の処理時間が変わる（長くなる）場合もあります。
 
 ### タイムスライスは性能指標？
 
@@ -230,7 +231,7 @@ Aは60秒間に 60 ÷ 2 = 30件、Bは1レーンで 60 ÷ 4 = 15件、4レーン
 
 - ア：1件の速さと一定時間の完了件数を混同しています。
 - イ：両システムの完了件数を正しく比べています。
-- ウ：同時処理数を増やしても1件の処理時間自体は短くなりません。競合やオーバーヘッドがある場合は、完了件数も比例して増えるとは限りません。
+- ウ：この設問の前提（競合やオーバーヘッドなしで1件の処理時間を一定とする）では、同時処理数を増やしても1件の処理時間自体は短くなりません。実際のシステムでは競合などで処理時間が変わる場合もあり、完了件数も比例して増えるとは限りません。
 - エ：スループットは処理量の指標で、件/秒や件/分のように表します。
 
 </details>
@@ -240,7 +241,7 @@ Aは60秒間に 60 ÷ 2 = 30件、Bは1レーンで 60 ÷ 4 = 15件、4レーン
 - スループット＝完了した処理量 ÷ 測定時間。**量を見る指標**で、件/秒・件/分で表す
 - 件/分 → 件/秒は60で割り、件/秒 → 件/分は60を掛ける
 - 1件の処理時間が長くても、並列処理できればスループットは高くなり得る
-- 同時処理数を増やしても1件の処理時間は短くならない。競合・オーバーヘッド・ボトルネックがあると比例しては上がらない
+- 競合・オーバーヘッドがない前提では1件の処理時間を一定と置くため、同時処理数を増やしても1件の処理時間は短くならない。実際のシステムでは競合等で処理時間が変わる場合があり、比例しては上がらない
 - レスポンスタイムは最初の応答まで、ターンアラウンドタイムは全完了まで。測定区間は設問の条件に従う
 - アクセスタイムはデータを読み書きできるまで、タイムスライスはCPUの割当時間単位、オーバーヘッドは付随する余分な処理
 
