@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/sql-count-diff/
 next: /ds/sql-ddl-dml/
-last_modified_at: 2026-09-26
+last_modified_at: 2027-01-01
 ---
 
 ## まず結論
@@ -138,7 +138,15 @@ SELECT COUNT(DISTINCT customer_id) FROM sales;
 `A` と `B` だけが数えられ、NULLは除外されます。  
 NULLが2行あっても、「NULLという1種類」として数えるわけではありません。
 
-DS検定では、**COUNT(DISTINCT)はNULLを含めて数える**という選択肢が出たら誤りです。
+DS検定では、**COUNT(DISTINCT)はNULLを含めて数える**という選択肢が出たら誤りです。対象の値がすべてNULLの場合は、結果は0になります。
+
+NULLも「1種類」として数えたい場合は、`COALESCE` でNULLを実データと衝突しない値に置き換えてから数えます。
+
+```sql
+SELECT COUNT(DISTINCT COALESCE(customer_id, '__NULL__')) FROM sales;
+```
+
+置き換えに使う値が実際の `customer_id` に存在すると、別の値と同一視されてしまうため、衝突しない値を選ぶことが前提です。NULLの行数だけを知りたい場合は、`COUNT(*) - COUNT(customer_id)` で求められます。
 
 ---
 
@@ -166,6 +174,45 @@ GROUP BY product;
 `notebook` の行では `customer_id` がNULLなので、ユニーク顧客数は0になります。
 
 総購入回数を知りたいなら `COUNT(*)`、購入した顧客の種類数を知りたいなら `COUNT(DISTINCT customer_id)` を使います。
+
+注意点として、グループごとのユニーク数を合計しても、全体のユニーク数と一致するとは限りません。この例では商品ごとの合計は3＋1＋0＝4ですが、全体のユニーク顧客数は3です。顧客Aがbookとpenの両方に現れるため、グループ別では両方に数えられます。全体のユニーク数が必要な場合は、グループ化せずに `COUNT(DISTINCT customer_id)` を実行します。
+
+条件を満たす行だけのユニーク数を数える場合は、`CASE` で対象外の行をNULLにすると、NULLが数えられない性質を利用できます。次はbookを購入したユニーク顧客数を求める例です。
+
+```sql
+SELECT COUNT(DISTINCT CASE WHEN product = 'book' THEN customer_id END)
+FROM sales;
+```
+
+---
+
+## 複数列の組み合わせを数える
+
+「顧客IDと商品の組み合わせが何種類あるか」のように、複数列の組み合わせのユニーク数を数えたい場合があります。書き方はデータベースによって異なります。MySQLでは `COUNT(DISTINCT customer_id, product)` のようにカンマで並べられますが、PostgreSQLではこの書き方は使えず、タプルとして `COUNT(DISTINCT (customer_id, product))` と書きます。
+
+データベースに依存しない書き方は、サブクエリで組み合わせの一覧を作ってから行数を数える方法です。
+
+```sql
+SELECT COUNT(*) AS pair_count
+FROM (
+  SELECT DISTINCT customer_id, product
+  FROM sales
+) AS pairs;
+```
+
+実データの例では、組み合わせは（A, book）、（A, pen）、（B, book）、（NULL, notebook）、（C, book）の5種類です。`SELECT DISTINCT` ではNULLを含む組も1行として残るため、NULLを含む組み合わせも数えられます。NULLを含む組を除きたい場合は、サブクエリの中で `WHERE customer_id IS NOT NULL` のように条件を加えます（この例では4種類になります）。
+
+NULLを含む組み合わせの扱いは、書き方によって結果が変わります。
+
+| 書き方 | 結果 | 理由 |
+|---|---:|---|
+| MySQLの `COUNT(DISTINCT customer_id, product)` | 4 | NULLを含む組み合わせは数えられない |
+| PostgreSQLの `COUNT(DISTINCT (customer_id, product))` | 5 | （NULL, notebook）も1つの組み合わせとして数えられる |
+| サブクエリ＋`SELECT DISTINCT`＋`COUNT(*)` | 5 | NULLを含む組も1行として残る |
+
+MySQL公式ドキュメントでは、複数式を指定した `COUNT(DISTINCT)` は「NULLを含まない組み合わせの数」を返すとされています。同じsalesテーブルでも、MySQLの書き方では4、PostgreSQLのタプルやサブクエリでは5になるため、NULLを含む組を数えるかどうかを先に決めることが重要です。
+
+列を文字列連結して数える方法（例：`customer_id || product`）は、区切りがあっても値の組み合わせによっては別の組が同じ文字列になり、誤って同一視されることがあるため避けます。
 
 ---
 
@@ -247,7 +294,7 @@ NULLが複数行あっても、NULLを1種類としてカウントするわけ�
 
 ## 確認問題（DS検定対策）
 
-次の `customer_id` 列について、`COUNT(DISTINCT customer_id)` の結果として正しいものはどれか。
+**問1**　次の `customer_id` 列について、`COUNT(DISTINCT customer_id)` の結果として正しいものはどれか。
 
 | customer_id |
 |---|
@@ -281,6 +328,25 @@ NULLが複数行あっても、NULLを1種類としてカウントするわけ�
 
 </details>
 
+**問2**　商品ごとに `COUNT(DISTINCT customer_id)` を求め、その結果を合計した値について、正しい説明はどれか。
+
+- ア. 全体のユニーク顧客数と必ず一致する
+- イ. 同じ顧客が複数の商品を購入していると、全体のユニーク顧客数より大きくなることがある
+- ウ. NULLの顧客が1種類として数えられる
+- エ. 合計は `COUNT(*)` と必ず一致する
+
+<details markdown="1">
+<summary>正解と解説を見る（タップして開く）</summary>
+
+**正解：イ**
+
+- ア：グループをまたいで現れる顧客は各グループで数えられるため、合計は全体のユニーク数と一致するとは限りません。
+- イ：同じ顧客が複数のグループに現れると、その顧客はグループの数だけ数えられ、合計が全体のユニーク顧客数より大きくなります。
+- ウ：`COUNT(DISTINCT customer_id)` はNULLを数えません。
+- エ：重複が除かれるため、行数である `COUNT(*)` と一致するとは限りません。
+
+</details>
+
 ## まとめ（試験直前用）
 - `COUNT(DISTINCT 列名)` は、重複を除いたユニークな値の件数を数える
 - `COUNT(*)` は行数を数える
@@ -289,3 +355,15 @@ NULLが複数行あっても、NULLを1種類としてカウントするわけ�
 - `SELECT DISTINCT` は一覧、`COUNT(DISTINCT)` は件数
 - `GROUP BY` と組み合わせると、グループごとのユニーク数を求められる
 - 総件数かユニーク数かを見分けるのがDS検定のポイント
+- グループごとのユニーク数の合計は、全体のユニーク数と一致するとは限らない
+- 複数列の組み合わせは、サブクエリで `SELECT DISTINCT` してから `COUNT(*)` する書き方がデータベースに依存しない
+
+## 公式情報・参考リンク
+
+- [PostgreSQL公式ドキュメント：集約式（Value Expressions）](https://www.postgresql.org/docs/18/sql-expressions.html)
+  - `count(distinct 列)` がNULLでない値の種類数を返すことなど、集約関数とNULLの扱いを確認できます。
+- [MySQL公式ドキュメント：集約関数の説明（COUNT(DISTINCT)）](https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_count-distinct)
+  - 複数式を指定した場合に、NULLを含まない組み合わせの数を返すことが明記されています。複数列の書き方はデータベースごとに異なるため、利用するデータベースの公式ドキュメントも確認してください。
+
+{% include ds_article_footer.html %}
+
