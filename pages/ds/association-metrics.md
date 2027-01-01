@@ -11,6 +11,10 @@ prev: /ds/association-analysis/
 next: /ds/market-basket-analysis/
 last_modified_at: 2027-01-01
 ---
+<div style="font-size: 14px; margin-bottom: 12px;">
+  <a href="/ds/">DS検定トップ</a>
+  ＞ {{ page.title }}
+</div>
 
 ## まず結論
 
@@ -45,11 +49,6 @@ last_modified_at: 2027-01-01
 </table>
 
 DS検定では、**「回数・全体に占める割合・条件付き確率・基準との比較」のどれを聞いているか**で切り分けます。
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## 直感的な説明
 
