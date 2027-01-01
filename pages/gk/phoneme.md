@@ -6,7 +6,12 @@ permalink: /gk/phoneme/
 tags: [gk, speech, nlp]
 gk_section: ディープラーニングの応用例/音声処理/音響特徴・音素
 gk_order: 4
-last_modified_at: 2026-12-07
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/phoneme.png
+  width: 1200
+  height: 630
+  alt: "音素は単語の意味を区別する最小の音の単位であり、patとbatのように音を1つ替えると別の単語になることを示す図"
+last_modified_at: 2027-01-01
 ---
 
 ## まず結論
@@ -20,6 +25,10 @@ G検定では、
 - 形態素 → 意味を持つ最小単位
 
 と切り分けます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/phoneme.png" alt="音素は単語の意味を区別する最小の音の単位であり、patとbatのように音を1つ替えると別の単語になることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
