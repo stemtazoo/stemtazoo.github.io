@@ -8,7 +8,12 @@ fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 50
 date: 2026-06-29
-last_modified_at: 2026-10-18
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/production-methods-comparison.png
+  width: 1200
+  height: 630
+  alt: "生産方式は個別生産（注文ごと・少量多品種）、ロット生産（まとまりごと・中量）、連続生産（ラインで大量・少品種）、プロセス生産（原材料を連続加工）に分けられる図"
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
@@ -27,6 +32,10 @@ last_modified_at: 2026-10-18
 問題文に、**少量・多品種・受注生産・段取り頻度が多い** とあれば、**個別生産**を選びます。
 
 このページは、**生産量・品種・繰返し方や加工の特徴から生産方式を比較する教材**です。1人または少人数が複数工程を担当する作業の分担に注目する場合は、[セル生産方式](/fe/cell-production-system/)で確認できます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/production-methods-comparison.png" alt="生産方式は個別生産（注文ごと・少量多品種）、ロット生産（まとまりごと・中量）、連続生産（ラインで大量・少品種）、プロセス生産（原材料を連続加工）に分けられる図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
