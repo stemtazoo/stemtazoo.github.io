@@ -6,7 +6,12 @@ permalink: /sg/sql-injection/
 tags: [sg, threat_vulnerability, unauthorized_access, database, sg-security-overview]
 prev: /sg/spyware/
 next: /sg/ssh/
-last_modified_at: 2026-09-11
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/sql-injection.png
+  width: 1200
+  height: 630
+  alt: "SQLインジェクションは入力欄の不正な文字列がSQL文に混入してデータベースを不正操作する攻撃で、対策はプレースホルダで値と命令を分けることである図"
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
@@ -14,6 +19,10 @@ last_modified_at: 2026-09-11
 - SG試験では「**入力値をそのまま使っているかどうか**」を見抜けるかがポイントです。
 
 ---
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/sg/sql-injection.png" alt="SQLインジェクションは入力欄の不正な文字列がSQL文に混入してデータベースを不正操作する攻撃で、対策はプレースホルダで値と命令を分けることである図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 SQLインジェクションは「注文にこっそり命令を混ぜる」イメージです。
