@@ -10,6 +10,7 @@ ds_section: data-storage
 prev: /ds/business-logic-and-data-importance/
 next: /ds/categorical-variable/
 last_modified_at: 2026-09-26
+ds_breadcrumb: standard
 ---
 
 ## まず結論

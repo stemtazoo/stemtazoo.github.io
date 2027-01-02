@@ -6,10 +6,8 @@ permalink: /ds/datascience-skillcheck/
 categories: [business]
 tags: [ds, skillcheck, ver6]
 last_modified_at: 2026-09-05
+ds_breadcrumb: skillcheck
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a> ＞ <a href="/ds/skillcheck/">ver.6スキルチェック</a> ＞ {{ page.title }}
-</div>
 
 ## このページについて
 公式 **スキルチェックリスト ver.6.00** のうち、2026年DS検定の対象となる **データサイエンス・★1（見習い） 108項目**を一覧にしています。

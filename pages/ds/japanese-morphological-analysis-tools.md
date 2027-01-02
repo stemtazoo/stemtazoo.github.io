@@ -11,11 +11,8 @@ prev: /ds/inheritance/
 next: /ds/key-stretching/
 last_modified_at: 2026-10-12
 
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

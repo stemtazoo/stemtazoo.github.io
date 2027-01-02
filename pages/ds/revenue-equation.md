@@ -10,11 +10,8 @@ ds_section: goal-setting
 prev: /ds/pest-analysis/
 next: /ds/rfm-analysis/
 last_modified_at: 2026-08-16
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

@@ -10,6 +10,7 @@ ds_section: data-processing
 prev: /ds/sql-count-diff/
 next: /ds/sql-ddl-dml/
 last_modified_at: 2027-01-01
+ds_breadcrumb: standard
 ---
 
 ## まず結論

@@ -15,11 +15,8 @@ ds_section: statistics
 prev: /ds/population-sample-unbiased-variance/
 next: /ds/random-sampling-methods/
 last_modified_at: 2026-12-16
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

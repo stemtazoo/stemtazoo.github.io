@@ -10,12 +10,8 @@ ds_section: technology-social-trends
 prev: /ds/cps/
 next: /ds/data-driven/
 last_modified_at: 2026-10-19
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

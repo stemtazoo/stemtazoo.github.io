@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "単調増加する元の値ではピアソンの相関係数が1未満でも、順位に変換するとスピアマンの順位相関係数が+1になる比較図"
 last_modified_at: 2026-12-11
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

@@ -8,6 +8,7 @@ tags: [ds, data-engineering, python]
 ds_area: dataengineering
 ds_section: programming
 last_modified_at: 2026-11-25
+ds_breadcrumb: standard
 ---
 
 ## まず結論

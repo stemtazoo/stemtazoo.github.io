@@ -10,12 +10,8 @@ ds_section: environment-setup
 prev: /ds/aiops/
 next: /ds/hallucination/
 last_modified_at: 2026-10-19
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

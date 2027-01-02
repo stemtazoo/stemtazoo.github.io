@@ -10,11 +10,8 @@ ds_section: database
 prev: /ds/data-warehouse-vs-datamart/
 next: /ds/datalake-vs-nosql/
 last_modified_at: 2026-08-16
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

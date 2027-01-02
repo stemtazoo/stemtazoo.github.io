@@ -10,6 +10,7 @@ ds_section: data-collection
 prev: /ds/mapping/
 next: /ds/boxplot/
 last_modified_at: 2026-07-18
+ds_breadcrumb: standard
 ---
 
 ## まず結論

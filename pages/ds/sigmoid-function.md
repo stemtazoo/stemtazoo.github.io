@@ -10,11 +10,8 @@ ds_section: modeling
 prev: /ds/replication-vs-backup/
 next: /ds/symmetric-difference/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 - シグモイド関数とは、**任意の値を0〜1の確率のような値に変換する関数**

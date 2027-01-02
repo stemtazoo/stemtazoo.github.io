@@ -10,11 +10,8 @@ ds_section: modeling
 prev: /ds/coefficient-of-determination-contribution/
 next: /ds/r-squared-adjusted-r-squared/
 last_modified_at: 2026-09-20
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

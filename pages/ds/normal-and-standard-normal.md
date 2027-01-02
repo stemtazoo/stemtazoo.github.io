@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "正規分布を平均と標準偏差で標準化し、平均0・標準偏差1の標準正規分布へ変換する図"
 last_modified_at: 2026-12-10
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

@@ -10,11 +10,8 @@ ds_section: statistics
 prev: /ds/causal-inference/
 next: /ds/z-score-method/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 エントロピーとは、**データの不確実さ（どれだけ混ざっているか）を数値で表す指標**です。  

@@ -15,6 +15,7 @@ ds_section: modeling
 prev: /ds/evaluation-metrics-comparison/
 next: /ds/average-methods-comparison/
 last_modified_at: 2026-12-22
+ds_breadcrumb: standard
 ---
 
 ## まず結論

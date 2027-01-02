@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "アイス売上と水の事故は一緒に増えるが、気温という第三の要因による交絡であり、相関は因果ではないことを示す図"
 last_modified_at: 2026-12-31
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

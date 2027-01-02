@@ -15,11 +15,8 @@ image:
   height: 941
   alt: "年・地域・商品のデータキューブと、スライス、ダイス、ドリルダウン、ドリルアップの4操作の比較"
 last_modified_at: 2026-12-09
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

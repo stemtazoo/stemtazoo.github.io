@@ -10,11 +10,8 @@ prev: /ds/sql-union/
 next: /ds/left-join-where/
 description: "WHERE句を、条件がTRUEになる行を選ぶSQLの構文として整理します。売上の抽出前後、NULL、AND・OR、UPDATE・DELETEの対象指定、JOINやHAVINGとの違いを具体例で確認します。"
 last_modified_at: 2026-10-19
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

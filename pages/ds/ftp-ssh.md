@@ -14,6 +14,7 @@ ds_area: dataengineering
 ds_section: data-collection
 prev: /ds/docker/
 last_modified_at: 2026-12-17
+ds_breadcrumb: standard
 ---
 
 ## まず結論

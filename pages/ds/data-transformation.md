@@ -10,11 +10,8 @@ ds_section: data-preparation
 prev: /ds/data-augmentation/
 next: /ds/encoding/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 データトランスフォーメーションとは、**データを分析可能な形式に変換する処理**のことです。  

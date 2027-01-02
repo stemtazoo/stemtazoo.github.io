@@ -10,11 +10,8 @@ ds_section: visualization
 prev: /ds/gantt-chart/
 next: /ds/pivot/
 last_modified_at: 2026-06-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 - 外れ値を見つけるには「分布を把握できる可視化（ヒストグラム・箱ひげ図など）」を使うことが重要  

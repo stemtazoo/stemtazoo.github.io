@@ -10,6 +10,7 @@ ds_section: data-preparation
 prev: /ds/entropy/
 next: /ds/annotation/
 last_modified_at: 2026-12-01
+ds_breadcrumb: standard
 ---
 
 ## まず結論

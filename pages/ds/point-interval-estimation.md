@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "製品の平均寿命の点推定1,000時間と、区間推定の95%信頼区間950〜1,050時間を数直線で比較"
 last_modified_at: 2026-12-09
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

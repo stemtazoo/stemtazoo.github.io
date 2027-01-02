@@ -10,11 +10,8 @@ ds_section: security
 prev: /ds/primary-secondary-data/
 next: /ds/rainbow-table-attack/
 last_modified_at: 2026-11-25
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

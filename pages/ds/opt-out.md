@@ -10,11 +10,8 @@ ds_section: action-norms
 prev: /ds/japan-personal-information-protection-act/
 next: /ds/personal-identifier-code/
 last_modified_at: 2026-07-18
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 - オプトアウトとは、**一定の条件を満たせば本人の事前同意なしで個人情報を第三者提供できる制度**  

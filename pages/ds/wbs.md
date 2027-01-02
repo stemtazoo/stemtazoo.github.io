@@ -10,6 +10,7 @@ ds_section: project-management
 prev: /ds/scrum/
 next: /ds/customer-journey/
 last_modified_at: 2026-08-13
+ds_breadcrumb: standard
 ---
 
 ## まず結論

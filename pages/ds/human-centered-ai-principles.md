@@ -10,11 +10,8 @@ ds_section: action-norms
 prev: /ds/governance/
 next: /ds/social-data-ai-utilization/
 last_modified_at: 2026-08-13
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

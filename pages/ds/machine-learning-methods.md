@@ -10,11 +10,8 @@ next: /ds/market-basket-analysis/
 description: "教師あり・教師なし・強化学習を、正解情報・報酬と用途から区別します。代表アルゴリズムの早見表と、学習タイプとCNN・Transformerなどの構造名を混同しない判断を整理します。"
 last_modified_at: 2026-10-19
 prev: /ds/logistic-regression/
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

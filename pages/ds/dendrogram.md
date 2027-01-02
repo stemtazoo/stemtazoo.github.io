@@ -10,6 +10,7 @@ ds_section: modeling
 prev: /ds/visualization-basic-perspectives/
 next: /ds/apriori-algorithm/
 last_modified_at: 2026-08-13
+ds_breadcrumb: standard
 ---
 
 ## まず結論

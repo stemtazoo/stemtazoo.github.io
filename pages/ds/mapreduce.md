@@ -10,11 +10,8 @@ ds_section: data-storage
 prev: /ds/hdfs/
 next: /ds/rest-api/
 last_modified_at: 2026-09-20
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 MapReduceとは、大量データを「分けて処理し、あとでまとめる」分散処理の仕組みです。  

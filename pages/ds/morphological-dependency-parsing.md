@@ -10,6 +10,7 @@ ds_section: unstructured-data
 prev: /ds/metacognition/
 next: /ds/nltk/
 last_modified_at: 2026-06-17
+ds_breadcrumb: standard
 ---
 
 ## まず結論

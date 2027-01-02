@@ -10,11 +10,8 @@ ds_section: modeling
 prev: /ds/association-analysis/
 next: /ds/market-basket-analysis/
 last_modified_at: 2027-01-01
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

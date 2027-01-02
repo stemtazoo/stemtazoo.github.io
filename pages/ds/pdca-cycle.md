@@ -10,12 +10,8 @@ ds_section: project-management
 prev: /ds/critical-path/
 next: /ds/poc-concept-proof/
 last_modified_at: 2026-12-07
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

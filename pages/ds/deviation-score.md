@@ -10,11 +10,8 @@ ds_section: statistics
 prev: /ds/covariance-correlation/
 next: /ds/discrete-continuous-distribution/
 last_modified_at: 2026-12-08
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

@@ -10,6 +10,7 @@ ds_section: modeling
 prev: /ds/z-score-method/
 next: /ds/data-augmentation/
 last_modified_at: 2026-07-18
+ds_breadcrumb: standard
 ---
 
 ## まず結論

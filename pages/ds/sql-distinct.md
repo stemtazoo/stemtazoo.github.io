@@ -10,11 +10,8 @@ ds_section: data-processing
 prev: /ds/sql-ddl-dml/
 next: /ds/sql-exists/
 last_modified_at: 2026-09-26
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

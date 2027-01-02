@@ -15,6 +15,7 @@ ds_section: statistics
 prev: /ds/binomial-bernoulli/
 next: /ds/correlation-and-causation/
 last_modified_at: 2026-12-16
+ds_breadcrumb: standard
 ---
 
 ## まず結論

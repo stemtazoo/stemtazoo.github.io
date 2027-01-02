@@ -15,6 +15,7 @@ ds_section: data-processing
 prev: /ds/self-join/
 next: /ds/etl/
 last_modified_at: 2026-12-07
+ds_breadcrumb: standard
 ---
 
 ## まず結論

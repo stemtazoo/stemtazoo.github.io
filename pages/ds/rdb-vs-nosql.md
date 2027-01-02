@@ -15,12 +15,8 @@ ds_section: database
 prev: /ds/primary-key/
 next: /ds/referential-integrity/
 last_modified_at: 2026-12-16
+ds_breadcrumb: standard
 ---
-
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

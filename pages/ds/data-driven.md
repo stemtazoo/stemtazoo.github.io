@@ -10,6 +10,7 @@ ds_section: data-understanding
 prev: /ds/cps-iot-digitaltwin-cheatsheet/
 next: /ds/data-driven-management/
 last_modified_at: 2026-10-19
+ds_breadcrumb: standard
 ---
 
 ## まず結論

@@ -15,11 +15,8 @@ ds_section: linear-algebra
 prev: /ds/inverse-matrix/
 next: /ds/pca/
 last_modified_at: 2026-12-10
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

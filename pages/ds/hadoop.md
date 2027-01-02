@@ -10,11 +10,8 @@ ds_section: data-storage
 prev: /ds/etl/
 next: /ds/hadoop-vs-spark/
 last_modified_at: 2026-09-20
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 Hadoopとは、大量データを「分散して保存し、分散して処理する」ための基盤です。  

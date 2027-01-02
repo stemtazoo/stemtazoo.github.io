@@ -10,11 +10,8 @@ ds_section: environment-setup
 prev: /ds/data-extraction-vs-aggregation/
 next: /ds/mapping/
 last_modified_at: 2026-09-26
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 - Jupyter NotebookやRは「データ分析・試行錯誤・可視化を効率的に行うための開発環境」であり、DS検定では**開発・実験・共有の役割を理解できるか**が問われる

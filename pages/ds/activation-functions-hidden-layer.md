@@ -10,11 +10,8 @@ ds_section: modeling
 prev: /ds/zero-trust/
 next: /ds/anchoring-effect/
 last_modified_at: 2026-11-01
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

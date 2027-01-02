@@ -10,6 +10,7 @@ ds_section: data-understanding
 prev: /ds/star-schema/
 next: /ds/data-lake/
 last_modified_at: 2026-06-18
+ds_breadcrumb: standard
 ---
 
 ## まず結論

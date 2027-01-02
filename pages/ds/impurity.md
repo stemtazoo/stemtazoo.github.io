@@ -10,6 +10,7 @@ ds_section: modeling
 prev: /ds/gini-vs-entropy/
 next: /ds/information-gain/
 last_modified_at: 2026-12-08
+ds_breadcrumb: standard
 ---
 
 ## まず結論

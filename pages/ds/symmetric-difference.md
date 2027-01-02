@@ -15,11 +15,8 @@ ds_section: set-theory
 prev: /ds/sigmoid-function/
 next: /ds/type1-type2-error/
 last_modified_at: 2026-12-21
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

@@ -10,11 +10,8 @@ ds_section: environment-setup
 prev: /ds/yarn/
 next: /ds/ftp-ssh/
 last_modified_at: 2026-09-26
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 Dockerは「アプリが動く環境」をイメージとして固めて配れる仕組みです。  

@@ -15,11 +15,8 @@ image:
   height: 630
   alt: "注文テーブルの外部キー（顧客ID 1）が顧客テーブルの主キー（顧客ID 1）を参照する関係"
 last_modified_at: 2026-12-08
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

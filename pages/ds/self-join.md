@@ -15,11 +15,8 @@ ds_section: data-processing
 prev: /ds/left-join-where/
 next: /ds/batch-vs-stream/
 last_modified_at: 2026-12-06
+ds_breadcrumb: standard
 ---
-<div style="font-size: 14px; margin-bottom: 12px;">
-  <a href="/ds/">DS検定トップ</a>
-  ＞ {{ page.title }}
-</div>
 
 ## まず結論
 

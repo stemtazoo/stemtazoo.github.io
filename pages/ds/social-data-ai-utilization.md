@@ -10,6 +10,7 @@ ds_section: technology-social-trends
 prev: /ds/human-centered-ai-principles/
 next: /ds/society5/
 last_modified_at: 2026-12-08
+ds_breadcrumb: standard
 ---
 
 ## まず結論
