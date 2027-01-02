@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: 基礎理論
 fe_order: 36
 date: 2026-10-04
-last_modified_at: 2026-12-10
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ad-conversion.png
+  width: 1200
+  height: 630
+  alt: "A/D変換は連続的に変化するアナログ値を標本化・量子化・符号化してデジタル値に変える処理で、量子化誤差はなくならないことを示す図"
+last_modified_at: 2027-01-02
 ---
 
 <style>
@@ -74,6 +79,10 @@ FEでは、次の2点を同時に押さえることが重要です。
 です。
 
 A/D変換の各工程を試験の選択肢から見分けたい場合は、[PCMの標本化・量子化・符号化](/fe/pcm-sampling-quantization-encoding/)も確認してください。このページでは、特に**分解能・ビット数・ノイズ**の関係を扱います。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/ad-conversion.png" alt="A/D変換は連続的に変化するアナログ値を標本化・量子化・符号化してデジタル値に変える処理で、量子化誤差はなくならないことを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
@@ -211,13 +220,10 @@ A/D変換では連続値を離散値に置き換えるため、量子化誤差�
 
 ビット数を下げれば量子化幅が大きくなり、小さな変動がデジタル値に現れにくくなる場合はあります。しかし同時に、**本来必要な小さな信号変化まで区別できなくなります**。
 
-~~~text
-ビット数を下げる
-↓
-量子化幅が大きくなる
-├─ 小さな揺らぎが見えにくくなる場合がある
-└─ 必要な小さな変化も見えなくなる
-~~~
+- ビット数を下げる
+- → 量子化幅が大きくなる
+  - 小さな揺らぎが見えにくくなる場合がある
+  - 必要な小さな変化も見えなくなる
 
 そのため、実際の計測では必要な分解能を確保したうえで、回路上のノイズ対策、フィルタ、平均化なども含めて考えます。
 
@@ -225,11 +231,16 @@ A/D変換では連続値を離散値に置き換えるため、量子化誤差�
 
 この3つは同じ意味ではありません。
 
-| 用語 | 見るポイント |
-|---|---|
-| 分解能 | どれだけ細かい違いを区別できるか |
-| 精度 | 測定値が真の値にどれだけ近いか |
-| ノイズの影響 | 外乱によって値がどれだけ揺れるか |
+<div class="study-comparison study-comparison--stack" role="table" aria-label="分解能・精度・ノイズの影響の違い">
+<table>
+<thead><tr><th id="ad-term">用語</th><th id="ad-point">見るポイント</th></tr></thead>
+<tbody>
+<tr><th id="ad-resolution" headers="ad-term">分解能</th><td headers="ad-resolution ad-point"><span class="study-comparison__label" aria-hidden="true">見るポイント</span>どれだけ細かい違いを区別できるか</td></tr>
+<tr><th id="ad-accuracy" headers="ad-term">精度</th><td headers="ad-accuracy ad-point"><span class="study-comparison__label" aria-hidden="true">見るポイント</span>測定値が真の値にどれだけ近いか</td></tr>
+<tr><th id="ad-noise" headers="ad-term">ノイズの影響</th><td headers="ad-noise ad-point"><span class="study-comparison__label" aria-hidden="true">見るポイント</span>外乱によって値がどれだけ揺れるか</td></tr>
+</tbody>
+</table>
+</div>
 
 例えば12ビットADCを使っていても、ノイズによって下位ビットが大きく揺れていれば、12ビットすべてが有効な測定情報になるとは限りません。
 
