@@ -9,12 +9,12 @@ image:
   height: 630
   alt: "相互けん制の比較。申請者が自分で承認するとチェックが働きにくいが、申請者と承認者を分けると別の人が確認できる。"
 tags: [sg, sg-security-management, risk_assessment, access_control, it_security_operations]
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-30
 ---
 
 ## まず結論
 
-**相互けん制**とは、複数の人や部門が互いに確認し合うことで、不正やミスを起こしにくくし、起きても見つけやすくする管理策です。
+**相互けん制（相互牽制、そうごけんせい）**とは、複数の人や部門が互いに確認し合うことで、不正やミスを起こしにくくし、起きても見つけやすくする管理策です。
 
 SG試験では、相互けん制は**内部不正対策や誤操作防止のための管理策**として問われることが多いです。
 
@@ -67,7 +67,7 @@ SG試験では、**「本人以外が確認する」「別の担当者が承認�
 
 特に、内部不正対策では重要です。
 
-IPAの[組織における内部不正防止ガイドライン](https://www.ipa.go.jp/security/guide/insider.html)でも、内部不正を防止し、早期発見や拡大防止につなげるための体制整備が示されています。相互けん制は、その考え方を業務に落とし込む管理策の一つとして理解できます。
+IPAの[組織における内部不正防止ガイドライン](https://www.ipa.go.jp/security/guide/insider.html)（第5版、2022年4月改訂）では、管理者への権限集中を避けるための権限管理や、管理者のログ・証跡を確認する対策が示されています。相互けん制は、こうした対策を業務に落とし込む考え方です。
 
 相互けん制の基本は、次の3つです。
 
@@ -79,7 +79,7 @@ IPAの[組織における内部不正防止ガイドライン](https://www.ipa.g
 
 ### 申請と承認を分ける
 
-申請した本人が承認までできると、チェックが働きません。
+申請した本人が承認までできると、独立した立場からのチェックが働きにくくなります。
 
 たとえば、アクセス権限の追加申請をした本人が申請内容をもう一度見直せば、記入ミスに気づくことがあります。ただし、本人が承認までできると、不要な権限の追加を自分で決められます。申請者と承認者を分け、別の担当者だけが承認できるようにすると、申請者の判断を独立した立場から確認でき、相互けん制が働きます。
 
@@ -124,6 +124,27 @@ SG試験では、相互けん制は「技術的対策」というより、**管�
 - 「ログを取得するだけ」 → 証跡は残るが、確認体制も必要
 - 「信頼できる人に任せる」 → 仕組みとしては不十分
 
+### 相互牽制の使い方・例文
+
+たとえば、経費の支払いでは、社員が申請し、上司が内容を承認し、経理担当者が承認記録と証憑（領収書など）を確認して支払います。担当を分けることで、誤った申請や不正な支払いを発見しやすくします。
+
+業務の説明では、次のように使います。
+
+- 「発注担当者と検収担当者を分け、相互牽制が働く体制を整える。」
+- 「管理者以外の担当者が操作ログを確認し、相互牽制機能を強化する。」
+
+ここでいう相互牽制機能とは、別の立場の担当者が確認することで、不正やミスを抑える働きのことです。
+
+### 相互牽制のメリットと限界
+
+相互牽制は不正の抑止、ミスの早期発見、権限集中の防止に役立ちます。ただし、担当者を分ければすべての不正を防げるわけではありません。
+
+- **手間・コストの増加**：確認や承認に人員と時間が必要になり、処理が遅くなることがあります。業務の重要度や金額などに応じて承認範囲を決めると、必要なチェックと業務効率のバランスを取りやすくなります。
+- **少人数の組織での難しさ**：担当者を十分に分けられない場合は、責任者による独立した記録確認など、代わりの管理策を検討します。
+- **共謀（きょうぼう）のリスク**：申請者と承認者が示し合わせて不正を行うと、役割を分けていてもチェックが機能しにくくなります。別の部門による点検・監査や、改ざんされにくいログの保存と定期確認を組み合わせることが重要です。
+
+SG試験では、複数人が関わっているかだけでなく、**独立して確認できるか、実際に確認が行われるか**を判断します。
+
 ## よくある誤解・混同
 
 ### 誤解1：相互けん制は、担当者を疑うための仕組み
@@ -150,6 +171,24 @@ SG試験では、「信頼できる担当者だから単独で任せる」とい
 
 この関係で整理すると、混同しにくくなります。
 
+### 相互牽制の言い換えと関連用語
+
+日常の業務では「互いに確認して不正を防ぐ仕組み」「チェックが働く体制」のように言い換えられます。ただし、職務分掌やダブルチェック、内部統制は関連する用語であり、意味が完全に同じではありません。
+
+<table class="study-comparison study-comparison--stack" id="sg-mutual-check-terms" role="table" aria-label="相互牽制と関連用語">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="sg-mutual-check-terms-c0">用語</th><th scope="col" role="columnheader" id="sg-mutual-check-terms-c1">役割・違い</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader" id="sg-mutual-check-terms-r0" headers="sg-mutual-check-terms-c0">相互牽制</th><td role="cell" headers="sg-mutual-check-terms-r0 sg-mutual-check-terms-c1"><span class="study-comparison__label" aria-hidden="true">役割・違い</span>独立した担当者が互いにチェックし、不正やミスを抑える働き</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="sg-mutual-check-terms-r1" headers="sg-mutual-check-terms-c0">職務分掌（職務の分離）</th><td role="cell" headers="sg-mutual-check-terms-r1 sg-mutual-check-terms-c1"><span class="study-comparison__label" aria-hidden="true">役割・違い</span>業務や権限を分けること。相互牽制を実現する代表的な手段</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="sg-mutual-check-terms-r2" headers="sg-mutual-check-terms-c0">ダブルチェック</th><td role="cell" headers="sg-mutual-check-terms-r2 sg-mutual-check-terms-c1"><span class="study-comparison__label" aria-hidden="true">役割・違い</span>確認を重ねる方法。本人だけが再確認しても独立したチェックにはならない</td></tr>
+    <tr role="row"><th scope="row" role="rowheader" id="sg-mutual-check-terms-r3" headers="sg-mutual-check-terms-c0">内部統制</th><td role="cell" headers="sg-mutual-check-terms-r3 sg-mutual-check-terms-c1"><span class="study-comparison__label" aria-hidden="true">役割・違い</span>業務を適切に運営するための組織全体の仕組み。相互牽制はそのための管理策の一つ</td></tr>
+  </tbody>
+</table>
+
+職務分掌という役割の分け方と、相互牽制というチェック機能を区別すると、SG試験の選択肢を判断しやすくなります。
+
 ### 誤解3：ログを取れば相互けん制になる
 
 ログを取るだけでは、相互けん制としては不十分です。
@@ -173,8 +212,13 @@ SG試験では、**重要度が高い業務ほど相互けん制が必要**と�
 - 一人で重要業務を完結できる状態は危険
 - 職務分掌は、相互けん制を実現する代表的な方法
 - ログは残すだけでなく、本人以外が確認する
-- 「別の人が承認・確認する」選択肢は正しい方向
+- 別の人の承認・確認を重視し、共謀や形だけの承認にも注意する
 
 SG試験では、**「一人任せではなく、チェックが働く体制か」**で判断しましょう。
+
+## 公式情報・参考リンク
+
+- [IPA：組織における内部不正防止ガイドライン（第5版）](https://www.ipa.go.jp/security/guide/insider.html)
+  - ガイドライン本文の（6）システム管理者の権限管理と（19）システム管理者のログ・証跡の確認が、権限分散と本人以外による確認を理解する参考になります。
 
 {% include sg_article_footer.html %}
