@@ -8,7 +8,12 @@ fe_section: ストラテジ系
 fe_subsection: 企業活動
 fe_order: 180
 date: 2026-09-23
-last_modified_at: 2026-12-08
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/break-even-point.png
+  width: 1200
+  height: 630
+  alt: "損益分岐点は売上高と総費用が交わり利益が0になる境目で、左側は赤字、右側は黒字になることを示す図"
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
@@ -33,6 +38,10 @@ S_0=\frac{F}{1-r}
 $$
 
 試験では式だけを暗記するより、**固定費や変動費率が下がれば、損益分岐点も下がる**と理解しておくと選択肢を切りやすくなります。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/break-even-point.png" alt="損益分岐点は売上高と総費用が交わり利益が0になる境目で、左側は赤字、右側は黒字になることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
