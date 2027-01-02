@@ -6,7 +6,12 @@ permalink: /gk/bias-variance-tradeoff/
 tags: [gk, machine_learning, evaluation]
 gk_section: 機械学習の概要/よくあるつまずき（過学習など）/バイアス・バリアンス
 gk_order: 2
-last_modified_at: 2026-08-27
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/bias-variance-tradeoff.png
+  width: 1200
+  height: 630
+  alt: "モデルの複雑さを増すとバイアスは下がりバリアンスは上がり、合計誤差が最も小さいちょうどよい複雑さがあることを示す図"
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
@@ -26,6 +31,10 @@ G検定では次の方向を押さえます。
 ```
 
 ただし、**必ず一方を下げれば同じ量だけもう一方が上がる、という絶対法則ではありません**。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/bias-variance-tradeoff.png" alt="モデルの複雑さを増すとバイアスは下がりバリアンスは上がり、合計誤差が最も小さいちょうどよい複雑さがあることを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
