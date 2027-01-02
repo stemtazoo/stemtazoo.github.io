@@ -9,7 +9,12 @@ ds_area: datascience
 ds_section: modeling
 prev: /ds/visualization-basic-perspectives/
 next: /ds/apriori-algorithm/
-last_modified_at: 2026-08-13
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/dendrogram.png
+  width: 1200
+  height: 630
+  alt: "デンドログラムは似たデータから順に結合する木構造で、低い結合はよく似ており高い結合はあまり似ておらず、横線と交わる枝の数がクラスタ数になる図"
+last_modified_at: 2027-01-02
 ds_breadcrumb: standard
 ---
 
@@ -28,6 +33,10 @@ DS検定では、デンドログラムの次の3点を読み取れることが�
 問題文に**「木構造」「階層クラスタリング」「横線で切る」**が出てきたら、デンドログラムを考えます。
 
 ---
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/dendrogram.png" alt="デンドログラムは似たデータから順に結合する木構造で、低い結合はよく似ており高い結合はあまり似ておらず、横線と交わる枝の数がクラスタ数になる図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
