@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Web APIとは？CGI・HTML・URLとの違いとデータ連携の考え方【基本情報技術者試験】
-description: Web APIは、他のアプリやシステムがWeb経由で機能やデータを使うための窓口で、画面ではなくJSONなどのデータを返します。天気データ取得の流れと、外部プログラムを実行して結果ページを返すCGI、設計スタイルのREST API、データ形式のJSON、HTML・URLとの違いを判断します。
+description: Web APIは、他のアプリやシステムがWeb経由で機能やデータにアクセスするための窓口です。天気データ取得の流れを例に、Webサーバが外部プログラムを呼び出す仕組みのCGI、設計スタイルのREST API、よく使われるが必須ではないデータ交換形式のJSONを区別します。
 permalink: /fe/web-api/
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系

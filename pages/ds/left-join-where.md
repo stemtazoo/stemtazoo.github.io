@@ -1,7 +1,7 @@
 ---
 layout: page
 title: LEFT JOINとWHEREの関係とは？（SQLのひっかけ問題）【DS検定】
-description: "LEFT JOINの右テーブル条件をWHEREに書くと、結合できずNULLになった左側の行まで除外され、INNER JOINに近い結果になります。全従業員を残して条件に合うプロジェクトだけ付けたい場合は条件をONに置く理由を、NULLの扱いとON・WHEREの役割の違いから確認します。"
+description: "LEFT JOINでWHERE P.status = 'active'のようにNULLに対して真にならない右テーブル条件を書くと、未結合の左側の行まで除外されINNER JOINに近づきます。IS NULLなどNULL行を残す条件は例外です。全従業員を残して条件に合うプロジェクトだけ付けるなら、条件はONに置きます。"
 permalink: /ds/left-join-where/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/left-join-where.png
