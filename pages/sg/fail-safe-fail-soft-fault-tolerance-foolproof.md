@@ -1,7 +1,7 @@
 ---
 layout: page
 title: フェールセーフ・フェールソフト・フォールトトレランス・フールプルーフの違い【SG試験】
-description: "フェールセーフ、フェールソフト、フォールトトレランス、フールプルーフを故障時の安全性、継続運転、ミス防止の観点で比較し、似た選択肢を切り分けます。止める、安全側に倒す、一部機能で続ける、誤操作を防ぐという目的の違いを押さえます。"
+description: "フェールセーフは故障時に信号を赤にするなど安全側へ倒す設計で、運転継続より危険回避を優先します。機能を落として続けるフェールソフト、冗長化で機能を維持するフォールトトレランス、誤操作自体を防ぐフールプルーフと、異常時の振る舞いで切り分けます。"
 permalink: /sg/fail-safe-fail-soft-fault-tolerance-foolproof/
 tags: [sg, sg-management, system_architecture, service_management]
 date: 2026-06-14

@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 差分学習（TD学習, Temporal Difference Learning）とは？G検定対策
-description: "TD学習を、報酬と次状態の価値推定を使って現在の価値を更新する強化学習手法として整理します。モンテカルロ法との違い、ブートストラップ、Q学習・SARSAとの関係をG検定向けに確認できます。"
+description: "TD学習は、実際に得た報酬と次状態の価値推定を使い、エピソード終了を待たずに現在の価値推定を更新する強化学習手法です。推定値で推定値を更新するブートストラップと、終了後の収益を使うモンテカルロ法、max Qを使うQ学習と実際の次行動を使うSARSAを区別します。"
 permalink: /gk/td-learning/
 tags: [gk, reinforcement_learning]
 gk_section: 機械学習の概要/代表的な手法/強化学習/価値ベース・TD学習
 gk_order: 1
-last_modified_at: 2026-08-26
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

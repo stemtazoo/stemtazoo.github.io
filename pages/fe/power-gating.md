@@ -1,14 +1,14 @@
 ---
 layout: page
 title: パワーゲーティングとは？DVFS・クロックゲーティングとの違い【基本情報技術者試験】
-description: パワーゲーティングを「使っていない回路ブロックへの電源供給を遮断する省電力技術」として整理し、DVFSやクロックゲーティングとの違いを基本情報技術者試験向けに解説します。
+description: パワーゲーティングは、使っていない回路ブロックへの電源供給そのものを遮断し、待機時のリーク電流による消費電力を減らす技術です。クロックだけを止めるクロックゲーティング、負荷に応じて電圧・周波数を変えるDVFSと、何を制御するかで見分けます。
 permalink: /fe/power-gating/
 tags: [fe, fe-technology, computer-architecture, power-saving]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 80
 date: 2026-09-16
-last_modified_at: 2026-09-16
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

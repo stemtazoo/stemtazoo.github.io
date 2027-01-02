@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 製品ミックスとは？限られた作業時間で最大利益を求める方法【基本情報技術者試験】
-description: 製品ごとの利益と所要時間から制約資源1単位当たりの利益を求め、需要上限を考慮しながら最大利益となる製品ミックスを判断する手順をFE科目A向けに整理します。
+description: 製品ミックスは、時間・設備・材料などの制約の中で利益が最大になる生産量の組合せを考えることです。記事の例では主な制約が作業時間一つのため利益÷所要時間の高い順に需要上限まで割り当てますが、制約が複数ある場合は単純な効率順では決められず線形計画法で考えます。
 permalink: /fe/product-mix/
 tags: [fe, fe-strategy, business-strategy, operations-research]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 330
 date: 2026-07-28
-last_modified_at: 2026-10-18
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

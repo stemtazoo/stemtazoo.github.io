@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 総合評価落札方式とは？価格点と技術点から落札者を決める方法【基本情報技術者試験】
-description: 総合評価落札方式を、予定価格による評価対象の確認、価格点の計算、技術点との合算という順で整理し、最低価格落札方式との違いと選択肢を切る判断軸を解説します。
+description: 総合評価落札方式は価格点と技術点の合計が最も高い入札者を選ぶため、最安値の入札者が必ず落札するとは限りません。問題文で予定価格超過を評価対象外と定める場合は技術点が高くても除外し、指定の式で価格点を計算して技術点を加える手順を、計算例と最低価格落札方式との違いで確認します。
 permalink: /fe/comprehensive-evaluation-bidding/
 tags: [fe, fe-strategy, procurement, system-strategy]
 fe_section: ストラテジ系
 fe_subsection: システム調達
 fe_order: 60
 date: 2026-07-28
-last_modified_at: 2026-07-28
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

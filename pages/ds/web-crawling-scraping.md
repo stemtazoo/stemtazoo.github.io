@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Webクローリングとスクレイピングの違いとは？【DS検定】
-description: Webクローリングをページの巡回・収集、Webスクレイピングをページ内データの抽出として整理します。API取得、robots.txt、利用規約、アクセス負荷、動的ページとの違いをDS検定向けに確認します。
+description: Webクローリングはリンクをたどってページを巡回・収集すること、Webスクレイピングは取得したページから商品名や価格など必要なデータを抽出することです。公式API取得との違いに加え、robots.txtは法的許可ではない点や、利用規約・著作権・アクセス負荷への配慮も確認します。
 permalink: /ds/web-crawling-scraping/
 categories: [data-science]
 tags: [ds, data-collection, preprocessing]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: data-collection
 prev: /ds/mapping/
 next: /ds/boxplot/
-last_modified_at: 2026-07-18
+last_modified_at: 2027-01-02
 ds_breadcrumb: standard
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 改ざん検知・電子署名・証明書まとめ｜完全性と真正性で整理【SG試験】
-description: "同じ設計書をハッシュ・MAC・電子署名で検証する3場面を比較します。正しいハッシュ値の入手元、共有鍵を持つ受信者もMACを生成できる点、署名検証に使う公開鍵の主体確認を分け、改ざん検知と否認防止の条件を判断します。"
+description: "同じ設計書をハッシュ・MAC・電子署名で検証する3場面を比べ、改ざん検知と否認防止の条件を判断します。同封ハッシュ値の信頼性、共有鍵を持つ受信者もMACを生成できる点、署名検証に使う公開鍵が本当に相手のものかを確認する証明書の役割を分けます。"
 permalink: /sg/crypto-certificate-integrity-summary/
 tags: [sg, sg-security-measures, crypto_auth]
 last_modified_at: 2026-10-21

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: Web APIとは？CGI・HTML・URLとの違いとデータ連携の考え方【基本情報技術者試験】
-description: Web APIを「Web経由で他のアプリケーションやシステムが機能やデータを利用するための窓口」として整理し、CGI、REST API、JSON、HTML、URLとの違いをFE試験で切れるように解説します。
+description: Web APIは、他のアプリやシステムがWeb経由で機能やデータにアクセスするための窓口です。天気データ取得の流れを例に、Webサーバが外部プログラムを呼び出す仕組みのCGI、設計スタイルのREST API、よく使われるが必須ではないデータ交換形式のJSONを区別します。
 permalink: /fe/web-api/
 tags: [fe, fe-technology, network]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 54
 date: 2026-07-10
-last_modified_at: 2026-09-20
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

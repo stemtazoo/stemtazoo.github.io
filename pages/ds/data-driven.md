@@ -1,7 +1,7 @@
 ---
 layout: page
 title: データドリブンとは？データ品質と比較条件から意思決定する【DS検定】
-description: "データドリブンを、目的に合う指標・データ品質・比較条件を確認して判断し、結果を検証する考え方として説明します。広告のクリック率を例に、数字の大小や相関だけで決めない読み方を整理します。"
+description: "データドリブンは、勘だけで決めず、目的に合う指標とデータを根拠に意思決定し、実施後の結果まで検証する考え方です。広告クリック率2％と4％の比較を例に、表示回数・比較条件・売上への影響や相関と因果の違いを確認し、数字の大小だけで選ばない判断を押さえます。"
 permalink: /ds/data-driven/
 categories: [business]
 tags: [ds, design, data-literacy, decision-making]
@@ -9,7 +9,7 @@ ds_area: foundation
 ds_section: data-understanding
 prev: /ds/cps-iot-digitaltwin-cheatsheet/
 next: /ds/data-driven-management/
-last_modified_at: 2026-10-19
+last_modified_at: 2027-01-02
 ds_breadcrumb: standard
 ---
 

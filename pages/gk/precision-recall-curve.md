@@ -1,12 +1,12 @@
 ---
 layout: page
 title: Precision–Recall曲線とは？ROC曲線との違い【G検定対策】
-description: Precision–Recall曲線は、しきい値を変えたときのPrecisionとRecallの関係を見る評価グラフです。陽性が少ないクラス不均衡でROC曲線より実態を捉えやすい理由、軸の違い、APとの関係をG検定向けに整理します。
+description: Precision–Recall曲線は、しきい値を変えたときのPrecisionとRecallの関係を見るグラフで、横軸がRecall、縦軸がPrecisionです。陽性が少ない不均衡データでROC曲線より実態を捉えやすい理由と、FPRを横軸にするROC曲線、PR性能を要約するAPとの関係を確認します。
 permalink: /gk/precision-recall-curve/
 tags: [gk, 機械学習, 評価指標, 頻出]
 gk_section: 機械学習の概要/モデルの選択・評価/分類の評価指標
 gk_order: 7
-last_modified_at: 2026-12-06
+last_modified_at: 2027-01-02
 image:
   path: "https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/precision-recall-curve.png"
   width: 1200

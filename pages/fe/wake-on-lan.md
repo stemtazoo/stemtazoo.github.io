@@ -1,14 +1,14 @@
 ---
 layout: page
 title: Wake on LAN（WOL）とは？LAN経由でPCを起動する仕組み【基本情報技術者試験】
-description: Wake on LAN（WOL）を、ネットワーク経由の信号で停止・スリープ中のPCを起動・復帰させる仕組みとして整理し、遠隔保守・トラフィック監視・不正アクセス監視との違いをFE科目A向けに解説します。
+description: Wake on LAN（WOL）は、Magic Packetなどのネットワーク信号で停止・スリープ中のPCを遠隔から起動・復帰させる仕組みです。起動後に操作するリモート接続とは役割が違い、必要なときだけ起こして更新・保守する使い方と、トラフィック監視や不正アクセス監視との違いを区別します。
 permalink: /fe/wake-on-lan/
 tags: [fe, fe-technology, network, operation-management]
 fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 105
 date: 2026-09-27
-last_modified_at: 2026-09-27
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

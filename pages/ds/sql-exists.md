@@ -1,7 +1,7 @@
 ---
 layout: page
 title: EXISTSとは？サブクエリの存在判定を理解する【DS検定】
-description: "EXISTSは、サブクエリが1行でも結果を返すかどうかでTRUE/FALSEを判定するSQL構文です。値の一致を見るINとの違い、NOT EXISTS、相関サブクエリの読み方をDS検定向けに整理します。"
+description: "EXISTSは、サブクエリが1行でも結果を返せばTRUEになる存在判定で、返す値そのものは見ません。注文がある顧客を残す例と、該当行がないことを探すNOT EXISTS、値が候補集合に含まれるかを見るINとの違い、外側の行ごとに条件を対応付ける読み方を確認します。"
 permalink: /ds/sql-exists/
 categories: [data-engineering]
 tags: [ds, sql]
@@ -9,7 +9,7 @@ ds_area: dataengineering
 ds_section: sql
 prev: /ds/sql-distinct/
 next: /ds/sql-where/
-last_modified_at: 2026-09-26
+last_modified_at: 2027-01-02
 ds_breadcrumb: standard
 ---
 
