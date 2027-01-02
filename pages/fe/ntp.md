@@ -8,270 +8,249 @@ fe_section: テクノロジ系
 fe_subsection: ネットワーク
 fe_order: 61
 date: 2026-07-11
-last_modified_at: 2026-08-09
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
 
-NTPとは、**ネットワーク上の機器の時刻を同期するプロトコル**です。
-
-NTPは、Network Time Protocol の略です。
+NTPとは、**ネットワーク上の機器の時刻を同期するプロトコル**です。NTPは、Network Time Protocol の略です。
 
 基本情報技術者試験では、略語そのものを先に覚えるより、**問題文で何をしたいのか**を確認すると判断しやすくなります。
 
-```text
-時刻をそろえたい
-→ NTP
+- 時刻をそろえたい → **NTP**
+- メールを送りたい → **SMTP**
+- ネットワーク機器を監視・管理したい → **SNMP**
+- ネットニュースの記事を扱いたい → **NNTP**
 
-メールを送りたい
-→ SMTP
+特にNTPは、**時刻同期**というキーワードで判断します。複数のノードにおける時刻の同期を図るプロトコルを聞かれたら、NTPを選びます。
 
-ネットワーク機器を監視したい
-→ SNMP
-
-ネットニュースの記事を扱いたい
-→ NNTP
-```
-
-特にNTPは、**時刻同期**というキーワードで判断します。
-
-```text
-時刻を同期する
-→ NTP
-```
-
-試験で、複数のノードにおける時刻の同期を図るプロトコルを聞かれたら、NTPを選びます。
+この記事ではNTPの基礎と、似たプロトコルとの切り分けを扱います。4つの時刻から時計のずれと伝送遅延を求める計算は、[NTPとは？4つの時刻から時計のずれを求める方法【基本情報技術者試験】](/fe/ntp-time-synchronization/)で扱います。
 
 ## 直感的な説明
 
-NTPは、ネットワーク上の機器の時計をそろえる仕組みです。
+コンピュータやネットワーク機器は、それぞれ自分の時計を持っています。ところが、その時計は少しずつずれていきます。機器内部の発振器（時間を刻む部品）の進み方は完全には一定ではなく、温度などの環境や個体差によって、わずかに速くなったり遅くなったりするためです。1日では小さなずれでも、放置すると秒単位の差になることがあります。
 
-例えば、サーバAとサーバBの時刻がずれていると、ログを見たときにどちらの処理が先に起きたのか分かりにくくなります。
+例えば、サーバAのログには「10:00」、サーバBのログには「09:58」と記録されていても、時計がずれていると、どちらの処理が先に起きたのか分かりにくくなります。
 
-```text
-サーバAのログ：10:00
-サーバBのログ：09:58
-```
-
-このような時刻ずれは、障害調査やセキュリティ調査で問題になります。
-
-NTPを使うと、各機器がNTPサーバから時刻情報を受け取り、時計をそろえることができます。
-
-```text
-NTPサーバ
-↓ 時刻情報
-PC・サーバ・ネットワーク機器
-```
-
-つまり、NTPは **ログや処理の時刻をそろえるための土台** と考えると分かりやすいです。
+NTPを使うと、各機器がNTPサーバと通信して自分の時計を補正し、機器同士の時刻をそろえやすくなります。つまり、NTPは**ログや処理の時刻をそろえるための土台**と考えると分かりやすいです。ただし、同期しても誤差が完全にゼロになるわけではありません。
 
 ## 定義・仕組み
 
-NTPは、ネットワークに接続された機器の時刻を同期するためのプロトコルです。
+NTPは、ネットワークに接続された機器の時刻を同期するためのプロトコルです。現在のNTPバージョン4は、RFC 5905で定められています。
 
-FE試験では、細かい時刻補正の仕組みよりも、次の対応を押さえると十分です。
+用語を先に整理します。
 
-| 用語 | 意味 |
-|---|---|
-| NTP | 時刻同期のためのプロトコル |
-| NTPサーバ | 正確な時刻情報を提供するサーバ |
-| NTPクライアント | NTPサーバから時刻情報を受け取る機器 |
-| UTC | 協定世界時。時刻の基準として使われる |
+- **NTPサーバ**：時刻情報を提供するサーバ
+- **NTPクライアント**：NTPサーバと通信して、自分の時計を補正する機器
+- **UTC（協定世界時）**：世界共通の時刻の基準。日本標準時はUTCより9時間進んでいます
+- **基準時刻源**：原子時計やGPS受信機など、正確な時刻のもとになるもの
+
+### クライアントとサーバのやり取り
 
 代表的な流れは次のとおりです。
 
-1. 機器がNTPサーバへ時刻を問い合わせる
-2. NTPサーバが時刻情報を返す
-3. 機器が自分の時計を補正する
-4. 複数機器の時刻がそろいやすくなる
+1. 機器（クライアント）がNTPサーバへ時刻を問い合わせる
+2. NTPサーバが、問い合わせを受け取った時刻や応答を送る時刻などを含む情報を返す
+3. クライアントが、通信にかかった時間も考えて、自分の時計のずれを推定する
+4. 推定したずれをもとに時計を補正し、これを繰り返して時刻をそろえ続ける
 
-このテーマは、基本情報技術者試験の「ネットワーク」や「通信プロトコル」と関係する内容です。公式の出題範囲やシラバスは、[IPA：基本情報技術者試験](https://www.ipa.go.jp/shiken/kubun/fe.html) から確認できます。
+NTPの通信には、通常**UDPの123番ポート**が使われます。
+
+ここで大切なのは、**通信には時間がかかる**ことです。サーバが「今は10時ちょうどです」と返しても、その情報が届くまでには伝送遅延があります。届いた時刻をそのまま自分の時計に写すと、遅延の分だけ遅れた時刻になってしまいます。そのためNTPでは、問い合わせと応答の時刻を複数記録し、往復にかかった時間を差し引いて、同じ瞬間同士を比べられるようにします。具体的な計算方法は[関連記事](/fe/ntp-time-synchronization/)で説明しています。
+
+### 階層構造とStratum（ストラタム）
+
+正確な時刻は、基準時刻源から段階的に配られます。この階層の段数を表すのが**Stratum（ストラタム）**です。
+
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0;" role="img" aria-label="NTPの階層図。原子時計やGPS、日本標準時などの基準時刻源に直結したNTPサーバがStratum 1、そのサーバから時刻を受け取る社内NTPサーバなどがStratum 2以降、最後にPC、サーバ、ネットワーク機器が時刻を受け取ります。">
+  <div style="flex:1 1 140px;background:#e8f0fe;color:#1a1a1a;border:2px solid #3b5bdb;border-radius:10px;padding:12px;">
+    <strong>基準時刻源</strong><br>
+    原子時計・GPS<br>
+    日本標準時など
+  </div>
+  <div style="flex:0 1 auto;align-self:center;font-weight:bold;">→</div>
+  <div style="flex:1 1 140px;background:#e6f4ea;color:#1a1a1a;border:2px solid #2e7d5b;border-radius:10px;padding:12px;">
+    <strong>NTPサーバ</strong><br>
+    Stratum 1<br>
+    基準時刻源に直結
+  </div>
+  <div style="flex:0 1 auto;align-self:center;font-weight:bold;">→</div>
+  <div style="flex:1 1 140px;background:#fff4e0;color:#1a1a1a;border:2px solid #b07d2b;border-radius:10px;padding:12px;">
+    <strong>社内NTPサーバなど</strong><br>
+    Stratum 2以降<br>
+    上位サーバから受信
+  </div>
+  <div style="flex:0 1 auto;align-self:center;font-weight:bold;">→</div>
+  <div style="flex:1 1 140px;background:#f3e8fd;color:#1a1a1a;border:2px solid #7048b6;border-radius:10px;padding:12px;">
+    <strong>各機器</strong><br>
+    PC・サーバ<br>
+    ネットワーク機器
+  </div>
+</div>
+
+- **Stratum 1**：基準時刻源に直結したNTPサーバ。例えば、NICT（情報通信研究機構）の公開NTPサーバ `ntp.nict.jp` は、日本標準時に直結したStratum 1サーバです
+- **Stratum 2以降**：上位のNTPサーバから時刻を受け取るサーバや機器。段が下がるごとに数字が1増えます
+- **Stratum 16**：未同期（時刻がそろっていない状態）を表します
+
+注意したいのは、**Stratumの数字だけで同期の正確さが決まるわけではない**ことです。実際の誤差は、通信経路の遅延のばらつきや、機器自身の時計の安定性にも左右されます。Stratumは「基準時刻源から何段離れているか」を示す目安として理解しましょう。
+
+このテーマは、基本情報技術者試験の「ネットワーク」や「通信プロトコル」と関係する内容です。現行のFEシラバス（Ver.1.9.2）では、NTPはネットワーク分野のアプリケーション層プロトコルの用語例として挙げられています。公式の出題範囲やシラバスは、[IPA：試験要綱・シラバスについて](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html)から確認できます。
 
 ## 科目Aでどう出る？
 
-科目Aでは、NTPはNNTP、SMTP、SNMPなどと並べて出題されやすいです。
+科目Aでは、NTPはNNTP、SMTP、SNMPなどと並べて出題されやすいです。選択肢を見る前に、問題文が何をしたいのかを確認します。
 
-### まず「役割」を読む
+- 時計を合わせる？ → **NTP**
+- メールを送る？ → **SMTP**
+- 機器を監視・管理する？ → **SNMP**
+- ネットニュースの記事を扱う？ → **NNTP**
 
-選択肢を見る前に、問題文が何をしたいのかを確認します。
+略語の見た目が似ていても、**役割が分かれば切り分けられます**。次の表で、正式名称と判断の合図をまとめて確認しましょう。
 
-```text
-時計を合わせる？
-→ NTP
-
-メールを送る？
-→ SMTP
-
-機器を監視・管理する？
-→ SNMP
-
-ネットニュースの記事を扱う？
-→ NNTP
-```
-
-略語の見た目が似ていても、**役割が分かれば切り分けられます**。
-
-判断するときは、次のキーワードを手掛かりにします。
-
-| キーワード | 判断 |
-|---|---|
-| 時刻を同期する | NTP |
-| 複数ノードの時刻をそろえる | NTP |
-| ログ時刻を正しくそろえる | NTP |
-| ネットニュースの記事を配送・取得する | NNTP |
-| 電子メールを送信・転送する | SMTP |
-| ネットワーク機器を監視・管理する | SNMP |
-
-似た選択肢は、次のように切ります。
-
-| 用語 | 判断 |
-|---|---|
-| NNTP | Network News Transfer Protocol。ネットニュースの記事を扱う |
-| NTP | Network Time Protocol。時刻同期 |
-| SMTP | Simple Mail Transfer Protocol。メール送信・転送 |
-| SNMP | Simple Network Management Protocol。ネットワーク機器の監視・管理 |
-
-特に、NTPとNNTPは見た目が似ています。
-
-```text
-NTP
-→ Time
-→ 時刻同期
-
-NNTP
-→ News
-→ ネットニュース
-```
-
-また、SMTPとSNMPも見た目が似ているので、途中の文字だけで判断しないようにします。
-
-```text
-SMTP
-→ Mail
-→ メール送信
-
-SNMP
-→ Management
-→ ネットワーク管理
-```
+<table class="study-comparison study-comparison--stack" id="fe-ntp-compare" role="table" aria-label="NTP、SNTP、NNTP、SMTP、SNMPの役割と判断の合図の比較">
+  <thead role="rowgroup">
+    <tr role="row"><th scope="col" role="columnheader" id="fe-ntp-compare-col-1">用語</th><th scope="col" role="columnheader" id="fe-ntp-compare-col-2">役割と判断の合図</th></tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader" id="fe-ntp-compare-row-1">NTP</th>
+      <td role="cell" headers="fe-ntp-compare-row-1 fe-ntp-compare-col-2"><span class="study-comparison__label" aria-hidden="true">役割と判断の合図</span>Network <strong>Time</strong> Protocol。ネットワーク機器の<strong>時刻を同期</strong>する。合図は「時刻」「同期」「ログ時刻をそろえる」。</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="fe-ntp-compare-row-2">SNTP</th>
+      <td role="cell" headers="fe-ntp-compare-row-2 fe-ntp-compare-col-2"><span class="study-comparison__label" aria-hidden="true">役割と判断の合図</span><strong>Simple</strong> Network Time Protocol。NTPの仕組みを簡略化した<strong>時刻同期</strong>の方式。メール送信のSMTPとは別物。</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="fe-ntp-compare-row-3">NNTP</th>
+      <td role="cell" headers="fe-ntp-compare-row-3 fe-ntp-compare-col-2"><span class="study-comparison__label" aria-hidden="true">役割と判断の合図</span>Network <strong>News</strong> Transfer Protocol。<strong>ネットニュース</strong>の記事を配送・取得する。合図は「News」「記事の投稿・取得」。</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="fe-ntp-compare-row-4">SMTP</th>
+      <td role="cell" headers="fe-ntp-compare-row-4 fe-ntp-compare-col-2"><span class="study-comparison__label" aria-hidden="true">役割と判断の合図</span>Simple <strong>Mail</strong> Transfer Protocol。電子メールを<strong>送信・転送</strong>する。合図は「Mail」「メールサーバ間転送」。</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader" id="fe-ntp-compare-row-5">SNMP</th>
+      <td role="cell" headers="fe-ntp-compare-row-5 fe-ntp-compare-col-2"><span class="study-comparison__label" aria-hidden="true">役割と判断の合図</span>Simple Network <strong>Management</strong> Protocol。ネットワーク機器を<strong>監視・管理</strong>し、機器情報を収集する。合図は「Management」「監視」。</td>
+    </tr>
+  </tbody>
+</table>
 
 > **略語より先に役割を見る。時刻ならNTP。**
 
 ## どんな場面で使う？
 
-ネットワーク運用、ログ分析、障害対応、セキュリティ調査の文章を読むときに、NTPの役割は役立ちます。
+ネットワーク運用の障害調査では、複数の機器の記録を時系列で並べて、原因を追います。ここで、NTP、SNMP、Syslogは役割を分担して補い合います。
 
-例えば、次のような状況です。
+- **NTP**：機器の時刻を同期する
+- **SNMP**：機器の状態（稼働状況や通信量など）を監視・管理する
+- **Syslog**：機器が出力するログを、ログ収集サーバへ転送する
 
-```text
-複数のサーバのログを確認したい。
-しかし、各サーバの時刻がずれている。
-```
+例えば、ある夜にWebサーバへのアクセスが遅くなったとします（以下は説明のための架空の例です）。
 
-この場合、ログの時系列を正しく追いにくくなります。
+1. SNMPの監視で、ネットワーク機器の通信量が急増した時刻が分かる
+2. Syslogで集めた各機器のログから、エラーが出始めた順序を追う
+3. NTPで全機器の時刻がそろっていれば、「ルータのエラー → スイッチの警告 → Webサーバの遅延」という順序を、異なる機器の記録同士で比べられる
 
-問題文で読むときは、次のように整理します。
+もし機器ごとに時計が数分ずれていたら、記録の前後関係を取り違え、原因の切り分けを誤るおそれがあります。**時刻がそろっているからこそ、別々の機器の出来事を同じ時間軸で比較できます。**
 
-```text
-ログ時刻をそろえたい
-→ NTP
+時刻のずれは、認証や証明書の確認にも影響します。例えば、電子証明書には有効期間があり、機器の時計が大きくずれていると、有効な証明書を「期限切れ」と判定したり、その逆が起きたりします。時刻に依存する認証でも、正しい時刻が前提になります。
 
-メールを送信したい
-→ SMTP
-
-ネットワーク機器を監視したい
-→ SNMP
-```
-
-NTPは、通信内容を暗号化する仕組みではありません。  
-また、メールを送る仕組みでも、ネットワーク機器を監視する仕組みでもありません。
+なお、NTPは通信内容を暗号化する仕組みではありません。また、メールを送る仕組みでも、ネットワーク機器を監視する仕組みでも、ログを保存・転送する仕組みそのものでもありません。
 
 ## よくある誤解・混同
 
-NTPで混同しやすいのは、NNTP、SMTP、SNMPです。
-
-| 用語 | 役割 | 判断の合図 |
-|---|---|---|
-| NTP | 時刻同期 | Time、時刻、同期、ログ時刻 |
-| NNTP | ネットニュース | News、NetNews、記事の投稿・取得 |
-| SMTP | メール送信・転送 | Mail、メール送信、メールサーバ間転送 |
-| SNMP | ネットワーク管理 | Management、監視、機器情報の収集 |
-
 ### NTPとNNTPを見た目だけで判断する
 
-NTPとNNTPは1文字違いですが、役割はまったく異なります。
+NTPとNNTPは1文字違いですが、役割はまったく異なります。NTPはNetwork **Time** Protocolで時刻同期、NNTPはNetwork **News** Transfer Protocolでネットニュースです。「Timeか、Newsか」で切り分けます。
 
-```text
-NTP
-→ Network Time Protocol
-→ 時刻同期
+### SNTPとSMTPを見間違える
 
-NNTP
-→ Network News Transfer Protocol
-→ ネットニュース
-```
+SNTPは**Simple** Network Time Protocolで、NTPの簡略版として時刻同期に使われます。SMTPはSimple **Mail** Transfer Protocolで、メール送信・転送です。どちらも「S」で始まりますが、2文字目以降の「NTP（時刻）」と「MTP（メール）」で区別します。
 
 ### SMTPとSNMPを見間違える
 
-こちらも文字が似ています。
+SMTPは**Mail**でメール送信、SNMPは**Management**でネットワーク管理です。試験では、略語を一文字ずつ見分けるより、**問題文の目的とプロトコルの役割を対応させる**方が安定します。
 
-```text
-SMTP
-→ Mail
-→ メール送信
+### その他のひっかけ表現
 
-SNMP
-→ Management
-→ ネットワーク管理
-```
+- 「ドメイン名をIPアドレスに変換する」→ DNSの説明です
+- 「IPアドレスを自動で割り当てる」→ DHCPの説明です
+- 「通信内容を暗号化する」→ NTPの中心機能ではありません
+- 「Stratumの数字が小さいほど、必ず正確に同期できている」→ 誤りです。Stratumは階層の段数であり、実際の誤差は通信経路や時計の安定性にも左右されます
 
-試験では、略語を一文字ずつ見分けるより、**問題文の目的とプロトコルの役割を対応させる**方が安定します。
+## 確認問題
 
-## さらに注意したいひっかけ
+### 問1
 
-NTPでは、次のようなひっかけにも注意します。
+複数のサーバやネットワーク機器の時計を、基準となる時刻にそろえるために使われるプロトコルはどれか。
 
-| ひっかけ表現 | なぜ注意する？ |
-|---|---|
-| 電子メールを送信する | SMTPの説明 |
-| ネットワーク機器の情報を収集・監視する | SNMPの説明 |
-| ネットニュースの記事を扱う | NNTPの説明 |
-| ドメイン名をIPアドレスに変換する | DNSの説明 |
-| IPアドレスを自動で割り当てる | DHCPの説明 |
-| 通信内容を暗号化する | NTPの中心機能ではない |
+- ア. NNTP
+- イ. SMTP
+- ウ. NTP
+- エ. SNMP
 
-NTPは、あくまで **時刻を同期するためのプロトコル** です。
+<details markdown="1">
+<summary>▶ クリックして答えと解説を見る（ここを開く）</summary>
 
-ログ管理や障害調査と関係しますが、ログを保存する仕組みそのものではありません。
+**正解：ウ**
+
+### 解説
+
+- ア：誤り。NNTPはネットニュースの記事を配送・取得するためのプロトコルです。
+- イ：誤り。SMTPは電子メールを送信・転送するためのプロトコルです。
+- ウ：正しい。NTPはNetwork Time Protocolの略で、機器の時刻を同期するために使われます。
+- エ：誤り。SNMPはネットワーク機器を監視・管理し、機器情報を収集するためのプロトコルです。
+
+👉 判断ポイント
+「時刻をそろえる」という目的が書かれていたらNTP。略語の見た目ではなく役割で選びます。
+
+</details>
+
+### 問2
+
+ネットワーク運用でNTPを使う主な理由として、最も適切なものはどれか。
+
+- ア. 機器同士の時刻をそろえ、異なる機器のログや監視記録を同じ時間軸で比較しやすくするため
+- イ. 機器の通信量や稼働状態を監視し、異常を検知するため
+- ウ. 各機器のログをログ収集サーバへ転送して一元管理するため
+- エ. 電子メールを送信先のメールサーバへ転送するため
+
+<details markdown="1">
+<summary>▶ クリックして答えと解説を見る（ここを開く）</summary>
+
+**正解：ア**
+
+### 解説
+
+- ア：正しい。時刻がそろっていれば、別々の機器で記録された出来事の前後関係を正しく追えます。
+- イ：誤り。これはSNMPによる機器の監視・管理の説明です。
+- ウ：誤り。これはSyslogによるログ転送の説明です。
+- エ：誤り。これはSMTPによるメール送信・転送の説明です。
+
+👉 判断ポイント
+NTPは「時刻をそろえる土台」、SNMPは「状態の監視」、Syslogは「ログの転送」と役割を分けて覚えます。
+
+</details>
 
 ## まとめ（試験直前用）
 
-- NTPは、ネットワーク機器の時刻を同期するプロトコル
-- Network Time Protocol の略
-- 「時刻同期」「複数ノードの時刻をそろえる」が出たらNTP
-- NNTPはネットニュース
-- SMTPはメール送信・転送
-- SNMPはネットワーク機器の監視・管理
+- NTPは、ネットワーク機器の時刻を同期するプロトコル（Network Time Protocol、通常UDP 123番ポート）
+- 機器の時計は少しずつずれるため、伝送遅延も考えながら繰り返し補正する
+- Stratumは基準時刻源からの階層の段数。数字だけで正確さは決まらない
+- NNTPはネットニュース、SMTPはメール送信・転送、SNMPは機器の監視・管理、SNTPはNTPの簡略版
 - 略語の見た目より、**問題文が何をしたいか**で判断する
 
-```text
-時刻
-→ NTP
+## 参考資料
 
-ニュース
-→ NNTP
-
-メール
-→ SMTP
-
-機器監視
-→ SNMP
-```
+- [RFC 5905: Network Time Protocol Version 4](https://www.rfc-editor.org/rfc/rfc5905)（NTPv4の仕様。StratumはSection 3・7.3、SNTPはSection 14、ポート番号はSection 16）
+- [NICT 公開NTP](https://jjy.nict.go.jp/tsp/PubNtp/index.html)（日本標準時に直結したStratum 1サーバ `ntp.nict.jp` の説明。利用者側の精度はネットワーク環境により変わり、保証されないことも明記）
+- [IPA：試験要綱・シラバスについて](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html)（現行FEシラバスVer.1.9.2への入口）
 
 ## 関連記事
 
 ネットワークプロトコルは、役割の違いで切り分けると覚えやすくなります。
 
+- [NTPとは？4つの時刻から時計のずれを求める方法【基本情報技術者試験】](/fe/ntp-time-synchronization/)
 - [DNSとは？ドメイン名とIPアドレスを対応付ける名前解決の仕組み](/fe/dns/)
 - [DHCPとは？IPアドレスを自動で割り当てる仕組み](/fe/dhcp/)
 - [NATとは？プライベートIPアドレスをグローバルIPアドレスへ変換する仕組み](/fe/nat/)
