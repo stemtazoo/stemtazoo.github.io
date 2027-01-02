@@ -8,7 +8,12 @@ fe_section: テクノロジ系
 fe_subsection: データベース
 fe_order: 10
 date: 2026-08-08
-last_modified_at: 2026-11-03
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/er-diagram.png
+  width: 1200
+  height: 630
+  alt: "E-R図は顧客・注文・商品などの実体と属性を箱で表し、1対多や多対多の関連でデータベースの構造を示す図"
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
@@ -36,6 +41,10 @@ last_modified_at: 2026-11-03
 > **実体と関連でデータベースの構造を表すのがE-R図。**
 
 このページでは、**実体・属性・関連というER図全体の基本**を中心に扱います。`1対1`・`1対多`・`多対多` の読み方に絞って確認したい場合は、[ER図の多重度とは？](/fe/er-diagram-cardinality/) を参照してください。 E-R図で整理したデータを表へ落とし込み、重複を減らす次の段階は[データベース正規化](/fe/database-normalization/)で確認できます。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/fe/er-diagram.png" alt="E-R図は顧客・注文・商品などの実体と属性を箱で表し、1対多や多対多の関連でデータベースの構造を示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 
