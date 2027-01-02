@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 機会損失とは？需要数・仕入数・利益から求める計算方法【基本情報技術者試験】
-description: 機会損失を「需要があったのに在庫不足で得られなかった利益」として整理し、需要数と仕入数の比較、対象商品の選び方、売れ残りや売上高との違いを科目A向けに解説します。
+description: 機会損失は、需要があったのに在庫不足で得られなかった利益で、需要数が仕入数を上回る商品だけが対象です。不足数量（需要数－仕入数）に1個当たりの利益を掛けて合計する計算と、売れ残りや販売価格で求める失った売上高、実際に支払った費用との違いを確認します。
 permalink: /fe/opportunity-loss/
 tags: [fe, fe-strategy, business-strategy]
 fe_section: ストラテジ系
 fe_subsection: 経営戦略
 fe_order: 40
 date: 2026-07-23
-last_modified_at: 2026-12-08
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

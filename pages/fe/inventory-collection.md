@@ -1,14 +1,14 @@
 ---
 layout: page
 title: インベントリ収集とは？クライアント管理ツールの機能を整理【基本情報技術者試験】
-description: インベントリ収集を、PCの機種・OS・CPU・メモリ・インストール済みソフトウェアなどの情報を集める機能として整理し、遠隔操作・稼働管理・ソフトウェア配信との違いをFE試験向けに解説します。
+description: インベントリ収集は、PCの機種・OS・CPU・メモリやインストール済みソフトウェアを集めて一覧化し、端末に何があるかを把握する機能です。未許可・古いソフトの発見に使う情報収集であり、遠隔操作、稼働監視、ソフトウェア配信とは目的が違う点を区別します。
 permalink: /fe/inventory-collection/
 tags: [fe, fe-technology, system-management, asset-management]
 fe_section: テクノロジ系
 fe_subsection: システム運用・管理
 fe_order: 50
 date: 2026-08-16
-last_modified_at: 2026-08-16
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

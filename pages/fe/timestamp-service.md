@@ -1,14 +1,14 @@
 ---
 layout: page
 title: タイムスタンプとは？存在証明と非改ざん証明の仕組み【基本情報技術者試験】
-description: タイムスタンプサービスが電子データの存在時刻と非改ざんをどのように証明するかを、ハッシュ値、時刻認証局（TSA）、電子署名、NTPとの違いとあわせて解説します。
+description: タイムスタンプは、電子データがある時刻に存在し、その後改ざんされていないことを証明する仕組みです。ハッシュ値を時刻認証局（TSA）が時刻と結び付け電子署名する流れと、「誰が」を証明する電子署名、時計を同期するNTPとの違い、付与前の内容の正しさは証明できない限界を区別します。
 permalink: /fe/timestamp-service/
 tags: [fe, fe-technology, security, cryptography, authentication]
 fe_section: 情報セキュリティ
 fe_subsection: 暗号と認証
 fe_order: 50
 date: 2026-08-03
-last_modified_at: 2026-08-03
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

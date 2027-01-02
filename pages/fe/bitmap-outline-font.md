@@ -1,14 +1,14 @@
 ---
 layout: page
 title: ビットマップフォントとアウトラインフォントの違いとは？拡大・縮小で見分ける【基本情報技術者試験】
-description: ビットマップフォントとアウトラインフォントを、文字の持ち方、拡大・縮小時の見え方、描画方法の違いから整理します。漢字対応や等幅フォントとの混同も切り分け、FE科目Aで選択肢を判断するポイントを解説します。
+description: ビットマップフォントは文字を画素の集まりとして持ち、拡大すると輪郭が粗くなりやすい一方、アウトラインフォントは輪郭を直線・曲線で持ち、必要な大きさに描き直せます。文字の持ち方と拡大・縮小時の見え方、ラスタライズの有無から、等幅フォントとの混同も切り分けます。
 permalink: /fe/bitmap-outline-font/
 tags: [fe, fe-technology, multimedia, graphics]
 fe_section: テクノロジ系
 fe_subsection: マルチメディア
 fe_order: 12
 date: 2026-08-15
-last_modified_at: 2026-10-08
+last_modified_at: 2027-01-02
 related_articles:
   - /fe/raster-vector-graphics/
   - /fe/draw-software/

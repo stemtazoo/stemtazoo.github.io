@@ -1,7 +1,7 @@
 ---
 layout: page
 title: カーネル（Kernel）とは？画像フィルタ処理の計算ルール【DS検定】
-description: "カーネル（Kernel）とは、画像の畳み込み処理で使う小さな行列で、どの特徴を強調するかを決める計算ルールです。畳み込みやCNNとの違い、代表的なカーネルの役割、DS検定での判断基準を整理します。"
+description: "カーネルは、畳み込みで画像の小範囲に重ねる小さな行列で、ぼかしやエッジ検出など処理内容を決めます。3×3の値の並びが結果を変える理由と、カーネル＝計算ルール、畳み込み＝計算処理、CNN＝学習モデルという切り分けを確認し、CNNでは重みを学習する点も押さえます。"
 permalink: /ds/kernel/
 categories: [data-science]
 tags: [ds, modeling]
@@ -9,7 +9,7 @@ ds_area: datascience
 ds_section: modeling
 prev: /ds/hierarchical-clustering/
 next: /ds/logistic-regression/
-last_modified_at: 2026-08-16
+last_modified_at: 2027-01-02
 ds_breadcrumb: standard
 ---
 

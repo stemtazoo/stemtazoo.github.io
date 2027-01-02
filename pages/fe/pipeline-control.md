@@ -1,14 +1,14 @@
 ---
 layout: page
 title: パイプライン制御とは？スーパーパイプライン・スーパースカラとの違い【基本情報技術者試験】
-description: パイプライン制御を、命令処理を複数ステージに分けて重ねる仕組みとして整理し、スーパーパイプラインは段を細分化、スーパースカラは複数命令を同時実行するという違いをFE試験向けに解説します。
+description: パイプライン制御は、命令処理を取出し・解読・実行などのステージに分け、複数命令をずらして重ねることで単位時間当たりの処理数を増やす方式です。段を細分化するスーパーパイプライン、実行ラインを増やして同時実行するスーパースカラと、高速化の方向で見分けます。
 permalink: /fe/pipeline-control/
 tags: [fe, fe-technology, computer-architecture, cpu]
 fe_section: テクノロジ系
 fe_subsection: コンピュータ構成要素
 fe_order: 80
 date: 2026-08-24
-last_modified_at: 2026-10-07
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

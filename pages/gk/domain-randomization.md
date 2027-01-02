@@ -1,12 +1,12 @@
 ---
 layout: page
 title: ドメインランダム化とは？（リアリティギャップ対策）【G検定対策】
-description: "ドメインランダム化を、シミュレーション内の見た目・物理パラメータ・センサ条件などを意図的に変化させ、Sim2Realでのリアリティギャップに強くする手法として整理します。データ拡張やドメイン適応との違いも確認します。"
+description: "ドメインランダム化は、シミュレーションの明るさ・背景・摩擦・質量・センサノイズなどを意図的にばらつかせ、現実とのズレであるリアリティギャップに強くする手法です。Sim2Real全体ではなくその対策の1つであり、データ拡張やドメイン適応との違いを区別します。"
 permalink: /gk/domain-randomization/
 tags: [gk, reinforcement_learning, robotics, sim2real]
 gk_section: ディープラーニングの応用例/深層強化学習/Sim-to-Real
 gk_order: 2
-last_modified_at: 2026-08-26
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

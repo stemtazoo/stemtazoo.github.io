@@ -1,7 +1,7 @@
 ---
 layout: page
 title: ER図とDFDの違いとは？管理対象とデータの流れを切り分ける【SG試験】
-description: "ER図とDFDはどちらもシステム開発で使う図ですが、ER図はエンティティと関係、DFDはデータの流れと処理を表します。SG試験・情報セキュリティマネジメント試験で迷いやすい選択肢の切り分け方を整理します。"
+description: "ER図は顧客・注文・商品など管理対象とその関係を見る図、DFDは注文データの流れと処理を見る図です。エンティティ・属性・リレーションシップか、データフロー・プロセス・データストアかという要素の違いから、データ構造の整理と入出力の整理を区別します。"
 permalink: /sg/er-diagram-vs-dfd/
 tags: [sg, sg-technology, database, system_planning, data_modeling]
 prev: /sg/data-flow-diagram/

@@ -1,14 +1,14 @@
 ---
 layout: page
 title: 総平均法とは？移動平均法・先入先出法との違い【基本情報技術者試験】
-description: 総平均法による材料の払出単価を、金額合計÷数量合計という考え方から整理し、移動平均法・先入先出法との違いをFE試験向けに解説します。
+description: 総平均法は、期首在庫と期間中の購入分をまとめ、金額合計÷数量合計で払出単価を求める方法です。単価だけを単純平均せず期首在庫も外さない理由を数量の重みで示し、購入のたびに平均を更新する移動平均法、古い在庫から払い出す先入先出法との違いを区別します。
 permalink: /fe/weighted-average-inventory-valuation/
 tags: [fe, fe-strategy, accounting]
 fe_section: ストラテジ系
 fe_subsection: 企業と法務
 fe_order: 95
 date: 2026-08-28
-last_modified_at: 2026-12-08
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

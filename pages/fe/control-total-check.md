@@ -1,14 +1,14 @@
 ---
 layout: page
 title: コントロールトータルチェックとは？件数・金額・数量の合計で照合する方法【基本情報技術者試験】
-description: コントロールトータルチェックを、送信側と受信側、入力と出力などで件数・金額・数量の合計を照合するチェックとして整理します。エディットバリデーションチェック、チェックディジット、ランツーランコントロールとの違いもFE科目A向けに解説します。
+description: コントロールトータルチェックは、送信側と受信側、入力と出力で件数・金額・数量の合計を照合し、データの欠落・重複を見つける方法です。合計が一致しても個々の値が正しいとは限らない限界と、形式を調べるエディットチェック、検査数字のチェックディジットとの違いを確認します。
 permalink: /fe/control-total-check/
 tags: [fe, fe-management, system-audit, internal-control, data-check]
 fe_section: マネジメント系
 fe_subsection: システム監査
 fe_order: 440
 date: 2026-09-19
-last_modified_at: 2026-09-19
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論

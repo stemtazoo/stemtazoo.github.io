@@ -1,7 +1,7 @@
 ---
 layout: page
 title: LEFT JOINとWHEREの関係とは？（SQLのひっかけ問題）【DS検定】
-description: "LEFT JOINのあとに右テーブルの条件をWHEREへ書くと、NULL行が除外され、結果としてINNER JOINに近い結果になることがあります。ONとWHEREの役割、NULLの扱い、DS検定での判断ポイントを整理します。"
+description: "LEFT JOINの右テーブル条件をWHEREに書くと、結合できずNULLになった左側の行まで除外され、INNER JOINに近い結果になります。全従業員を残して条件に合うプロジェクトだけ付けたい場合は条件をONに置く理由を、NULLの扱いとON・WHEREの役割の違いから確認します。"
 permalink: /ds/left-join-where/
 image:
   path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/ds/left-join-where.png
@@ -14,7 +14,7 @@ ds_area: dataengineering
 ds_section: data-processing
 prev: /ds/sql-where/
 next: /ds/self-join/
-last_modified_at: 2026-12-06
+last_modified_at: 2027-01-02
 ds_breadcrumb: standard
 ---
 

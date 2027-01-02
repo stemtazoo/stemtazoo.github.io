@@ -1,12 +1,12 @@
 ---
 layout: page
 title: 相互情報量（Mutual Information）とは？独立・相関との違い【G検定対策】
-description: "相互情報量を、2つの確率変数がどれだけ情報を共有しているかを表す量として整理します。MI=0と独立の関係、相関係数との違い、非線形な依存関係や特徴量選択で使われる理由を、G検定の判断基準で確認します。"
+description: "相互情報量は、2つの確率変数が情報をどれだけ共有しているかを表し、0なら独立です。相関係数が0でも線形相関がないだけで独立とは限らない違いと、非線形な依存関係も捉えられるため特徴量選択に使われる理由、値が-1〜1の範囲ではない点を確認します。"
 permalink: /gk/mutual-information/
 tags: [gk, machine_learning, probability]
 gk_section: 機械学習の概要/特徴量・前処理/特徴量選択・高次元
 gk_order: 1
-last_modified_at: 2026-08-27
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
