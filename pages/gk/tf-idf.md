@@ -6,12 +6,21 @@ permalink: /gk/tf-idf/
 tags: [gk, nlp, machine_learning]
 gk_section: ディープラーニングの応用例/自然言語処理/基礎・前処理
 gk_order: 5
-last_modified_at: 2026-12-07
+image:
+  path: https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/tf-idf.png
+  width: 1200
+  height: 630
+  alt: "TF-IDFでは文書A内で同じ頻度でも、全文書にある「今日」は重要度が低く、文書Aだけの「畳み込み」は重要度が高いことを示す図"
+last_modified_at: 2027-01-02
 ---
 
 ## まず結論
 - **TF-IDF**とは、文書中の単語が「その文書にとってどれだけ重要か」を数値化する手法である。
 - G検定では「**頻度が高いだけでは重要とは限らない**」という考え方を理解しているかが問われる。
+
+<figure style="margin:16px 0 20px;">
+  <img src="https://filedn.com/lT3xytsFKGXmaz5GJGqwvRz/stemtazoo/eyecatch/gk/tf-idf.png" alt="TF-IDFでは文書A内で同じ頻度でも、全文書にある「今日」は重要度が低く、文書Aだけの「畳み込み」は重要度が高いことを示す図" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;">
+</figure>
 
 ## 直感的な説明
 TF-IDFは、  
